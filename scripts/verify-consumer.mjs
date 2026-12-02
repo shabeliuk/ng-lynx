@@ -44,13 +44,24 @@ function step(name, fn) {
 // npm rewrites a package.json it thinks is wrong while publishing, and says so only in a
 // warning. It once dropped every `bin` (a `./` path prefix), which would have shipped a
 // `create-ng-lynx` with nothing to run. Fail on any such correction.
+//
+// Even a dry run asks the registry, and exits 1 with "You cannot publish over the
+// previously published versions" once this version is on npm, which is every commit
+// between a release and the next version bump. That says nothing about package.json, so
+// it's let through: the corrections are printed before it, and still checked.
 for (const pkgName of ['ng-lynx', 'create-ng-lynx']) {
   step(`${pkgName}: npm publish --dry-run keeps package.json as written`, () => {
-    const output = execSync('npm publish --dry-run --access public --tag rc 2>&1', {
-      cwd: path.join(root, 'packages', pkgName),
-      env,
-      encoding: 'utf8',
-    });
+    let output;
+    try {
+      output = execSync('npm publish --dry-run --access public --tag rc 2>&1', {
+        cwd: path.join(root, 'packages', pkgName),
+        env,
+        encoding: 'utf8',
+      });
+    } catch (err) {
+      output = `${err.stdout ?? ''}${err.stderr ?? ''}`;
+      if (!/cannot publish over the previously published versions/.test(output)) throw err;
+    }
     const corrected = output.split('\n').filter((line) => /corrected|invalid and removed/.test(line));
     if (corrected.length > 0) throw new Error(corrected.join('\n'));
   });
