@@ -171,3 +171,28 @@ too — they're what the verify harnesses use.
 `npm run verify:testing` dogfoods the public API end-to-end: render + queries,
 event delivery, the unbound-event throw, `stable()` after direct mutation, and
 destroy-then-re-render in one process.
+
+## Why there's no second check against `@lynx-js/testing-environment`
+
+Lynx publishes its own pure-JavaScript Element PAPI for tests
+(`@lynx-js/testing-environment` 0.4.0, on jsdom: elements are real `HTMLElement`s,
+with `switchToMainThread()` / `switchToBackgroundThread()`). `ng-lynx/testing` has
+its own mock instead, built from what the engine does on devices, and the two
+could be run against each other to catch places where a mock is kinder than the
+engine. It isn't wired up. A look at it (2026-12-02) found why:
+
+- The official environment lacks seven PAPI functions that ng-lynx's runtime
+  calls: `__AdoptStyleSheet`, `__LoadStyleSheet`, `__InvokeUIMethod`,
+  `__QuerySelectorAll`, `__SetGestureState`, `__OnAppEnterBackground` and
+  `__OnAppEnterForeground`. The other 28 we use are there. Without those seven a
+  run would stop at the first `invoke()`, selector query, gesture or lifecycle
+  call, not at a difference worth knowing about.
+- It needs `jsdom` as a peer, which `ng-lynx/testing` doesn't ask of an app.
+- What the engine does that surprised us on devices (a `__SetCSSId` timing, how
+  `<list>` asks for cells, what an event carries) is engine behaviour, and a
+  JavaScript emulation reproduces it only as far as its author read the C++.
+
+So the device tests stay the check against the engine, and this mock stays ours.
+To try it anyway: install the package and `jsdom` in a scratch folder, call
+`new LynxTestingEnv({ window: new JSDOM().window })`, `switchToMainThread()`, and
+supply the seven functions above as stubs before running a harness.
