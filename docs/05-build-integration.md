@@ -264,6 +264,29 @@ by the plugin/runtime now — keep them in mind if you change the build:
   in [07 — Verifying](07-verifying.md#bootstrap-provider-audit-results).
 - **No SSR / hydration** on Lynx.
 
+## Which rspeedy options work
+
+`pluginAngularLynx` is an rsbuild plugin, so rspeedy's own config applies, but the Angular
+compile runs through `@ngtools/webpack`, not ReactLynx's loader, so an option isn't known to work
+until a build shows it. `pnpm --filter ng-lynx check:rspeedy-options` builds `packages/device-tests`
+once as a baseline and once per option, into a scratch folder, and checks the effect (2026-12-02,
+rspeedy 0.18). It isn't part of `verify:all`: it's 19 builds.
+
+| Result | Options |
+| --- | --- |
+| **Works**, effect seen | `output.minify` (`false` makes the bundle ~2.8x larger), `output.filenameHash`, `performance.removeConsole`, `source.define`, `output.copy`, `output.dataUriLimit`, `performance.chunkSplit` (`split-by-experience` and `split-by-module` change the bundle's size), `tools.rspack`, `tools.bundlerChain` |
+| **Builds**, effect not checked | `output.legalComments`, `output.cssModules`, `performance.printFileSize`, `performance.buildCache`, `source.transformImport`, `resolve.alias` |
+| **Inert** | `output.sourceMap` (no `.map` file is emitted), `performance.chunkSplit: 'all-in-one'` (the same as the default: all the code goes into one `.lynx.bundle`) |
+
+Two things to know. `output.cssModules` has nothing to act on: Angular's component styles aren't CSS
+Modules, and the plain CSS files your entry imports are global. And a build of `device-tests` has no
+lazy chunks of its own beyond one route, so `chunkSplit` shows little here; `asyncChunks: true`
+(docs/15) is what splits the lazy routes out.
+
+Not tried: `dev.*` (`dev.client.websocketTransport`, `dev.hmr`, `dev.liveReload`) and `server.*`
+(`server.proxy`), which need a running dev server; `tools.rsdoctor`, which needs `@rsdoctor/rspack-plugin`
+installed; `environments` beyond `lynx` and `web`.
+
 ## ReactLynx options ng-lynx doesn't take
 
 `pluginAngularLynx` takes the same options as `pluginReactLynx` wherever the option

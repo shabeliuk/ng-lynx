@@ -16,6 +16,11 @@ import { routes } from './routes.js';
   ? 'ngmacro:background'
   : 'ngmacro:inconsistent';
 
+// verify:rspeedy-options defines this through `source.define`; a normal build doesn't.
+declare const __NG_LYNX_MATRIX_DEFINE__: string | undefined;
+(globalThis as { __ngMatrix?: string }).__ngMatrix =
+  typeof __NG_LYNX_MATRIX_DEFINE__ === 'undefined' ? 'matrix-define-unset' : __NG_LYNX_MATRIX_DEFINE__;
+
 bootstrapLynxApplication(AppComponent, {
   providers: [provideLynxRouter(routes), provideLynxHttpClient()],
 })

@@ -169,6 +169,7 @@
     "verify:data-processors": "node verify/build.mjs harness-data-processors.ts",
     "verify:event-collision": "VERIFY_DEV=true node verify/build.mjs harness-event-collision.ts",
     "verify:event-source": "node verify/build.mjs harness-event-source.ts",
+    "check:rspeedy-options": "node verify/rspeedy-options.mjs",
     "verify:thread-macros-build": "node verify/thread-macros-build.mjs",
     "verify:inline-main-thread-build": "node verify/inline-main-thread-build.mjs",
     "verify:inline-main-thread-transform": "node verify/inline-main-thread-transform.mjs",
