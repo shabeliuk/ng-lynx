@@ -86,7 +86,7 @@ jobs:
           if-no-files-found: ignore
 
   ios:
-    name: iOS, Angular ${{ matrix.angular }}
+    name: iOS, Angular 21 then 22
     # macOS minutes count ten times on a private repository, so while this one is
     # private the iOS job only runs when started by hand. Public repositories don't
     # pay for them.
@@ -96,16 +96,13 @@ jobs:
     # three-minute wait; on Xcode 27.2 every flow passes. This image is
     # a preview: move to the macos-27 label once it exists.
     runs-on: xcode-27
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      # One at a time: the preview image's pool is small. With both jobs asking for a
-      # runner at once, one waited 11 minutes and the other was never given one ("not
-      # acquired by Runner of type hosted"), so it was cancelled without running.
-      # Queued behind the first job, the second asks only once it's done.
-      max-parallel: 1
-      matrix:
-        angular: [21, 22]
+    # Both Angular versions in one job, one after the other. As two jobs they asked for
+    # two runners, and the preview image's pool is small: with both asking at once one
+    # waited 11 minutes and the other was never given one ("not acquired by Runner of
+    # type hosted"), and even queued one behind the other the second job's request
+    # failed the same way. One job asks once. The second version's steps run even when
+    # the first one's flows failed, so one run still tells both results.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
 
@@ -125,14 +122,6 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Pin Angular ${{ matrix.angular }}
-        run: node scripts/set-angular-version.mjs ${{ matrix.angular }}
-
-      - run: pnpm install --no-frozen-lockfile
-
-      - name: Build ng-lynx
-        run: pnpm --filter ng-lynx build
-
       - name: Cache Maestro and Lynx Explorer
         uses: actions/cache@v6
         with:
@@ -143,16 +132,62 @@ jobs:
       - name: Select Xcode 27.2
         run: sudo xcode-select -s /Applications/Xcode_27.2.app
 
-      - name: Run the flows
+      # ---- Angular 21 ----
+      - name: Pin Angular 21
+        run: node scripts/set-angular-version.mjs 21
+
+      - run: pnpm install --no-frozen-lockfile
+
+      - name: Build ng-lynx (Angular 21)
+        run: pnpm --filter ng-lynx build
+
+      - name: Run the flows (Angular 21)
         run: node packages/device-tests/run.mjs --platform ios
         env:
           # Maestro's default wait for its iOS driver is too short for a cold
           # GitHub macOS runner: it timed out once and no flow ran at all.
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
 
+      # run.mjs writes to artifacts/ios every time; set the first run's aside so the
+      # second doesn't mix into it.
+      - name: Set the Angular 21 artifacts aside
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d packages/device-tests/artifacts/ios ]; then
+            mv packages/device-tests/artifacts/ios packages/device-tests/artifacts/ios-angular-21
+          fi
+
+      # ---- Angular 22 ----
+      - name: Pin Angular 22
+        if: ${{ !cancelled() }}
+        run: node scripts/set-angular-version.mjs 22
+
+      - name: Install (Angular 22)
+        if: ${{ !cancelled() }}
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build ng-lynx (Angular 22)
+        if: ${{ !cancelled() }}
+        run: pnpm --filter ng-lynx build
+
+      - name: Run the flows (Angular 22)
+        if: ${{ !cancelled() }}
+        run: node packages/device-tests/run.mjs --platform ios
+        env:
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
+
+      - name: Set the Angular 22 artifacts aside
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d packages/device-tests/artifacts/ios ]; then
+            mv packages/device-tests/artifacts/ios packages/device-tests/artifacts/ios-angular-22
+          fi
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: device-tests-ios-angular-${{ matrix.angular }}
-          path: packages/device-tests/artifacts/ios
+          name: device-tests-ios
+          path: |
+            packages/device-tests/artifacts/ios-angular-21
+            packages/device-tests/artifacts/ios-angular-22
           if-no-files-found: ignore
