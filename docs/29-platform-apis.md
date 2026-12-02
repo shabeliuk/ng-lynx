@@ -189,6 +189,20 @@ cancel/modify the event — only the `add`/`remove` shape and a `'tap'` usage
 example. Verify against your engine version before relying on it for
 anything beyond passive observation.
 
+What the engines do, from the device tests' platform screen (Explorer 4.2, iOS
+simulator and Android emulator, the same on both):
+
+- `beforePublishEvent.add('tap', handler)` registered from app code (the
+  Background Thread) is **not called** by a tap on an element with a `(tap)`
+  binding. The call returns, and nothing arrives. Don't build analytics on it
+  from Angular code until a real device shows otherwise.
+- `addFont({ 'font-family', src }, callback)` **calls the callback**, within a
+  second, even when `src` is a PNG and not a font. The callback says the request
+  finished, not that the font is usable: check with a real font file before
+  relying on the family name.
+- `requestResourcePrefetch({ data: [{ uri, type: 'image' }] }, { awaitComplete: true })`
+  resolves with `code: 0` and one entry in `details`, with an empty `msg`.
+
 `getElementById`'s handle is explicitly documented as cross-thread-invoke-only
 — it doesn't keep the element alive and isn't a replacement for
 `ElementRef`/`asLynxElement`, which remain the way to reach `fields`/`invoke`/
@@ -285,5 +299,4 @@ write through `get`/`set`, delivers to `subscribe`, and stops after
 asynchronously through the real selector-query machinery; every `LynxObject`
 method (including a real `getElementById` lookup by id, `animate()`,
 `registerModule`/`getJSModule` round-tripping a value, and
-`beforePublishEvent.add`/`.remove` actually gating delivery) reaches its real
-mocked PAPI call.
+`beforePublishEvent.add`/`.remove`) reaches its real mocked PAPI call.

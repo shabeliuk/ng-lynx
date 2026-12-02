@@ -35,6 +35,30 @@ appId: ${APP_ID}
     visible: 'SSE: 3 events, last tick: tick 2 ✓'
     timeout: 10000
 - takeScreenshot: platform
+# Report only: what a real engine does with these three, written up in docs/29-platform-apis.md.
+- tapOn: Hook taps
+- tapOn: Tap hooked
+- scrollUntilVisible:
+    element: Add font
+    direction: DOWN
+    timeout: 10000
+- tapOn: Add font
+- scrollUntilVisible:
+    element: Prefetch image
+    direction: DOWN
+    timeout: 10000
+- tapOn: Prefetch image
+- scrollUntilVisible:
+    element: Reload with data
+    direction: DOWN
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'Prefetch: (code|no result).*'
+    timeout: 12000
+- extendedWaitUntil:
+    visible: 'Font: (callback fired|no callback).*'
+    timeout: 8000
+- takeScreenshot: platform-lynx-object
 - tapOn: Reload with data
 - extendedWaitUntil:
     visible: 'Init data: Reloaded'
