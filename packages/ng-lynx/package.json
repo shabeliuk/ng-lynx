@@ -58,6 +58,9 @@
       "import": "./runtime/dist/entry-background.js",
       "default": "./runtime/dist/entry-background.js"
     },
+    "./macros": {
+      "types": "./runtime/macros.d.ts"
+    },
     "./forms": {
       "types": "./runtime/dist/forms-public.d.ts",
       "import": "./runtime/dist/forms-public.js",
@@ -135,6 +138,7 @@
   "schematics": "./schematics/collection.json",
   "files": [
     "runtime/dist",
+    "runtime/macros.d.ts",
     "main-thread/dist",
     "plugin/dist",
     "internal/dist",
@@ -165,6 +169,7 @@
     "verify:data-processors": "node verify/build.mjs harness-data-processors.ts",
     "verify:event-collision": "VERIFY_DEV=true node verify/build.mjs harness-event-collision.ts",
     "verify:event-source": "node verify/build.mjs harness-event-source.ts",
+    "verify:thread-macros-build": "node verify/thread-macros-build.mjs",
     "verify:inline-main-thread-build": "node verify/inline-main-thread-build.mjs",
     "verify:inline-main-thread-transform": "node verify/inline-main-thread-transform.mjs",
     "verify:inline-main-thread": "VERIFY_DEV=true node verify/build.mjs harness-inline-main-thread.ts",

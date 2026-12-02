@@ -1,2 +1,3 @@
 // Types for what the build handles: `import logo from './logo.png'`, `import './app.css'`, ...
 /// <reference types="@lynx-js/rspeedy/client" />
+/// <reference types="ng-lynx/macros" />

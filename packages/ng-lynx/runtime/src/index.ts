@@ -188,6 +188,8 @@ export {
   type LynxTraceOption,
 } from './performance.js';
 
+export { isBackgroundThread, isMainThread } from './thread.js';
+
 /**
  * Resolves once all pending render ops have been applied on the Main Thread.
  * Use this when you need to read back the materialised native tree (for example

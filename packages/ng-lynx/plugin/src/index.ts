@@ -617,6 +617,13 @@ export function pluginAngularLynx(
             include: [/\.(?:js|mjs|cjs)$/],
             define: {
               __DEV__: "process.env.NODE_ENV !== 'production'",
+              // ReactLynx's thread macros. Everything is Background-Thread code
+              // except the Main-Thread layer's modules, which THREAD_MACROS_LOADER
+              // rewrites first. See docs/11-worklets.md.
+              __BACKGROUND__: 'true',
+              __JS__: 'true',
+              __MAIN_THREAD__: 'false',
+              __LEPUS__: 'false',
               // ngDevMode MUST be a single literal, not an expression: Angular
               // assigns properties to it (e.g. `ngDevMode.x = …`), so an
               // expression define produces `(a !== b) = …` → a syntax error the
@@ -1416,6 +1423,7 @@ function loadNgtools(): {
 }
 
 const TEMPLATE_SOURCE_MAP_LOADER = path.join(_dirname, 'template-source-map-loader.cjs');
+const THREAD_MACROS_LOADER = path.join(_dirname, 'thread-macros-loader.cjs');
 
 /**
  * Switch on the template source locations of the Angular compiler that ngtsc
@@ -1669,6 +1677,21 @@ function applyEntry(
         .use('index')
         .loader(INLINE_MAIN_THREAD_LOADER)
         .options({ mode: 'index', root: inline.root, roots: inline.roots, exclude: inline.exclude })
+        .end();
+    }
+
+    // `__MAIN_THREAD__` and friends are `false` / `true` in the whole build; a
+    // Main-Thread module, and what it imports, gets the opposite values here.
+    // `post` runs after the compilers, so it reads their output.
+    if (opts.hasWorklets && !opts.dynamicComponent) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-thread-macros')
+        .test(/\.[cm]?[jt]sx?$/)
+        .issuerLayer(LAYERS.MAIN_THREAD)
+        .enforce('post')
+        .use('thread-macros')
+        .loader(THREAD_MACROS_LOADER)
         .end();
     }
 

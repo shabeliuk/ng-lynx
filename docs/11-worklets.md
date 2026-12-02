@@ -232,6 +232,35 @@ Either way, the id (derived or explicit) must be **unique across your whole
 Main-Thread bundle** — nothing detects a collision, the same as the
 explicit-id form already required.
 
+## Which thread am I on: `__MAIN_THREAD__` and `__BACKGROUND__`
+
+The build defines ReactLynx's thread macros, so a shared helper can branch on the thread, and the
+minifier removes the branch for the other one:
+
+| Macro | Background Thread | Main Thread |
+|---|---|---|
+| `__BACKGROUND__`, `__JS__` | `true` | `false` |
+| `__MAIN_THREAD__`, `__LEPUS__` | `false` | `true` |
+
+```ts
+if (__MAIN_THREAD__) {
+  // only in the Main-Thread bundle
+}
+```
+
+"Main Thread" here is the code the Main-Thread bundle holds: the modules in `mainThreadModules`,
+inline `'main thread'` functions, and what they import. A file both threads import (the usual
+`worklets.ts`, whose ids a component reads) is built twice, once with each set of values.
+
+- **Types:** add `/// <reference types="ng-lynx/macros" />` to the app's `rspeedy-env.d.ts` (the
+  templates have it). It isn't loaded by `import 'ng-lynx'`: a project that also has
+  `@lynx-js/react`'s types already declares the same four names.
+- **At run time,** `isMainThread()` and `isBackgroundThread()` from `ng-lynx` read the macro. Outside a
+  build (Vitest, Jest) the macros don't exist and `isMainThread()` is `false`.
+- **How:** `pluginAngularLynx` defines the Background values for the whole build. A bundler define can't
+  depend on the module, so a loader rewrites the four names in every Main-Thread-layer module first.
+  `pnpm verify:thread-macros-build` builds `packages/device-tests` and checks each bundle.
+
 ## The worklet context
 
 A worklet receives a `WorkletContext`:

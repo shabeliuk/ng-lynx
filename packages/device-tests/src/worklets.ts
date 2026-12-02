@@ -10,6 +10,16 @@ import {
   type WorkletContext,
 } from 'ng-lynx/worklet';
 
+// The thread macros. The Background bundle imports this file too, for the worklet ids,
+// so it holds a copy that must read the Background values. The build check
+// (verify:thread-macros-build) looks for these strings in the bundle.
+(globalThis as { __ngMacroMT?: string }).__ngMacroMT =
+  __MAIN_THREAD__ && __LEPUS__ && !__BACKGROUND__ && !__JS__
+    ? 'ngmacro:main-thread'
+    : __BACKGROUND__ && __JS__ && !__MAIN_THREAD__ && !__LEPUS__
+      ? 'ngmacro:worklets-seen-from-background'
+      : 'ngmacro:inconsistent';
+
 mainThreadLynx.registerDataProcessors({
   defaultDataProcessor: (raw: { mockData?: string }) => ({ ...raw, processed: `${raw.mockData} processed` }),
   // A native host names this one: `updateData(…, processorName: "fromNative")`.

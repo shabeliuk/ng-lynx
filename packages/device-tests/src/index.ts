@@ -9,6 +9,12 @@ import './app.css';
 import { AppComponent } from './app.component.js';
 import { routes } from './routes.js';
 
+// The thread macros: `true` here, `false` in Main-Thread code (src/worklets.ts).
+// verify:thread-macros looks for the string in the Background bundle.
+(globalThis as { __ngMacroBG?: string }).__ngMacroBG = __BACKGROUND__ && __JS__ && !__MAIN_THREAD__ && !__LEPUS__
+  ? 'ngmacro:background'
+  : 'ngmacro:inconsistent';
+
 bootstrapLynxApplication(AppComponent, {
   providers: [provideLynxRouter(routes), provideLynxHttpClient()],
 })
