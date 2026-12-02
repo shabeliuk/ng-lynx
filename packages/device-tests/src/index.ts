@@ -1,5 +1,6 @@
 // First, so its clock starts before Angular evaluates.
 import { boot } from './boot-clock.js';
+import './perf-probe.js';
 
 import { bootstrapLynxApplication, whenFlushed } from 'ng-lynx';
 import { provideLynxHttpClient } from 'ng-lynx/http';

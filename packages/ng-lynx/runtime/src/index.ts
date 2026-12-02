@@ -181,11 +181,23 @@ export {
  * @public
  */
 export {
+  isLazyBundleEntry,
+  isLoadBundleEntry,
+  isPipelineEntry,
   LynxPerformance,
+  type LynxFrameworkTiming,
+  type LynxHostPlatformTiming,
+  type LynxInitEntry,
+  type LynxLazyBundleEntry,
+  type LynxLoadBundleEntry,
+  type LynxMetricEntry,
   type LynxPerformanceEntry,
   type LynxPerformanceMetric,
   type LynxPipelineEntry,
+  type LynxReloadBundleEntry,
+  type LynxTimedMetric,
   type LynxTraceOption,
+  type LynxTypedPerformanceEntry,
 } from './performance.js';
 
 export { isBackgroundThread, isMainThread } from './thread.js';

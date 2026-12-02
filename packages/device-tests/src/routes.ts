@@ -11,6 +11,7 @@ import { ListComponent } from './list.component.js';
 import { MainThreadComponent } from './main-thread.component.js';
 import { MemoryComponent } from './memory.component.js';
 import { NetworkComponent } from './network.component.js';
+import { PerformanceComponent } from './performance.component.js';
 import { PlatformComponent } from './platform.component.js';
 import { TimingComponent } from './timing.component.js';
 import { TransitionComponent } from './transition.component.js';
@@ -28,6 +29,7 @@ export const routes: Routes = [
   { path: 'attributes', component: AttributesComponent },
   { path: 'platform', component: PlatformComponent },
   { path: 'timing', component: TimingComponent },
+  { path: 'performance', component: PerformanceComponent },
   { path: 'network', component: NetworkComponent },
   { path: 'memory', component: MemoryComponent },
   { path: 'bundle', component: BundleComponent },
