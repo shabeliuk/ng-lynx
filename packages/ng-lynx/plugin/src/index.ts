@@ -194,6 +194,25 @@ export interface PluginAngularLynxOptions {
   /** Same option as ReactLynx's `pluginReactLynx`. */
   customCSSInheritanceList?: string[];
   /**
+   * Whether a CSS file applies only to the component that imports it (`false`), or to the
+   * whole app (`true`). Same option as ReactLynx's `pluginReactLynx`, whose default is
+   * `true`; left unset here, the template plugin's own default (`false`) applies.
+   *
+   * ng-lynx gives every element the same style-sheet id (`__SetCSSId(el, 0)`), and Angular
+   * scopes component styles itself, with `ViewEncapsulation`. So the engine has only one
+   * scope to tell apart, and this isn't expected to change a rule's reach. See
+   * docs/13-styling.md.
+   */
+  enableRemoveCSSScope?: boolean;
+  /**
+   * Whether a descendant selector (`.card .title`) is matched against the whole tree
+   * (`true`) or only inside the scope of the style sheet (`false`). Same option as
+   * ReactLynx's `pluginReactLynx`, whose default is `true`; left unset here, the template
+   * plugin's own default (`false`) applies. Moot while every element has one style-sheet
+   * id, like {@link PluginAngularLynxOptions.enableRemoveCSSScope}.
+   */
+  removeDescendantSelectorScope?: boolean;
+  /**
    * Tags the host app registers with its own native UI (Lynx's "Custom Native
    * Component" guide). Any other unknown tag in a template becomes a plain
    * `<view>`, which is what a component selector needs. Use the tags with
@@ -559,6 +578,8 @@ export function pluginAngularLynx(
     enableAccessibilityElement,
     defaultDisplayLinear,
     customCSSInheritanceList,
+    enableRemoveCSSScope,
+    removeDescendantSelectorScope,
     nativeElements = [],
     debugInfoOutside = true,
     mainThreadModules = [],
@@ -914,6 +935,8 @@ export function pluginAngularLynx(
             enableAccessibilityElement,
             defaultDisplayLinear,
             customCSSInheritanceList,
+            enableRemoveCSSScope,
+            removeDescendantSelectorScope,
           }).filter(([, value]) => value !== undefined),
         ),
         targetSdkVersion,

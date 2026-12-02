@@ -267,8 +267,11 @@ by the plugin/runtime now — keep them in mind if you change the build:
 ## ReactLynx options ng-lynx doesn't take
 
 `pluginAngularLynx` takes the same options as `pluginReactLynx` wherever the option
-reaches Lynx itself (`enableCSSSelector`, `engineVersion`, `enableNewGesture`, …).
-Three ReactLynx options configure ReactLynx's own compiler or runtime instead, and
+reaches Lynx itself (`enableCSSSelector`, `engineVersion`, `enableNewGesture`,
+`enableRemoveCSSScope`, `removeDescendantSelectorScope`, …). The two scope options are
+passed on unset, so the template plugin's default (`false`) stays, not ReactLynx's
+(`true`): ng-lynx gives every element style-sheet id 0, so the engine has one scope to tell
+apart either way. The options that configure ReactLynx's own compiler or runtime instead
 have nothing to act on in an Angular app:
 
 - **`globalPropsMode`.** In ReactLynx's default `'reactive'` mode, a host's
@@ -286,6 +289,17 @@ have nothing to act on in an Angular app:
   which maps each element to the JSX that created it, for Lynx DevTool. ng-lynx has
   its own option for the same result, `templateSourceMap`, on by default in a
   development build: see [26 — Debugging](26-debugging.md#from-an-element-to-its-template).
+
+- **`enableSSR`, `shake`, `compat`, `defineDCE`.** Lynx SSR, ReactLynx's tree-shaking of
+  its own exports, its React-compatibility rewrites, and its dead-code defines. Angular has
+  no counterpart to any of them (there's no server rendering on Lynx).
+- **`experimental_useElementTemplate`.** ReactLynx's compiler turns each JSX tree into an
+  element template the engine clones. ng-lynx's AOT compiler emits template functions
+  instead, and a template reaches the engine as the ops it runs; `verify:element-templates`
+  checks what it does emit. Whether the engine's own element templates would speed up a
+  first render is a separate question, in the to-do list.
+- **`firstScreenSyncTiming`.** ng-lynx has its own first-screen path, `firstScreen`:
+  see [20 — First screen](20-first-screen.md).
 
 Passing one of these to `pluginAngularLynx` is a type error.
 
