@@ -93,8 +93,15 @@ fresh mock page and resolves once the first render has been applied:
 | `instance` | The root component instance (poke signals directly). |
 | `page` | The mock native root — walk `children`, read `attrs` / `text` / `events`. |
 | `getByText(t)` / `queryByText(t)` / `getAllByText(t)` / `queryAllByText(t)` | The element showing text `t`: the whole text (whitespace collapsed), a `RegExp`, or a substring with `{ exact: false }`. Nested text matches its innermost element. `getBy…` throws, with the tree, when nothing or more than one element matches; `queryBy…` returns `null`. |
+| `getByRole(r, { name?, hidden? })` | The element with role `r`: one of its `accessibility-traits` (`button`, `link`, `header` as `heading`, `image` as `img`, …), or what its type implies (`<input>` and `<textarea>` are `textbox`, `<image>` is `img`, `<list>` is `list`, `<list-item>` is `listitem`). `name` matches the accessible name: the `accessibility-label`, or else the text. An element with `accessibility-element="false"` is skipped unless `hidden: true`. |
+| `getByLabelText(t)` | The element whose `accessibility-label` matches `t`: what a screen reader speaks. How to find an `<image>`, which has no text. |
+| `getByPlaceholderText(t)` / `getByDisplayValue(t)` | An `<input>` or `<textarea>` by its `placeholder`, or by its current `value`. |
+| `getByTestId(id)` | The element with `data-testid="…"` (it ends up in the element's dataset). |
+| …`queryBy`, `getAllBy`, `queryAllBy` | Every `By` query above comes in the same four forms as `getByText`. |
+| `findByText(t)`, `findByRole(r)`, … `findAllBy…` | The same queries, retried until they find something, for content that arrives later (a timer, a request). Reject with the query's own error after `{ timeout = 1000, interval = 50 }`. |
+| `waitFor(fn, { timeout?, interval? })` | Call `fn` until it stops throwing; resolves to what it returned. Each attempt first lets pending rendering settle. |
 | `findText(s)` / `findByClass(c)` / `findAllByClass(c)` / `findByType(t)` | Tree queries. `findText` returns the text, not the element. |
-| `tree()` | Printable tree — drop it into a failure message. |
+| `tree()` / `debug(el?)` | Printable tree — drop `tree()` into a failure message, or `debug()` it to the console. |
 | `fire(el, event, payload?)` | Fire a native event through the sign registry and wait for the re-render. It bubbles like a real tap: the nearest element from `el` up with a listener gets it. **Throws if none listens** — a typo'd event name fails the test instead of silently passing. |
 
 `within(el)` gives the same queries scoped to one subtree, and `textContent(el)`
@@ -107,8 +114,31 @@ const pear = fixture.findAllByClass('card')[1]!;
 await fixture.fire(within(pear).getByText('Buy'), 'tap');
 expect(textContent(fixture.findByClass('total')!)).toBe('Total: Pear');
 ```
+
+| Member (cont.) | What it does |
+| --- | --- |
 | `stable()` | Await pending change detection + ops flushes (use after mutating state directly). |
 | `destroy()` | Tear the app down (runs Angular's destroy pass, delivers the DESTROY ops). |
+
+### `screen` and `renderLynxHook`
+
+`screen` holds the same queries (sync and `findBy…`), over whichever page was rendered last,
+so a helper can query without being handed the fixture:
+
+```ts
+import { screen } from 'ng-lynx/testing';
+
+await fixture.fire(screen.getByRole('button', { name: 'Save' }), 'tap');
+await screen.findByText('Saved');
+```
+
+`renderLynxHook(() => inject(CartService), { providers: [CartService] })` runs a function in an
+injection context on a fresh app, like Testing Library's `renderHook`. It resolves to
+`{ result, run, injector, stable, destroy }`. Angular hooks run once, so there is no `rerender`:
+change a signal, `await stable()`, and read it again.
+
+What isn't here: `getByAltText` and `getByTitle` (Lynx elements have neither), and `act` (`stable()`
+and `fire()` already wait for rendering).
 
 Lower-level pieces (`installMockPapi`, `emitGlobalEvent` for
 `(window:…)` handlers, `driveList` for `<list>` virtualization, `fireWorklet`,
