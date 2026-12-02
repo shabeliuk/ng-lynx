@@ -170,6 +170,41 @@ Other Lynx CSS facts worth knowing:
   the examples enable the selector engine so descendant/compound selectors
   match. `enableCSSInvalidation` defaults to on (see above).
 
+## Which properties draw (the CSS sweep)
+
+The engine draws every property itself, so ng-lynx's job is only to get the name to it.
+`packages/device-tests` has a `css` screen with one swatch per group of properties from the
+[CSS reference](https://lynxjs.org/api/css/properties) that this page hadn't run. The `css` flow
+opens it and takes screenshots on each platform; what each swatch drew was read from the
+pictures (Lynx Explorer 4.2, iOS simulator and Android emulator, 2026-12-02). Engine 4.4 (the
+phone) isn't run yet.
+
+| Property | iOS 4.2 | Android 4.2 |
+| --- | --- | --- |
+| `display: grid` with `grid-template-columns` / `-rows`, `grid-column: 1 / span 2` | ✅ | ✅ |
+| Relative layout: `display: relative` on the parent, `relative-id`, `relative-right-of`, `relative-align-*` on the children | ✅ (the parent needs `display: relative`; with `position: absolute` children stack in a corner) | ✅ |
+| Linear layout: `display: linear`, `linear-direction`, `linear-weight` | ✅ | ✅ |
+| `mask-image: linear-gradient(...)` | ✅ | ✅ |
+| `clip-path: circle(...)` | ✅ | ✅ |
+| `filter: blur(3px)` | ✅ | ❌ drawn sharp |
+| `filter: grayscale(100%)` | ❌ drawn in colour | ❌ drawn in colour |
+| `text-stroke` | ✅ | ✅ |
+| `font-variation-settings: "wght" 700` | ❌ drawn in a serif face, not bold | ✅ bold |
+| `-x-auto-font-size` and its preset sizes | not shown: the text already fitted, so there was nothing to shrink | same |
+| `aspect-ratio`, `margin-inline-start`, `border-start-start-radius`, `border-end-end-radius` | ✅ | ✅ |
+| `perspective` on a parent, `rotateY` on the child | ✅ (the child narrows) | ✅ |
+| `background-image: linear-gradient`, `box-shadow`, custom properties (`--x`, `var()`), a descendant selector | ✅ | ✅ |
+| `@media (min-width: 200px)` | not applied: `device-tests` doesn't turn `enableCSSRule` on (see [Media queries](#media-queries)) | same |
+| A bound vendor property, `[style.-x-handle-color]="'#e76f51'"` | compiles under AOT and renders; the handle's colour only shows with the input focused, so the effect isn't checked | same |
+
+A property the engine doesn't draw is silent: `filter: grayscale` produces no warning and no
+change. Check one on both platforms before relying on it.
+
+**The two CSS scope options** (`enableRemoveCSSScope`, `removeDescendantSelectorScope`, set to `true`,
+set to `false`, and left unset) gave the same screen on iOS, with the descendant selector matching in all
+three. That is what to expect: ng-lynx gives every element style-sheet id 0, so the engine has a single
+scope to tell apart. Not run on Android.
+
 ## Media queries
 
 `@media` works on **engine 4.0+**, on every native platform, and needs

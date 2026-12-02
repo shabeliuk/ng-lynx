@@ -263,3 +263,36 @@
   flex: 1;
   margin-right: 8px;
 }
+
+/* The CSS sweep screen (css.component.ts): one swatch per group of properties. */
+.css-row { margin-bottom: 10px; }
+.css-label { color: #9aa4b2; font-size: 12px; margin-bottom: 4px; }
+.css-box { width: 60px; height: 40px; background-color: #3b7ddd; }
+.css-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 30px 30px; width: 240px; }
+.css-grid-cell { background-color: #3b7ddd; margin: 2px; }
+.css-grid-wide { grid-column: 1 / span 2; background-color: #e76f51; margin: 2px; }
+.css-rel { display: relative; width: 240px; height: 60px; background-color: #1b2433; }
+.css-rel-a { width: 50px; height: 24px; background-color: #3b7ddd; relative-id: 1; relative-align-left: true; relative-align-top: true; }
+.css-rel-b { width: 50px; height: 24px; background-color: #e76f51; relative-id: 2; relative-right-of: 1; relative-align-top: true; }
+.css-linear { display: linear; linear-direction: row; width: 240px; height: 30px; }
+.css-linear-1 { linear-weight: 1; background-color: #3b7ddd; }
+.css-linear-2 { linear-weight: 2; background-color: #e76f51; }
+.css-mask { width: 120px; height: 40px; background-color: #3b7ddd; mask-image: linear-gradient(to right, black, transparent); }
+.css-clip { width: 60px; height: 60px; background-color: #3b7ddd; clip-path: circle(50% at 50% 50%); }
+.css-filter { width: 60px; height: 40px; background-color: #e76f51; filter: grayscale(100%); }
+.css-blur { width: 60px; height: 40px; background-color: #e76f51; filter: blur(3px); }
+.css-stroke { color: #ffffff; font-size: 28px; font-weight: bold; text-stroke: 1px #e76f51; }
+.css-autosize { width: 200px; height: 30px; -x-auto-font-size: true; -x-auto-font-size-preset-sizes: 10px 16px 24px; color: #ffffff; }
+.css-fvs { color: #ffffff; font-size: 20px; font-variation-settings: "wght" 700; }
+.css-aspect { width: 80px; aspect-ratio: 2; background-color: #3b7ddd; }
+.css-logical { margin-inline-start: 24px; width: 60px; height: 24px; background-color: #3b7ddd; }
+.css-radius { width: 60px; height: 40px; background-color: #3b7ddd; border-start-start-radius: 20px; border-end-end-radius: 20px; }
+.css-perspective { perspective: 200px; width: 80px; height: 50px; }
+.css-persp-child { width: 60px; height: 40px; background-color: #3b7ddd; transform: rotateY(40deg); }
+.css-gradient { width: 120px; height: 30px; background-image: linear-gradient(to right, #3b7ddd, #e76f51); }
+.css-shadow { width: 60px; height: 30px; background-color: #3b7ddd; box-shadow: 4px 4px 6px #000000; margin: 6px; }
+.css-var { --css-sweep-color: #2a9d8f; width: 60px; height: 30px; background-color: var(--css-sweep-color); }
+/* A descendant selector: whether it applies is what the scope options could change. */
+.css-scope .css-scope-child { background-color: #2a9d8f; width: 60px; height: 30px; }
+@media (min-width: 200px) { .css-media { background-color: #2a9d8f; } }
+.css-media { width: 60px; height: 30px; background-color: #e76f51; }

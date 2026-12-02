@@ -2,6 +2,7 @@ import type { Routes } from '@angular/router';
 
 import { AttributesComponent } from './attributes.component.js';
 import { BundleComponent } from './bundle.component.js';
+import { CssComponent } from './css.component.js';
 import { GestureComponent } from './gesture.component.js';
 import { GestureLabComponent } from './gesture-lab.component.js';
 import { HomeComponent } from './home.component.js';
@@ -30,6 +31,7 @@ export const routes: Routes = [
   { path: 'platform', component: PlatformComponent },
   { path: 'timing', component: TimingComponent },
   { path: 'performance', component: PerformanceComponent },
+  { path: 'css', component: CssComponent },
   { path: 'network', component: NetworkComponent },
   { path: 'memory', component: MemoryComponent },
   { path: 'bundle', component: BundleComponent },

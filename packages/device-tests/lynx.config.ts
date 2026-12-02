@@ -53,6 +53,14 @@ export default defineConfig({
     // `npm run dev` prints a code to scan with Lynx Explorer on a phone.
     pluginQRCode(),
     pluginAngularLynx({
+      // The CSS sweep checks the scope options reach the engine (docs/13-styling.md); a normal
+      // run leaves them unset.
+      ...(process.env.DEVICE_TESTS_CSS_SCOPE
+        ? {
+            enableRemoveCSSScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
+            removeDescendantSelectorScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
+          }
+        : {}),
       enableCSSSelector: true,
       enableCSSInheritance: true,
       enableNewGesture: true,

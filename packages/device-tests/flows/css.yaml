@@ -1,0 +1,32 @@
+# The CSS sweep screen: one swatch per group of properties the engine draws itself. The flow
+# only checks the screen opens and scrolls; what each swatch drew is read from
+# the screenshots (docs/13-styling.md). See docs/41-device-testing.md.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open css
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open css
+- extendedWaitUntil:
+    visible: CSS sweep
+    timeout: 5000
+# Scrolls of about a screen each, so a short Android screen gets every swatch too.
+- takeScreenshot: css-1
+- scroll
+- takeScreenshot: css-2
+- scroll
+- takeScreenshot: css-3
+- scroll
+- takeScreenshot: css-4
+- scroll
+- takeScreenshot: css-5
+- scroll
+- takeScreenshot: css-6
+- scroll
+- takeScreenshot: css-7
