@@ -10,6 +10,7 @@ import {
   BACKGROUND_RESULT_EVENT,
   type BackgroundFunctionHandle,
   MAIN_THREAD_RESULT_EVENT,
+  type MainThreadCall,
   type MainThreadFunctionHandle,
   type MainThreadRef,
   RELEASE_MAIN_THREAD_REF_METHOD,
@@ -17,7 +18,7 @@ import {
   type ToMainThread,
 } from 'ng-lynx/internal/ops';
 
-import { flushOps } from './flush.js';
+import { flushOps, queueRenderCall } from './flush.js';
 import { inlineCaptures, isInlineMainThread } from './inline-main-thread.js';
 
 interface CrossThreadContext {
@@ -90,9 +91,52 @@ export function runOnMainThread<A extends unknown[], R>(
 export function runOnMainThread(
   fn: MainThreadFunctionHandle<unknown[], unknown> | ((...args: never[]) => unknown),
 ): (...args: unknown[]) => Promise<unknown> {
+  return mainThreadCall('runOnMainThread', fn, (app, call) => {
+    flushOps();
+    app.callLepusMethod!(RUN_ON_MAIN_THREAD_METHOD, call, () => {});
+  });
+}
+
+/**
+ * Like {@link runOnMainThread}, but the call travels with what the next render
+ * changes: the Main Thread applies that batch, runs the function, then commits
+ * both together, so no frame shows one without the other. Call it in the same
+ * synchronous block as the state change, not from `afterNextRender`, which is too
+ * late. Layout hasn't run when the function does, so it can't measure the new tree.
+ *
+ * ```ts
+ * // A drag that ends: the rows get their new order and lose the drag's
+ * // transforms in the same frame.
+ * this.rows.set(reordered);
+ * void runOnMainThreadWithRender(clearDragTransforms)(this.list);
+ * ```
+ *
+ * @experimental
+ */
+export function runOnMainThreadWithRender<A extends unknown[], R>(
+  fn: MainThreadFunctionHandle<A, R>,
+): (...args: ToMainThread<A>) => Promise<Awaited<R>>;
+/** The same, for a function marked `'main thread'`. */
+export function runOnMainThreadWithRender<A extends unknown[], R>(
+  fn: (...args: A) => R,
+): (...args: ToMainThread<A>) => Promise<Awaited<R>>;
+export function runOnMainThreadWithRender(
+  fn: MainThreadFunctionHandle<unknown[], unknown> | ((...args: never[]) => unknown),
+): (...args: unknown[]) => Promise<unknown> {
+  return mainThreadCall('runOnMainThreadWithRender', fn, (_app, call) => queueRenderCall(call));
+}
+
+type NativeApp = NonNullable<ReturnType<NonNullable<NonNullable<typeof lynx>['getNativeApp']>>>;
+
+/** A function that calls `fn` on the Main Thread by way of `send`, resolving with its result. */
+function mainThreadCall(
+  name: string,
+  fn: MainThreadFunctionHandle<unknown[], unknown> | ((...args: never[]) => unknown),
+  send: (app: NativeApp, call: MainThreadCall) => void,
+): (...args: unknown[]) => Promise<unknown> {
   if (typeof fn === 'function' && !isInlineMainThread(fn)) {
     throw new Error(
-      '[ng-lynx] runOnMainThread takes a function from defineMainThreadFunction, or one marked \'main thread\' '
+      `[ng-lynx] ${name} takes a function from defineMainThreadFunction, or one marked 'main thread' `
         + 'and compiled by pluginAngularLynx. See docs/11-worklets.md.',
     );
   }
@@ -101,15 +145,14 @@ export function runOnMainThread(
     new Promise((resolve, reject) => {
       const app = typeof lynx !== 'undefined' ? lynx?.getNativeApp?.() : undefined;
       if (!app?.callLepusMethod) {
-        reject(new Error('ng-lynx: runOnMainThread needs a Lynx engine.'));
+        reject(new Error(`ng-lynx: ${name} needs a Lynx engine.`));
         return;
       }
-      flushOps();
       const callId = ++nextCallId;
       pendingCalls.set(callId, { resolve: resolve as (value: unknown) => void, reject });
       // An inline function is registered as a factory of what it captured.
       const args = isInlineMainThread(fn) ? [inlineCaptures(fn), ...callArgs] : callArgs;
-      app.callLepusMethod(RUN_ON_MAIN_THREAD_METHOD, { id, args: JSON.stringify(args), callId }, () => {});
+      send(app, { id, args: JSON.stringify(args), callId });
     });
 }
 

@@ -66,7 +66,7 @@ export { ɵinlineMainThread } from './inline-main-thread.js';
  *
  * @public
  */
-export { backgroundFunction, mainThreadRef, runOnMainThread } from './thread-calls.js';
+export { backgroundFunction, mainThreadRef, runOnMainThread, runOnMainThreadWithRender } from './thread-calls.js';
 export {
   bindWorklet,
   type BackgroundFunctionHandle,

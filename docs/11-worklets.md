@@ -444,6 +444,33 @@ only reports something.
 
 Arguments and results cross as JSON. A function's `Element` result, for example, can't.
 
+### In the same frame as a render: `runOnMainThreadWithRender`
+
+*Experimental.* `runOnMainThread` is a message of its own, so a render and the call can land in
+different frames. A drag-to-reorder row shows it: letting go hands the move to Angular, which
+reorders the rows, and the drag's transforms have to come off in the same frame, or one frame
+shows the rows moved and still shifted.
+
+`runOnMainThreadWithRender(fn)(...args)` sends the call with the next render's batch. The Main
+Thread applies the batch, runs the function, then commits both at once.
+
+```ts
+this.rows.set(reordered);
+void runOnMainThreadWithRender(clearDragTransforms)(this.list);
+```
+
+- Call it **in the same synchronous block as the state change**. From `afterNextRender`, or
+  after an `await`, the change has already been sent, and the call goes with the render after.
+- It runs after the whole batch, so it sees the new elements and refs, and what it writes wins
+  over a style Angular set in the same batch.
+- Layout hasn't run yet: don't measure the new tree in it.
+- With nothing else to change, a render is scheduled for it.
+- With more than one root view (components attached with `ApplicationRef.attachView`), it goes
+  with the first view that renders.
+
+Harness `verify:render-calls`. The `main-thread` device flow passes on the iOS simulator and the
+Android emulator (Explorer 4.2); it checks the order, not the frame.
+
 ## The element API
 
 `ctx.element`, a ref's `current`, and what `mainThreadLynx` finds are all a
@@ -503,7 +530,8 @@ does with each event, and what it leaves out.
   (`[13, elementId, refId]`), which maps the ref id to the element id on the MT.
 - `runOnMainThread` calls `callLepusMethod`, the same queue as the render ops, so a call
   is ordered after them. The result comes back as a cross-thread event, as do
-  `runOnBackground`'s call and result. All of them carry JSON.
+  `runOnBackground`'s call and result. All of them carry JSON. `runOnMainThreadWithRender`
+  instead rides in a batch's `calls` field, run before its `__FlushElementTree`.
 - On the Main Thread, `applySetWorkletEvent` calls the real
   `__AddEvent(el, type, name, { type: 'worklet', value: ctx })` — the wire
   shape the engine's `typeof`-based dispatch actually requires (a `string` is

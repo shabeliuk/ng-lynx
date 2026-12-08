@@ -214,6 +214,7 @@
     "verify:memory": "node verify/build.mjs harness-memory.ts",
     "verify:mtref": "node verify/build.mjs harness-mtref.ts",
     "verify:main-thread-api": "node verify/build.mjs harness-main-thread-api.ts",
+    "verify:render-calls": "node verify/build.mjs harness-render-calls.ts",
     "verify:native-modules": "node verify/build.mjs harness-native-modules.ts",
     "verify:native-semantics": "node verify/build.mjs harness-native-semantics.ts",
     "verify:ngforms": "node verify/build.mjs harness-ngforms.ts",

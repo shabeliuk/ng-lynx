@@ -180,7 +180,9 @@ So give a worklet-driven style and a bound style different elements:
 
 The same rule also works as a reset: if the element binds its resting `transform`, a change
 to that element's bound styles puts it back there, in the same update as the rest of the
-change.
+change. To run a Main Thread function in that update instead, for example to take a drag's
+transforms off as Angular reorders the rows, use
+[`runOnMainThreadWithRender`](11-worklets.md#in-the-same-frame-as-a-render-runonmainthreadwithrender).
 
 Two more things seen while building a drag-to-reorder row on Explorer 4.2 and Lynx Go 4.4
 (iOS):
