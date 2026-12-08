@@ -54,7 +54,7 @@ declarations carry `@experimental` in the types, so editors show it when you hov
 | Lazy lists | `LynxLazyFor`, `LynxLazyForContext` | new; run on the iOS simulator and the Android emulator, not yet on a phone ([30](30-virtual-list.md)) |
 | Enter and leave animations | `LynxEnter`, `LynxLeave`, `DEFAULT_TRANSITION_TIMEOUT` | new; run on the iOS simulator, the Android emulator and the web preview, not yet on a phone ([33](33-animations.md#enter-and-leave-lynxenter--lynxleave)) |
 | Desktop-only elements | `LynxTitleBarView` (`<title-bar-view>`) | never run: Clay desktop only |
-| HarmonyOS | — | never run anywhere |
+| HarmonyOS | — | should work by design, never tested (see [Engines](#engines)) |
 
 When a part leaves experimental, its tag goes and the CHANGELOG says so.
 
@@ -80,7 +80,7 @@ Dropping one is a major release.
 | Android: Lynx Explorer 4.1 and 4.2 | **emulator only, not yet a real phone** |
 | Web preview: `@lynx-js/web-core` 0.26 | runs; gestures and `getTextInfo` are missing ([41](41-device-testing.md)) |
 | Native iOS app through Sparkling | `genui`, Lynx 3.9 pods, iOS simulator; not yet on 4.2 or Android |
-| HarmonyOS | never run |
+| HarmonyOS | should work by design: ng-lynx builds a standard Lynx bundle and ships no native code of its own. **Never tested** |
 
 Bundles are stamped with `engineVersion: '3.2'` by default ([39](39-lynx-4-1.md)), so they load
 on 3.2 and every later engine. Features that need a newer engine say so in their docs, for

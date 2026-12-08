@@ -25,8 +25,8 @@ cd my-app && npm install && npm run dev   # scan the QR code with Lynx Explorer
 - **Apps with AI inside.** Let an LLM or agent build parts of your screens at run
   time, from components you trust (see [below](#ai-inside-your-app-generative-ui)).
 - **One codebase, several targets.** iOS, Android and the web from the same build.
-  (Lynx also targets HarmonyOS; ng-lynx's support there is experimental and not yet
-  run.)
+  (Lynx also targets HarmonyOS. ng-lynx should work there by design, but it has never
+  been tested.)
 
 ## How it looks
 
@@ -113,9 +113,10 @@ Guide: [docs/28](https://github.com/shabeliuk/ng-lynx/blob/main/docs/28-genui.md
 | `ng-lynx/entry-background` | added to your build by the plugin; don't import it | no, internal |
 | `ng-lynx/internal/ops`, `ng-lynx/internal/runtime`, `ng-lynx/internal/worklet-runtime` | the wire protocol, and test hooks for the runtime and the worklet runtime | no, internal |
 
-Gestures, dynamic components, GenUI, HarmonyOS and the desktop-only elements are
-experimental: they work, but their API may still change in a minor release. Their
-declarations carry `@experimental`, so your editor shows it. See
+Gestures, dynamic components, GenUI and the desktop-only elements are experimental:
+their API may still change in a minor release. Their declarations carry
+`@experimental`, so your editor shows it. HarmonyOS is untested: it should work by
+design, but nobody has run it. See
 [docs/43](https://github.com/shabeliuk/ng-lynx/blob/main/docs/43-stability.md).
 
 ## Tested on
