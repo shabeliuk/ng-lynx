@@ -97,6 +97,11 @@ The native element is kept in a property that isn't enumerable, and
 `runOnBackground(event)` never touch the native object: Lynx 2.15 and older
 crashed when one was printed or sent between threads.
 
+What a worklet writes with `setStyleProperty` lasts only until Angular next writes that
+element's inline style: any change to a `[style.x]` binding on it sends the whole style
+again. Keep worklet-driven and bound styles on different elements
+([32 — Gestures](32-gestures.md#a-bound-style-undoes-what-the-worklet-set)).
+
 `getComputedStyleProperty` needs `__GetComputedStyleByKey`, which Lynx 3.5
 added. Where it's missing, the call throws an error saying so.
 

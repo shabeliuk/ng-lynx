@@ -398,3 +398,7 @@ depend on the CSS engine and always work):
 ```html
 <view [class.active]="isActive()" [style.opacity]="fade() ? '0.5' : '1'">…</view>
 ```
+
+A change to any `[style.x]` binding writes the element's whole inline style, so a style that a
+Main-Thread worklet set on the same element is lost
+([32 — Gestures](32-gestures.md#a-bound-style-undoes-what-the-worklet-set)).
