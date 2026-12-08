@@ -1475,6 +1475,7 @@ function loadNgtools(): {
 const TEMPLATE_SOURCE_MAP_LOADER = path.join(_dirname, 'template-source-map-loader.cjs');
 const THREAD_MACROS_LOADER = path.join(_dirname, 'thread-macros-loader.cjs');
 const WORKLET_IDS_LOADER = path.join(_dirname, 'worklet-ids-loader.cjs');
+const HMR_BLOCKS_LOADER = path.join(_dirname, 'hmr-blocks-loader.cjs');
 
 /**
  * Switch on the template source locations of the Angular compiler that ngtsc
@@ -1730,6 +1731,20 @@ function applyEntry(
         .use('index')
         .loader(INLINE_MAIN_THREAD_LOADER)
         .options({ mode: 'index', root: inline.root, roots: inline.roots, exclude: inline.exclude })
+        .end();
+    }
+
+    // With a dev client, tell it when only the body of an `@if` or `@for` changed.
+    if (devReloadModule) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-hmr-blocks')
+        .test(/\.[cm]?[jt]sx?$/)
+        .exclude.add(/[\\/]node_modules[\\/]/)
+        .end()
+        .enforce('post')
+        .use('hmr-blocks')
+        .loader(HMR_BLOCKS_LOADER)
         .end();
     }
 

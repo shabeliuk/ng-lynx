@@ -18,6 +18,12 @@ which parts are experimental and may change in a minor release, is in
 
 ### Fixed
 
+- **Hot swap rebuilt components that hadn't changed, losing their state.** A dev template records each
+  element's position in its file, so an edit swapped every component below it in the same file, a parent
+  among them. Positions are no longer compared.
+- **Hot swap ignored an edit made only inside `@if`, `@for`, `@switch`, `@defer` or `<ng-template>`** (or
+  to a literal the compiler moves into a constant): you got the reload notice, or nothing if another
+  component swapped in the same save.
 - Reordering an `@for` whose rows have `lynxLeave` treated the moved rows as removed: each got its leave
   classes, was inserted a second time while still attached, and was then removed and destroyed.
 - **`mainThreadModules` no longer makes the whole bundle larger.** The build kept every function

@@ -262,14 +262,26 @@ export function resolveSocketUrl(bakedUrl: string, publicPath: string | undefine
  * (the live instances keep their old prototypes), so it's reported for the
  * manual-reload notice instead.
  */
+/**
+ * A dev build's template records each element's offset, line and column in its file
+ * (`ɵɵattachSourceLocations`). An edit anywhere above moves them, so left in, every
+ * component further down the file looked changed: it was swapped, a parent among
+ * them rebuilt its children, and their state was lost.
+ */
+const SOURCE_LOCATIONS = /attachSourceLocations["'\]\)]*\(\s*(["'])(?:\\.|(?!\1)[^\\])*\1\s*,\s*\[(?:\s*\[[\d\s,]*\]\s*,?)*\s*\]/g;
+
 function defFingerprint(cls: import('@angular/core').Type<unknown>): string {
   const def = (cls as unknown as Record<string, unknown>)['ɵcmp'] as
     | { template?: unknown; consts?: unknown; vars?: unknown; decls?: unknown; styles?: unknown }
     | undefined;
   if (!def) return 'no-def';
+  // `@if` / `@for` bodies are module-level functions the definition only names:
+  // the dev build's stamp of them (plugin/src/hmr-blocks.cts).
+  const blocks = (cls as unknown as Record<string, unknown>)['ɵngLynxBlocks'];
   return JSON.stringify(
-    { t: def.template, c: def.consts, v: def.vars, d: def.decls, s: def.styles },
-    (_key, value: unknown) => (typeof value === 'function' ? String(value) : value),
+    { t: def.template, c: def.consts, v: def.vars, d: def.decls, s: def.styles, b: blocks },
+    (_key, value: unknown) =>
+      typeof value === 'function' ? String(value).replace(SOURCE_LOCATIONS, 'attachSourceLocations(') : value,
   );
 }
 
@@ -377,6 +389,9 @@ export function applyModuleUpdates(
         && defFingerprint(prev) !== defFingerprint(next)
       ) {
         swap(prev, next);
+        // The live class now renders the new blocks, so compare with those next time.
+        (prev as unknown as Record<string, unknown>)['ɵngLynxBlocks'] =
+          (next as unknown as Record<string, unknown>)['ɵngLynxBlocks'];
         swapped.push(name);
         swappedAny = true;
       }
