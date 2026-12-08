@@ -38,6 +38,9 @@ import { assert, findByClass, getPage, installMockPapi, type MockEl, opsLogMark,
         <view class="plain" (transitionend)="ends.set(ends() + 1)"></view>
       }
       <view class="after"></view>
+      @for (item of items(); track item) {
+        <view [class]="'row row-' + item" lynxLeave="fade-out" [lynxLeaveTimeout]="20"></view>
+      }
     </view>
   `,
 })
@@ -46,6 +49,7 @@ class TransitionComponent {
   readonly plain = signal(true);
   readonly leaveTimeout = signal(60_000);
   readonly ends = signal(0);
+  readonly items = signal(['a', 'b', 'c']);
 }
 
 let app!: TransitionComponent;
@@ -185,6 +189,25 @@ async function main(): Promise<void> {
   await fireEnd(third, 'animationend');
   const remaining = panels();
   assert(remaining.length === 1 && remaining[0] !== third, 'the leaving one goes when it ends, the new one stays');
+
+  console.log('\n=== A reorder moves leaving-capable rows, it doesn\'t remove them ===');
+  const rows = () =>
+    findByClass(getPage(), 'root')!.children.filter((c) => classes(c).includes('row')).map((c) => classes(c).join(' '));
+  mark = opsLogMark();
+  app.items.set(['c', 'a', 'b']);
+  await tick();
+  await tick();
+  assert(rows().join() === 'row row-c,row row-a,row row-b', `each row once, in the new order, with no leave class (${rows().join()})`);
+  await new Promise((resolve) => setTimeout(resolve, 60));
+  await tick();
+  assert(rows().length === 3 && destroyedIds(mark).length === 0, 'and all three are still there after the leave time');
+  app.items.set(['c', 'b']);
+  await tick();
+  await tick();
+  assert(rows().includes('row row-a fade-out'), 'a row that is really removed still animates out');
+  await new Promise((resolve) => setTimeout(resolve, 60));
+  await tick();
+  assert(rows().join() === 'row row-c,row row-b' && destroyedIds(mark).length === 1, 'then it is removed and destroyed');
 
   console.log('\n✅ lynxEnter / lynxLeave verified.\n');
 }

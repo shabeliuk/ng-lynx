@@ -34,7 +34,7 @@ import {
   markStyleDirty,
 } from './pending-style.js';
 import { getPageRoot, isGlobalTarget, ShadowElement, sourceLocated } from './shadow-element.js';
-import { isLeaving, startLeave } from './transition.js';
+import { cancelLeave, isLeaving, startLeave } from './transition.js';
 
 /**
  * `templateSourceMap` (plugin/src/index.ts), replaced at build time: whether the
@@ -241,6 +241,10 @@ class LynxRenderer2 extends Renderer2 {
     child: ShadowElement,
     anchor: ShadowElement | null,
   ): void {
+    // Moved while leaving: the Main Thread still has it where it was.
+    const leftFrom = cancelLeave(child);
+    if (leftFrom !== undefined) pushOp(OP.REMOVE, leftFrom, child.id);
+
     parent.insertBefore(child, anchor);
 
     if (!isSentTo(parent, child)) return;

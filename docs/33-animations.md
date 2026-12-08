@@ -96,6 +96,9 @@ import { LynxEnter, LynxLeave } from 'ng-lynx';
   them. With an animation, the event ends it.
 - An end event bubbled up from a child's animation doesn't count.
 
+A move isn't a removal: when an `@for` reorders, a row that Angular takes out and puts back
+animates nothing and stays. One that's put back while it's still leaving stays too.
+
 Where a leave applies: on an element Angular removes itself, one directly inside
 an `@if`, `@for` or `@switch` block, as Vue's `<Transition>` wants a single child.
 An element inside one of those goes with its parent, at once. Items of a `<list>`

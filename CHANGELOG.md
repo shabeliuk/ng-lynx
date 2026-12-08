@@ -18,6 +18,8 @@ which parts are experimental and may change in a minor release, is in
 
 ### Fixed
 
+- Reordering an `@for` whose rows have `lynxLeave` treated the moved rows as removed: each got its leave
+  classes, was inserted a second time while still attached, and was then removed and destroyed.
 - **`mainThreadModules` no longer makes the whole bundle larger.** The build kept every function
   name in the app so `defineWorklet(fn)` could take its id from `fn.name` (about 100 kB on a 560 kB
   bundle). The id is now written into the call before minifying. A call whose id can't be read from

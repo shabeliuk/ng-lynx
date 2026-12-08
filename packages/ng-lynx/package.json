@@ -162,6 +162,7 @@
     "verify:anchors": "VERIFY_DEV=true node verify/build.mjs harness-anchors.ts",
     "verify:animate": "node verify/build.mjs harness-animate.ts",
     "verify:appevents": "node verify/build.mjs harness-appevents.ts",
+    "verify:tree-ops": "node verify/build.mjs harness-tree-ops.ts",
     "verify:page-destroy": "node verify/build.mjs harness-page-destroy.ts",
     "verify:asset-url": "node verify/build.mjs harness-asset-url.ts",
     "verify:asset-url-build": "node verify/asset-url-build.mjs",
