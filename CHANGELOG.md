@@ -19,6 +19,33 @@ which parts are experimental and may change in a minor release, is in
 - **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet
   runtime in an app with no Main-Thread code of its own, so `<lynx-slider>` drags on the Main
   Thread, for about 9 kB of bundle. docs/42.
+- **Which thread am I on:** ReactLynx's `__MAIN_THREAD__`, `__BACKGROUND__`, `__LEPUS__` and
+  `__JS__`, typed by `ng-lynx/macros`, and `isMainThread()` / `isBackgroundThread()`. docs/11.
+- `ng-lynx/testing`: `getByRole`, `getByLabelText`, `getByPlaceholderText`, `getByDisplayValue`,
+  `getByTestId`, the `findBy*` forms, `waitFor`, `screen` and `renderLynxHook`. docs/19.
+- `pluginAngularLynx` options `enableRemoveCSSScope` and `removeDescendantSelectorScope`, passed to the
+  template plugin. docs/05 says why ReactLynx's other options don't apply.
+- Typed performance entries (pipeline, load-bundle, lazy-bundle and the rest) with `isPipelineEntry`,
+  `isLoadBundleEntry` and `isLazyBundleEntry`. Shapes Explorer 4.2 didn't send are marked untested.
+  docs/25.
+
+### Changed
+
+- `LynxPipelineEntry.pipelineStart` is now optional, so TypeScript may ask you to check it: Explorer
+  4.2 doesn't send it.
+
+### Documentation
+
+- docs/05: which rspeedy options work with ng-lynx. docs/13: which CSS properties draw on iOS and
+  Android. docs/29: `beforePublishEvent`, `addFont` and `requestResourcePrefetch` on a device, and why
+  shared data isn't wrapped.
+- docs/32 and docs/42: a bound `[style.x]` writes the element's whole inline style, undoing what a
+  worklet set on it.
+- docs/23: `lynxForeground()` depends on the host; Explorer 4.2 reports nothing on the home screen.
+- docs/20: the first-screen snapshot measured on the Android emulator. docs/41: which engines the
+  automated flows cover.
+- docs/25 no longer says that no performance entry arrives on 4.2: only a flagged update is reported.
+- HarmonyOS should work by design, and has never been tested.
 
 ### Fixed
 
