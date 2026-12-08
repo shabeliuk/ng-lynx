@@ -68,7 +68,7 @@ When a part leaves experimental, its tag goes and the CHANGELOG says so.
 | `@lynx-js/rspeedy` | 0.18 and 0.19 | |
 | Node | 22.12 or later | for the build only |
 | RxJS | 6.5.3+ or 7.4+ | as Angular itself needs |
-| `@lynx-js/genui` | 0.8 (0.8.1 or later) | optional: only for `/genui`. A2UI v1.0 |
+| `@lynx-js/genui` | 0.8.1 to 0.9 | optional: only for `/genui`. A2UI v1.0 |
 
 **Angular majors.** A new Angular major is added in a minor release, once CI passes on it.
 Dropping one is a major release.

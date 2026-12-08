@@ -12,6 +12,8 @@ which parts are experimental and may change in a minor release, is in
 
 - `runOnMainThreadWithRender()` (experimental): a Main Thread function that runs in the same update as
   the next render, after its changes are applied and before they're committed. docs/11.
+- `@lynx-js/genui` 0.9 is supported, with `MessageStore.replace()`: `<a2ui-surface>` reconciles to the
+  new messages. 0.8.1 still works. docs/28.
 - `onLynxLowMemory()` (experimental) and `fireLowMemory()` in `ng-lynx/testing`. The host app has to
   call `LynxEnv.trimMemory`; not yet seen on a device.
 - **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet

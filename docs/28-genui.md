@@ -20,7 +20,7 @@ driven by a **real LLM** (Gemini through a dev-server proxy), with the A2UI and
 OpenUI protocol demos as extra tabs. Everything also runs offline on canned
 agents, with no keys needed; see its [README](../examples/genui/README.md).
 
-Dependencies: `@lynx-js/genui` (0.8.1 up to, not including, 0.9), `@openuidev/lang-core`
+Dependencies: `@lynx-js/genui` (0.8.1 up to, not including, 0.10), `@openuidev/lang-core`
 (0.3+), and `zod` are **optional peers** of ng-lynx — only apps importing
 `ng-lynx/genui` need them installed. What moved in GenUI 0.7 is in
 [40 — The Lynx 4.2 upgrade](40-lynx-4-2.md#genui-07); the move to A2UI v1.0 is
@@ -30,7 +30,7 @@ Dependencies: `@lynx-js/genui` (0.8.1 up to, not including, 0.9), `@openuidev/la
 
 ng-lynx speaks **A2UI v1.0**, the version the
 [A2UI spec](https://a2ui.org/specification/v1.0-a2ui/) marks current, and the only one
-`@lynx-js/genui` 0.8 accepts.
+`@lynx-js/genui` 0.8 and 0.9 accept.
 
 The upstream package splits cleanly: `@lynx-js/genui/a2ui/store` is "pure
 data logic, no React" (`MessageStore`, `MessageProcessor`, `SignalStore`,
@@ -101,6 +101,16 @@ resolve against a template item), function calls `{ '@call': 'name', args }`.
 are `@catalogId`, `@checks`, `@metadata` and `@accessibility`; `children: {
 path, componentId }` templates keep a bare `path`. In `updateDataModel`, a
 `null` value deletes.
+
+**Replacing the buffer** (genui 0.9). `store.replace(messages)` reconciles what's rendered to
+exactly those messages: components and surfaces they leave out are removed, unchanged ones stay,
+and what the user typed survives where the server data didn't change. A rejected replacement
+keeps the screen, and what's pushed after it is ignored until the next `replace` or `clear`.
+`store.clear()` only empties the buffer. End a long stream with `replace(finalMessages)` to
+release what was pushed. A store you wrote yourself can only append and clear.
+
+genui doesn't export the reader its own renderer uses for this, so ng-lynx reads the store's
+journal from an unexported symbol; `verify:genui-a2ui` fails if upstream moves it.
 
 **What the renderer sends.** `messageHandler` receives every message the
 renderer sends the agent, as `{ message, metadata }`: `action` (user events),
@@ -221,7 +231,7 @@ target id never changes while mounted.
 
 ### Migrating from A2UI v0.9
 
-ng-lynx 1.1 requires `@lynx-js/genui` 0.8.1 or later (below 0.9), which only
+ng-lynx 1.1 requires `@lynx-js/genui` 0.8.1 or later, which only
 accepts A2UI v1.0. Agents that emit v0.9 must be regenerated: rebuild their
 prompts with `@lynx-js/genui/a2ui-prompt` 0.8 (it states the v1.0 format), or
 change hand-written streams:

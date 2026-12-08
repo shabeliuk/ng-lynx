@@ -181,8 +181,8 @@ importers:
   .:
     devDependencies:
       '@lynx-js/genui':
-        specifier: 0.8.1
-        version: 0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+        specifier: 0.9.1
+        version: 0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/react':
         specifier: ^0.129.4
         version: 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
@@ -290,8 +290,8 @@ importers:
         specifier: 21.2.26
         version: 21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)
       '@lynx-js/genui':
-        specifier: ^0.8.1
-        version: 0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+        specifier: ^0.9.1
+        version: 0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@openuidev/lang-core':
         specifier: ^0.4.1
         version: 0.4.1(zod@4.6.7)
@@ -900,8 +900,8 @@ importers:
         specifier: 21.2.26
         version: 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))(@angular/platform-browser@21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@lynx-js/genui':
-        specifier: ^0.8.1
-        version: 0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+        specifier: ^0.9.1
+        version: 0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/rspeedy':
         specifier: ^0.19.0
         version: 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
@@ -1390,6 +1390,18 @@ packages:
       '@rsbuild/core':
         optional: true
 
+  '@lynx-js/config-rsbuild-plugin@0.3.1':
+    resolution: {integrity: sha512-yBZjD4aXvzqdWhh/ewM7aYpppj02qsng2ukAULRrGVwxkDMKyXCkmqCG/f/z7gHkH8qRxSne8mXfNoA7steaFw==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@lynx-js/rspeedy': ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0 || ^0.16.0 || ^0.17.0 || ^0.18.0 || ^0.19.0
+      '@rsbuild/core': ^2.0.0
+    peerDependenciesMeta:
+      '@lynx-js/rspeedy':
+        optional: true
+      '@rsbuild/core':
+        optional: true
+
   '@lynx-js/css-extract-webpack-plugin@0.11.2':
     resolution: {integrity: sha512-0BBTQsrOj9fyhQNLdDpbfwG/WFOCw2M3DAlOe5SvuM0ml8eF/ntxezP0dzhGUl9ExU8R6Jam+IV6QXD6V/PYLg==}
     engines: {node: '>=18'}
@@ -1399,8 +1411,8 @@ packages:
   '@lynx-js/css-serializer@0.1.9':
     resolution: {integrity: sha512-O4wthGp3eBcE9mX+A7Ojla8mRJwucBhRJthEha5dgtvBfcx+P8GI6A0VvhvNwjclTaLnqNNbBRd+ClJQtirptA==}
 
-  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.3':
-    resolution: {integrity: sha512-fsSN9lGYHjmnL94rI9T8/HnOAM1VHAIGBgH6Stv+uUrAa7GiKuaytIu2dO6wZ0oGGzHFHPXmCmMNVbw5yQRWlQ==}
+  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.4':
+    resolution: {integrity: sha512-1Vi1kDiCVv75GJLPh7FA4Nwj58I9x/QTiDQXejr/Br2d8V3gytsimgnEzaRo8yjJIQArR+tRd2PWosg3BJBt5g==}
     engines: {node: '>=18'}
     peerDependencies:
       '@rsbuild/core': ^2.0.0
@@ -1413,8 +1425,8 @@ packages:
     engines: {node: '>=18'}
     hasBin: true
 
-  '@lynx-js/genui@0.8.1':
-    resolution: {integrity: sha512-VGPkv2kj0bejezfms+wYMZnF322w+SiRtSIcEbxh1VP/jbarnk1iQkwoMCrlhbR9ppNI8KMfZRwyOhQr7d9+mg==}
+  '@lynx-js/genui@0.9.1':
+    resolution: {integrity: sha512-DScNf1/X2hQHiwZjFdMOCIfqszK28rHM+jjlA7nMFgo2i3xo8e98oGpTAm8RImWkRzvFwHTlXpov6ZMbbIFj9w==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1447,8 +1459,8 @@ packages:
       '@rsbuild/core':
         optional: true
 
-  '@lynx-js/react-alias-rsbuild-plugin@0.22.4':
-    resolution: {integrity: sha512-DBQwAL81sRg4d2k+43/apgYXLAkKJlYUE7emi8nZ2pf7f9Mw/Zli9LjxwiOYFyVWkua2U1HHkeo7r1LkXqFPyg==}
+  '@lynx-js/react-alias-rsbuild-plugin@0.22.6':
+    resolution: {integrity: sha512-LFuIaEQ2rMq7rU+JhgeGKpVnFicRC0rKlhkoN8T+aVVtFDIlPfVuzSoonfUo6IFwdcs6FFgoAqzBq/IeqaHrXQ==}
     engines: {node: '>=18'}
     peerDependencies:
       '@lynx-js/react': ^0.128.0 || ^0.129.0
@@ -1468,8 +1480,8 @@ packages:
     peerDependencies:
       '@lynx-js/react-webpack-plugin': ^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0 || ^0.7.0 || ^0.8.0 || ^0.9.0 || ^0.10.0 || ^0.11.0 || ^0.12.0 || ^0.13.0 || ^0.14.0 || ^0.15.0
 
-  '@lynx-js/react-rsbuild-plugin@0.22.4':
-    resolution: {integrity: sha512-3XpHSjrZqNguChf6P9Xh6x/F5Ffuwm18yxji+BF1VCtZYdWfSAEPrllMN4p3c4xBO7MfH13Wah5Z8HG4LkkfaA==}
+  '@lynx-js/react-rsbuild-plugin@0.22.6':
+    resolution: {integrity: sha512-AjLFXNJSwnw7iBeL+BFqHssNIpL3IeWc1SP8rpBn+z4Zb50A7dJuzrE//zIHBXtCF9zHHYZOwcPxtiLqG4R8Wg==}
     engines: {node: '>=18'}
     peerDependencies:
       '@lynx-js/react': ^0.128.0 || ^0.129.0
@@ -1490,8 +1502,8 @@ packages:
       '@lynx-js/react': ^0.123.0 || ^0.124.0 || ^0.125.0 || ^0.126.0 || ^0.127.0 || ^0.128.0 || ^0.129.0
       preact: '*'
 
-  '@lynx-js/react-webpack-plugin@0.15.2':
-    resolution: {integrity: sha512-P1Sx3Pgk5eW0Cxw0YpUc0ZsCf7bnro7OrylW6i8pJDT1MYvFFMTcKXufz9NHY5qu0t70UTO/Zsl5MJKpw26ghg==}
+  '@lynx-js/react-webpack-plugin@0.15.4':
+    resolution: {integrity: sha512-29nbMh9f3cqo+jr4Qrvs7+Bf+mgQdfrNEG7D1RxBj0QT10bW4ZcrktkvkLondAjFKUyyX6X96sEofSSBfgIy7g==}
     engines: {node: '>=18'}
     peerDependencies:
       '@lynx-js/react': ^0.128.0 || ^0.129.0
@@ -1511,6 +1523,15 @@ packages:
 
   '@lynx-js/rsbuild-plugin@0.2.0':
     resolution: {integrity: sha512-4GWdL5ST7KYC55xN/1ALPmqtKoyZKgkuHMkQXOo3gdL9tMPEFhnROdad4iCA84yGr8xRlLBrWvOtIMk6XtrYnA==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@rsbuild/core': ^2.0.0
+    peerDependenciesMeta:
+      '@rsbuild/core':
+        optional: true
+
+  '@lynx-js/rsbuild-plugin@0.3.0':
+    resolution: {integrity: sha512-jyc6P2nBlYvEtC1IpCAnYtJyyv1Tdi6iJmoUudblbbcgDXYSDq7GZjxzNP0jq1p65V70QdC08QvI2YywPJZBsw==}
     engines: {node: '>=18'}
     peerDependencies:
       '@rsbuild/core': ^2.0.0
@@ -1555,12 +1576,19 @@ packages:
     resolution: {integrity: sha512-sI+xmLXaMvXWFN5n47kYNHFEMIEpkrz/bVvU2GwvhB26lXfYPdSNedE3bh85vfW/vAmYsB/TbKwtiNhXgN3LDw==}
     hasBin: true
 
+  '@lynx-js/template-webpack-plugin@0.16.11':
+    resolution: {integrity: sha512-YqTF2DPdOQ1C47QOAQNE+tnV03RO+LU7Gx5PJcTqIQ5RqwGrs4ppwZkyozkAiaWF90uu3OfLGMEvdoMsn/mxhQ==}
+    engines: {node: ^18.14 || >=19.4}
+
   '@lynx-js/template-webpack-plugin@0.16.9':
     resolution: {integrity: sha512-K31IY+3EpZ9EzoaJivJiFTHH6p8l9OyJlEHSZLz3v+Sd3ZLAA6P0la7iKEzqOHpoKKbFkXo03Jh21sbfQRU94Q==}
     engines: {node: ^18.14 || >=19.4}
 
   '@lynx-js/type-config@4.4.0':
     resolution: {integrity: sha512-6AgFnH7QxYCY3kkc6A303puqEe0UCW2E3KaW+HqSqR6O4sSYXawr9faPgwl496/WQNWkx3AY3/OO/nLBhibSbw==}
+
+  '@lynx-js/type-config@4.5.0':
+    resolution: {integrity: sha512-kehe++ix2uQpdKyjTU03FNM8xSXFmaIRTX4tlcG+C+kKO9xMVOe3R1X5MOHm7jxxg+MFqybdS6Koctf/olE8Og==}
 
   '@lynx-js/types@4.4.2':
     resolution: {integrity: sha512-49D+lpAk3Vl1jeaowMvsVvPVrjFZS7WSCobKlrY41jtckr8+aPO+bMrdu04qtH+Oe4mzX5Ni+86ABzLPjlE6TA==}
@@ -1584,8 +1612,27 @@ packages:
       tslib:
         optional: true
 
+  '@lynx-js/web-core@0.28.0':
+    resolution: {integrity: sha512-W2XoB+iQ+rMvJb736yhDmij7EPHR+61yqoYZEpZC5jzbsWZh2Ur9jga6Sv2flfiM5IbkuUxoabJ/tV18iJJ/pQ==}
+    peerDependencies:
+      '@lynx-js/animax': 0.1.0-alpha.0
+      '@lynx-js/lynx-core': 0.1.4
+      tslib: ^2.5.0
+    peerDependenciesMeta:
+      '@lynx-js/animax':
+        optional: true
+      '@lynx-js/lynx-core':
+        optional: true
+      tslib:
+        optional: true
+
   '@lynx-js/web-elements@0.12.19':
     resolution: {integrity: sha512-XAh0j9um/iccZ5qFJzNGCURQVk1c1gALGp/HOrlT2VFA8YRLOhWB4O7Ejf73fIWYUH0S3D/9YAJr8u6ZO2OUrA==}
+    peerDependencies:
+      tslib: ^2.5.0
+
+  '@lynx-js/web-elements@0.12.21':
+    resolution: {integrity: sha512-/vqApCRrLslAfuXDkrFyEcbs/ejsH2/sf0u+wdb8KztZxOt+feIWNIYSZEbDP4NxciWW38dSgx+W0h5zUX9OHQ==}
     peerDependencies:
       tslib: ^2.5.0
 
@@ -1595,8 +1642,14 @@ packages:
   '@lynx-js/web-rsbuild-server-middleware@0.26.9':
     resolution: {integrity: sha512-5CAwfH/lSJZeVIcw5EB6CnZbP8sUNiGOoC0NIiXiqSegt1dEcnHUe65FZP7deBEind8hr1YuJwtwXWWaANbCZA==}
 
+  '@lynx-js/web-rsbuild-server-middleware@0.28.0':
+    resolution: {integrity: sha512-KfYW5/yPIo6WVViIqWc/GZyeN8r6ZZ1IxuvUNxM2b/J0C1yNXsduvJIILoBV2mhCT0uiE7EemUslD2l2IiqXfw==}
+
   '@lynx-js/web-worker-rpc@0.26.9':
     resolution: {integrity: sha512-0kfbFmvBzNiTxIrY8ob2MGTge+cWjMDYpRvJgyHri61VPHTdvTTlPTeiZG+XVDfJX649/DiW/9O50gvxWIgIug==}
+
+  '@lynx-js/web-worker-rpc@0.28.0':
+    resolution: {integrity: sha512-QbKQdTKs0Ve/OCfaoiF/98KuthM81I6iNS6dEoMYEll0xtSf1rVUVTO9BhsV0wnLRE2aWMbav3tN0R7iitP7vw==}
 
   '@lynx-js/webpack-dev-transport@0.2.0':
     resolution: {integrity: sha512-RSy02FSoMsavEn2wna4khSJwT2uGW4XeLduKH8UDT3aCsBNM/rXndUyG6PbwMcywXCeyb8UofkhaQDtJvNJklA==}
@@ -4751,13 +4804,6 @@ snapshots:
     dependencies:
       '@lynx-js/webpack-runtime-globals': 0.0.9
 
-  '@lynx-js/config-rsbuild-plugin@0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
-    dependencies:
-      '@lynx-js/type-config': 4.4.0
-    optionalDependencies:
-      '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
-      '@rsbuild/core': 2.3.3(core-js@3.47.0)
-
   '@lynx-js/config-rsbuild-plugin@0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@1.7.3)':
     dependencies:
       '@lynx-js/type-config': 4.4.0
@@ -4772,23 +4818,37 @@ snapshots:
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/config-rsbuild-plugin@0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+  '@lynx-js/config-rsbuild-plugin@0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
     dependencies:
-      '@lynx-js/type-config': 4.4.0
+      '@lynx-js/type-config': 4.5.0
+    optionalDependencies:
+      '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@rsbuild/core': 2.3.3(core-js@3.47.0)
+
+  '@lynx-js/config-rsbuild-plugin@0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+    dependencies:
+      '@lynx-js/type-config': 4.5.0
+    optionalDependencies:
+      '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@rsbuild/core': 2.3.3(core-js@3.47.0)
+
+  '@lynx-js/config-rsbuild-plugin@0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+    dependencies:
+      '@lynx-js/type-config': 4.5.0
     optionalDependencies:
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/css-extract-webpack-plugin@0.11.2(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))':
+  '@lynx-js/css-extract-webpack-plugin@0.11.2(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))':
     dependencies:
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
 
   '@lynx-js/css-serializer@0.1.9':
     dependencies:
       css-tree: 3.2.1
       pathe: 2.0.3
 
-  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.3(@rsbuild/core@2.3.3(core-js@3.47.0))':
+  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.4(@rsbuild/core@2.3.3(core-js@3.47.0))':
     dependencies:
       '@lynx-js/debug-metadata': 0.1.0
     optionalDependencies:
@@ -4796,13 +4856,13 @@ snapshots:
 
   '@lynx-js/debug-metadata@0.1.0': {}
 
-  '@lynx-js/genui@0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/genui@0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/config-rsbuild-plugin': 0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/config-rsbuild-plugin': 0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
-      '@lynx-js/react-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/react-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/react-signals': 0.0.7(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(preact@11.2.0)
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@openuidev/lang-core': 0.3.2(zod@4.6.7)
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
       eslint-scope: 8.4.0
@@ -4827,13 +4887,13 @@ snapshots:
       - tslib
       - webpack
 
-  '@lynx-js/genui@0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/genui@0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/config-rsbuild-plugin': 0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/config-rsbuild-plugin': 0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
-      '@lynx-js/react-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/react-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/react-signals': 0.0.7(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(preact@11.2.0)
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@openuidev/lang-core': 0.3.2(zod@4.6.7)
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
       eslint-scope: 8.4.0
@@ -4858,13 +4918,13 @@ snapshots:
       - tslib
       - webpack
 
-  '@lynx-js/genui@0.8.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/genui@0.9.1(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(preact@11.2.0)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/config-rsbuild-plugin': 0.3.0(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/config-rsbuild-plugin': 0.3.1(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
-      '@lynx-js/react-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/react-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/react-signals': 0.0.7(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(preact@11.2.0)
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@openuidev/lang-core': 0.3.2(zod@4.6.7)
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
       eslint-scope: 8.4.0
@@ -4903,38 +4963,38 @@ snapshots:
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/react-alias-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+  '@lynx-js/react-alias-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
     optionalDependencies:
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/react-alias-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+  '@lynx-js/react-alias-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
     optionalDependencies:
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/react-alias-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
+  '@lynx-js/react-alias-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))':
     optionalDependencies:
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0)
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.47.0)
 
-  '@lynx-js/react-refresh-webpack-plugin@0.4.7(@lynx-js/react-webpack-plugin@0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)))':
+  '@lynx-js/react-refresh-webpack-plugin@0.4.7(@lynx-js/react-webpack-plugin@0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1)))':
     dependencies:
-      '@lynx-js/react-webpack-plugin': 0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
+      '@lynx-js/react-webpack-plugin': 0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
 
-  '@lynx-js/react-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/react-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/react-alias-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
-      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)))
-      '@lynx-js/react-webpack-plugin': 0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/react-alias-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@20.19.43)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1)))
+      '@lynx-js/react-webpack-plugin': 0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/runtime-config-webpack-plugin': 0.0.3
       '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.6
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
       '@lynx-js/use-sync-external-store': 1.5.0(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))
       background-only: 0.0.1
       tiny-invariant: 1.3.3
@@ -4954,16 +5014,16 @@ snapshots:
       - tslib
       - webpack
 
-  '@lynx-js/react-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/react-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/react-alias-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
-      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)))
-      '@lynx-js/react-webpack-plugin': 0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/react-alias-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1)))
+      '@lynx-js/react-webpack-plugin': 0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/runtime-config-webpack-plugin': 0.0.3
       '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.6
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
       '@lynx-js/use-sync-external-store': 1.5.0(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))
       background-only: 0.0.1
       tiny-invariant: 1.3.3
@@ -4983,16 +5043,16 @@ snapshots:
       - tslib
       - webpack
 
-  '@lynx-js/react-rsbuild-plugin@0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+  '@lynx-js/react-rsbuild-plugin@0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
-      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/react-alias-rsbuild-plugin': 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
-      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)))
-      '@lynx-js/react-webpack-plugin': 0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))
-      '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      '@lynx-js/css-extract-webpack-plugin': 0.11.2(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/react-alias-rsbuild-plugin': 0.22.6(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/react-refresh-webpack-plugin': 0.4.7(@lynx-js/react-webpack-plugin@0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1)))
+      '@lynx-js/react-webpack-plugin': 0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))
+      '@lynx-js/rsbuild-plugin': 0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
       '@lynx-js/runtime-config-webpack-plugin': 0.0.3
       '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.6
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
       '@lynx-js/use-sync-external-store': 1.5.0(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))
       background-only: 0.0.1
       tiny-invariant: 1.3.3
@@ -5019,10 +5079,10 @@ snapshots:
       '@preact/signals-core': 1.14.5
       preact: 11.2.0
 
-  '@lynx-js/react-webpack-plugin@0.15.2(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))':
+  '@lynx-js/react-webpack-plugin@0.15.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1))':
     dependencies:
       '@lynx-js/debug-metadata': 0.1.0
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
       '@lynx-js/webpack-runtime-globals': 0.0.9
       tiny-invariant: 1.3.3
     optionalDependencies:
@@ -5041,10 +5101,36 @@ snapshots:
     dependencies:
       '@lynx-js/cache-events-webpack-plugin': 0.2.4
       '@lynx-js/chunk-loading-webpack-plugin': 0.4.3
-      '@lynx-js/debug-metadata-rsbuild-plugin': 0.2.3(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/debug-metadata-rsbuild-plugin': 0.2.4(@rsbuild/core@2.3.3(core-js@3.47.0))
       '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.6
-      '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
       '@lynx-js/web-rsbuild-server-middleware': 0.26.9
+      '@lynx-js/webpack-dev-transport': 0.4.1
+      '@lynx-js/websocket': 0.0.4
+      '@rsbuild/plugin-css-minimizer': 2.0.1(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+    optionalDependencies:
+      '@rsbuild/core': 2.3.3(core-js@3.47.0)
+    transitivePeerDependencies:
+      - '@lynx-js/animax'
+      - '@lynx-js/lynx-core'
+      - '@parcel/css'
+      - '@swc/css'
+      - clean-css
+      - csso
+      - esbuild
+      - lightningcss
+      - tslib
+      - webpack
+
+  '@lynx-js/rsbuild-plugin@0.3.0(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))':
+    dependencies:
+      '@lynx-js/cache-events-webpack-plugin': 0.2.4
+      '@lynx-js/chunk-loading-webpack-plugin': 0.4.3
+      '@lynx-js/debug-metadata-rsbuild-plugin': 0.2.4(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/lynx-xml': 0.1.0
+      '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.6
+      '@lynx-js/template-webpack-plugin': 0.16.11(tslib@2.9.1)
+      '@lynx-js/web-rsbuild-server-middleware': 0.28.0
       '@lynx-js/webpack-dev-transport': 0.4.1
       '@lynx-js/websocket': 0.0.4
       '@rsbuild/plugin-css-minimizer': 2.0.1(@rsbuild/core@2.3.3(core-js@3.47.0))(csso@5.0.5)(esbuild@0.28.2)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
@@ -5173,6 +5259,22 @@ snapshots:
 
   '@lynx-js/tasm@0.0.49': {}
 
+  '@lynx-js/template-webpack-plugin@0.16.11(tslib@2.9.1)':
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@lynx-js/css-serializer': 0.1.9
+      '@lynx-js/tasm': 0.0.49
+      '@lynx-js/web-core': 0.28.0(tslib@2.9.1)
+      '@lynx-js/webpack-runtime-globals': 0.0.9
+      '@rspack/lite-tapable': 1.3.0
+      css-tree: 3.2.1
+      object.groupby: 1.0.3
+      tinypool: 2.2.0
+    transitivePeerDependencies:
+      - '@lynx-js/animax'
+      - '@lynx-js/lynx-core'
+      - tslib
+
   '@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
@@ -5190,6 +5292,8 @@ snapshots:
       - tslib
 
   '@lynx-js/type-config@4.4.0': {}
+
+  '@lynx-js/type-config@4.5.0': {}
 
   '@lynx-js/types@4.4.2':
     dependencies:
@@ -5209,7 +5313,23 @@ snapshots:
     optionalDependencies:
       tslib: 2.9.1
 
+  '@lynx-js/web-core@0.28.0(tslib@2.9.1)':
+    dependencies:
+      '@lynx-js/css-serializer': 0.1.9
+      '@lynx-js/lynx-xml': 0.1.0
+      '@lynx-js/web-elements': 0.12.21(tslib@2.9.1)
+      '@lynx-js/web-worker-rpc': 0.28.0
+      wasm-feature-detect: 1.10.1
+    optionalDependencies:
+      tslib: 2.9.1
+
   '@lynx-js/web-elements@0.12.19(tslib@2.9.1)':
+    dependencies:
+      dompurify: 3.4.18
+      markdown-it: 15.0.3
+      tslib: 2.9.1
+
+  '@lynx-js/web-elements@0.12.21(tslib@2.9.1)':
     dependencies:
       dompurify: 3.4.18
       markdown-it: 15.0.3
@@ -5219,7 +5339,11 @@ snapshots:
 
   '@lynx-js/web-rsbuild-server-middleware@0.26.9': {}
 
+  '@lynx-js/web-rsbuild-server-middleware@0.28.0': {}
+
   '@lynx-js/web-worker-rpc@0.26.9': {}
+
+  '@lynx-js/web-worker-rpc@0.28.0': {}
 
   '@lynx-js/webpack-dev-transport@0.2.0': {}
 
