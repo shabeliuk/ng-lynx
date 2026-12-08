@@ -8,6 +8,14 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+### Fixed
+
+- **`mainThreadModules` no longer makes the whole bundle larger.** The build kept every function
+  name in the app so `defineWorklet(fn)` could take its id from `fn.name` (about 100 kB on a 560 kB
+  bundle). The id is now written into the call before minifying. A call whose id can't be read from
+  its file (an imported function, a parameter) keeps the old behaviour, and the build says which line
+  it is. docs/11, harness `verify:worklet-ids`.
+
 ## [1.1.1] - 2026-11-27
 
 Two fixes to `LynxLazyFor` (experimental), found by MyAssets, a real app built from the

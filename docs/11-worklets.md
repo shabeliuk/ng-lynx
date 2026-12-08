@@ -218,15 +218,32 @@ immediately on an empty derived id, rather than letting every anonymous
 worklet silently collide on `_workletMap['']` — name the function, or fall
 back to the explicit-id form.
 
-**Minified builds keep the names.** The Lynx build engine minifies with
+**Minified builds keep the ids.** The Lynx build engine minifies with
 `inline: 2`, which folds a single-use `function pressFadeMT(ctx) {…}` into
-`defineWorklet(function (e) {…})`, an anonymous function. Until 2026-10-30
-that made every production build that relied on derived ids throw "can't
-derive a worklet id" at load (found on Explorer 4.1 and 4.2, Android; dev
-builds aren't minified, so they never showed it). When `mainThreadModules`
-is set, `pluginAngularLynx` now adds `keep_fnames: true` to the minifier's
-`compress` and `mangle` options, and both threads derive the same ids. An
-explicit id never depended on it.
+`defineWorklet(function (e) {…})`, an anonymous function. So `pluginAngularLynx`
+writes the id into the call before minifying, on both threads:
+`defineWorklet(pressFadeMT)` is built as
+`defineWorklet("pressFadeMT", pressFadeMT)`. The same goes for
+`registerWorklet` and `defineMainThreadFunction`.
+
+It can do that when the function is a named function expression, or is declared
+in the file that registers it (a `function`, or a `const` holding one). It
+can't when the function is imported or is a parameter, or when `defineWorklet`
+itself is passed around or re-exported through a file of your own. Then the
+build keeps **every** function name in the app, which works but makes the bundle
+larger (about 100 kB on a 500 kB app), and says which line caused it:
+
+```
+[ng-lynx] keeping every function name in the bundle, … because a worklet id can't be read at build time:
+  src/worklets.ts:12 registers `pressMT`, which isn't a function declared in this file
+```
+
+Register the function where it's declared, or pass the id yourself
+(`defineWorklet('press', pressMT)`). A `mainThreadModules` entry that is a package
+rather than a file in your project keeps the names too, since the build can't
+read it before it starts. An explicit id never depends on any of this, and a dev
+build isn't minified. Until ng-lynx 1.1.1, every build with `mainThreadModules`
+kept every name.
 
 Either way, the id (derived or explicit) must be **unique across your whole
 Main-Thread bundle** — nothing detects a collision, the same as the

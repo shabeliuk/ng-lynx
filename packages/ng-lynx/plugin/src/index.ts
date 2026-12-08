@@ -58,6 +58,7 @@ import {
   transformForBackground,
 } from './inline-main-thread.cjs';
 import { LAYERS } from './layers.js';
+import { findUnresolvedWorkletIds } from './worklet-ids.cjs';
 
 export { LAYERS };
 
@@ -625,12 +626,27 @@ export function pluginAngularLynx(
       // Templates only have locations under AOT.
       let templateSourceMapOn = false;
       const templateSourceMap = (): boolean => templateSourceMapOn;
+      // Whether `defineWorklet(fn)` and friends get their id written in, so the
+      // minifier is free to rename `fn`. See worklet-ids.cts.
+      let writeWorkletIdsOn = false;
+      const writeWorkletIds = (): boolean => writeWorkletIdsOn;
 
       // ① Global defines + engine target.
       api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => {
         const mode = (config as { mode?: string }).mode
           ?? (process.env.NODE_ENV === 'production' ? 'production' : 'development');
         templateSourceMapOn = aot && (templateSourceMapOption ?? mode !== 'production');
+        const minified = (config as { output?: { minify?: unknown } }).output?.minify !== false;
+        const registers = mainThreadModules.length > 0 && minified;
+        const unresolvedIds = registers ? findUnresolvedWorkletIds(rootPath, mainThreadModules) : [];
+        writeWorkletIdsOn = registers && unresolvedIds.length === 0;
+        if (unresolvedIds.length > 0 && mode === 'production') {
+          console.info(
+            '[ng-lynx] keeping every function name in the bundle, which makes it larger (about 100 kB on a '
+              + `500 kB app), because a worklet id can't be read at build time:\n  ${unresolvedIds.join('\n  ')}\n`
+              + "  Register a function declared in the same file, or pass the id: defineWorklet('name', fn).",
+          );
+        }
         return mergeRsbuildConfig(config, {
           source: {
             // Compile node_modules JS too: many packages ship ES2021+ syntax
@@ -746,11 +762,12 @@ export function pluginAngularLynx(
           // from `fn.name`, on both threads. The Lynx build engine minifies
           // with `inline: 2`, which folds a single-use `function pressFadeMT`
           // into an anonymous `defineWorklet(function (e) {…})`, so a
-          // production build threw "can't derive a worklet id" at load.
-          // Keeping function names keeps the ids. The engine merges this over
-          // its own minifier options; a user's `output.minify: false` stays.
-          ...(mainThreadModules.length > 0
-            && (config as { output?: { minify?: unknown } }).output?.minify !== false
+          // production build threw "can't derive a worklet id" at load. The ids
+          // are normally written into the calls (worklet-ids.cts). Only when
+          // one can't be is every function name kept, which keeps the ids. The
+          // engine merges this over its own minifier options; a user's
+          // `output.minify: false` stays.
+          ...(unresolvedIds.length > 0
             ? {
                 output: {
                   minify: {
@@ -943,6 +960,7 @@ export function pluginAngularLynx(
         debugInfoOutside,
         mainThreadModules,
         hasWorklets,
+        writeWorkletIds,
         inline,
         aot,
         asyncChunks,
@@ -1447,6 +1465,7 @@ function loadNgtools(): {
 
 const TEMPLATE_SOURCE_MAP_LOADER = path.join(_dirname, 'template-source-map-loader.cjs');
 const THREAD_MACROS_LOADER = path.join(_dirname, 'thread-macros-loader.cjs');
+const WORKLET_IDS_LOADER = path.join(_dirname, 'worklet-ids-loader.cjs');
 
 /**
  * Switch on the template source locations of the Angular compiler that ngtsc
@@ -1597,6 +1616,8 @@ function applyEntry(
     mainThreadModules: string[];
     /** Whether the Main-Thread bundle needs the worklet runtime. */
     hasWorklets: boolean;
+    /** Whether registrations get their worklet id written in. Read when the chain is built. */
+    writeWorkletIds: () => boolean;
     inline?: InlineMainThread;
     aot: boolean;
     asyncChunks: boolean;
@@ -1700,6 +1721,18 @@ function applyEntry(
         .use('index')
         .loader(INLINE_MAIN_THREAD_LOADER)
         .options({ mode: 'index', root: inline.root, roots: inline.roots, exclude: inline.exclude })
+        .end();
+    }
+
+    // Both threads' copies of a worklet module get the same ids written in.
+    if (opts.writeWorkletIds()) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-worklet-ids')
+        .test(/\.[cm]?[jt]sx?$/)
+        .enforce('post')
+        .use('worklet-ids')
+        .loader(WORKLET_IDS_LOADER)
         .end();
     }
 
