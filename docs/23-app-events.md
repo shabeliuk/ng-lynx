@@ -22,6 +22,26 @@ export class VideoComponent {
 Starts `true`; flips when the host moves the LynxView to the background /
 foreground. Callable anywhere — no injection context needed.
 
+### It's the host that decides, not the phone
+
+The signal changes only when the **host app tells the view**. Going to the home screen doesn't
+do that by itself. Measured on Lynx Explorer 4.2 (the `lifecycle` device flow and the engine's
+log):
+
+| What happens | iOS simulator | Android emulator |
+| --- | --- | --- |
+| Home screen, then back to the app | nothing: stays `true` | nothing: stays `true` |
+| Another page covers this one, then closes | `false`, then `true` | not tried (a deep link replaces the page) |
+
+Lynx Go on a phone hasn't been checked. So don't rely on the signal alone for anything that
+must happen when the user comes back, such as refreshing data or noticing a new day: pair it
+with a check of your own (the time of the last refresh, a slow timer). In your own native app,
+call `onEnterForeground()` / `onEnterBackground()` on the `LynxView` from the app's lifecycle,
+and the signal follows.
+
+The two changes can also arrive a few milliseconds apart. An `effect` reads the latest value,
+so it may see `true` again without ever seeing the `false` in between.
+
 **The engine channel** (confirmed against the Lynx JS core, not assumed): the
 core dispatches internal `__OnAppEnterForeground` / `__OnAppEnterBackground`
 events and invokes `tt.onAppEnterForeground()` / `tt.onAppEnterBackground()` —

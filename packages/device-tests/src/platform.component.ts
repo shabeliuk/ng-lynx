@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { LynxObject, lynxAssetUrl, lynxSelectRoot, lynxSelectUniqueID } from 'ng-lynx';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal } from '@angular/core';
+import { LynxObject, lynxAssetUrl, lynxForeground, lynxSelectRoot, lynxSelectUniqueID } from 'ng-lynx';
 import { LYNX_ELEMENTS, type LynxTouchEvent } from 'ng-lynx/elements';
 import { lynxEventSource } from 'ng-lynx/http';
 import type { Subscription } from 'rxjs';
@@ -61,6 +61,8 @@ import { BackButtonComponent } from './back-button.component.js';
       <view class="button" [flatten]="false" accessibility-label="Reload with data" (tap)="reload()">
         <text class="button-label">Reload with data</text>
       </view>
+      <!-- What lynxForeground() has been since this screen opened: the lifecycle flow reads it. -->
+      <text class="line" [flatten]="false">Foreground: {{ foregroundSeen().join(', ') }}</text>
     </view>
     </scroll-view>
   `,
@@ -73,11 +75,17 @@ export class PlatformComponent {
   protected readonly beforePublish = signal('not hooked');
   protected readonly font = signal('not added');
   protected readonly prefetched = signal('not asked');
+  protected readonly foregroundSeen = signal<boolean[]>([]);
+  private readonly foreground = lynxForeground();
   private calls = 0;
   private subscription?: Subscription;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.subscription?.unsubscribe());
+    effect(() => {
+      const now = this.foreground();
+      this.foregroundSeen.update((seen) => [...seen, now]);
+    });
   }
 
   protected toggleGrayscale(): void {
