@@ -53,6 +53,7 @@ import {
 
 import {
   findText,
+  fireLowMemory,
   fireIntersection,
   getFirstOpsString,
   getPage,
@@ -90,6 +91,7 @@ export {
   findEventSign,
   findText,
   fireGestureCallback,
+  fireLowMemory,
   fireIntersection,
   firePerformanceEntry,
   fireWorklet,

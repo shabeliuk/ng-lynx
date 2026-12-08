@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, effect, inject, signal } from '@angular/core';
-import { LynxObject, lynxAssetUrl, lynxForeground, lynxSelectRoot, lynxSelectUniqueID } from 'ng-lynx';
+import { LynxObject, lynxAssetUrl, lynxForeground, onLynxLowMemory, lynxSelectRoot, lynxSelectUniqueID } from 'ng-lynx';
 import { LYNX_ELEMENTS, type LynxTouchEvent } from 'ng-lynx/elements';
 import { lynxEventSource } from 'ng-lynx/http';
 import type { Subscription } from 'rxjs';
@@ -63,6 +63,7 @@ import { BackButtonComponent } from './back-button.component.js';
       </view>
       <!-- What lynxForeground() has been since this screen opened: the lifecycle flow reads it. -->
       <text class="line" [flatten]="false">Foreground: {{ foregroundSeen().join(', ') }}</text>
+      <text class="line" [flatten]="false">Low memory: {{ lowMemory() }}</text>
     </view>
     </scroll-view>
   `,
@@ -77,11 +78,16 @@ export class PlatformComponent {
   protected readonly prefetched = signal('not asked');
   protected readonly foregroundSeen = signal<boolean[]>([]);
   private readonly foreground = lynxForeground();
+  protected readonly lowMemory = signal('no warning');
   private calls = 0;
   private subscription?: Subscription;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.subscription?.unsubscribe());
+    onLynxLowMemory((level) => {
+      this.lowMemory.set(level);
+      console.log(`[device-tests] low memory: ${level}`);
+    });
     effect(() => {
       const now = this.foreground();
       this.foregroundSeen.update((seen) => [...seen, now]);

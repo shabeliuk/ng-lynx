@@ -95,6 +95,30 @@ export class DraftService {
 unsubscribe function (also called automatically when the application/root
 injector is destroyed, matching `LynxGlobalEvents.listen`).
 
+Lynx's typings also list `setSharedData` / `getSharedData` and their observers. ng-lynx
+doesn't wrap them: they aren't on Lynx's API site, and the data is a plain object inside the
+engine's JavaScript core, so it only reaches pages that share one. Use session storage.
+
+## `onLynxLowMemory()` (experimental)
+
+Called with `'none'`, `'moderate'` or `'critical'` when the engine warns that memory is low,
+so the app can drop what it can load again.
+
+```ts
+import { onLynxLowMemory } from 'ng-lynx';
+
+export class PhotoCache {
+  private readonly photos = new Map<string, unknown>();
+  private readonly stop = onLynxLowMemory(() => this.photos.clear());
+}
+```
+
+In an injection context it stops with its component or service; elsewhere, call the function
+it returns. **The host app has to start it**, by calling Lynx's `LynxEnv.trimMemory(level)`
+on the system's warning. Lynx Explorer 4.2 delivered nothing for a simulated warning on
+either simulator, so this has only run against the test mock (`fireLowMemory()` in
+`ng-lynx/testing`).
+
 ## `LynxExposure` — `resumeExposure()` / `stopExposure()`
 
 App-wide control over the same exposure-detection system that drives the

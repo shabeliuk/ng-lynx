@@ -114,6 +114,13 @@ export { lynxInitData, lynxGlobalProps, type HostData } from './host-data.js';
  */
 export { LynxGlobalEvents, lynxForeground } from './app-events.js';
 
+/**
+ * The engine's low-memory warning, so an app can drop what it can load again.
+ *
+ * @experimental
+ */
+export { onLynxLowMemory, type LynxMemoryPressure } from './memory.js';
+
 
 /**
  * Visibility detection: `LynxIntersectionObserver` (a DI-friendly wrapper over

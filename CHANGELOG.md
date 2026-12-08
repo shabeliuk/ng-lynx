@@ -10,6 +10,8 @@ which parts are experimental and may change in a minor release, is in
 
 ### Added
 
+- `onLynxLowMemory()` (experimental) and `fireLowMemory()` in `ng-lynx/testing`. The host app has to
+  call `LynxEnv.trimMemory`; not yet seen on a device.
 - **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet
   runtime in an app with no Main-Thread code of its own, so `<lynx-slider>` drags on the Main
   Thread, for about 9 kB of bundle. docs/42.

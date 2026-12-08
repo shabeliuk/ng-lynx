@@ -22,13 +22,14 @@ import {
   bootstrapLynxApplication,
   LynxGlobalEvents,
   lynxForeground,
+  onLynxLowMemory,
 } from 'ng-lynx';
 import {
   installLifecycle,
 } from 'ng-lynx/internal/runtime';
 import 'ng-lynx/main-thread';
 
-import { assert, emitGlobalEvent, findText, getPage, installMockPapi, tick } from './mock-papi.js';
+import { assert, emitGlobalEvent, fireLowMemory, findText, getPage, installMockPapi, tick } from './mock-papi.js';
 
 @Component({
   selector: 'app-root',
@@ -116,6 +117,16 @@ async function main(): Promise<void> {
   await tick();
   await tick();
   assert(findText(page, 'ping:hello') != null, 'service emit reached the template binding');
+
+  console.log('\n=== onLynxLowMemory(): the host calls trimMemory ===');
+  const levels: string[] = [];
+  const stop = onLynxLowMemory((level) => levels.push(level));
+  fireLowMemory(1);
+  fireLowMemory(2);
+  assert(levels.join() === 'moderate,critical', 'each warning arrives with its level');
+  stop();
+  fireLowMemory(2);
+  assert(levels.length === 2, 'the returned function stops it');
 
   console.log('\n✅ All app-event assertions passed — lifecycle + global events work.\n');
 }
