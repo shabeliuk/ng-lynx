@@ -16,7 +16,7 @@ import {
   runOnMainThreadWithRender,
 } from 'ng-lynx';
 import 'ng-lynx/entry-background';
-import 'ng-lynx/main-thread';
+import { setFirstScreenOps } from 'ng-lynx/main-thread';
 import { defineMainThreadFunction, type MainThreadElement, type MainThreadRef } from 'ng-lynx/worklet';
 
 import { assert, findByClass, getPage, installMockPapi, type MockEl, tick } from './mock-papi.js';
@@ -130,6 +130,14 @@ async function main(): Promise<void> {
   await settle();
   assert(error === 'it broke', 'a function that throws rejects');
   assert(rowOrder() === 'row-2 row-1 row-3' && log.includes('commit'), 'and the batch is still committed');
+
+  console.log('\n=== With a first batch the snapshot already painted ===');
+  const snapshot = String(g.__FIRST_OPS_STRING__);
+  setFirstScreenOps(snapshot);
+  g.renderPage({});
+  log.length = 0;
+  g.ngPatchUpdate({ data: snapshot, calls: [{ id: 'probe', args: JSON.stringify(['hydrated']), callId: 0 }] });
+  assert(log.join(' | ') === 'hydrated: row-1 row-2 row-3 | commit', `the ops are skipped, the call is not: ${log.join(' | ')}`);
 }
 
 main().then(
