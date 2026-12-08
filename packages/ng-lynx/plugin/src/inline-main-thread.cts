@@ -116,7 +116,7 @@ function isInline(ts: typeof TS, node: TS.Node): node is InlineNode {
 }
 
 /** A checker for one file on its own: enough to tell where each name is declared. */
-function createChecker(ts: typeof TS, source: TS.SourceFile, text: string): TS.TypeChecker {
+export function createChecker(ts: typeof TS, source: TS.SourceFile, text: string): TS.TypeChecker {
   const name = source.fileName;
   const host: TS.CompilerHost = {
     getSourceFile: (file) => (file === name ? source : undefined),
@@ -469,7 +469,7 @@ export function extractForMainThread(ts: typeof TS, file: string, text: string, 
 }
 
 /** Folders a scan never enters. */
-const SKIPPED_DIRS = new Set(['node_modules', 'dist', 'build', 'ios', 'android', 'harmony', 'Pods', 'artifacts']);
+export const SKIPPED_DIRS = new Set(['node_modules', 'dist', 'build', 'ios', 'android', 'harmony', 'Pods', 'artifacts']);
 
 /**
  * The `.ts` files under `roots` that mention `'main thread'`: each gets a

@@ -114,3 +114,25 @@ inside a `computed()`) during development — fixed by converting both to
 `signal()`. Worth knowing generally: any state read *inside* a `computed()`
 or effect must be a signal, not a plain field, or the reactive graph simply
 won't see it change.
+
+## Rendering above the page: no portal, on purpose
+
+ReactLynx has `createPortal`; ng-lynx has no equivalent, and the choice is
+deliberate. Two things cover what a portal is for:
+
+- **A layer above everything, clipping included**: put an `<overlay>` in the
+  template, wherever it's convenient. It is its own native layer, so a scroll
+  container or a `overflow: hidden` ancestor doesn't clip it, and it needs no
+  move into another parent. `examples/primitives` has the shape that works on
+  Android and iOS (the overlay is `position: fixed`, its one child is a
+  full-size backdrop, the card sits inside it, and an `@if` around the whole
+  element removes it when closed). It needs engine 3.5 or later.
+- **Something that only has to sit over its own screen** (the Sheet above,
+  `LynxSelect`'s dropdown): `position: fixed` is enough, and costs no extra
+  layer.
+
+A portal outlet would be a third spelling of the first one. It would also have
+to move Angular-owned nodes between parents, which the renderer's shadow tree
+doesn't do today, for no capability `<overlay>` lacks. If a screen turns up that
+needs content rendered into a *different component's* subtree (not just above
+it), that is the case to reopen this for.

@@ -218,19 +218,65 @@ immediately on an empty derived id, rather than letting every anonymous
 worklet silently collide on `_workletMap['']` — name the function, or fall
 back to the explicit-id form.
 
-**Minified builds keep the names.** The Lynx build engine minifies with
+**Minified builds keep the ids.** The Lynx build engine minifies with
 `inline: 2`, which folds a single-use `function pressFadeMT(ctx) {…}` into
-`defineWorklet(function (e) {…})`, an anonymous function. Until 2026-10-30
-that made every production build that relied on derived ids throw "can't
-derive a worklet id" at load (found on Explorer 4.1 and 4.2, Android; dev
-builds aren't minified, so they never showed it). When `mainThreadModules`
-is set, `pluginAngularLynx` now adds `keep_fnames: true` to the minifier's
-`compress` and `mangle` options, and both threads derive the same ids. An
-explicit id never depended on it.
+`defineWorklet(function (e) {…})`, an anonymous function. So `pluginAngularLynx`
+writes the id into the call before minifying, on both threads:
+`defineWorklet(pressFadeMT)` is built as
+`defineWorklet("pressFadeMT", pressFadeMT)`. The same goes for
+`registerWorklet` and `defineMainThreadFunction`.
+
+It can do that when the function is a named function expression, or is declared
+in the file that registers it (a `function`, or a `const` holding one). It
+can't when the function is imported or is a parameter, or when `defineWorklet`
+itself is passed around or re-exported through a file of your own. Then the
+build keeps **every** function name in the app, which works but makes the bundle
+larger (about 100 kB on a 500 kB app), and says which line caused it:
+
+```
+[ng-lynx] keeping every function name in the bundle, … because a worklet id can't be read at build time:
+  src/worklets.ts:12 registers `pressMT`, which isn't a function declared in this file
+```
+
+Register the function where it's declared, or pass the id yourself
+(`defineWorklet('press', pressMT)`). A `mainThreadModules` entry that is a package
+rather than a file in your project keeps the names too, since the build can't
+read it before it starts. An explicit id never depends on any of this, and a dev
+build isn't minified. Until ng-lynx 1.1.1, every build with `mainThreadModules`
+kept every name.
 
 Either way, the id (derived or explicit) must be **unique across your whole
 Main-Thread bundle** — nothing detects a collision, the same as the
 explicit-id form already required.
+
+## Which thread am I on: `__MAIN_THREAD__` and `__BACKGROUND__`
+
+The build defines ReactLynx's thread macros, so a shared helper can branch on the thread, and the
+minifier removes the branch for the other one:
+
+| Macro | Background Thread | Main Thread |
+|---|---|---|
+| `__BACKGROUND__`, `__JS__` | `true` | `false` |
+| `__MAIN_THREAD__`, `__LEPUS__` | `false` | `true` |
+
+```ts
+if (__MAIN_THREAD__) {
+  // only in the Main-Thread bundle
+}
+```
+
+"Main Thread" here is the code the Main-Thread bundle holds: the modules in `mainThreadModules`,
+inline `'main thread'` functions, and what they import. A file both threads import (the usual
+`worklets.ts`, whose ids a component reads) is built twice, once with each set of values.
+
+- **Types:** add `/// <reference types="ng-lynx/macros" />` to the app's `rspeedy-env.d.ts` (the
+  templates have it). It isn't loaded by `import 'ng-lynx'`: a project that also has
+  `@lynx-js/react`'s types already declares the same four names.
+- **At run time,** `isMainThread()` and `isBackgroundThread()` from `ng-lynx` read the macro. Outside a
+  build (Vitest, Jest) the macros don't exist and `isMainThread()` is `false`.
+- **How:** `pluginAngularLynx` defines the Background values for the whole build. A bundler define can't
+  depend on the module, so a loader rewrites the four names in every Main-Thread-layer module first.
+  `pnpm verify:thread-macros-build` builds `packages/device-tests` and checks each bundle.
 
 ## The worklet context
 
@@ -398,6 +444,33 @@ only reports something.
 
 Arguments and results cross as JSON. A function's `Element` result, for example, can't.
 
+### In the same frame as a render: `runOnMainThreadWithRender`
+
+*Experimental.* `runOnMainThread` is a message of its own, so a render and the call can land in
+different frames. A drag-to-reorder row shows it: letting go hands the move to Angular, which
+reorders the rows, and the drag's transforms have to come off in the same frame, or one frame
+shows the rows moved and still shifted.
+
+`runOnMainThreadWithRender(fn)(...args)` sends the call with the next render's batch. The Main
+Thread applies the batch, runs the function, then commits both at once.
+
+```ts
+this.rows.set(reordered);
+void runOnMainThreadWithRender(clearDragTransforms)(this.list);
+```
+
+- Call it **in the same synchronous block as the state change**. From `afterNextRender`, or
+  after an `await`, the change has already been sent, and the call goes with the render after.
+- It runs after the whole batch, so it sees the new elements and refs, and what it writes wins
+  over a style Angular set in the same batch.
+- Layout hasn't run yet: don't measure the new tree in it.
+- With nothing else to change, a render is scheduled for it.
+- With more than one root view (components attached with `ApplicationRef.attachView`), it goes
+  with the first view that renders.
+
+Harness `verify:render-calls`. The `main-thread` device flow passes on the iOS simulator and the
+Android emulator (Explorer 4.2); it checks the order, not the frame.
+
 ## The element API
 
 `ctx.element`, a ref's `current`, and what `mainThreadLynx` finds are all a
@@ -457,7 +530,8 @@ does with each event, and what it leaves out.
   (`[13, elementId, refId]`), which maps the ref id to the element id on the MT.
 - `runOnMainThread` calls `callLepusMethod`, the same queue as the render ops, so a call
   is ordered after them. The result comes back as a cross-thread event, as do
-  `runOnBackground`'s call and result. All of them carry JSON.
+  `runOnBackground`'s call and result. All of them carry JSON. `runOnMainThreadWithRender`
+  instead rides in a batch's `calls` field, run before its `__FlushElementTree`.
 - On the Main Thread, `applySetWorkletEvent` calls the real
   `__AddEvent(el, type, name, { type: 'worklet', value: ctx })` — the wire
   shape the engine's `typeof`-based dispatch actually requires (a `string` is

@@ -201,6 +201,7 @@ const ENGINE_ERRORS = [
   /\bNG0\d{3,}/,
   /LynxError.*\b\d{4,}\b/,
   /FiberElement re-insert node/,
+  /Lynx(Detach|Insert|Create)UIException/,
 ];
 // The last two are the network flow cutting the lazy chunk's connection on purpose, and the bundle
 // flow asking for a bundle that isn't there (the server's empty 404 reads as an empty template).

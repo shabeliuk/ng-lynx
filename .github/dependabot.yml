@@ -28,10 +28,10 @@ updates:
       # Drop this once upstream moves. (minimatch is pinned to 11 by an override in
       # pnpm-workspace.yaml, until typedoc moves off 10.)
       - dependency-name: deepmerge
-      # genui minors are breaking (0.x), and ng-lynx's peer range stops below 0.9: move to a new
-      # minor by hand, re-running the genui harnesses. 0.8 patches still come through.
+      # genui minors are breaking (0.x), and ng-lynx's peer range stops below 0.10: move to a new
+      # minor by hand, re-running the genui harnesses. 0.9 patches still come through.
       - dependency-name: '@lynx-js/genui'
-        versions: ['>=0.9.0']
+        versions: ['>=0.10.0']
 
   # CocoaPods tooling for the genui example's native iOS app.
   - package-ecosystem: bundler

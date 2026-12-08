@@ -161,6 +161,36 @@ style to a flattened view during a gesture stopped its detector for good: `onSta
 `onUpdate` fired, then nothing, even on the next drag. Gestures usually move their element,
 so the directive doesn't leave it to you.
 
+## A bound style undoes what the worklet set
+
+An element has one inline style, and Angular writes all of it. When any `[style.x]` binding
+on an element changes, ng-lynx sends the element's `style` attribute and every bound style as
+one string, which **replaces** the inline style. A `transform` or `transition` a worklet set
+with `setStyleProperty` on that element is gone, even though the binding that changed was
+something else.
+
+So give a worklet-driven style and a bound style different elements:
+
+```html
+<!-- Angular writes the outer view, the gesture moves the inner one. -->
+<view [style.background-color]="colour()">
+  <view [lynxGesture]="{ pan }">…</view>
+</view>
+```
+
+The same rule also works as a reset: if the element binds its resting `transform`, a change
+to that element's bound styles puts it back there, in the same update as the rest of the
+change. To run a Main Thread function in that update instead, for example to take a drag's
+transforms off as Angular reorders the rows, use
+[`runOnMainThreadWithRender`](11-worklets.md#in-the-same-frame-as-a-render-runonmainthreadwithrender).
+
+Two more things seen while building a drag-to-reorder row on Explorer 4.2 and Lynx Go 4.4
+(iOS):
+
+- `transform: none` isn't applied. To undo a transform, set `translateY(0px)`.
+- On a page that has just opened, the first `boundingClientRect` can take most of a second.
+  Don't make the start of a gesture wait for it.
+
 ## Composing two related gestures
 
 ```html

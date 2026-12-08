@@ -56,9 +56,12 @@ export class HomeComponent {
     { label: 'Open attributes', path: '/attributes' },
     { label: 'Open platform', path: '/platform' },
     { label: 'Open timing', path: '/timing' },
+    { label: 'Open performance', path: '/performance' },
+    { label: 'Open css', path: '/css' },
     { label: 'Open network', path: '/network' },
     { label: 'Open memory', path: '/memory' },
     { label: 'Open bundle', path: '/bundle' },
     { label: 'Open transition', path: '/transition' },
+    { label: 'Open churn', path: '/churn' },
   ];
 }

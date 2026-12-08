@@ -97,6 +97,11 @@ The native element is kept in a property that isn't enumerable, and
 `runOnBackground(event)` never touch the native object: Lynx 2.15 and older
 crashed when one was printed or sent between threads.
 
+What a worklet writes with `setStyleProperty` lasts only until Angular next writes that
+element's inline style: any change to a `[style.x]` binding on it sends the whole style
+again. Keep worklet-driven and bound styles on different elements
+([32 — Gestures](32-gestures.md#a-bound-style-undoes-what-the-worklet-set)).
+
 `getComputedStyleProperty` needs `__GetComputedStyleByKey`, which Lynx 3.5
 added. Where it's missing, the call throws an error saying so.
 
@@ -136,9 +141,24 @@ work alongside this one. That isn't a supported setup.
 
 `pluginAngularLynx` adds `worklet-runtime/init.js` to the Main-Thread entry,
 after `entry-main.js` and before the app's `mainThreadModules`, when
-`mainThreadModules` isn't empty, as it did with Lynx's runtime. A Background
-Thread copy of a worklet module (pulled in by importing a `WorkletHandle`)
-finds the runtime not installed and registers nothing.
+`mainThreadModules` isn't empty or the app has `'main thread'` functions. A
+Background Thread copy of a worklet module (pulled in by importing a
+`WorkletHandle`) finds the runtime not installed and registers nothing.
+
+### `workletRuntime: true`
+
+An app with no Main-Thread code can still ask for the runtime:
+
+```ts
+pluginAngularLynx({ workletRuntime: true });
+```
+
+The reason to is `<lynx-slider>`, which then drags on the Main Thread
+([09 — Forms](09-forms.md#lynxslider)). It costs about 9 kB of Lynx bundle
+(4.5 kB gzipped), measured on `examples/ng-forms`, which is why it's off by
+default. `false`, the default, doesn't remove the runtime from an app that needs
+it. A dynamic component never gets it: its Main-Thread part is a stub, and its
+host provides the runtime or doesn't.
 
 ## Tests
 

@@ -142,6 +142,58 @@ function tapSign(el: MockEl | undefined): string | undefined {
   return el?.events?.['tap']?.sign as string | undefined;
 }
 
+async function checkReplace(app: any, page: ReturnType<typeof getPage>): Promise<void> {
+  const replaced = createMessageStore();
+  app.store.set(replaced);
+  await tick();
+  const surfaceWith = (components: unknown[], dataModel: unknown, surfaceId = 'r1') => ({
+    version: V,
+    createSurface: { surfaceId, catalogId: CATALOG, components, dataModel },
+  });
+  const column = (...children: string[]) => ({ id: 'root', component: 'Column', children });
+  const text = (id: string, value: unknown) => ({ id, component: 'Text', text: value });
+  const first = surfaceWith([column('a', 'b'), text('a', { '@path': '/x' }), text('b', 'Second line')], { x: 'First line' });
+  replaced.push([first] as never[]);
+  await tick();
+  assert(!!findText(page, 'First line') && !!findText(page, 'Second line'), 'pushed surface is on screen');
+
+  // As long as what it replaces: counting messages would miss it.
+  replaced.replace([surfaceWith([column('a'), text('a', { '@path': '/x' })], { x: 'Replaced line' })] as never[]);
+  await tick();
+  assert(!!findText(page, 'Replaced line'), 'new server data is shown');
+  assert(!findText(page, 'Second line'), 'a component the replacement leaves out is gone');
+  assert(!findText(page, 'First line'), 'and the old data with it');
+
+  replaced.push([{ version: V, updateDataModel: { surfaceId: 'r1', path: '/x', value: 'Pushed after' } }] as never[]);
+  await tick();
+  assert(!!findText(page, 'Pushed after'), 'a push after a replace applies on top of it');
+
+  replaced.replace([surfaceWith([text('root', 'A different surface')], {}, 'r2')] as never[]);
+  await tick();
+  assert(!!findText(page, 'A different surface') && !findText(page, 'Pushed after'), 'another surface takes its place');
+
+  replaced.clear();
+  await tick();
+  assert(!!findText(page, 'A different surface'), 'clear() empties the buffer, not the screen');
+  replaced.push([{ version: V, updateComponents: { surfaceId: 'r2', components: [text('root', 'After the clear')] } }] as never[]);
+  await tick();
+  assert(!!findText(page, 'After the clear'), 'what is pushed after clear() applies to what is rendered');
+
+  const warn = console.warn;
+  let warned = '';
+  console.warn = (message: string) => void (warned = message);
+  replaced.replace([{ updateDataModel: { surfaceId: 'r2', path: '/', value: {} } }] as never[]);
+  replaced.push([{ version: V, updateComponents: { surfaceId: 'r2', components: [text('root', 'Written for it')] } }] as never[]);
+  await tick();
+  console.warn = warn;
+  assert(warned.includes('rejected') && !!findText(page, 'After the clear'), 'a rejected replacement keeps the screen');
+  assert(!findText(page, 'Written for it'), 'and what is pushed after it waits');
+
+  replaced.replace([] as never[]);
+  await tick();
+  assert(!findText(page, 'After the clear'), 'replace([]) removes the surfaces');
+}
+
 async function main(): Promise<void> {
   installMockPapi();
   (globalThis as Record<string, any>)['renderPage']({});
@@ -533,6 +585,10 @@ async function main(): Promise<void> {
   await tick();
   assert(!findText(page, 'Wrong catalog'), 'nothing renders from a catalog that is not registered');
   assert(!!findText(page, 'Unsupported component'), 'a notice shows instead');
+
+  console.log('\n=== replace() reconciles to exactly the new messages ===');
+  if ('replace' in createMessageStore()) await checkReplace(app, getPage());
+  else console.log('  (genui 0.8 has no replace())');
 
   console.log('\n=== serializeA2uiCatalog ===');
   const serialized = serializeA2uiCatalog(defineA2uiCatalog([

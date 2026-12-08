@@ -10,17 +10,18 @@ Angular code and disconnects observers on app teardown.
 
 ```ts
 import { inject, Injectable, signal } from '@angular/core';
-import { LynxPerformance } from 'ng-lynx';
+import { isPipelineEntry, LynxPerformance } from 'ng-lynx';
 
 @Injectable({ providedIn: 'root' })
-export class MetricsService {
+export class RenderTimes {
   private readonly perf = inject(LynxPerformance);
-  readonly fcp = signal<number | undefined>(undefined);
+  readonly checkout = signal<number | undefined>(undefined);
 
   constructor() {
-    this.perf.observe(['metric.fcp', 'metric.actual-fmp'], (entry) => {
-      if (entry.entryType === 'metric.fcp') {
-        this.fcp.set((entry['fcp'] as { duration: number }).duration);
+    this.perf.observe(['pipeline'], (entry) => {
+      // An update that touched an element with `__lynx_timing_flag="checkout"`.
+      if (isPipelineEntry(entry) && entry.identifier === 'checkout') {
+        this.checkout.set(entry.paintEnd - entry.layoutStart);
       }
     });
   }
@@ -30,51 +31,35 @@ export class MetricsService {
 `observe(entryTypes, callback)` returns a disposer; observers are also
 disconnected when the app is destroyed. Because the callback is a normal async
 callback, a signal write from it schedules zoneless change detection like any
-other.
+other. Observe early, from a service the root component injects: an entry that
+arrived before the observer existed is gone.
 
-Entry types, as spelled by
-[Lynx's PerformanceObserver docs](https://lynxjs.org/api/lynx-api/performance-api/performance-observer.html)
-— they are **dot-separated**, and an earlier version of this page got several
-wrong (`loadBundle`, `metric.actualFmp`), which matters because an unknown
-type doesn't throw, it just silently never matches:
+## Which entries arrive
 
-`pipeline` · `metric.fcp` · `metric.actual-fmp` · `init.container` ·
-`init.lynxview` · `init.background-runtime` · `load.bundle` · `lazy.bundle` ·
-`reload.bundle`
+An identifier is an `entryType` (`pipeline`), or `entryType.name` (`metric.fcp`). An unknown
+one doesn't throw, it just never matches. Lynx's
+[PerformanceObserver docs](https://lynxjs.org/api/lynx-api/performance-api/performance-observer.html)
+list four entry types, with these names:
 
-> ## ⚠️ No entries were delivered on Explorer with engines 3.7 and 4.2 (iOS)
->
-> Measured directly, and it is worth knowing before you build on this: on an
-> iOS simulator running Explorer on engine 3.7, **`observe()` never fired**.
-> Re-measured on 4.2 (2026-11-10): `observe(['pipeline', 'metric', 'init',
-> 'load', 'resource'])` is accepted, and nothing arrives in the first 4 s, through
-> startup and two renders.
->
-> Not a wiring problem on our side — every precondition checks out:
-> `lynx.performance` exists on the Background Thread,
-> `typeof performance.createObserver === 'function'` is `true`, and
-> `observe([...])` accepts the exact documented entry types above without
-> throwing. It simply delivers nothing — not during startup, and not on later
-> taps that demonstrably run a render pipeline (which `pipeline` should
-> report).
->
-> Subscribing to the older listener path instead doesn't rescue it: the native
-> log does emit `GlobalEventEmitter` → `lynx.performance.timing.onSetup`, but
-> that fires **before** any app code runs, so a Background-Thread listener
-> attaches too late to ever see it.
->
-> Practical guidance: **don't rely on `observe()` for anything load-bearing
-> on-device yet** — treat a metric that never arrives as the expected case and
-> keep a fallback. This is the same shape of gap as `fields()` in
-> [10 — Element queries](10-element-queries.md): correctly wired, verified
-> headlessly, and inert on the real engine. For a worked example of measuring
-> first-paint *without* this API — using native engine log timestamps instead
-> — see [20 — First-screen](20-first-screen.md).
->
-> Incidental but useful: **`globalThis.lynx` is `undefined` on the Background
-> Thread**; only the bare `lynx` identifier is bound. `LynxPerformance`
-> already reads the bare one and is correct, but hand-written code reaching
-> for `globalThis.lynx` gets `undefined` silently.
+| `entryType` | `name` | The docs' type |
+| --- | --- | --- |
+| `pipeline` | `updateTriggeredByBts`, `updateTriggeredByNative`, `updateGlobalProps`, `setNativeProps`, `loadBundle`, `reloadBundleFromNative`, `reloadBundleFromBts` | `LynxPipelineEntry`, `LynxLoadBundleEntry`, `LynxReloadBundleEntry` |
+| `resource` | `lazyBundle` | `LynxLazyBundleEntry` |
+| `metric` | `fcp`, `actualFmp` (deprecated since Lynx 3.7) | `LynxMetricEntry` |
+| `init` | `container`, `lynxview`, `backgroundRuntime` (deprecated since 3.7) | `LynxInitEntry` |
+
+What a **real engine sent** (`performance` flow, Lynx Explorer 4.2, iOS simulator, 2026-12-02; the
+screen lists every entry it received since the app started):
+
+| Entry | On 4.2 |
+| --- | --- |
+| `pipeline`, `name: 'pipeline'` | **Arrives**, for an update that touched an element with `__lynx_timing_flag`. The docs' names (`updateTriggeredByBts`, …) are not what 4.2 sends. Fields: `identifier`, `instanceId`, `pipelineEnd`, `resolveEnd`, `layoutStart`, `layoutEnd`, `layoutUiOperationExecuteStart`, `layoutUiOperationExecuteEnd`, `paintingUiOperationExecuteEnd`, `paintEnd`, `hostPlatformTiming` (`{ hostPlatformType: 'iOS' }`) and `frameworkRenderingTiming` (`{}`: the docs call it `frameworkPipelineTiming`, and ReactLynx fills it). **No `pipelineStart`, `mtsRender*` or `resolveStart`.** |
+| `pipeline`, `name: 'loadBundle'` | Not received. |
+| `metric.fcp`, `metric.actualFmp`, `init.*`, `resource.lazyBundle` | Not received. |
+
+Not measured yet: engine 4.4 (the phone), and Android. The typed entries other than
+`LynxPipelineEntry` are the docs' shapes, so treat them as unconfirmed until a device sends one.
+Only the update's own pipeline is reported, and an update without a flagged element reports nothing.
 
 ## Naming a render pipeline (`__lynx_timing_flag`)
 
@@ -126,6 +111,10 @@ element.
 > **What that harness does and doesn't prove.** It drives a mock that
 > implements `createObserver` and feeds entries back, so it verifies *our*
 > half — registration, dispatch, disposal, CD scheduling — and would catch a
-> regression in any of it. It cannot prove the engine ever emits an entry, and
-> on Explorer with engines 3.7 and 4.2 (iOS) it demonstrably did not (see the
-> warning above).
+> regression in any of it. It cannot prove the engine emits an entry. The
+> `performance` device flow does: it fails if the `pipeline` entry for a flagged
+> update doesn't arrive.
+>
+> An earlier version of this page said no entries arrived on 3.7 and 4.2. The
+> test then observed `pipeline` without putting `__lynx_timing_flag` on anything an
+> update touched, and only a flagged pipeline is reported.

@@ -15,17 +15,22 @@
  * component code that runs in a browser runs on Lynx unchanged.
  */
 import {
+  afterNextRender,
+  DestroyRef,
+  inject,
   Injectable,
+  Injector,
   Renderer2,
   RendererFactory2,
   type RendererStyleFlags2,
   type RendererType2,
+  untracked,
 } from '@angular/core';
 
 import { APPEND_ANCHOR, OP, SOURCE_LOCATION_ATTR, sourceLocationNodeIndex } from 'ng-lynx/internal/ops';
 
 import { addElementListener, dropElementListeners, type LynxEventRegType } from './element-events.js';
-import { flushOps, scheduleFlush, whenFlushed } from './flush.js';
+import { flushOps, scheduleFlush, setRenderRequester, whenFlushed } from './flush.js';
 import { writeInputValue } from './input-value.js';
 import { pushMappedCreate, pushOp, setPendingNodeIndex } from './ops.js';
 import {
@@ -34,7 +39,7 @@ import {
   markStyleDirty,
 } from './pending-style.js';
 import { getPageRoot, isGlobalTarget, ShadowElement, sourceLocated } from './shadow-element.js';
-import { isLeaving, startLeave } from './transition.js';
+import { cancelLeave, isLeaving, startLeave } from './transition.js';
 
 /**
  * `templateSourceMap` (plugin/src/index.ts), replaced at build time: whether the
@@ -241,6 +246,10 @@ class LynxRenderer2 extends Renderer2 {
     child: ShadowElement,
     anchor: ShadowElement | null,
   ): void {
+    // Moved while leaving: the Main Thread still has it where it was.
+    const leftFrom = cancelLeave(child);
+    if (leftFrom !== undefined) pushOp(OP.REMOVE, leftFrom, child.id);
+
     parent.insertBefore(child, anchor);
 
     if (!isSentTo(parent, child)) return;
@@ -459,6 +468,15 @@ class LynxRenderer2 extends Renderer2 {
 export class LynxRendererFactory2 extends RendererFactory2 {
   private readonly renderer = new LynxRenderer2();
 
+  constructor() {
+    super();
+    // For `runOnMainThreadWithRender`: an after-render hook schedules a render,
+    // which ends in `end()` below even when no view has anything to check.
+    const injector = inject(Injector);
+    setRenderRequester(() => untracked(() => void afterNextRender(() => {}, { injector })));
+    inject(DestroyRef).onDestroy(() => setRenderRequester(undefined));
+  }
+
   override createRenderer(
     _hostElement: unknown,
     type: RendererType2 | null,
@@ -484,7 +502,7 @@ export class LynxRendererFactory2 extends RendererFactory2 {
 
   /** Called by Angular after each change-detection pass — flush ops now. */
   override end(): void {
-    flushOps();
+    flushOps(true);
   }
 
   override whenRenderingDone(): Promise<unknown> {

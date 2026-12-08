@@ -206,9 +206,10 @@ Once per phone and Mac:
 The phone must be unlocked, and on the same Wi-Fi as the Mac. Xcode 27 rejects the pods' own
 deployment targets, so the run raises them to iOS 15.
 
-Differences from the simulator run: `page-exit` is skipped, since it leaves the page through
-Explorer's back button and the host app has none; the host's engine is the genui app's Lynx pods, not
-the pinned Explorer; and the engine log isn't checked, only what the phone fetched from the server.
+Differences from the simulator run: `page-exit` and `lifecycle` are skipped, since they need
+Explorer's back button and deep link and the host app has neither; the host's engine is the genui app's
+Lynx pods, not the pinned Explorer; and the engine log isn't checked, only what the phone fetched from
+the server.
 
 Three flows stop at something Explorer provides and the host doesn't, and are reported as host gaps
 rather than failures: `host-data` (the host passes no init data), `attributes` (it doesn't register
@@ -218,6 +219,12 @@ later steps don't run on the phone. Any other failure fails the run.
 **First run, 2026-11-22, iPhone 14 Pro:** 12 of 15 flows passed (counter, gesture, gesture-lab,
 input, lazy-route, list, main-thread, memory, network, platform, route-param, timing), and the three
 above stopped at their host gaps.
+
+**2026-12-08, same phone, engine 3.9:** 18 of 22 flows passed, the same three stopped at their host
+gaps, and `bundle` failed: the card loaded with `fetch-bundle` came without its stylesheet, with
+`main`'s code too. On 3.9 the app and its bundles have to declare the same engine version
+([docs/38](38-dynamic-component.md#the-bundles-own-css)), and `iphone.mjs` now builds all of them for
+3.9; with that, both bundle flows pass in the same host on the iOS simulator.
 
 **Opening a bundle by hand on the iOS simulator:** leave `&fullscreen=true` off the deep link. Explorer
 4.2 on iOS takes it as part of the bundle's URL and fails with error 102, "the template file size is 0".
@@ -248,6 +255,22 @@ hand.
 
 > **"Engine 3.7" below.** Early passes were recorded as "Explorer 4.0.0", but that
 > Explorer logged `lynx sdk version: 3.7`: it was installed before 4.0.0's release.
+
+## Engines the flows cover
+
+The automated flows run on one engine, the Explorer pinned in `packages/device-tests/tools.json`.
+A phone's app can be newer, and has differed:
+
+| Engine | Where | Automated flows |
+|---|---|---|
+| 3.7, 4.1 | iOS simulator and Android emulator | checked by hand, in the table below |
+| 3.9 | the `genui` example's own iOS app (CocoaPods) | no |
+| **4.2** | Lynx Explorer, iOS simulator and Android emulator | **yes** |
+| 4.3.0-rc.1 | Lynx Explorer, released 2026-11-13 | not run |
+| 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-08) |
+
+So a pass here says nothing about 4.4. One case: a drag-to-reorder row that behaved on 4.2
+jumped to the top of the screen on 4.4 when a worklet set its `z-index`.
 
 ## What has been run
 
@@ -424,8 +447,8 @@ source, and the toggle only set an attribute Lynx doesn't have. Fixed and confir
 
 **`ui-gallery`.** Draggable, Swiper, Sheet, SwipeAction and Sortable with a finger: the page
 doesn't scroll underneath. FeedList's pull and load-more. Since 2026-11-20 the five drags run on
-the Main Thread ([docs/37](37-ui-gallery.md)): each was dragged on the iOS simulator and the
-Android emulator, but the real-iPhone ✅ above is for the earlier, Background-Thread version.
+the Main Thread ([docs/37](37-ui-gallery.md)): each was dragged on the iOS simulator, the
+Android emulator and, on 2026-12-08, a real iPhone (engine 3.9, driven by XCUITest).
 
 **`accessibility`.** VoiceOver and TalkBack: heading, avatar label, divider skipped, progress
 bar and value, Follow button and changing label, message row's custom actions, stepper

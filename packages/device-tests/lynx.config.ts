@@ -53,6 +53,18 @@ export default defineConfig({
     // `npm run dev` prints a code to scan with Lynx Explorer on a phone.
     pluginQRCode(),
     pluginAngularLynx({
+      // iphone.mjs sets '3.9', its host's engine, for the app and the bundles it loads: 3.9
+      // only takes a bundle's CSS when both declare the same (docs/38). The simulator runs
+      // keep the default.
+      ...(process.env.DEVICE_TESTS_ENGINE_VERSION ? { engineVersion: process.env.DEVICE_TESTS_ENGINE_VERSION } : {}),
+      // The CSS sweep checks the scope options reach the engine (docs/13-styling.md); a normal
+      // run leaves them unset.
+      ...(process.env.DEVICE_TESTS_CSS_SCOPE
+        ? {
+            enableRemoveCSSScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
+            removeDescendantSelectorScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
+          }
+        : {}),
       enableCSSSelector: true,
       enableCSSInheritance: true,
       enableNewGesture: true,

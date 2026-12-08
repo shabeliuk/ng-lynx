@@ -129,9 +129,10 @@ What has been run where is in [41 — Device testing](docs/41-device-testing.md)
 | GenUI | Angular renderers for A2UI and OpenUI | [28](docs/28-genui.md) |
 | Testing & tooling | `renderLynxComponent` under Vitest, `create-ng-lynx`, `ng add` | [19](docs/19-testing.md), [21](docs/21-scaffolding.md) |
 
-**Experimental in 1.0:** native gestures, dynamic components, GenUI, HarmonyOS and the
-desktop-only elements. They work, but their API may still change; their types say
-`@experimental`. What 1.0 promises is in [43 — Stability](docs/43-stability.md).
+**Experimental in 1.0:** native gestures, dynamic components, GenUI and the desktop-only
+elements. Their API may still change; their types say `@experimental`. **HarmonyOS is
+untested:** it should work by design, but nobody has run it. What 1.0 promises is in
+[43 — Stability](docs/43-stability.md).
 
 Angular 21 and 22 are supported, on Node 22.12 or later. 71 headless harnesses
 (`npm run verify:all`) drive the real runtime against a mock engine, and

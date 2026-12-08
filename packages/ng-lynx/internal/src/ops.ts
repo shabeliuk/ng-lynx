@@ -37,6 +37,17 @@
  * when a batch actually has repeats worth deduping. See
  * docs/04-wire-protocol.md#string-table.
  */
+/**
+ * A `runOnMainThread` call as it crosses the threads: on its own, or in a batch's
+ * `calls` (`runOnMainThreadWithRender`).
+ */
+export interface MainThreadCall {
+  id: string;
+  /** The arguments, as JSON. */
+  args: string;
+  callId: number;
+}
+
 export const OP = {
   CREATE: 0,
   CREATE_TEXT: 1,

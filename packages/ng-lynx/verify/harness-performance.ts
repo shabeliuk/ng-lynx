@@ -15,7 +15,7 @@ import '@angular/compiler';
 
 import { Component, inject, NO_ERRORS_SCHEMA, signal } from '@angular/core';
 
-import { bootstrapLynxApplication, LynxPerformance } from 'ng-lynx';
+import { bootstrapLynxApplication, isLazyBundleEntry, isLoadBundleEntry, isPipelineEntry, LynxPerformance } from 'ng-lynx';
 import 'ng-lynx/main-thread';
 
 import {
@@ -94,6 +94,17 @@ async function main(): Promise<void> {
   await tick();
   await tick();
   assert(findText(page, 'fcp:123') != null, 'no delivery after dispose (view unchanged)');
+
+  console.log('\n=== typed entries ===');
+  const sample = [
+    { entryType: 'pipeline', name: 'pipeline', identifier: 'probe-update' },
+    { entryType: 'pipeline', name: 'loadBundle', identifier: '' },
+    { entryType: 'resource', name: 'lazyBundle', componentUrl: 'x' },
+    { entryType: 'metric', name: 'fcp' },
+  ];
+  assert(sample.filter(isPipelineEntry).length === 2, 'isPipelineEntry: any entry of type pipeline');
+  assert(sample.filter(isLoadBundleEntry).length === 1, 'isLoadBundleEntry: only name loadBundle');
+  assert(sample.filter(isLazyBundleEntry).length === 1, 'isLazyBundleEntry: the resource entry');
 
   app.destroy();
   console.log('\n✅ All performance assertions passed — LynxPerformance works.\n');

@@ -8,6 +8,65 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+### Added
+
+- `runOnMainThreadWithRender()` (experimental): a Main Thread function that runs in the same update as
+  the next render, after its changes are applied and before they're committed. docs/11.
+- `@lynx-js/genui` 0.9 is supported, with `MessageStore.replace()`: `<a2ui-surface>` reconciles to the
+  new messages. 0.8.1 still works. docs/28.
+- `onLynxLowMemory()` (experimental) and `fireLowMemory()` in `ng-lynx/testing`. The host app has to
+  call `LynxEnv.trimMemory`; not yet seen on a device.
+- **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet
+  runtime in an app with no Main-Thread code of its own, so `<lynx-slider>` drags on the Main
+  Thread, for about 9 kB of bundle. docs/42.
+- **Which thread am I on:** ReactLynx's `__MAIN_THREAD__`, `__BACKGROUND__`, `__LEPUS__` and
+  `__JS__`, typed by `ng-lynx/macros`, and `isMainThread()` / `isBackgroundThread()`. docs/11.
+- `ng-lynx/testing`: `getByRole`, `getByLabelText`, `getByPlaceholderText`, `getByDisplayValue`,
+  `getByTestId`, the `findBy*` forms, `waitFor`, `screen` and `renderLynxHook`. docs/19.
+- `pluginAngularLynx` options `enableRemoveCSSScope` and `removeDescendantSelectorScope`, passed to the
+  template plugin. docs/05 says why ReactLynx's other options don't apply.
+- Typed performance entries (pipeline, load-bundle, lazy-bundle and the rest) with `isPipelineEntry`,
+  `isLoadBundleEntry` and `isLazyBundleEntry`. Shapes Explorer 4.2 didn't send are marked untested.
+  docs/25.
+
+### Changed
+
+- `LynxPipelineEntry.pipelineStart` is now optional, so TypeScript may ask you to check it: Explorer
+  4.2 doesn't send it.
+- `@lynx-js/template-webpack-plugin` 0.16.11 or later, the version genui 0.9 brings, so one copy is
+  installed and plugins such as `pluginLynxConfig` still reach the bundle.
+
+### Documentation
+
+- docs/05: which rspeedy options work with ng-lynx. docs/13: which CSS properties draw on iOS and
+  Android. docs/29: `beforePublishEvent`, `addFont` and `requestResourcePrefetch` on a device, and why
+  shared data isn't wrapped.
+- docs/38: on a Lynx 3.9 engine, the host and each dynamic bundle must declare the same
+  `engineVersion`, or the bundle's CSS is silently ignored.
+- docs/32 and docs/42: a bound `[style.x]` writes the element's whole inline style, undoing what a
+  worklet set on it.
+- docs/23: `lynxForeground()` depends on the host; Explorer 4.2 reports nothing on the home screen.
+- docs/20: the first-screen snapshot measured on the Android emulator. docs/41: which engines the
+  automated flows cover.
+- docs/25 no longer says that no performance entry arrives on 4.2: only a flagged update is reported.
+- HarmonyOS should work by design, and has never been tested.
+
+### Fixed
+
+- **Hot swap rebuilt components that hadn't changed, losing their state.** A dev template records each
+  element's position in its file, so an edit swapped every component below it in the same file, a parent
+  among them. Positions are no longer compared.
+- **Hot swap ignored an edit made only inside `@if`, `@for`, `@switch`, `@defer` or `<ng-template>`** (or
+  to a literal the compiler moves into a constant): you got the reload notice, or nothing if another
+  component swapped in the same save.
+- Reordering an `@for` whose rows have `lynxLeave` treated the moved rows as removed: each got its leave
+  classes, was inserted a second time while still attached, and was then removed and destroyed.
+- **`mainThreadModules` no longer makes the whole bundle larger.** The build kept every function
+  name in the app so `defineWorklet(fn)` could take its id from `fn.name` (about 100 kB on a 560 kB
+  bundle). The id is now written into the call before minifying. A call whose id can't be read from
+  its file (an imported function, a parameter) keeps the old behaviour, and the build says which line
+  it is. docs/11, harness `verify:worklet-ids`.
+
 ## [1.1.1] - 2026-11-27
 
 Two fixes to `LynxLazyFor` (experimental), found by MyAssets, a real app built from the

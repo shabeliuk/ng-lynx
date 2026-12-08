@@ -220,6 +220,26 @@ async function main(): Promise<void> {
   assert(swaps.length === 1 && swaps[0]![0] === OldCmp, 'swap() received the LIVE class as the target');
   assert(applied.skipped.length === 0, 'nothing skipped for a component-bearing module with a real template change');
 
+  console.log('\n=== applyModuleUpdates: a component that only moved down its file is not swapped ===');
+  // A real function: the compiled template, as the dev build emits it.
+  const movedTo = (offset: number) =>
+    new Function('rf', `i0["ɵɵattachSourceLocations"]("src/app.component.ts", [[0, ${offset}, 26, 4], [1, ${offset + 29}, 27, 6]]);`);
+  class MovedCmp {}
+  (MovedCmp as unknown as Record<string, unknown>)['ɵcmp'] = { template: movedTo(1099), decls: 2, vars: 0 };
+  fakeRequire.c['mod-moved'] = { exports: { MovedCmp } };
+  const moved = applyModuleUpdates(
+    {
+      'mod-moved': (_m, exports2) => {
+        class MovedCmp2 {}
+        (MovedCmp2 as unknown as Record<string, unknown>)['ɵcmp'] = { template: movedTo(1101), decls: 2, vars: 0 };
+        exports2['MovedCmp'] = MovedCmp2;
+      },
+    },
+    fakeRequire,
+    () => {},
+  );
+  assert(moved.swapped.length === 0, 'shifted source locations are not a template change');
+
   console.log('\n=== applyModuleUpdates: a logic-only edit (no def change) is skipped, not swapped ===');
   const logicOnly = applyModuleUpdates(
     {

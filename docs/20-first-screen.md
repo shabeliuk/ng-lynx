@@ -199,6 +199,23 @@ All times are from the start of `LoadTemplate`. So the snapshot puts content up 
 earlier on JavaScriptCore and about 80 ms earlier on PrimJS, for 3 to 5 ms more
 `LoadTemplate` work, and Angular's own boot isn't delayed by it. The same shape as on 3.7.
 
+### On the Android emulator
+
+2026-12-08: the same `examples/hello-world`, production builds with `firstScreen` on and off,
+Explorer 4.2 (QuickJS) on a headless Pixel emulator with software rendering, cold launches
+alternating between the two, timed from `logcat`. Medians, from the start of `LoadTemplate`:
+
+| | `LoadTemplate` | Content in the element tree | First Angular batch (`ngPatchUpdate`) |
+| --- | --- | --- | --- |
+| snapshot **on** (7 runs / 10 runs) | 27 / 20 ms | 10 / 10 ms | 177 / 158 ms |
+| snapshot **off** (7 runs / 10 runs) | 6 / 6 ms | 133 / 140 ms | 131 / 138 ms |
+
+With it on, the first draw after the snapshot was at 56 ms. So content shows roughly 90 to 120 ms
+earlier, **and Angular's first batch arrives 20 to 45 ms later**: the Background Thread boots more
+slowly while the first screen is being drawn. iOS didn't show that. A software-rendered emulator
+probably overstates it; no real Android phone has been measured. The snapshot added 2.6 kB to the
+bundle.
+
 > **Caveat on what this measures.** These numbers time *first paint*. Whether
 > the snapshot then **matched** and hydrated in place (rather than being torn
 > down and re-rendered) is not observable in the native log — ng-lynx's

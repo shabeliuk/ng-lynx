@@ -58,6 +58,7 @@ import {
   transformForBackground,
 } from './inline-main-thread.cjs';
 import { LAYERS } from './layers.js';
+import { findUnresolvedWorkletIds } from './worklet-ids.cjs';
 
 export { LAYERS };
 
@@ -194,6 +195,25 @@ export interface PluginAngularLynxOptions {
   /** Same option as ReactLynx's `pluginReactLynx`. */
   customCSSInheritanceList?: string[];
   /**
+   * Whether a CSS file applies only to the component that imports it (`false`), or to the
+   * whole app (`true`). Same option as ReactLynx's `pluginReactLynx`, whose default is
+   * `true`; left unset here, the template plugin's own default (`false`) applies.
+   *
+   * ng-lynx gives every element the same style-sheet id (`__SetCSSId(el, 0)`), and Angular
+   * scopes component styles itself, with `ViewEncapsulation`. So the engine has only one
+   * scope to tell apart, and this isn't expected to change a rule's reach. See
+   * docs/13-styling.md.
+   */
+  enableRemoveCSSScope?: boolean;
+  /**
+   * Whether a descendant selector (`.card .title`) is matched against the whole tree
+   * (`true`) or only inside the scope of the style sheet (`false`). Same option as
+   * ReactLynx's `pluginReactLynx`, whose default is `true`; left unset here, the template
+   * plugin's own default (`false`) applies. Moot while every element has one style-sheet
+   * id, like {@link PluginAngularLynxOptions.enableRemoveCSSScope}.
+   */
+  removeDescendantSelectorScope?: boolean;
+  /**
    * Tags the host app registers with its own native UI (Lynx's "Custom Native
    * Component" guide). Any other unknown tag in a template becomes a plain
    * `<view>`, which is what a component selector needs. Use the tags with
@@ -210,6 +230,14 @@ export interface PluginAngularLynxOptions {
    * `ng-lynx/worklet`. @defaultValue []
    */
   mainThreadModules?: string[];
+  /**
+   * Put the worklet runtime in the Main-Thread bundle even when the app has no
+   * Main-Thread code of its own. It's added by itself for `mainThreadModules` or
+   * `'main thread'` functions, so `false` doesn't remove it from those. Set `true`
+   * for `<lynx-slider>` to drag on the Main Thread in an app with neither, at
+   * about 9 kB of Lynx bundle. See docs/42-worklet-runtime.md. @defaultValue false
+   */
+  workletRuntime?: boolean;
   /**
    * Run functions marked `'main thread'` on the Main Thread, though they're
    * written in components: the plugin moves each one's body to the Main-Thread
@@ -318,8 +346,9 @@ export interface PluginAngularLynxOptions {
    * - `'fetch-bundle'`: a bundle of named sections (`background`, `main-thread`,
    *   `CSS`) that `lynx.fetchBundle` downloads and `lynx.loadScript` reads, which
    *   `loadDynamicComponent(source, { fetcher: 'fetch-bundle' })` uses. It's what
-   *   ReactLynx's own lazy bundles use from engine 3.9, so the host's
-   *   `engineVersion` has to be `'3.9'` or higher.
+   *   ReactLynx's own lazy bundles use from engine 3.9, so the bundle and the
+   *   host app both need `engineVersion: '3.9'` or higher. A 3.9 engine silently
+   *   ignores a bundle's CSS unless the two declare the same version.
    *
    * The host must load it the way it was built: one format doesn't load as the
    * other.
@@ -559,9 +588,12 @@ export function pluginAngularLynx(
     enableAccessibilityElement,
     defaultDisplayLinear,
     customCSSInheritanceList,
+    enableRemoveCSSScope,
+    removeDescendantSelectorScope,
     nativeElements = [],
     debugInfoOutside = true,
     mainThreadModules = [],
+    workletRuntime = false,
     inlineMainThread: inlineMainThreadOption = true,
     aot = true,
     tsconfig = 'tsconfig.json',
@@ -596,20 +628,37 @@ export function pluginAngularLynx(
       const inline = inlineMainThreadOption && !dynamicComponent
         ? resolveInlineMainThread(rootPath, mainThreadModules)
         : undefined;
-      // The worklet runtime goes in for worklet modules or inline functions.
       const hasWorklets = mainThreadModules.length > 0 || Boolean(inline?.files.length);
+      // The worklet runtime goes in for worklet modules or inline functions, or
+      // when asked for. A dynamic component's Main-Thread part is a stub.
+      const bundlesWorkletRuntime = (hasWorklets || workletRuntime) && !dynamicComponent;
       // Decided from the build's mode when the config is built, below, and read
       // by the compiler setup after it. `rspeedy build` sets NODE_ENV to
       // production even with `--mode development`, so the mode is what counts.
       // Templates only have locations under AOT.
       let templateSourceMapOn = false;
       const templateSourceMap = (): boolean => templateSourceMapOn;
+      // Whether `defineWorklet(fn)` and friends get their id written in, so the
+      // minifier is free to rename `fn`. See worklet-ids.cts.
+      let writeWorkletIdsOn = false;
+      const writeWorkletIds = (): boolean => writeWorkletIdsOn;
 
       // ① Global defines + engine target.
       api.modifyRsbuildConfig((config, { mergeRsbuildConfig }) => {
         const mode = (config as { mode?: string }).mode
           ?? (process.env.NODE_ENV === 'production' ? 'production' : 'development');
         templateSourceMapOn = aot && (templateSourceMapOption ?? mode !== 'production');
+        const minified = (config as { output?: { minify?: unknown } }).output?.minify !== false;
+        const registers = mainThreadModules.length > 0 && minified;
+        const unresolvedIds = registers ? findUnresolvedWorkletIds(rootPath, mainThreadModules) : [];
+        writeWorkletIdsOn = registers && unresolvedIds.length === 0;
+        if (unresolvedIds.length > 0 && mode === 'production') {
+          console.info(
+            '[ng-lynx] keeping every function name in the bundle, which makes it larger (about 100 kB on a '
+              + `500 kB app), because a worklet id can't be read at build time:\n  ${unresolvedIds.join('\n  ')}\n`
+              + "  Register a function declared in the same file, or pass the id: defineWorklet('name', fn).",
+          );
+        }
         return mergeRsbuildConfig(config, {
           source: {
             // Compile node_modules JS too: many packages ship ES2021+ syntax
@@ -617,6 +666,13 @@ export function pluginAngularLynx(
             include: [/\.(?:js|mjs|cjs)$/],
             define: {
               __DEV__: "process.env.NODE_ENV !== 'production'",
+              // ReactLynx's thread macros. Everything is Background-Thread code
+              // except the Main-Thread layer's modules, which THREAD_MACROS_LOADER
+              // rewrites first. See docs/11-worklets.md.
+              __BACKGROUND__: 'true',
+              __JS__: 'true',
+              __MAIN_THREAD__: 'false',
+              __LEPUS__: 'false',
               // ngDevMode MUST be a single literal, not an expression: Angular
               // assigns properties to it (e.g. `ngDevMode.x = …`), so an
               // expression define produces `(a !== b) = …` → a syntax error the
@@ -644,11 +700,8 @@ export function pluginAngularLynx(
               // Read by ops-apply.ts (Main Thread). See `nativeElements`'s doc.
               __NATIVE_ELEMENTS__: JSON.stringify(nativeElements),
               // Read by slider.ts (Background Thread): whether the Main-Thread
-              // bundle has the worklet runtime (applyEntry bundles it for a
-              // non-empty `mainThreadModules` or inline 'main thread'
-              // functions), so `<lynx-slider>` can drag
-              // there. A dynamic component's Main-Thread part is a stub.
-              __WORKLET_RUNTIME__: String(hasWorklets && !dynamicComponent),
+              // bundle has the worklet runtime, so `<lynx-slider>` can drag there.
+              __WORKLET_RUNTIME__: String(bundlesWorkletRuntime),
               // Read by renderer.ts (Background Thread): create elements with the
               // nodeIndex of their template location. See `templateSourceMap`.
               __NG_LYNX_TEMPLATE_SOURCE_MAP__: String(templateSourceMap()),
@@ -718,11 +771,12 @@ export function pluginAngularLynx(
           // from `fn.name`, on both threads. The Lynx build engine minifies
           // with `inline: 2`, which folds a single-use `function pressFadeMT`
           // into an anonymous `defineWorklet(function (e) {…})`, so a
-          // production build threw "can't derive a worklet id" at load.
-          // Keeping function names keeps the ids. The engine merges this over
-          // its own minifier options; a user's `output.minify: false` stays.
-          ...(mainThreadModules.length > 0
-            && (config as { output?: { minify?: unknown } }).output?.minify !== false
+          // production build threw "can't derive a worklet id" at load. The ids
+          // are normally written into the calls (worklet-ids.cts). Only when
+          // one can't be is every function name kept, which keeps the ids. The
+          // engine merges this over its own minifier options; a user's
+          // `output.minify: false` stays.
+          ...(unresolvedIds.length > 0
             ? {
                 output: {
                   minify: {
@@ -907,12 +961,16 @@ export function pluginAngularLynx(
             enableAccessibilityElement,
             defaultDisplayLinear,
             customCSSInheritanceList,
+            enableRemoveCSSScope,
+            removeDescendantSelectorScope,
           }).filter(([, value]) => value !== undefined),
         ),
         targetSdkVersion,
         debugInfoOutside,
         mainThreadModules,
         hasWorklets,
+        bundlesWorkletRuntime,
+        writeWorkletIds,
         inline,
         aot,
         asyncChunks,
@@ -1416,6 +1474,9 @@ function loadNgtools(): {
 }
 
 const TEMPLATE_SOURCE_MAP_LOADER = path.join(_dirname, 'template-source-map-loader.cjs');
+const THREAD_MACROS_LOADER = path.join(_dirname, 'thread-macros-loader.cjs');
+const WORKLET_IDS_LOADER = path.join(_dirname, 'worklet-ids-loader.cjs');
+const HMR_BLOCKS_LOADER = path.join(_dirname, 'hmr-blocks-loader.cjs');
 
 /**
  * Switch on the template source locations of the Angular compiler that ngtsc
@@ -1564,8 +1625,12 @@ function applyEntry(
     targetSdkVersion: string;
     debugInfoOutside: boolean;
     mainThreadModules: string[];
-    /** Whether the Main-Thread bundle needs the worklet runtime. */
+    /** Whether the app has Main-Thread code of its own. */
     hasWorklets: boolean;
+    /** Whether the Main-Thread bundle gets the worklet runtime. */
+    bundlesWorkletRuntime: boolean;
+    /** Whether registrations get their worklet id written in. Read when the chain is built. */
+    writeWorkletIds: () => boolean;
     inline?: InlineMainThread;
     aot: boolean;
     asyncChunks: boolean;
@@ -1639,13 +1704,11 @@ function applyEntry(
     // `globalThis`): `[lynxMainThread]` worklets and gesture callbacks never run
     // without it. See docs/42-worklet-runtime.md.
     //
-    // Only bundled when `mainThreadModules` is non-empty — that's the only
-    // documented use for the option (worklet registration modules), so an
-    // empty list is a reliable signal the app doesn't use worklets at all, and
-    // an app that never touches `[lynxMainThread]` doesn't pay for it: about
-    // 10 kB of Lynx bundle, measured on examples/ng-forms. `<lynx-slider>`
+    // Bundled only for an app with Main-Thread code, or with `workletRuntime:
+    // true`, so one that never touches `[lynxMainThread]` doesn't pay for it:
+    // about 9 kB of Lynx bundle, measured on examples/ng-forms. `<lynx-slider>`
     // drags on the Main Thread when it's there (`__WORKLET_RUNTIME__`).
-    const workletRuntime = opts.hasWorklets
+    const runtimeModule = opts.bundlesWorkletRuntime
       ? path.resolve(angularLynxRoot, 'main-thread/dist/worklet-runtime/init.js')
       : undefined;
 
@@ -1669,6 +1732,47 @@ function applyEntry(
         .use('index')
         .loader(INLINE_MAIN_THREAD_LOADER)
         .options({ mode: 'index', root: inline.root, roots: inline.roots, exclude: inline.exclude })
+        .end();
+    }
+
+    // With a dev client, tell it when only the body of an `@if` or `@for` changed.
+    if (devReloadModule) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-hmr-blocks')
+        .test(/\.[cm]?[jt]sx?$/)
+        .exclude.add(/[\\/]node_modules[\\/]/)
+        .end()
+        .enforce('post')
+        .use('hmr-blocks')
+        .loader(HMR_BLOCKS_LOADER)
+        .end();
+    }
+
+    // Both threads' copies of a worklet module get the same ids written in.
+    if (opts.writeWorkletIds()) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-worklet-ids')
+        .test(/\.[cm]?[jt]sx?$/)
+        .enforce('post')
+        .use('worklet-ids')
+        .loader(WORKLET_IDS_LOADER)
+        .end();
+    }
+
+    // `__MAIN_THREAD__` and friends are `false` / `true` in the whole build; a
+    // Main-Thread module, and what it imports, gets the opposite values here.
+    // `post` runs after the compilers, so it reads their output.
+    if (opts.hasWorklets && !opts.dynamicComponent) {
+      // biome-ignore lint/suspicious/noExplicitAny: rspack-chain isn't typed here
+      (chain as any).module
+        .rule('ng-lynx-thread-macros')
+        .test(/\.[cm]?[jt]sx?$/)
+        .issuerLayer(LAYERS.MAIN_THREAD)
+        .enforce('post')
+        .use('thread-macros')
+        .loader(THREAD_MACROS_LOADER)
         .end();
     }
 
@@ -1701,8 +1805,8 @@ function applyEntry(
       // live ones. See createDynamicComponentMainThreadStub.
       const mtImports = opts.dynamicComponent
         ? [createDynamicComponentMainThreadStub()]
-        : workletRuntime
-          ? [entryMain, workletRuntime, ...opts.mainThreadModules]
+        : runtimeModule
+          ? [entryMain, runtimeModule, ...opts.mainThreadModules]
           : [entryMain, ...opts.mainThreadModules];
       if (inline) mtImports.push(inline.index);
       // The first-screen module must evaluate after entryMain (it imports

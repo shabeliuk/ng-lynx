@@ -120,6 +120,12 @@ final class DeviceFlows: XCTestCase {
                 }
             }
             throw lastError ?? FlowError(description: "retry failed")
+        case "repeat":
+            let commands = step["commands"] as? [[String: Any]] ?? []
+            for _ in 0..<(step["times"] as? Int ?? 1) {
+                if let text = step["whileNotVisible"] as? String, findVisible(text) != nil { return }
+                try run(commands)
+            }
         default:
             throw FlowError(description: "unsupported step \(type)")
         }
@@ -171,6 +177,11 @@ final class DeviceFlows: XCTestCase {
         let duration = seconds(step["duration"], default: 0.4)
         let start: XCUICoordinate
         let end: XCUICoordinate
+        if let from = step["start"] as? String, let to = step["end"] as? String {
+            // Point to point, letting go at once, so a fast one flings.
+            drag(from: coordinate(percent: from), to: coordinate(percent: to), duration: duration, hold: 0)
+            return
+        }
         if let from = step["from"] as? String {
             guard let element = waitVisible(from, timeout: 10) else {
                 throw FlowError(description: "nothing to swipe from: \"\(from)\"")
@@ -274,12 +285,14 @@ final class DeviceFlows: XCTestCase {
         return origin().withOffset(CGVector(dx: size.width * parts[0], dy: size.height * parts[1]))
     }
 
-    private func drag(from start: XCUICoordinate, to end: XCUICoordinate, duration: TimeInterval) {
+    private func drag(
+        from start: XCUICoordinate, to end: XCUICoordinate, duration: TimeInterval, hold: TimeInterval = 0.1
+    ) {
         let dx = end.screenPoint.x - start.screenPoint.x
         let dy = end.screenPoint.y - start.screenPoint.y
         let distance = (dx * dx + dy * dy).squareRoot()
         let velocity = XCUIGestureVelocity(rawValue: max(100, distance / max(0.1, duration)))
-        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: velocity, thenHoldForDuration: 0.1)
+        start.press(forDuration: 0.05, thenDragTo: end, withVelocity: velocity, thenHoldForDuration: hold)
     }
 
     // MARK: Helpers

@@ -236,6 +236,28 @@ const crossThreadContext = {
   },
 };
 
+// `lynx.getNative()`: what the host's side of the engine dispatches to JavaScript.
+const nativeListeners = new Map<string, Set<(event: { type: string; data: unknown }) => void>>();
+const nativeContext = {
+  addEventListener(type: string, listener: (event: { type: string; data: unknown }) => void): void {
+    let set = nativeListeners.get(type);
+    if (!set) nativeListeners.set(type, (set = new Set()));
+    set.add(listener);
+  },
+  removeEventListener(type: string, listener: (event: { type: string; data: unknown }) => void): void {
+    nativeListeners.get(type)?.delete(listener);
+  },
+};
+
+/**
+ * Simulate the host calling `LynxEnv.trimMemory(level)`: 0 none, 1 moderate, 2 critical.
+ */
+export function fireLowMemory(level: 0 | 1 | 2): void {
+  for (const listener of [...(nativeListeners.get('__OnLowMemory') ?? [])]) {
+    listener({ type: '__OnLowMemory', data: [level] });
+  }
+}
+
 export function installMockPapi(): void {
   // What `pluginAngularLynx` defines at build time. A harness bundle replaces
   // the identifiers; a plain Vitest or Jest run reads these globals instead.
@@ -276,6 +298,7 @@ export function installMockPapi(): void {
   addedFontsLog.length = 0;
   prefetchCallsLog.length = 0;
   beforePublishHandlers.clear();
+  nativeListeners.clear();
   g.__FIRST_OPS_STRING__ = undefined;
   g.__LAST_EPOCH__ = undefined;
   // Bare global `SystemInfo` — confirmed set this way (not under `lynx`) by
@@ -295,6 +318,7 @@ export function installMockPapi(): void {
     SystemInfo: g.SystemInfo,
     getJSContext: () => crossThreadContext,
     getCoreContext: () => crossThreadContext,
+    getNative: () => nativeContext,
     // Mock of `lynx.QueryComponent` (`loadDynamicComponent`, dynamic-component.ts).
     // Mirrors the real success shape confirmed against lynx-family/lynx's own
     // `js_libraries/lynx-core/src/lynx/lynx.ts` — `{ code: 0, data: {...},

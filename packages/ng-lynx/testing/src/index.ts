@@ -33,7 +33,7 @@
  *    per-process; Vitest isolates files by default). `renderLynxComponent`
  *    resets the environment, so sequential renders in one file also work.
  */
-import type { ApplicationRef, EnvironmentProviders, Provider, Type } from '@angular/core';
+import { Component, type ApplicationRef, type EnvironmentProviders, type Injector, type Provider, runInInjectionContext, type Type } from '@angular/core';
 
 import {
   bootstrapLynxApplication,
@@ -53,6 +53,7 @@ import {
 
 import {
   findText,
+  fireLowMemory,
   fireIntersection,
   getFirstOpsString,
   getPage,
@@ -62,7 +63,7 @@ import {
   printTree,
   tick,
 } from './mock-papi.js';
-import { type LynxQueries, within } from './queries.js';
+import { type LynxQueries, type LynxRoleOptions, type LynxTextMatch, type LynxTextMatchOptions, within } from './queries.js';
 
 // A Lynx build defines `ngServerMode: false` (see the plugin); a test runner doesn't.
 // Angular 22.2.6 reads it unguarded at bootstrap (`ngDevMode || ngServerMode`), so
@@ -70,7 +71,14 @@ import { type LynxQueries, within } from './queries.js';
 const angularGlobals = globalThis as { ngServerMode?: boolean };
 if (typeof angularGlobals.ngServerMode === 'undefined') angularGlobals.ngServerMode = false;
 
-export { textContent, within, type LynxQueries, type LynxTextMatch, type LynxTextMatchOptions } from './queries.js';
+export {
+  textContent,
+  within,
+  type LynxQueries,
+  type LynxRoleOptions,
+  type LynxTextMatch,
+  type LynxTextMatchOptions,
+} from './queries.js';
 
 // Everything low-level stays available for advanced tests.
 export {
@@ -83,6 +91,7 @@ export {
   findEventSign,
   findText,
   fireGestureCallback,
+  fireLowMemory,
   fireIntersection,
   firePerformanceEntry,
   fireWorklet,
@@ -139,11 +148,102 @@ export function setupLynxTestEnvironment(): void {
   g.renderPage({});
 }
 
+/** Options for {@link LynxAsyncQueries.waitFor}. @public */
+export interface LynxWaitForOptions {
+  /** Give up, and throw what the last attempt threw, after this many milliseconds. Default 1000. */
+  timeout?: number;
+  /** The wait between attempts, in milliseconds. Default 50. */
+  interval?: number;
+}
+
+/**
+ * The `findBy` queries, which retry until the element is there, and `waitFor`, which
+ * retries anything. Each attempt first lets pending change detection and ops settle.
+ *
+ * @public
+ */
+export interface LynxAsyncQueries {
+  /** Call `callback` until it stops throwing, and return what it returned. */
+  waitFor<R>(callback: () => R | Promise<R>, options?: LynxWaitForOptions): Promise<R>;
+
+  findByText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl[]>;
+  findByRole(role: string, options?: LynxRoleOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByRole(role: string, options?: LynxRoleOptions & LynxWaitForOptions): Promise<MockEl[]>;
+  findByLabelText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByLabelText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl[]>;
+  findByPlaceholderText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByPlaceholderText(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl[]>;
+  findByDisplayValue(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByDisplayValue(text: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl[]>;
+  findByTestId(id: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl>;
+  findAllByTestId(id: LynxTextMatch, options?: LynxTextMatchOptions & LynxWaitForOptions): Promise<MockEl[]>;
+}
+
+/** Let pending change detection and ops flushes apply. */
+async function settle(): Promise<void> {
+  await tick();
+  await whenFlushed();
+  await tick();
+}
+
+function asyncQueries(root: () => MockEl): LynxAsyncQueries {
+  const waitFor = async <R>(callback: () => R | Promise<R>, options: LynxWaitForOptions = {}): Promise<R> => {
+    const { timeout = 1000, interval = 50 } = options;
+    const deadline = Date.now() + timeout;
+    for (;;) {
+      await settle();
+      try {
+        return await callback();
+      } catch (err) {
+        if (Date.now() >= deadline) throw err;
+      }
+      await new Promise<void>((resolve) => setTimeout(resolve, interval));
+    }
+  };
+  const find =
+    (name: string) =>
+    (...args: unknown[]): Promise<unknown> => {
+      const options = (args[1] ?? {}) as LynxWaitForOptions;
+      const queries = within(root()) as unknown as Record<string, (...a: unknown[]) => unknown>;
+      return waitFor(() => queries[name]!(...args), options);
+    };
+  return {
+    waitFor,
+    findByText: find('getByText'),
+    findAllByText: find('getAllByText'),
+    findByRole: find('getByRole'),
+    findAllByRole: find('getAllByRole'),
+    findByLabelText: find('getByLabelText'),
+    findAllByLabelText: find('getAllByLabelText'),
+    findByPlaceholderText: find('getByPlaceholderText'),
+    findAllByPlaceholderText: find('getAllByPlaceholderText'),
+    findByDisplayValue: find('getByDisplayValue'),
+    findAllByDisplayValue: find('getAllByDisplayValue'),
+    findByTestId: find('getByTestId'),
+    findAllByTestId: find('getAllByTestId'),
+  } as LynxAsyncQueries;
+}
+
+/**
+ * Queries over whatever page is rendered now, like Testing Library's `screen`, so a
+ * test needn't carry the fixture around: `screen.getByRole('button', { name: 'Save' })`.
+ * It follows the page: after `renderLynxComponent` again it reads the new one.
+ *
+ * @public
+ */
+export const screen: LynxQueries & LynxAsyncQueries = new Proxy({} as LynxQueries & LynxAsyncQueries, {
+  get(_target, name: string): unknown {
+    if (name in asyncQueries(getPage)) return (asyncQueries(getPage) as unknown as Record<string, unknown>)[name];
+    return (within(getPage()) as unknown as Record<string, unknown>)[name];
+  },
+});
+
 /**
  * A rendered component plus queries over the reconstructed native tree.
  * @public
  */
-export interface LynxTestFixture<T> extends LynxQueries {
+export interface LynxTestFixture<T> extends LynxQueries, LynxAsyncQueries {
   /** The running application. */
   readonly app: ApplicationRef;
   /** The root component instance. */
@@ -155,6 +255,8 @@ export interface LynxTestFixture<T> extends LynxQueries {
   findText(text: string): string | undefined;
   /** The tree, printable — great in failure messages. */
   tree(): string;
+  /** Print the tree, or one element's subtree, to the console. */
+  debug(el?: MockEl): void;
 
   /**
    * Fire a native event on an element the way the engine would (through the
@@ -190,11 +292,7 @@ export async function renderLynxComponent<T>(
 ): Promise<LynxTestFixture<T>> {
   setupLynxTestEnvironment();
   const app = await bootstrapLynxApplication(component, { providers: options.providers });
-  const stable = async (): Promise<void> => {
-    await tick();
-    await whenFlushed();
-    await tick();
-  };
+  const stable = settle;
   await stable();
   const page = getPage();
 
@@ -203,8 +301,10 @@ export async function renderLynxComponent<T>(
     instance: app.components[0].instance as T,
     page,
     ...within(page),
+    ...asyncQueries(() => page),
     findText: (text) => findText(page, text),
     tree: () => printTree(page).join('\n'),
+    debug: (el = page) => console.log(printTree(el).join('\n')),
     fire: async (el, event, payload = {}) => {
       let target = el;
       while (target && typeof target.events[event]?.sign !== 'string') target = target.parent;
@@ -261,4 +361,55 @@ export async function captureFirstScreenOps<T>(
     );
   }
   return first;
+}
+
+/** What {@link renderLynxHook} returns. @public */
+export interface LynxHookResult<T> {
+  /** What the hook returned: usually signals, or a service. */
+  readonly result: T;
+  /** The running application, and its root injector. */
+  readonly app: ApplicationRef;
+  readonly injector: Injector;
+  /** Call another function in the same injection context, as the hook ran in. */
+  run<R>(fn: () => R): R;
+  /** Resolve once pending change detection + ops flushes have applied. */
+  stable(): Promise<void>;
+  /** Destroy the application. */
+  destroy(): void;
+}
+
+/**
+ * Run `hook`, a function that calls `inject()`, `signal()`, `effect()`, in an injection context
+ * with `providers`, like Testing Library's `renderHook`. Angular hooks run once, so there is no
+ * `rerender`: change a signal the hook returned, `await stable()`, and read it again.
+ *
+ * ```ts
+ * const { result } = await renderLynxHook(() => inject(CartService), { providers: [CartService] });
+ * ```
+ *
+ * @public
+ */
+export async function renderLynxHook<T>(
+  hook: () => T,
+  options: RenderLynxComponentOptions = {},
+): Promise<LynxHookResult<T>> {
+  setupLynxTestEnvironment();
+  // A component with nothing in it, to bootstrap onto. Decorated by a call, not `@Component`,
+  // because this package is compiled without Angular's compiler.
+  class HookHostComponent {}
+  Component({ selector: 'ng-lynx-hook-host', standalone: true, template: '' })(HookHostComponent);
+  const app = await bootstrapLynxApplication(HookHostComponent, { providers: options.providers });
+  await settle();
+  const injector = app.injector;
+  return {
+    result: runInInjectionContext(injector, hook),
+    app,
+    injector,
+    run: (fn) => runInInjectionContext(injector, fn),
+    stable: settle,
+    destroy: () => {
+      app.destroy();
+      flushOps();
+    },
+  };
 }

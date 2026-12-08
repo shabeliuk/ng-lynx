@@ -57,10 +57,12 @@ import { type A2uiOutgoingMessage, A2uiSession } from './session.js';
   providers: [{ provide: A2UI_SURFACE_CONTEXT, useExisting: forwardRef(() => A2uiSurface) }],
   template: `
     @if (activeSurface(); as surface) {
-      @if (rootComponent(); as root) {
-        <view [id]="'surface-' + surface.surfaceId" [class]="surfaceClass">
-          <ng-container [a2uiNode]="root" [a2uiNodeSurface]="surface" />
-        </view>
+      @for (version of [revision()]; track version) {
+        @if (rootComponent(); as root) {
+          <view [id]="'surface-' + surface.surfaceId" [class]="surfaceClass">
+            <ng-container [a2uiNode]="root" [a2uiNodeSurface]="surface" />
+          </view>
+        }
       }
     }
   `,
@@ -125,7 +127,13 @@ export class A2uiSurface implements A2uiSurfaceContext, OnInit, OnDestroy {
     this.activeVersion();
     return this.session?.activeSurface ?? null;
   });
+  readonly revision = computed(() => {
+    this.activeVersion();
+    return this.session?.revision ?? 0;
+  });
   readonly rootComponent = computed(() => {
+    // A replacement can change the root of the same surface object.
+    this.activeVersion();
     const surface = this.activeSurface();
     const rootId = surface?.rootComponentId;
     return rootId ? (surface!.components.get(rootId) ?? null) : null;

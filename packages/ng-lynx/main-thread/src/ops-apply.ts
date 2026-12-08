@@ -130,11 +130,14 @@ let currentEpoch: string | null = null;
  * if the sender's batch had repeated string values worth deduping (see
  * `internal/src/ops.ts`'s string table) — `resolveInterned` normalizes either
  * shape to the plain form before anything below reads it.
+ *
+ * `beforeCommit` runs once every op has applied, so that what it changes is
+ * committed with them (`runOnMainThreadWithRender`). It must not throw.
  */
-export function applyOps(rawOps: unknown[], epoch?: string): void {
+export function applyOps(rawOps: unknown[], epoch?: string, beforeCommit?: () => void): void {
   const ops = resolveInterned(rawOps);
   const len = ops.length;
-  if (len === 0) return;
+  if (len === 0 && !beforeCommit) return;
 
   if (epoch !== undefined) {
     if (currentEpoch === null) {
@@ -369,6 +372,11 @@ export function applyOps(rawOps: unknown[], epoch?: string): void {
 
   // Announce any newly-inserted list items before committing.
   flushListUpdates();
+
+  if (beforeCommit) {
+    beforeCommit();
+    changed = true;
+  }
 
   // Commit the whole batch to the native layer in one shot. With nothing to
   // commit, `emptyPatch` lets the engine end its pipeline early, as ReactLynx

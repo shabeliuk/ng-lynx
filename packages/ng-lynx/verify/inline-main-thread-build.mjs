@@ -1,12 +1,12 @@
 // Inline 'main thread' functions through a real AOT build.
 //
 // harness-inline-main-thread.ts applies the two transforms with esbuild. This builds
-// packages/device-tests, whose main-thread screen has two such functions, with
+// packages/device-tests, whose main-thread screen has three such functions, with
 // rspeedy and AOT, into a temporary folder, and checks that ngtsc compiled the
 // Background form (it reads files through the input file system the plugin wraps,
 // not through the loaders) and that the Main-Thread half was bundled: each
 // function's id appears once on each thread. strictTemplates passing is part of it.
-// The `main-thread` device flow runs both on a real engine.
+// The `main-thread` device flow runs them on a real engine.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -36,7 +36,7 @@ try {
   });
   const bundle = readFileSync(path.join(distDir, 'main.lynx.bundle'), 'latin1');
   const ids = [...new Set(bundle.match(/__ngInline:src\/main-thread\.component\.ts:\d+:\d+/g) ?? [])];
-  assert(ids.length === 2, `two inline functions in the bundle (got ${ids.join(', ') || 'none'})`);
+  assert(ids.length === 3, `three inline functions in the bundle (got ${ids.join(', ') || 'none'})`);
   for (const id of ids) {
     const count = bundle.split(id).length - 1;
     assert(count === 2, `${id} is on both threads (${count} occurrences)`);

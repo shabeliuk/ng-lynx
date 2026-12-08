@@ -1,0 +1,23 @@
+# The performance screen lists what `lynx.performance` delivered since the app started.
+# Which entry types a real engine sends, and which fields they carry, are written in
+# docs/25-performance.md from this screen. The flagged update below must come back as a
+# `pipeline` entry carrying its identifier. See docs/41-device-testing.md.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open performance
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open performance
+- tapOn: Read entries
+- tapOn: Read entries
+- extendedWaitUntil:
+    visible: 'Entries: .*pipeline\.pipeline.*'
+    timeout: 10000
+- assertVisible: 'pipeline.pipeline.identifier = "probe-update"'
+- takeScreenshot: performance

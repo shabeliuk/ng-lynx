@@ -58,6 +58,9 @@
       "import": "./runtime/dist/entry-background.js",
       "default": "./runtime/dist/entry-background.js"
     },
+    "./macros": {
+      "types": "./runtime/macros.d.ts"
+    },
     "./forms": {
       "types": "./runtime/dist/forms-public.d.ts",
       "import": "./runtime/dist/forms-public.js",
@@ -135,6 +138,7 @@
   "schematics": "./schematics/collection.json",
   "files": [
     "runtime/dist",
+    "runtime/macros.d.ts",
     "main-thread/dist",
     "plugin/dist",
     "internal/dist",
@@ -158,6 +162,7 @@
     "verify:anchors": "VERIFY_DEV=true node verify/build.mjs harness-anchors.ts",
     "verify:animate": "node verify/build.mjs harness-animate.ts",
     "verify:appevents": "node verify/build.mjs harness-appevents.ts",
+    "verify:tree-ops": "node verify/build.mjs harness-tree-ops.ts",
     "verify:page-destroy": "node verify/build.mjs harness-page-destroy.ts",
     "verify:asset-url": "node verify/build.mjs harness-asset-url.ts",
     "verify:asset-url-build": "node verify/asset-url-build.mjs",
@@ -165,6 +170,10 @@
     "verify:data-processors": "node verify/build.mjs harness-data-processors.ts",
     "verify:event-collision": "VERIFY_DEV=true node verify/build.mjs harness-event-collision.ts",
     "verify:event-source": "node verify/build.mjs harness-event-source.ts",
+    "check:rspeedy-options": "node verify/rspeedy-options.mjs",
+    "verify:thread-macros-build": "node verify/thread-macros-build.mjs",
+    "verify:worklet-ids": "node verify/worklet-ids.mjs",
+    "verify:worklet-runtime-option-build": "node verify/worklet-runtime-option-build.mjs",
     "verify:inline-main-thread-build": "node verify/inline-main-thread-build.mjs",
     "verify:inline-main-thread-transform": "node verify/inline-main-thread-transform.mjs",
     "verify:inline-main-thread": "VERIFY_DEV=true node verify/build.mjs harness-inline-main-thread.ts",
@@ -189,6 +198,7 @@
     "verify:genui-openui-append": "node verify/build.mjs harness-genui-openui-append.ts",
     "verify:genui-tools": "node verify/build.mjs harness-genui-tools.ts",
     "verify:gesture": "VERIFY_DEV=true node verify/build.mjs harness-gesture.ts",
+    "verify:hmr-blocks": "node verify/hmr-blocks.mjs",
     "verify:hmr": "node verify/build.mjs harness-hmr.ts",
     "verify:hostdata": "node verify/build.mjs harness-hostdata.ts",
     "verify:http": "node verify/build.mjs harness-http.ts",
@@ -204,6 +214,7 @@
     "verify:memory": "node verify/build.mjs harness-memory.ts",
     "verify:mtref": "node verify/build.mjs harness-mtref.ts",
     "verify:main-thread-api": "node verify/build.mjs harness-main-thread-api.ts",
+    "verify:render-calls": "node verify/build.mjs harness-render-calls.ts",
     "verify:native-modules": "node verify/build.mjs harness-native-modules.ts",
     "verify:native-semantics": "node verify/build.mjs harness-native-semantics.ts",
     "verify:ngforms": "node verify/build.mjs harness-ngforms.ts",
@@ -239,7 +250,7 @@
   "dependencies": {
     "@babel/core": "^7.29.16",
     "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.6",
-    "@lynx-js/template-webpack-plugin": "^0.16.9",
+    "@lynx-js/template-webpack-plugin": "^0.16.11",
     "@lynx-js/types": "^4.4.2",
     "@lynx-js/websocket": "^0.0.4",
     "babel-loader": "^9.2.1"
@@ -254,7 +265,7 @@
     "@angular/forms": ">=21.0.0 <23.0.0",
     "@angular/localize": ">=21.0.0 <23.0.0",
     "@angular/router": ">=21.0.0 <23.0.0",
-    "@lynx-js/genui": ">=0.8.1 <0.9.0",
+    "@lynx-js/genui": ">=0.8.1 <0.10.0",
     "@lynx-js/rspeedy": ">=0.18.0 <0.20.0",
     "@ngtools/webpack": ">=21.0.0 <23.0.0",
     "@openuidev/lang-core": ">=0.3.0 <1.0.0",
@@ -311,7 +322,7 @@
     "@angular/forms": "^21.2.26",
     "@angular/localize": "21.2.26",
     "@angular/router": "^21.2.26",
-    "@lynx-js/genui": "^0.8.1",
+    "@lynx-js/genui": "^0.9.1",
     "@lynx-js/rspeedy": "^0.19.0",
     "@ngtools/webpack": "21.2.31",
     "@openuidev/lang-core": "^0.4.1",

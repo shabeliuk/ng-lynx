@@ -73,8 +73,9 @@ The dev server prints three URLs:
     sets `globalThis.SystemInfo` and assigns `renderPage`/`processData`, and the
     worklet modules call `registerWorklet`, which needs the runtime in place.
     The runtime (about 4 kB minified) is only bundled when `mainThreadModules`
-    is non-empty or the app has [inline `'main thread'` functions](11-worklets.md#inline-main-thread-functions),
-    whose registrations come last, so an app with no worklets doesn't pay for them.
+    is non-empty, the app has [inline `'main thread'` functions](11-worklets.md#inline-main-thread-functions)
+    (whose registrations come last), or `workletRuntime: true` is set, so an app
+    with no worklets doesn't pay for them.
 - Marks the main-thread asset `lynx:main-thread: true` and forces its startup so
   the MT bundle actually executes (`AngularMarkMainThreadPlugin`).
 - Packs both with `@lynx-js/template-webpack-plugin`, wraps the background bundle
@@ -264,11 +265,37 @@ by the plugin/runtime now — keep them in mind if you change the build:
   in [07 — Verifying](07-verifying.md#bootstrap-provider-audit-results).
 - **No SSR / hydration** on Lynx.
 
+## Which rspeedy options work
+
+`pluginAngularLynx` is an rsbuild plugin, so rspeedy's own config applies, but the Angular
+compile runs through `@ngtools/webpack`, not ReactLynx's loader, so an option isn't known to work
+until a build shows it. `pnpm --filter ng-lynx check:rspeedy-options` builds `packages/device-tests`
+once as a baseline and once per option, into a scratch folder, and checks the effect (2026-12-02,
+rspeedy 0.18). It isn't part of `verify:all`: it's 19 builds.
+
+| Result | Options |
+| --- | --- |
+| **Works**, effect seen | `output.minify` (`false` makes the bundle ~2.8x larger), `output.filenameHash`, `performance.removeConsole`, `source.define`, `output.copy`, `output.dataUriLimit`, `performance.chunkSplit` (`split-by-experience` and `split-by-module` change the bundle's size), `tools.rspack`, `tools.bundlerChain` |
+| **Builds**, effect not checked | `output.legalComments`, `output.cssModules`, `performance.printFileSize`, `performance.buildCache`, `source.transformImport`, `resolve.alias` |
+| **Inert** | `output.sourceMap` (no `.map` file is emitted), `performance.chunkSplit: 'all-in-one'` (the same as the default: all the code goes into one `.lynx.bundle`) |
+
+Two things to know. `output.cssModules` has nothing to act on: Angular's component styles aren't CSS
+Modules, and the plain CSS files your entry imports are global. And a build of `device-tests` has no
+lazy chunks of its own beyond one route, so `chunkSplit` shows little here; `asyncChunks: true`
+(docs/15) is what splits the lazy routes out.
+
+Not tried: `dev.*` (`dev.client.websocketTransport`, `dev.hmr`, `dev.liveReload`) and `server.*`
+(`server.proxy`), which need a running dev server; `tools.rsdoctor`, which needs `@rsdoctor/rspack-plugin`
+installed; `environments` beyond `lynx` and `web`.
+
 ## ReactLynx options ng-lynx doesn't take
 
 `pluginAngularLynx` takes the same options as `pluginReactLynx` wherever the option
-reaches Lynx itself (`enableCSSSelector`, `engineVersion`, `enableNewGesture`, …).
-Three ReactLynx options configure ReactLynx's own compiler or runtime instead, and
+reaches Lynx itself (`enableCSSSelector`, `engineVersion`, `enableNewGesture`,
+`enableRemoveCSSScope`, `removeDescendantSelectorScope`, …). The two scope options are
+passed on unset, so the template plugin's default (`false`) stays, not ReactLynx's
+(`true`): ng-lynx gives every element style-sheet id 0, so the engine has one scope to tell
+apart either way. The options that configure ReactLynx's own compiler or runtime instead
 have nothing to act on in an Angular app:
 
 - **`globalPropsMode`.** In ReactLynx's default `'reactive'` mode, a host's
@@ -286,6 +313,17 @@ have nothing to act on in an Angular app:
   which maps each element to the JSX that created it, for Lynx DevTool. ng-lynx has
   its own option for the same result, `templateSourceMap`, on by default in a
   development build: see [26 — Debugging](26-debugging.md#from-an-element-to-its-template).
+
+- **`enableSSR`, `shake`, `compat`, `defineDCE`.** Lynx SSR, ReactLynx's tree-shaking of
+  its own exports, its React-compatibility rewrites, and its dead-code defines. Angular has
+  no counterpart to any of them (there's no server rendering on Lynx).
+- **`experimental_useElementTemplate`.** ReactLynx's compiler turns each JSX tree into an
+  element template the engine clones. ng-lynx's AOT compiler emits template functions
+  instead, and a template reaches the engine as the ops it runs; `verify:element-templates`
+  checks what it does emit. Whether the engine's own element templates would speed up a
+  first render is a separate question, in the to-do list.
+- **`firstScreenSyncTiming`.** ng-lynx has its own first-screen path, `firstScreen`:
+  see [20 — First screen](20-first-screen.md).
 
 Passing one of these to `pluginAngularLynx` is a type error.
 

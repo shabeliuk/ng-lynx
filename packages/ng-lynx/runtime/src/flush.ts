@@ -18,7 +18,7 @@
  * `queuePostFlushCb`. We use a microtask instead so the runtime stays decoupled
  * from Angular's scheduler internals.
  */
-import { encodeBatch, PATCH_METHOD, splitSourceMap } from 'ng-lynx/internal/ops';
+import { encodeBatch, type MainThreadCall, PATCH_METHOD, splitSourceMap } from 'ng-lynx/internal/ops';
 
 import { logFlush } from './op-logger.js';
 import { takeOps } from './ops.js';
@@ -118,11 +118,31 @@ let stopped = false;
 /** Discard every later batch. */
 export function stopFlushing(): void {
   stopped = true;
+  renderCalls = [];
 }
 
 /** Ship batches again after {@link stopFlushing}, for `lynx.reload()`. */
 export function resumeFlushing(): void {
   stopped = false;
+}
+
+// `runOnMainThreadWithRender` calls, waiting for the batch of the next render.
+let renderCalls: MainThreadCall[] = [];
+let requestRender: (() => void) | undefined;
+
+/** How to get Angular to render, from the app that's running. */
+export function setRenderRequester(request: (() => void) | undefined): void {
+  requestRender = request;
+}
+
+/**
+ * Send `call` with what the next render sends, for the Main Thread to run before
+ * it commits the batch. A render is asked for, in case nothing else changed.
+ */
+export function queueRenderCall(call: MainThreadCall): void {
+  renderCalls.push(call);
+  if (requestRender) requestRender();
+  else flushOps(true);
 }
 
 let held = 0;
@@ -146,9 +166,10 @@ export function holdFlushes<T>(fn: () => T): T {
 /**
  * Drain the ops buffer and ship it to the Main Thread. Idempotent: safe to call
  * even when nothing is buffered. Called both by the scheduled microtask and
- * synchronously by `LynxRendererFactory2.end()`.
+ * synchronously by `LynxRendererFactory2.end()`, which passes `rendered`: only
+ * that batch takes the calls waiting for a render.
  */
-export function flushOps(): void {
+export function flushOps(rendered?: boolean): void {
   // Inside holdFlushes(): the one flush at its end sends everything.
   if (held > 0) return;
   scheduled = false;
@@ -157,7 +178,9 @@ export function flushOps(): void {
   // empty below. See pending-style.ts.
   materializePendingStyleClass();
   const raw = takeOps();
-  if (raw.length === 0 || stopped) return;
+  const calls = rendered && renderCalls.length > 0 ? renderCalls : undefined;
+  if (calls) renderCalls = [];
+  if ((raw.length === 0 && !calls) || stopped) return;
   // Dev op-stream logging (no-op unless enabled via enableLynxOpLogging). It
   // logs the coalesced batch with its real values, before strings are interned.
   logFlush(raw);
@@ -170,10 +193,11 @@ export function flushOps(): void {
   // types, class lists, attr keys, …) into a shared table, in one walk over
   // the batch. Unchanged when there's neither. See internal/src/ops.ts.
   const wireOps = encodeBatch(raw);
-  const params: { data: string; epoch: string; plain?: string; locations?: string } = {
+  const params: { data: string; epoch: string; plain?: string; locations?: string; calls?: MainThreadCall[] } = {
     data: JSON.stringify(wireOps),
     epoch: SESSION_EPOCH,
   };
+  if (calls) params.calls = calls;
   if (SPLIT_FIRST_BATCH && !firstBatchSent) {
     const { plain, locations } = splitSourceMap(raw);
     params.plain = JSON.stringify(encodeBatch(plain));
@@ -199,4 +223,5 @@ export function resetFlushState(): void {
   stopped = false;
   inFlightCount = 0;
   waiters = [];
+  renderCalls = [];
 }

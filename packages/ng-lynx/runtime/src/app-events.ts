@@ -34,6 +34,10 @@ function ensureForegroundSig() {
  * enter-background / enter-foreground lifecycle. Callable anywhere — no
  * injection context required.
  *
+ * It's up to the host: Lynx Explorer 4.2 calls nothing when the app goes to the
+ * home screen and back, so don't rely on it alone to notice the user returning
+ * (docs/23-app-events.md).
+ *
  * @example
  * ```ts
  * export class VideoComponent {

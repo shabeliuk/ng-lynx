@@ -45,12 +45,180 @@ export interface LynxPerformanceMetric {
   [key: string]: unknown;
 }
 
-/** A render-pipeline entry (`entryType: 'pipeline'`). `identifier` is the timing flag. */
+/**
+ * One timed span, as the engine's `PerformanceMetric` describes it: `duration` is
+ * `endTimestamp - startTimestamp`, in milliseconds. The timestamps are Unix times in
+ * milliseconds, and the `…Name` fields say which entry fields they came from.
+ */
+export interface LynxTimedMetric {
+  name: string;
+  duration: number;
+  startTimestampName: string;
+  startTimestamp: number;
+  endTimestampName: string;
+  endTimestamp: number;
+}
+
+/**
+ * What the Main Thread and the host measured around a pipeline. `hostPlatformType` is
+ * `'iOS'`, `'Android'` or `'Harmony'`; Android adds `measureStart`/`measureEnd`,
+ * `layoutStart`/`layoutEnd` and `drawStart`/`drawEnd`. Nothing but the type was seen on iOS.
+ */
+export interface LynxHostPlatformTiming {
+  hostPlatformType: string;
+  [key: string]: unknown;
+}
+
+/**
+ * The framework's share of a pipeline. The docs name the field `frameworkPipelineTiming`
+ * and ReactLynx fills it (`dsl`, `stage`, `diffVdomStart`, …); the engine sends it as
+ * `frameworkRenderingTiming`, and for an Angular app it is `{}`: nothing in ng-lynx reports into it.
+ */
+export type LynxFrameworkTiming = Record<string, unknown>;
+
+/**
+ * A render-pipeline entry (`entryType: 'pipeline'`). `identifier` is the timing flag: the
+ * `__lynx_timing_flag` of the element the update touched, or `''`.
+ *
+ * Seen on Lynx Explorer 4.2 (iOS simulator), where `name` is `'pipeline'` and these fields
+ * arrive: `pipelineEnd`, `paintEnd`, `resolveEnd`, `layoutStart`, `layoutEnd`,
+ * `layoutUiOperationExecuteStart`/`End`, `paintingUiOperationExecuteEnd`, `identifier`,
+ * `instanceId`, `frameworkRenderingTiming` and `hostPlatformTiming`. The rest are in the
+ * docs for newer engines, so they're optional until a device sends them. Times are Unix
+ * milliseconds.
+ */
 export interface LynxPipelineEntry extends LynxPerformanceEntry {
+  entryType: 'pipeline';
+  /**
+   * `'pipeline'` on 4.2. The docs list `updateTriggeredByBts`, `updateTriggeredByNative`,
+   * `updateGlobalProps`, `setNativeProps`, `loadBundle`, `reloadBundleFromNative` and
+   * `reloadBundleFromBts` for newer engines.
+   */
+  name: string;
   identifier: string;
-  pipelineStart: number;
+  instanceId?: number;
+  pipelineStart?: number;
   pipelineEnd: number;
+  mtsRenderStart?: number;
+  mtsRenderEnd?: number;
+  resolveStart?: number;
+  resolveEnd: number;
+  layoutStart: number;
+  layoutEnd: number;
+  paintingUiOperationExecuteStart?: number;
+  paintingUiOperationExecuteEnd: number;
+  layoutUiOperationExecuteStart: number;
+  layoutUiOperationExecuteEnd: number;
   paintEnd: number;
+  frameworkRenderingTiming?: LynxFrameworkTiming;
+  frameworkPipelineTiming?: LynxFrameworkTiming;
+  hostPlatformTiming?: LynxHostPlatformTiming;
+  actualFmp?: LynxTimedMetric;
+  lynxActualFmp?: LynxTimedMetric;
+  totalActualFmp?: LynxTimedMetric;
+}
+
+/**
+ * The first render of a bundle (`name: 'loadBundle'`), once, when it has painted. From the
+ * docs; Lynx Explorer 4.2 didn't send it, so it's untested here.
+ */
+export interface LynxLoadBundleEntry extends LynxPipelineEntry {
+  name: 'loadBundle';
+  loadBundleStart: number;
+  loadBundleEnd: number;
+  parseStart: number;
+  parseEnd: number;
+  loadBackgroundStart: number;
+  loadBackgroundEnd: number;
+  loadCoreStart: number;
+  loadCoreEnd: number;
+  createLynxStart: number;
+  createLynxEnd: number;
+  /** Only when the host app gave the container's timestamps (`LynxView.setExtraTiming`). */
+  openTime?: number;
+  containerInitStart?: number;
+  containerInitEnd?: number;
+  prepareTemplateStart?: number;
+  prepareTemplateEnd?: number;
+  fcp?: LynxTimedMetric;
+  /** Always there: `paintEnd - loadBundleStart`. */
+  lynxFcp: LynxTimedMetric;
+  totalFcp?: LynxTimedMetric;
+}
+
+/** `lynx.reload()` or the host's reload (`reloadBundleFromBts`, `reloadBundleFromNative`). From the docs; untested. */
+export interface LynxReloadBundleEntry extends LynxPipelineEntry {
+  name: 'reloadBundleFromBts' | 'reloadBundleFromNative';
+  reloadBundleStart: number;
+  reloadBundleEnd: number;
+  reloadBackgroundStart: number;
+  reloadBackgroundEnd: number;
+  loadCoreStart: number;
+  loadCoreEnd: number;
+  createLynxStart: number;
+  createLynxEnd: number;
+  fcp?: LynxTimedMetric;
+  lynxFcp?: LynxTimedMetric;
+  totalFcp?: LynxTimedMetric;
+}
+
+/** A lazy bundle (`fetchBundle`, a dynamic component) loaded: `entryType: 'resource'`. From the docs; untested. */
+export interface LynxLazyBundleEntry extends LynxPerformanceEntry {
+  entryType: 'resource';
+  name: 'lazyBundle';
+  componentUrl: string;
+  /** In bytes. */
+  size: number;
+  mode: 'preload' | 'normal' | string;
+  sync: boolean;
+  loadSuccess: boolean;
+  requireStart: number;
+  requireEnd: number;
+  decodeStart: number;
+  decodeEnd: number;
+}
+
+/**
+ * The container's, the view's and the Background runtime's own start-up timings
+ * (`entryType: 'init'`). The docs mark them deprecated since Lynx 3.7 in favour of
+ * {@link LynxLoadBundleEntry}. Untested.
+ */
+export interface LynxInitEntry extends LynxPerformanceEntry {
+  entryType: 'init';
+  name: 'container' | 'lynxview' | 'backgroundRuntime';
+}
+
+/**
+ * `fcp` and `actualFmp` (`entryType: 'metric'`), deprecated since Lynx 3.7: read
+ * {@link LynxLoadBundleEntry} and {@link LynxPipelineEntry} instead. Untested.
+ */
+export interface LynxMetricEntry extends LynxPerformanceEntry {
+  entryType: 'metric';
+  name: 'fcp' | 'actualFmp';
+}
+
+/** Every entry shape `LynxPerformance.observe` can hand over. */
+export type LynxTypedPerformanceEntry =
+  | LynxPipelineEntry
+  | LynxLoadBundleEntry
+  | LynxReloadBundleEntry
+  | LynxLazyBundleEntry
+  | LynxInitEntry
+  | LynxMetricEntry;
+
+/** Narrow an entry to a render pipeline: `entryType: 'pipeline'`, whatever its `name`. */
+export function isPipelineEntry(entry: LynxPerformanceEntry): entry is LynxPipelineEntry {
+  return entry.entryType === 'pipeline';
+}
+
+/** Narrow an entry to the bundle's first render. */
+export function isLoadBundleEntry(entry: LynxPerformanceEntry): entry is LynxLoadBundleEntry {
+  return entry.entryType === 'pipeline' && entry.name === 'loadBundle';
+}
+
+/** Narrow an entry to a lazy bundle's load. */
+export function isLazyBundleEntry(entry: LynxPerformanceEntry): entry is LynxLazyBundleEntry {
+  return entry.entryType === 'resource' && entry.name === 'lazyBundle';
 }
 
 /** Optional tracing context for `profileStart` / `profileMark`. */

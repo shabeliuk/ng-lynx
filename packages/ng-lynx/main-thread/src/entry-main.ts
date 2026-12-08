@@ -7,6 +7,7 @@
  */
 import {
   ADOPT_STYLE_SHEET_METHOD,
+  type MainThreadCall,
   PAGE_ROOT_ID,
   PATCH_METHOD,
   RELEASE_MAIN_THREAD_REF_METHOD,
@@ -79,8 +80,16 @@ g['updateGlobalProps'] = function (_data: unknown): void {};
 // Called by the Background Thread via
 // callLepusMethod(PATCH_METHOD, { data, epoch }).
 g[PATCH_METHOD] = function (
-  { data, epoch, plain, locations }: { data: string; epoch?: string; plain?: string; locations?: string },
+  { data, epoch, plain, locations, calls }: {
+    data: string;
+    epoch?: string;
+    plain?: string;
+    locations?: string;
+    calls?: MainThreadCall[];
+  },
 ): void {
+  // `runOnMainThreadWithRender`: run once the batch has applied, before it commits.
+  const runCalls = calls && (() => calls.forEach(applyRunOnMainThread));
   // With a first-screen snapshot painted, the Background Thread's first batch
   // is compared byte-for-byte: identical → already on screen, drop it
   // (element ids and event signs line up by determinism); different → the
@@ -88,11 +97,12 @@ g[PATCH_METHOD] = function (
   // development build's first batch carries a `plain` form without template
   // source mapping, which is what the snapshot was captured as; on a match the
   // snapshot's elements still get their source locations.
-  if (consumeFirstScreenBatch(plain ?? data)) {
-    if (locations) applyOps(JSON.parse(locations) as unknown[], epoch);
+  // A batch with calls and no ops says nothing about the snapshot.
+  if (data !== '[]' && consumeFirstScreenBatch(plain ?? data)) {
+    if (locations || runCalls) applyOps(locations ? (JSON.parse(locations) as unknown[]) : [], epoch, runCalls);
     return;
   }
-  applyOps(JSON.parse(data) as unknown[], epoch);
+  applyOps(JSON.parse(data) as unknown[], epoch, runCalls);
 };
 
 // `runOnMainThread` and `mainThreadRef()`'s cleanup, from the Background Thread.

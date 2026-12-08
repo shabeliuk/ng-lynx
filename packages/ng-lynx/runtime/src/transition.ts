@@ -52,16 +52,20 @@ function isOwnEvent(event: unknown): boolean {
 
 /**
  * Wait for the element's own `animationend` or `transitionend`, or `timeout` ms,
- * whichever is first, then call `done` once.
+ * whichever is first, then call `done` once. The returned function stops waiting
+ * without calling it.
  */
 function whenAnimationEnds(el: ShadowElement, timeout: number, done: () => void): () => void {
   let finished = false;
   const unlisteners: (() => void)[] = [];
-  const finish = (): void => {
-    if (finished) return;
+  const stop = (): void => {
     finished = true;
     clearTimeout(timer);
     for (const unlisten of unlisteners) unlisten();
+  };
+  const finish = (): void => {
+    if (finished) return;
+    stop();
     done();
   };
   for (const name of END_EVENTS) {
@@ -70,7 +74,7 @@ function whenAnimationEnds(el: ShadowElement, timeout: number, done: () => void)
     }));
   }
   const timer = setTimeout(finish, Math.max(0, timeout));
-  return finish;
+  return stop;
 }
 
 // ---------------------------------------------------------------------------
@@ -86,6 +90,19 @@ interface LeaveSpec {
 const leaveSpecs = new WeakMap<ShadowElement, LeaveSpec>();
 /** Nodes of a leaving subtree: still on the Main Thread, so not destroyed yet. */
 const leaving = new WeakSet<ShadowElement>();
+
+/** Each leave in progress: what calls it off, and answers the parent it hasn't left yet. */
+const pending = new WeakMap<ShadowElement, () => number>();
+
+/**
+ * Called by `LynxRenderer2` before it inserts `el`. Angular moves a node by removing
+ * and inserting it (an `@for` reorder), so one that is inserted while leaving isn't
+ * leaving at all: its leave is called off and its classes come off again. Returns the
+ * parent the Main Thread still has it in, for the renderer to remove it from first.
+ */
+export function cancelLeave(el: ShadowElement): number | undefined {
+  return pending.get(el)?.();
+}
 
 /** Whether `destroyNode` must leave this node alone for now: it's still leaving. */
 export function isLeaving(node: ShadowElement): boolean {
@@ -108,27 +125,36 @@ export function startLeave(
   if (!spec || classes.length === 0) return false;
   leaveSpecs.delete(el);
 
-  const stack = [el];
-  while (stack.length > 0) {
-    const n = stack.pop()!;
-    leaving.add(n);
-    for (let c = n.firstChild; c; c = c.next) stack.push(c);
-  }
-
-  for (const name of classes) el.classes.add(name);
-  markClassDirty(el);
-
-  whenAnimationEnds(el, spec.lynxLeaveTimeout, () => {
-    pushOp(OP.REMOVE, parentId, el.id);
+  const eachNode = (visit: (node: ShadowElement) => void): void => {
     const nodes = [el];
     while (nodes.length > 0) {
       const n = nodes.pop()!;
-      leaving.delete(n);
+      visit(n);
       for (let c = n.firstChild; c; c = c.next) nodes.push(c);
     }
+  };
+  eachNode((n) => leaving.add(n));
+
+  const added = classes.filter((name) => !el.classes.has(name));
+  for (const name of added) el.classes.add(name);
+  markClassDirty(el);
+
+  const stopWaiting = whenAnimationEnds(el, spec.lynxLeaveTimeout, () => {
+    pending.delete(el);
+    pushOp(OP.REMOVE, parentId, el.id);
+    eachNode((n) => leaving.delete(n));
     clearPendingStyleClass(el);
     destroySubtree(el);
     scheduleFlush();
+  });
+  pending.set(el, () => {
+    pending.delete(el);
+    stopWaiting();
+    eachNode((n) => leaving.delete(n));
+    for (const name of added) el.classes.delete(name);
+    markClassDirty(el);
+    leaveSpecs.set(el, spec);
+    return parentId;
   });
   scheduleFlush();
   return true;

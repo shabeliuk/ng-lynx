@@ -66,7 +66,7 @@ export { ɵinlineMainThread } from './inline-main-thread.js';
  *
  * @public
  */
-export { backgroundFunction, mainThreadRef, runOnMainThread } from './thread-calls.js';
+export { backgroundFunction, mainThreadRef, runOnMainThread, runOnMainThreadWithRender } from './thread-calls.js';
 export {
   bindWorklet,
   type BackgroundFunctionHandle,
@@ -113,6 +113,13 @@ export { lynxInitData, lynxGlobalProps, type HostData } from './host-data.js';
  * @public
  */
 export { LynxGlobalEvents, lynxForeground } from './app-events.js';
+
+/**
+ * The engine's low-memory warning, so an app can drop what it can load again.
+ *
+ * @experimental
+ */
+export { onLynxLowMemory, type LynxMemoryPressure } from './memory.js';
 
 
 /**
@@ -181,12 +188,26 @@ export {
  * @public
  */
 export {
+  isLazyBundleEntry,
+  isLoadBundleEntry,
+  isPipelineEntry,
   LynxPerformance,
+  type LynxFrameworkTiming,
+  type LynxHostPlatformTiming,
+  type LynxInitEntry,
+  type LynxLazyBundleEntry,
+  type LynxLoadBundleEntry,
+  type LynxMetricEntry,
   type LynxPerformanceEntry,
   type LynxPerformanceMetric,
   type LynxPipelineEntry,
+  type LynxReloadBundleEntry,
+  type LynxTimedMetric,
   type LynxTraceOption,
+  type LynxTypedPerformanceEntry,
 } from './performance.js';
+
+export { isBackgroundThread, isMainThread } from './thread.js';
 
 /**
  * Resolves once all pending render ops have been applied on the Main Thread.

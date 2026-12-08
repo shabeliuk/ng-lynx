@@ -1,0 +1,53 @@
+# lynxForeground(): what a real host reports. Going to the home screen calls nothing on the
+# view in Lynx Explorer 4.2 (screenshot only: it's the host's choice). Covering this page with
+# another one does, on iOS, and the signal must follow. On Android a deep link replaces the
+# page instead, so that half runs on iOS only. See docs/23-app-events.md.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open platform
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open platform
+- extendedWaitUntil:
+    visible: Platform APIs
+    timeout: 5000
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 3000
+- launchApp:
+    stopApp: false
+    permissions:
+      camera: allow
+- scrollUntilVisible:
+    element: 'Foreground: .*'
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: lifecycle-home
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - openLink: lynx://open?url=${ORIGIN}main.lynx.bundle
+      - tapOn:
+          text: Open
+          optional: true
+      - extendedWaitUntil:
+          visible: 'Count: 0'
+          timeout: 20000
+      # Explorer's back button, in its own title bar.
+      - tapOn:
+          point: 6%,9%
+      - scrollUntilVisible:
+          element: 'Foreground: .*'
+          direction: DOWN
+          timeout: 10000
+      - extendedWaitUntil:
+          visible: 'Foreground: .*false, true'
+          timeout: 5000
+      - takeScreenshot: lifecycle-covered

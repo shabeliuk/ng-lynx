@@ -139,6 +139,18 @@ path was):
    none of whose fingerprints changed is a logic-only edit, which a swap
    can't apply (live instances keep their old prototypes) — it falls through
    to the notice.
+
+   Two things the definition alone gets wrong, both handled:
+
+   - **A dev template records where each element is in its file**
+     (`ɵɵattachSourceLocations`: character offset, line, column). Any edit moves
+     them in every component further down, so the fingerprint ignores them.
+   - **Block bodies aren't in the definition.** AOT turns every `@if`, `@for`,
+     `@switch`, `@defer` and `<ng-template>` body into a module-level function,
+     and some literals into module constants (`_c0`); the definition only names
+     them, so changing a word inside an `@if` leaves it identical. Dev builds run
+     a loader (`plugin/src/hmr-blocks.cts`) that stamps each component with a
+     hash of them, which the fingerprint includes. Harness `verify:hmr-blocks`.
 4. **Fallback**: anything unswappable — logic-only edits, service modules,
    removed modules, main-thread-layer changes, any fetch/eval error — falls
    back to the honest "new build ready — reload manually" notice
