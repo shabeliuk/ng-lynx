@@ -206,9 +206,10 @@ Once per phone and Mac:
 The phone must be unlocked, and on the same Wi-Fi as the Mac. Xcode 27 rejects the pods' own
 deployment targets, so the run raises them to iOS 15.
 
-Differences from the simulator run: `page-exit` is skipped, since it leaves the page through
-Explorer's back button and the host app has none; the host's engine is the genui app's Lynx pods, not
-the pinned Explorer; and the engine log isn't checked, only what the phone fetched from the server.
+Differences from the simulator run: `page-exit` and `lifecycle` are skipped, since they need
+Explorer's back button and deep link and the host app has neither; the host's engine is the genui app's
+Lynx pods, not the pinned Explorer; and the engine log isn't checked, only what the phone fetched from
+the server.
 
 Three flows stop at something Explorer provides and the host doesn't, and are reported as host gaps
 rather than failures: `host-data` (the host passes no init data), `attributes` (it doesn't register

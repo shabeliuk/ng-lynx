@@ -38,6 +38,7 @@ const ASSETS_PORT = 8792;
 /** Flows that need Lynx Explorer itself. */
 const SKIPPED = {
   'page-exit': "leaves the page through Explorer's back button; the host app has none",
+  lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
 };
 /**
  * Steps that check something Explorer provides and the genui host doesn't (2026-11-22). A flow
@@ -123,8 +124,17 @@ function convert(commands) {
       case 'longPressOn':
         steps.push({ type: 'longPress', text: text(value) });
         break;
-      case 'swipe':
-        steps.push({ type: 'swipe', from: text(value.from), direction: value.direction, duration: value.duration });
+      case 'swipe': {
+        const { start, end, direction, duration } = value;
+        steps.push({ type: 'swipe', from: text(value.from), start, end, direction, duration });
+        break;
+      }
+      case 'scroll':
+        // Maestro's `scroll` moves the content down a screen, so the finger moves up.
+        steps.push({ type: 'swipe', direction: 'UP' });
+        break;
+      case 'repeat':
+        steps.push({ type: 'repeat', times: value.times, whileNotVisible: text(value.while?.notVisible), commands: convert(value.commands) });
         break;
       case 'scrollUntilVisible':
         steps.push({ type: 'scrollUntilVisible', element: text(value.element), direction: value.direction, timeout: value.timeout });
