@@ -250,7 +250,7 @@
   "dependencies": {
     "@babel/core": "^7.29.16",
     "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.6",
-    "@lynx-js/template-webpack-plugin": "^0.16.9",
+    "@lynx-js/template-webpack-plugin": "^0.16.11",
     "@lynx-js/types": "^4.4.2",
     "@lynx-js/websocket": "^0.0.4",
     "babel-loader": "^9.2.1"

@@ -33,6 +33,8 @@ which parts are experimental and may change in a minor release, is in
 
 - `LynxPipelineEntry.pipelineStart` is now optional, so TypeScript may ask you to check it: Explorer
   4.2 doesn't send it.
+- `@lynx-js/template-webpack-plugin` 0.16.11 or later, the version genui 0.9 brings, so one copy is
+  installed and plugins such as `pluginLynxConfig` still reach the bundle.
 
 ### Documentation
 
