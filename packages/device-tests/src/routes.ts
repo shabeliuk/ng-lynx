@@ -2,6 +2,7 @@ import type { Routes } from '@angular/router';
 
 import { AttributesComponent } from './attributes.component.js';
 import { BundleComponent } from './bundle.component.js';
+import { ChurnComponent } from './churn.component.js';
 import { CssComponent } from './css.component.js';
 import { GestureComponent } from './gesture.component.js';
 import { GestureLabComponent } from './gesture-lab.component.js';
@@ -36,6 +37,7 @@ export const routes: Routes = [
   { path: 'memory', component: MemoryComponent },
   { path: 'bundle', component: BundleComponent },
   { path: 'transition', component: TransitionComponent },
+  { path: 'churn', component: ChurnComponent },
   {
     // The chunk name keeps this on the path `lynx.requireModuleAsync` loads from.
     // See docs/15-routing.md.

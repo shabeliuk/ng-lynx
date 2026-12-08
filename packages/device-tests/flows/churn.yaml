@@ -1,0 +1,28 @@
+# Hundreds of swaps, reorders and leave animations. What fails it is the engine's log: a
+# refused tree operation (a re-insert, a detach of a view it doesn't hold). The last pass
+# leaves three rows in a known order, each once.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open churn
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open churn
+- extendedWaitUntil:
+    visible: Start churn
+    timeout: 5000
+- tapOn: Start churn
+- extendedWaitUntil:
+    visible: 'Churn: 400 of 400'
+    timeout: 90000
+- extendedWaitUntil:
+    visible: Row 3
+    timeout: 5000
+- assertVisible: Row 1
+- assertVisible: Row 2
+- takeScreenshot: churn

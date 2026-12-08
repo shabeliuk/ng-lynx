@@ -62,5 +62,6 @@ export class HomeComponent {
     { label: 'Open memory', path: '/memory' },
     { label: 'Open bundle', path: '/bundle' },
     { label: 'Open transition', path: '/transition' },
+    { label: 'Open churn', path: '/churn' },
   ];
 }
