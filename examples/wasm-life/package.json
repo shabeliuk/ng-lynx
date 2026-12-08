@@ -9,8 +9,8 @@
     "preview": "rspeedy preview"
   },
   "dependencies": {
-    "@angular/compiler": ">=21.2.26",
-    "@angular/core": ">=21.2.26",
+    "@angular/compiler": ">=21.2.27",
+    "@angular/core": ">=21.2.27",
     "ng-lynx": "workspace:*"
   },
   "devDependencies": {
