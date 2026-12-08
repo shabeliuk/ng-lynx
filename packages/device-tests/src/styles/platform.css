@@ -1,0 +1,14 @@
+/* platform.component.ts */
+.boxes {
+  display: flex;
+  flex-direction: row;
+  margin-top: 12px;
+}
+
+.box {
+  width: 64px;
+  height: 64px;
+  margin-right: 12px;
+  border-radius: 8px;
+  background-color: #3b82f6;
+}

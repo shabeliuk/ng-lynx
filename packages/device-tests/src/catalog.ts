@@ -1,0 +1,114 @@
+// Every screen of the test app, by area. The routes and the home menu are built from this
+// list, so a screen is added here and nowhere else. `flows` names the files in flows/ that
+// drive it: `npm run check:coverage` fails on a flow no screen claims, and on a claim with
+// no file.
+import type { Type } from '@angular/core';
+
+import { AttributesComponent } from './screens/elements/attributes.component.js';
+import { InputComponent } from './screens/forms/input.component.js';
+import { LazyListComponent } from './screens/lists/lazy-list.component.js';
+import { ListComponent } from './screens/lists/list.component.js';
+import { BundleComponent } from './screens/platform/bundle.component.js';
+import { NetworkComponent } from './screens/platform/network.component.js';
+import { PerformanceComponent } from './screens/platform/performance.component.js';
+import { PlatformComponent } from './screens/platform/platform.component.js';
+import { UserComponent } from './screens/routing/user.component.js';
+import { ChurnComponent } from './screens/stability/churn.component.js';
+import { MemoryComponent } from './screens/stability/memory.component.js';
+import { TimingComponent } from './screens/stability/timing.component.js';
+import { CssComponent } from './screens/styling/css.component.js';
+import { TransitionComponent } from './screens/styling/transition.component.js';
+import { GestureLabComponent } from './screens/worklets/gesture-lab.component.js';
+import { GestureComponent } from './screens/worklets/gesture.component.js';
+import { MainThreadComponent } from './screens/worklets/main-thread.component.js';
+
+export interface Screen {
+  /** The route, without a leading slash. */
+  path: string;
+  /** The URL the home button opens, when the route has a parameter. */
+  link?: string;
+  /** The home button's text. The flows tap it. */
+  label: string;
+  component?: Type<unknown>;
+  loadComponent?: () => Promise<Type<unknown>>;
+  /** Names of the flows in flows/ that drive this screen. */
+  flows: string[];
+}
+
+export interface Area {
+  title: string;
+  screens: Screen[];
+}
+
+/** Flows with no screen of their own: they use the home screen, or another bundle. */
+export const OTHER_FLOWS = {
+  home: ['counter', 'host-data', 'page-exit'],
+  'assets bundle': ['assets'],
+};
+
+export const CATALOG: Area[] = [
+  {
+    title: 'Routing',
+    screens: [
+      {
+        path: 'lazy',
+        label: 'Open lazy page',
+        // The chunk name keeps this on the path `lynx.requireModuleAsync` loads from.
+        // See docs/15-routing.md.
+        loadComponent: () =>
+          import(/* webpackChunkName: "lazy-route" */ './screens/routing/lazy.component.js').then(
+            (m) => m.LazyComponent,
+          ),
+        flows: ['lazy-route'],
+      },
+      { path: 'users/:id', link: '/users/7', label: 'Open user 7', component: UserComponent, flows: ['route-param'] },
+    ],
+  },
+  {
+    title: 'Lists',
+    screens: [
+      { path: 'list', label: 'Open list', component: ListComponent, flows: ['list'] },
+      { path: 'lazy-list', label: 'Open lazy list', component: LazyListComponent, flows: ['lazy-list'] },
+    ],
+  },
+  {
+    title: 'Forms',
+    screens: [{ path: 'input', label: 'Open input', component: InputComponent, flows: ['input'] }],
+  },
+  {
+    title: 'Worklets and gestures',
+    screens: [
+      { path: 'main-thread', label: 'Open main thread', component: MainThreadComponent, flows: ['main-thread'] },
+      { path: 'gesture', label: 'Open gesture', component: GestureComponent, flows: ['gesture'] },
+      { path: 'gesture-lab', label: 'Open gesture lab', component: GestureLabComponent, flows: ['gesture-lab'] },
+    ],
+  },
+  {
+    title: 'Elements',
+    screens: [{ path: 'attributes', label: 'Open attributes', component: AttributesComponent, flows: ['attributes'] }],
+  },
+  {
+    title: 'Styling and animation',
+    screens: [
+      { path: 'css', label: 'Open css', component: CssComponent, flows: ['css'] },
+      { path: 'transition', label: 'Open transition', component: TransitionComponent, flows: ['transition'] },
+    ],
+  },
+  {
+    title: 'Platform',
+    screens: [
+      { path: 'platform', label: 'Open platform', component: PlatformComponent, flows: ['platform', 'lifecycle'] },
+      { path: 'performance', label: 'Open performance', component: PerformanceComponent, flows: ['performance'] },
+      { path: 'network', label: 'Open network', component: NetworkComponent, flows: ['network'] },
+      { path: 'bundle', label: 'Open bundle', component: BundleComponent, flows: ['bundle', 'bundle-query'] },
+    ],
+  },
+  {
+    title: 'Stability',
+    screens: [
+      { path: 'timing', label: 'Open timing', component: TimingComponent, flows: ['timing'] },
+      { path: 'memory', label: 'Open memory', component: MemoryComponent, flows: ['memory'] },
+      { path: 'churn', label: 'Open churn', component: ChurnComponent, flows: ['churn'] },
+    ],
+  },
+];

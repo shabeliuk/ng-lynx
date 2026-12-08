@@ -12,9 +12,9 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { LynxSlider } from 'ng-lynx/forms';
 import { type MainThreadElement, runOnBackground, type WorkletContext } from 'ng-lynx/worklet';
 
-import { addOnMainThread, countTap, stopTap } from './worklets.js';
+import { addOnMainThread, countTap, stopTap } from '../../worklets.js';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 const INLINE_STEP = 1;
 

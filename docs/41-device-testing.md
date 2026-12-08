@@ -69,7 +69,7 @@ The Explorer's log line `lynx sdk version: x.y` is the engine that actually ran.
 
 [`packages/device-tests`](../packages/device-tests) drives a small test app on a real engine with
 [Maestro](https://maestro.dev). [`device-tests.yml`](36-ci.md#device-testsyml--weekly-on-a-real-engine)
-runs it every night. Nothing here replaces the per-example checks below: it catches a broken engine
+runs it every Monday. Nothing here replaces the per-example checks below: it catches a broken engine
 contract, not a slider that feels wrong.
 
 ```bash
@@ -91,6 +91,29 @@ device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", 
 [`tools.json`](../packages/device-tests/tools.json). Bump Explorer there together with the Lynx
 toolchain. Add `--flow <name>` to run one flow. Results land in `packages/device-tests/artifacts/`:
 screenshots, the JUnit report, the engine log and every request the device made.
+
+**The app's layout.** [`src/catalog.ts`](../packages/device-tests/src/catalog.ts) lists every screen by
+area, with the flows that drive it. The routes and the home menu are built from it. Screens are in
+`src/screens/<area>/`, their styles in `src/styles/<area>.css`.
+
+**What's missing from the app.** `check:coverage` fails when `ng-lynx` publishes a value export, a typed
+element or a plugin option that the app neither uses nor lists, with a reason, in
+[`coverage-exempt.json`](../packages/device-tests/coverage-exempt.json). It also fails on a flow no screen
+claims. CI runs it on every pull request. It reads sources, so "used" doesn't mean a flow asserts the
+behaviour.
+
+```bash
+pnpm --filter ng-lynx-device-tests check:coverage
+```
+
+**Screenshots compared.** The `css` flow's five pictures are compared with the ones in
+`packages/device-tests/baselines/<platform>-<width>x<height>/`, leaving out the status bar and the home
+indicator. A screen size with no saved pictures is reported and not compared. After a change that should
+look different, run the flow with `--update-baselines`, look at the new pictures, and commit them:
+
+```bash
+pnpm --filter ng-lynx-device-tests test:ios --flow css --update-baselines
+```
 
 A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 
@@ -122,6 +145,12 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `platform` | `lynxSelectRoot()`, `lynxSelectUniqueID()`, `lynxEventSource()` with the line held open and a `✓` split between two network chunks, and `reload()` with new init data | Lynx's `EventSource` delivering nothing on iOS; `removeComponents is not a function` on reload; a split character decoding as `���` |
 | `timing` | Each measurement on the timing screen completes: boot, 50 updates, 1,000 rows, a fling | The timing screen breaking. Its numbers are for a phone: see below |
 | `memory` | 1,000 mounts and unmounts of a screen of rows, a slider and a checkbox | The churn crashing or stalling. Memory is read from outside: see below |
+| `bundle`, `bundle-query` | A component loaded from its own bundle through `fetchBundle` and `QueryComponent`, with its stylesheet; a synchronous fetch; a missing bundle | A bundle's CSS not applied; a missing bundle that never answers |
+| `transition` | `lynxEnter` and `lynxLeave`, and a CSS transition's `transitionend` | A leaving element removed at once, or only by its timeout |
+| `churn` | 400 swaps, reorders and leave animations | Tree operations the engine refuses |
+| `css` | Five pages of CSS properties, compared with saved screenshots | A property the engine stops drawing, which raises no error |
+| `performance` | The entries `lynx.performance` delivers, and a flagged update's pipeline entry | The engine changing what it reports |
+| `lifecycle` | `lynxForeground()` when another page covers this one (iOS) | The signal not following the host |
 
 **The timing screen** ("Open timing") shows numbers to take from a real phone:
 

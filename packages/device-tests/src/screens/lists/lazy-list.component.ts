@@ -10,7 +10,7 @@ import {
 import { asLynxElement, LynxLazyFor } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * 10,000 rows in a `LynxLazyFor` list: the list knows all of them, only a window

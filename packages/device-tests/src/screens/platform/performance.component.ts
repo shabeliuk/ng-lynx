@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
-import { perfSeen, perfStatus } from './perf-probe.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
+import { perfSeen, perfStatus } from '../../perf-probe.js';
 
 /**
  * What `lynx.performance` delivered since the app started, as one line per entry:

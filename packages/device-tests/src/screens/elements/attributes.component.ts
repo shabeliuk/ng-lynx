@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { injectSystemInfo, lynxAssetUrl } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * The typed attributes and events added for 1.0, under `strictTemplates`: a wrong name or

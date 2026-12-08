@@ -22,6 +22,7 @@ Run what CI runs:
 ```bash
 pnpm --filter ng-lynx build
 pnpm --filter ng-lynx typecheck
+pnpm --filter ng-lynx-device-tests check:coverage
 pnpm --filter ng-lynx verify:all
 node scripts/verify-consumer.mjs 22
 ```
@@ -40,7 +41,8 @@ run it on a simulator or emulator, and say in the pull request what you tried
 - Add a line under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for anything a user
   would notice.
 - New behaviour needs a harness in `packages/ng-lynx/verify`, or a device flow in
-  `packages/device-tests` if it only shows on a real engine.
+  `packages/device-tests` if it only shows on a real engine. A new export, element or
+  plugin option also needs a screen there, or a reason in `coverage-exempt.json`.
 
 ## Assets and licences
 

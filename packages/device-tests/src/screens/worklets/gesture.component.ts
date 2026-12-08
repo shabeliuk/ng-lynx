@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { LynxGesture, type LynxGestures, LynxMainThreadRef } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { chipRef, onPanEnd, onPanStart, onPanUpdate } from './worklets.js';
+import { chipRef, onPanEnd, onPanStart, onPanUpdate } from '../../worklets.js';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * A native pan, dragged more than once: on Android, a style write to a flattened

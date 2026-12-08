@@ -1,0 +1,73 @@
+.stop-outer {
+  border-width: 1px;
+  border-color: #3a7bd5;
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.scroll-room {
+  height: 320px;
+}
+
+/* Narrower than any screen's middle 80%: Maestro's swipes end about 10% in from the
+   screen's edges, and the flow needs them past both ends of the track. */
+.slider-box {
+  width: 200px;
+  margin-bottom: 8px;
+}
+
+.lynx-slider-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 200px;
+  height: 40px;
+}
+
+.lynx-slider-fill {
+  height: 6px;
+  border-radius: 3px;
+  background-color: #3a7bd5;
+}
+
+.lynx-slider-thumb {
+  position: absolute;
+  top: 8px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+.chip {
+  width: 140px;
+  background-color: #3a7bd5;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 40px;
+}
+
+/* gesture-lab.component.ts */
+.lab-box {
+  height: 64px;
+  background-color: #3a7bd5;
+  border-radius: 8px;
+  padding: 12px;
+  justify-content: center;
+}
+
+.lab-params {
+  font-size: 11px;
+  color: #c0c8d8;
+  margin-bottom: 10px;
+}
+
+.lab-log {
+  font-size: 14px;
+  color: #ffffff;
+  margin-top: 4px;
+  margin-bottom: 10px;
+}

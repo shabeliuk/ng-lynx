@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { LynxValueAccessor } from 'ng-lynx/forms';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * The native keyboard. On Android, Return only fires `(confirm)` with `confirm-type` set.

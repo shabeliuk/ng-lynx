@@ -3,7 +3,10 @@
 // server, and what the engine logged. See docs/41-device-testing.md.
 //
 // Usage:  node run.mjs --platform <ios|android> [--flow <name>] [--timeout <minutes>]
-//                     [--screen <ci|device>]
+//                     [--screen <ci|device>] [--update-baselines]
+//
+// Some screenshots are compared with the saved ones in baselines/ (screenshots.mjs).
+// --update-baselines saves this run's instead.
 //
 // DEVICE_TESTS_DIST=<folder> builds and serves there instead of dist/, which
 // `npm run dev` writes to.
@@ -20,6 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { checkScreenshots } from './screenshots.mjs';
 import { serve } from './server.mjs';
 import { ensureExplorer, ensureMaestro, tools } from './tools.mjs';
 
@@ -30,6 +34,7 @@ const { values: args } = parseArgs({
     flow: { type: 'string' },
     timeout: { type: 'string', default: '35' },
     screen: { type: 'string', default: 'ci' },
+    'update-baselines': { type: 'boolean', default: false },
   },
 });
 const { platform } = args;
@@ -38,7 +43,7 @@ if (args.screen !== 'ci' && args.screen !== 'device') {
   process.exit(1);
 }
 if (platform !== 'ios' && platform !== 'android') {
-  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>] [--timeout <minutes>] [--screen <ci|device>]');
+  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>] [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]');
   process.exit(1);
 }
 
@@ -263,6 +268,8 @@ const failures = [
   ...(flowsPassed ? [] : ['A Maestro flow failed: see the output above and artifacts/.']),
   ...checkRequests(server.requests),
   ...checkLog(logFile),
+  // A failed run's pictures never become what "right" means.
+  ...checkScreenshots({ platform, artifacts, flow: args.flow, update: args['update-baselines'] && flowsPassed }),
 ];
 if (failures.length) {
   console.error(`\n✗ ${failures.length} failure(s) on ${platform}:`);

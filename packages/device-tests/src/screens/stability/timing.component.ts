@@ -2,9 +2,9 @@ import { ApplicationRef, ChangeDetectionStrategy, Component, inject, signal } fr
 import { backgroundFunction, bindWorklet, LynxMainThread, whenFlushed } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
-import { boot } from './boot-clock.js';
-import { flingScroll, flingTouch, type FlingResult } from './worklets.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
+import { boot } from '../../boot-clock.js';
+import { flingScroll, flingTouch, type FlingResult } from '../../worklets.js';
 
 const now = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 const ms = (value: number): string => `${value < 10 ? value.toFixed(1) : Math.round(value)} ms`;

@@ -4,7 +4,7 @@ import { LYNX_ELEMENTS, type LynxTouchEvent } from 'ng-lynx/elements';
 import { lynxEventSource } from 'ng-lynx/http';
 import type { Subscription } from 'rxjs';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * The platform APIs that have no element of their own: a query on the page root, a query

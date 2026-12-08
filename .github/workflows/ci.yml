@@ -64,6 +64,11 @@ jobs:
       - name: Typecheck
         run: pnpm --filter ng-lynx typecheck
 
+      # Fails when ng-lynx publishes something the device test app neither uses nor
+      # exempts with a reason. See docs/41-device-testing.md.
+      - name: Device test coverage
+        run: pnpm --filter ng-lynx-device-tests check:coverage
+
       - name: Verify (all harnesses)
         run: pnpm --filter ng-lynx verify:all
 

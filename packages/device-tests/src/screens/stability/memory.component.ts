@@ -4,7 +4,7 @@ import { whenFlushed } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { LynxCheckbox, LynxSlider } from 'ng-lynx/forms';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /** What one churn mounts: 20 rows with an `@if` each, handlers and two form controls. */
 @Component({

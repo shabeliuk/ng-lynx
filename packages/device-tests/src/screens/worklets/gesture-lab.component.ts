@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { bindWorklet, LynxGesture, type LynxGestures } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
-import { endOnUpdate, failOnStart, recordPhase, recordUpdate } from './worklets.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
+import { endOnUpdate, failOnStart, recordPhase, recordUpdate } from '../../worklets.js';
 
 /** `onBegin` etc. for each phase, each reporting `<box>:<prefix><phase>`. */
 const phases = (label: string, names: string[], prefix = '') =>

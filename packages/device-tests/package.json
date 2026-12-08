@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "rspeedy dev",
     "build": "rspeedy build",
+    "check:coverage": "node coverage.mjs",
     "test:ios": "node run.mjs --platform ios",
     "test:android": "node run.mjs --platform android",
     "test:iphone": "node iphone.mjs"

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, signal, type Type, ViewChild, ViewC
 import { fetchBundle, loadDynamicComponent, LynxBundleError, lynxAssetUrl } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /** The remote card, packaged twice by lynx.config.producer.ts: run.mjs builds both next to the app. */
 const CARD = lynxAssetUrl('remote/remote-fetch.lynx.bundle');

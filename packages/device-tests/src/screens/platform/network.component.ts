@@ -4,7 +4,7 @@ import { NavigationError, NavigationStart, Router } from '@angular/router';
 import { lynxAssetUrl } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { BackButtonComponent } from './back-button.component.js';
+import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
  * A lazy route on a bad network. run.mjs's server slows the lazy chunk down, or cuts
