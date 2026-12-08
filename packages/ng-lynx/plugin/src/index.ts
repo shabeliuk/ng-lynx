@@ -346,8 +346,9 @@ export interface PluginAngularLynxOptions {
    * - `'fetch-bundle'`: a bundle of named sections (`background`, `main-thread`,
    *   `CSS`) that `lynx.fetchBundle` downloads and `lynx.loadScript` reads, which
    *   `loadDynamicComponent(source, { fetcher: 'fetch-bundle' })` uses. It's what
-   *   ReactLynx's own lazy bundles use from engine 3.9, so the host's
-   *   `engineVersion` has to be `'3.9'` or higher.
+   *   ReactLynx's own lazy bundles use from engine 3.9, so the bundle and the
+   *   host app both need `engineVersion: '3.9'` or higher. A 3.9 engine silently
+   *   ignores a bundle's CSS unless the two declare the same version.
    *
    * The host must load it the way it was built: one format doesn't load as the
    * other.

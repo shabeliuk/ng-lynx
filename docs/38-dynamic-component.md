@@ -293,9 +293,20 @@ text and colours another. Each failed before the Main-Thread call (`bundle` on i
 on both) and passes after it, on iOS and Android. They are separate flows, on separate launches,
 because an adopted stylesheet is global and would style the other card too.
 
-**Engine 3.9 doesn't apply a `fetch-bundle` card's stylesheet** (our host app on a real iPhone,
-2026-12-08): the component loads, unstyled. The same card through `query-component` is styled. The
-cause isn't known yet, so on 3.9 keep a `fetch-bundle` component's styles in the host's CSS.
+**On engine 3.9, give the host and every bundle it loads the same `engineVersion`**:
+
+```ts
+// lynx.config.ts (the host) and lynx.config.producer.ts (each bundle)
+pluginAngularLynx({ engineVersion: '3.9' /* … */ });
+```
+
+If they differ, the component loads and works but unstyled, with no error: 3.9's `__LoadStyleSheet`
+refuses a bundle whose CSS build settings differ from the host page's. It applies to both packagings,
+and `fetch-bundle` always differs from a default host, since it needs 3.9 and the default is 3.2.
+Measured in our host app (Lynx 3.9), 2026-12-08: with a default host the `fetch-bundle` card was
+unstyled and the `query-component` one styled; with only the host on `'3.9'` it was the other way
+round; with all three on `'3.9'` both are styled. Explorer 4.2 styles both with a default host. An app
+built with `'3.9'` no longer loads on older engines.
 
 ## Producing a loadable bundle
 

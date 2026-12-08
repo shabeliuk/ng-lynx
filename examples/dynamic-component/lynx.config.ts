@@ -47,6 +47,8 @@ export default defineConfig({
       enableCSSSelector: true,
       enableCSSInheritance: true,
       dynamicComponentHost: true,
+      // On a Lynx 3.9 engine, add engineVersion: '3.9' here and in both producer
+      // configs, or a card comes without its CSS (docs/38). Explorer 4.2 doesn't need it.
     }),
     pluginServeRemoteBundle,
   ],

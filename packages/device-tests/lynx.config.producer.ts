@@ -38,7 +38,13 @@ export default defineConfig({
       enableCSSInheritance: true,
       dynamicComponent: true,
       dynamicComponentFetcher: fetcher,
-      ...(fetcher === 'fetch-bundle' ? { engineVersion: '3.9' } : {}),
+      // fetch-bundle needs 3.9. iphone.mjs sets DEVICE_TESTS_ENGINE_VERSION for the host and
+      // both bundles: a 3.9 engine drops a bundle's CSS unless the two declare the same.
+      ...(process.env.DEVICE_TESTS_ENGINE_VERSION
+        ? { engineVersion: process.env.DEVICE_TESTS_ENGINE_VERSION }
+        : fetcher === 'fetch-bundle'
+          ? { engineVersion: '3.9' }
+          : {}),
       tsconfig: 'tsconfig.producer.json',
     }),
   ],

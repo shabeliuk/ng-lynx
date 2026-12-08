@@ -200,6 +200,8 @@ const buildEnv = {
   DO_NOT_TRACK: '1',
   DEVICE_TESTS_ORIGIN: `http://${host}:${PORT}/`,
   DEVICE_TESTS_DIST: dist,
+  // The genui host's engine, for the app and its bundles (see lynx.config.ts).
+  DEVICE_TESTS_ENGINE_VERSION: '3.9',
 };
 execFileSync('pnpm', ['exec', 'rspeedy', 'build'], { cwd: here, stdio: 'pipe', env: buildEnv });
 // The bundles the `bundle` screen loads, built after the app: the app's build empties dist/.
@@ -281,8 +283,9 @@ try {
   assets.close();
 }
 
+// The bundle flow asks for one that isn't there, on purpose.
 const missing = [...main.requests, ...assets.requests].filter(
-  ({ status }) => status !== 200 && status !== 'dropped',
+  ({ pathname, status }) => status !== 200 && status !== 'dropped' && !/^\/remote\/nothing-here\./.test(pathname),
 );
 for (const { pathname, status } of missing) console.error(`  the phone got ${status} for ${pathname}`);
 const passed = results.filter((line) => line.startsWith('FLOW PASS')).length;

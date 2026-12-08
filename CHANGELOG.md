@@ -41,6 +41,8 @@ which parts are experimental and may change in a minor release, is in
 - docs/05: which rspeedy options work with ng-lynx. docs/13: which CSS properties draw on iOS and
   Android. docs/29: `beforePublishEvent`, `addFont` and `requestResourcePrefetch` on a device, and why
   shared data isn't wrapped.
+- docs/38: on a Lynx 3.9 engine, the host and each dynamic bundle must declare the same
+  `engineVersion`, or the bundle's CSS is silently ignored.
 - docs/32 and docs/42: a bound `[style.x]` writes the element's whole inline style, undoing what a
   worklet set on it.
 - docs/23: `lynxForeground()` depends on the host; Explorer 4.2 reports nothing on the home screen.
