@@ -496,14 +496,16 @@ gesture) and drives the value from Lynx's touch events —
 **not** the newer gesture-detector system ([32 — Gestures](32-gestures.md)).
 
 **Where the drag runs.** In a build that has the worklet runtime (any
-`pluginAngularLynx` build with `mainThreadModules`), the track's touches go to
+`pluginAngularLynx` build with `mainThreadModules`, a `'main thread'` function or
+[`workletRuntime: true`](42-worklet-runtime.md#workletruntime-true)), the track's touches go to
 ng-lynx's own Main-Thread worklets: they measure the track, move the fill and
 thumb, and send the value to the Background Thread only when it changes, so the
 thumb follows the finger however busy the Background Thread is. The model gets
 each new value as it changes, and the control is marked touched when the finger
 lifts. Without the runtime, the slider uses `(touchstart)`/`(touchmove)` on the
-Background Thread, and every move is a round trip. The runtime is about 10 kB of
-Lynx bundle, so an app without worklets doesn't get it for a slider's sake. Both
+Background Thread, and every move is a round trip. The runtime is about 9 kB of
+Lynx bundle, so an app without worklets doesn't get it for a slider's sake unless
+it sets `workletRuntime: true`. Both
 paths run in `verify:controls` and `verify:controls-background`, and the
 `main-thread` device flow drags one on both platforms. `step` snaps (`0` disables snapping). Style
 `.lynx-slider` (`-disabled` modifier), `.lynx-slider-track`,

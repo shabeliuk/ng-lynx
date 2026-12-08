@@ -73,8 +73,9 @@ The dev server prints three URLs:
     sets `globalThis.SystemInfo` and assigns `renderPage`/`processData`, and the
     worklet modules call `registerWorklet`, which needs the runtime in place.
     The runtime (about 4 kB minified) is only bundled when `mainThreadModules`
-    is non-empty or the app has [inline `'main thread'` functions](11-worklets.md#inline-main-thread-functions),
-    whose registrations come last, so an app with no worklets doesn't pay for them.
+    is non-empty, the app has [inline `'main thread'` functions](11-worklets.md#inline-main-thread-functions)
+    (whose registrations come last), or `workletRuntime: true` is set, so an app
+    with no worklets doesn't pay for them.
 - Marks the main-thread asset `lynx:main-thread: true` and forces its startup so
   the MT bundle actually executes (`AngularMarkMainThreadPlugin`).
 - Packs both with `@lynx-js/template-webpack-plugin`, wraps the background bundle

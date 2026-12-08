@@ -231,6 +231,14 @@ export interface PluginAngularLynxOptions {
    */
   mainThreadModules?: string[];
   /**
+   * Put the worklet runtime in the Main-Thread bundle even when the app has no
+   * Main-Thread code of its own. It's added by itself for `mainThreadModules` or
+   * `'main thread'` functions, so `false` doesn't remove it from those. Set `true`
+   * for `<lynx-slider>` to drag on the Main Thread in an app with neither, at
+   * about 9 kB of Lynx bundle. See docs/42-worklet-runtime.md. @defaultValue false
+   */
+  workletRuntime?: boolean;
+  /**
    * Run functions marked `'main thread'` on the Main Thread, though they're
    * written in components: the plugin moves each one's body to the Main-Thread
    * bundle and leaves a stand-in on the Background Thread. Files under `src/`
@@ -584,6 +592,7 @@ export function pluginAngularLynx(
     nativeElements = [],
     debugInfoOutside = true,
     mainThreadModules = [],
+    workletRuntime = false,
     inlineMainThread: inlineMainThreadOption = true,
     aot = true,
     tsconfig = 'tsconfig.json',
@@ -618,8 +627,10 @@ export function pluginAngularLynx(
       const inline = inlineMainThreadOption && !dynamicComponent
         ? resolveInlineMainThread(rootPath, mainThreadModules)
         : undefined;
-      // The worklet runtime goes in for worklet modules or inline functions.
       const hasWorklets = mainThreadModules.length > 0 || Boolean(inline?.files.length);
+      // The worklet runtime goes in for worklet modules or inline functions, or
+      // when asked for. A dynamic component's Main-Thread part is a stub.
+      const bundlesWorkletRuntime = (hasWorklets || workletRuntime) && !dynamicComponent;
       // Decided from the build's mode when the config is built, below, and read
       // by the compiler setup after it. `rspeedy build` sets NODE_ENV to
       // production even with `--mode development`, so the mode is what counts.
@@ -688,11 +699,8 @@ export function pluginAngularLynx(
               // Read by ops-apply.ts (Main Thread). See `nativeElements`'s doc.
               __NATIVE_ELEMENTS__: JSON.stringify(nativeElements),
               // Read by slider.ts (Background Thread): whether the Main-Thread
-              // bundle has the worklet runtime (applyEntry bundles it for a
-              // non-empty `mainThreadModules` or inline 'main thread'
-              // functions), so `<lynx-slider>` can drag
-              // there. A dynamic component's Main-Thread part is a stub.
-              __WORKLET_RUNTIME__: String(hasWorklets && !dynamicComponent),
+              // bundle has the worklet runtime, so `<lynx-slider>` can drag there.
+              __WORKLET_RUNTIME__: String(bundlesWorkletRuntime),
               // Read by renderer.ts (Background Thread): create elements with the
               // nodeIndex of their template location. See `templateSourceMap`.
               __NG_LYNX_TEMPLATE_SOURCE_MAP__: String(templateSourceMap()),
@@ -960,6 +968,7 @@ export function pluginAngularLynx(
         debugInfoOutside,
         mainThreadModules,
         hasWorklets,
+        bundlesWorkletRuntime,
         writeWorkletIds,
         inline,
         aot,
@@ -1614,8 +1623,10 @@ function applyEntry(
     targetSdkVersion: string;
     debugInfoOutside: boolean;
     mainThreadModules: string[];
-    /** Whether the Main-Thread bundle needs the worklet runtime. */
+    /** Whether the app has Main-Thread code of its own. */
     hasWorklets: boolean;
+    /** Whether the Main-Thread bundle gets the worklet runtime. */
+    bundlesWorkletRuntime: boolean;
     /** Whether registrations get their worklet id written in. Read when the chain is built. */
     writeWorkletIds: () => boolean;
     inline?: InlineMainThread;
@@ -1691,13 +1702,11 @@ function applyEntry(
     // `globalThis`): `[lynxMainThread]` worklets and gesture callbacks never run
     // without it. See docs/42-worklet-runtime.md.
     //
-    // Only bundled when `mainThreadModules` is non-empty — that's the only
-    // documented use for the option (worklet registration modules), so an
-    // empty list is a reliable signal the app doesn't use worklets at all, and
-    // an app that never touches `[lynxMainThread]` doesn't pay for it: about
-    // 10 kB of Lynx bundle, measured on examples/ng-forms. `<lynx-slider>`
+    // Bundled only for an app with Main-Thread code, or with `workletRuntime:
+    // true`, so one that never touches `[lynxMainThread]` doesn't pay for it:
+    // about 9 kB of Lynx bundle, measured on examples/ng-forms. `<lynx-slider>`
     // drags on the Main Thread when it's there (`__WORKLET_RUNTIME__`).
-    const workletRuntime = opts.hasWorklets
+    const runtimeModule = opts.bundlesWorkletRuntime
       ? path.resolve(angularLynxRoot, 'main-thread/dist/worklet-runtime/init.js')
       : undefined;
 
@@ -1780,8 +1789,8 @@ function applyEntry(
       // live ones. See createDynamicComponentMainThreadStub.
       const mtImports = opts.dynamicComponent
         ? [createDynamicComponentMainThreadStub()]
-        : workletRuntime
-          ? [entryMain, workletRuntime, ...opts.mainThreadModules]
+        : runtimeModule
+          ? [entryMain, runtimeModule, ...opts.mainThreadModules]
           : [entryMain, ...opts.mainThreadModules];
       if (inline) mtImports.push(inline.index);
       // The first-screen module must evaluate after entryMain (it imports

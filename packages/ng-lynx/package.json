@@ -172,6 +172,7 @@
     "check:rspeedy-options": "node verify/rspeedy-options.mjs",
     "verify:thread-macros-build": "node verify/thread-macros-build.mjs",
     "verify:worklet-ids": "node verify/worklet-ids.mjs",
+    "verify:worklet-runtime-option-build": "node verify/worklet-runtime-option-build.mjs",
     "verify:inline-main-thread-build": "node verify/inline-main-thread-build.mjs",
     "verify:inline-main-thread-transform": "node verify/inline-main-thread-transform.mjs",
     "verify:inline-main-thread": "VERIFY_DEV=true node verify/build.mjs harness-inline-main-thread.ts",

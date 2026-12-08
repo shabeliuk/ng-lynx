@@ -8,6 +8,12 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+### Added
+
+- **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet
+  runtime in an app with no Main-Thread code of its own, so `<lynx-slider>` drags on the Main
+  Thread, for about 9 kB of bundle. docs/42.
+
 ### Fixed
 
 - **`mainThreadModules` no longer makes the whole bundle larger.** The build kept every function
