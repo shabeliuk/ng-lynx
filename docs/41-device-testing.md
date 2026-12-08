@@ -249,6 +249,22 @@ hand.
 > **"Engine 3.7" below.** Early passes were recorded as "Explorer 4.0.0", but that
 > Explorer logged `lynx sdk version: 3.7`: it was installed before 4.0.0's release.
 
+## Engines the flows cover
+
+The automated flows run on one engine, the Explorer pinned in `packages/device-tests/tools.json`.
+A phone's app can be newer, and has differed:
+
+| Engine | Where | Automated flows |
+|---|---|---|
+| 3.7, 4.1 | iOS simulator and Android emulator | checked by hand, in the table below |
+| 3.9 | the `genui` example's own iOS app (CocoaPods) | no |
+| **4.2** | Lynx Explorer, iOS simulator and Android emulator | **yes** |
+| 4.3.0-rc.1 | Lynx Explorer, released 2026-11-13 | not run |
+| 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-08) |
+
+So a pass here says nothing about 4.4. One case: a drag-to-reorder row that behaved on 4.2
+jumped to the top of the screen on 4.4 when a worklet set its `z-index`.
+
 ## What has been run
 
 ✅ passed, ◐ partly, blank not run. Bundles declare engine 3.2, so one build loads on
