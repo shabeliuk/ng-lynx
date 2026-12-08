@@ -293,6 +293,10 @@ text and colours another. Each failed before the Main-Thread call (`bundle` on i
 on both) and passes after it, on iOS and Android. They are separate flows, on separate launches,
 because an adopted stylesheet is global and would style the other card too.
 
+**Engine 3.9 doesn't apply a `fetch-bundle` card's stylesheet** (our host app on a real iPhone,
+2026-12-08): the component loads, unstyled. The same card through `query-component` is styled. The
+cause isn't known yet, so on 3.9 keep a `fetch-bundle` component's styles in the host's CSS.
+
 ## Producing a loadable bundle
 
 The consuming half above needs something to load. `pluginAngularLynx` builds

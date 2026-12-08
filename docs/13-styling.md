@@ -177,7 +177,7 @@ The engine draws every property itself, so ng-lynx's job is only to get the name
 [CSS reference](https://lynxjs.org/api/css/properties) that this page hadn't run. The `css` flow
 opens it and takes screenshots on each platform; what each swatch drew was read from the
 pictures (Lynx Explorer 4.2, iOS simulator and Android emulator, 2026-12-02). Engine 4.4 (the
-phone) isn't run yet.
+phone) isn't run yet. A real iPhone on engine 3.9 drew the same as the iOS column (2026-12-08).
 
 | Property | iOS 4.2 | Android 4.2 |
 | --- | --- | --- |

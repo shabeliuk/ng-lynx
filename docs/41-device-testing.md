@@ -220,6 +220,10 @@ later steps don't run on the phone. Any other failure fails the run.
 input, lazy-route, list, main-thread, memory, network, platform, route-param, timing), and the three
 above stopped at their host gaps.
 
+**2026-12-08, same phone, engine 3.9:** 18 of 22 flows passed, the same three stopped at their host
+gaps, and `bundle` failed: the card loaded with `fetch-bundle` came without its stylesheet, with
+`main`'s code too ([docs/38](38-dynamic-components.md#the-bundles-own-css)). Its later steps didn't run.
+
 **Opening a bundle by hand on the iOS simulator:** leave `&fullscreen=true` off the deep link. Explorer
 4.2 on iOS takes it as part of the bundle's URL and fails with error 102, "the template file size is 0".
 Android takes it as a flag.
