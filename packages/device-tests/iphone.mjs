@@ -98,7 +98,9 @@ function convert(commands) {
     switch (key) {
       case 'runFlow':
         if (value.file === 'shared/open.yaml') {
-          steps.push({ type: 'open', bundle: value.env.BUNDLE, ready: String(value.env.READY) });
+          // `readable` only differs from `main` on Android, and the host always opens main.
+          const bundle = value.env.BUNDLE === 'readable' ? 'main' : value.env.BUNDLE;
+          steps.push({ type: 'open', bundle, ready: String(value.env.READY) });
         } else if (value.when?.platform && value.when.platform !== 'iOS') {
           // Android only.
         } else if (value.commands) {

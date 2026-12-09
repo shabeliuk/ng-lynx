@@ -1,0 +1,72 @@
+# Checkbox, toggle, radio group, segmented control and stepper: a tap reaches the model,
+# a write from code reaches the control, and a locked control ignores taps.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      # Android can only read the controls' text with flattening off: lynx.config.ts.
+      BUNDLE: readable
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open controls
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open controls
+- extendedWaitUntil:
+    visible: 'Agreed false, news false'
+    timeout: 5000
+- tapOn: Terms
+- tapOn: Newsletter
+- extendedWaitUntil:
+    visible: 'Agreed true, news true'
+    timeout: 5000
+- tapOn: By phone
+- tapOn: Miles
+- tapOn: Increase
+- tapOn: Increase
+# The stepper's max is 3.
+- tapOn: Increase
+- extendedWaitUntil:
+    visible: 'Contact phone, unit mi, guests 3'
+    timeout: 5000
+- tapOn: Decrease
+- tapOn: By email
+- tapOn: Kilometers
+- tapOn: Terms
+- extendedWaitUntil:
+    visible: 'Contact email, unit km, guests 2'
+    timeout: 5000
+- assertVisible: 'Agreed false, news true'
+# From code. The next taps only give these values if each control showed what it was given:
+# the stepper counts on from 2.
+- tapOn: Fill
+- extendedWaitUntil:
+    visible: 'Contact phone, unit mi, guests 2'
+    timeout: 5000
+- tapOn: Increase
+- extendedWaitUntil:
+    visible: 'Contact phone, unit mi, guests 3'
+    timeout: 5000
+- tapOn: Terms
+- extendedWaitUntil:
+    visible: 'Agreed false, news true'
+    timeout: 5000
+- takeScreenshot: controls
+# Locked: nothing moves.
+- tapOn: Lock
+- extendedWaitUntil:
+    visible: Unlock
+    timeout: 5000
+- tapOn: Terms
+- tapOn: By email
+- tapOn: Kilometers
+- tapOn: Decrease
+- assertVisible: 'Agreed false, news true'
+- assertVisible: 'Contact phone, unit mi, guests 3'
+- takeScreenshot: controls-locked
+- tapOn: Unlock
+- tapOn: Decrease
+- extendedWaitUntil:
+    visible: 'Contact phone, unit mi, guests 2'
+    timeout: 5000

@@ -89,12 +89,19 @@ Android needs a booted emulator. `run.mjs` switches it to the CI emulator's scre
 device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", and leaves yours alone. Both need Java 17. `run.mjs` downloads Maestro and Lynx Explorer into
 `~/.cache/ng-lynx-e2e` on first use (about 520 MB) and checks each against the SHA-256 in
 [`tools.json`](../packages/device-tests/tools.json). Bump Explorer there together with the Lynx
-toolchain. Add `--flow <name>` to run one flow. Results land in `packages/device-tests/artifacts/`:
+toolchain. Add `--flow <name>` to run one flow, or several with several `--flow`s; `--shard 1/2` runs every
+other flow, which CI uses to split Android across two emulators. Results land in `packages/device-tests/artifacts/`:
 screenshots, the JUnit report, the engine log and every request the device made.
 
 **The app's layout.** [`src/catalog.ts`](../packages/device-tests/src/catalog.ts) lists every screen by
 area, with the flows that drive it. The routes and the home menu are built from it. Screens are in
 `src/screens/<area>/`, their styles in `src/styles/<area>.css`.
+
+**Text inside the form controls, on Android.** Maestro reads Android views, and Lynx draws most elements
+flat, with none of their own. Your templates can set `[flatten]="false"` on what a flow reads or taps, but
+not inside `ng-lynx/forms`' controls. So the app is also built as `readable.lynx.bundle`, with the
+engine's `flatten` page option off, and the form flows open that one. Whether TalkBack reads the control
+labels with flattening on hasn't been checked.
 
 **What's missing from the app.** `check:coverage` fails when `ng-lynx` publishes a value export, a typed
 element or a plugin option that the app neither uses nor lists, with a reason, in
@@ -134,6 +141,9 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `list` | Scrolling a native list far enough to recycle cells, both ways | Cells appended again on each request |
 | `lazy-list` | A `LynxLazyFor` list of 10,000 rows: six flings, a jump to row 5000, fewer than 100 rows built, and back up to row 4985 | The list stopping where the built rows end; cells the list asked for too early staying empty |
 | `input` | Typing on the native keyboard, Return firing `(confirm)`, and, on Android, typing into the middle of an `[(ngModel)]` field | `(confirm)` needing `confirm-type` on Android; the cursor jumping to the end. iOS has no key to move the cursor with |
+| `controls` | Checkbox, toggle, radio group, segmented control and stepper: taps, writes from code, and locked controls | A control that ignores the model, or a disabled one that still answers |
+| `pickers` | Select, multi-select, date picker, time picker and autocomplete, each through its dialog | A dialog that doesn't open or close, or a pick that never reaches the model |
+| `form` | A reactive form with validators, `<textarea>`, `[(lynxModel)]`, and fill and reset from code, read back from the native fields | A field showing empty while its model holds a value: native inputs have no `value` attribute |
 | `main-thread` | A worklet on a tap, `runOnBackground`, `runOnMainThread`; a worklet whose `stopPropagation()` keeps its tap from the box around it, reporting a live `currentTarget` with its `dataset` and `uid`; a `<lynx-slider>` dragged both ways on the Main Thread; two inline `'main thread'` functions, one bound to a tap and one called with `runOnMainThread` | Worklets not reaching the engine; the worklet runtime's event result or event targets breaking (docs/42); the slider's Main-Thread measurement; an inline function missing from one of the two bundles |
 | `gesture` | A native pan, dragged twice | The detector stopping after the first drag on Android |
 | `gesture-lab` | Tap and long-press detectors, a tap that waits for a long press, `ctx.gesture.fail()` and `end()` in a pan, and a fling after a fast swipe | `fail()`/`end()` throwing `not a function` |

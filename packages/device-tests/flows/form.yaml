@@ -1,0 +1,59 @@
+# Reactive forms, <textarea> and [(lynxModel)]: validators, typing, and writes from code,
+# which have to reach the native fields themselves.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      # Android can only read the controls' text with flattening off: lynx.config.ts.
+      BUNDLE: readable
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open form
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open form
+- extendedWaitUntil:
+    visible: Not sent
+    timeout: 5000
+- tapOn: Submit
+- extendedWaitUntil:
+    visible: 'Fix name and email'
+    timeout: 5000
+- tapOn: Fill
+# The fields' own text, not a line that repeats the model.
+- extendedWaitUntil:
+    visible: 'Ada Lovelace'
+    timeout: 5000
+- assertVisible: 'ada@example\.com'
+- assertVisible: 'Wrote notes'
+- assertVisible: 'Countess'
+- takeScreenshot: form-filled
+- tapOn: Submit
+- extendedWaitUntil:
+    visible: 'Sent for Ada Lovelace'
+    timeout: 5000
+- tapOn: Reset
+- extendedWaitUntil:
+    visible: Cleared
+    timeout: 5000
+- assertNotVisible: 'Ada Lovelace'
+- assertNotVisible: 'Wrote notes'
+- assertNotVisible: 'Countess'
+- tapOn: Nick field
+- inputText: Zed
+- extendedWaitUntil:
+    visible: 'Nick is Zed'
+    timeout: 5000
+# A short screen's keyboard covers the next field. iOS has no reliable way to close it.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+- tapOn: Bio field
+- inputText: Hi
+- extendedWaitUntil:
+    visible: 'Bio is Hi'
+    timeout: 5000
+- takeScreenshot: form-typed

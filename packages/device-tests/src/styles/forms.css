@@ -1,0 +1,33 @@
+.button-third {
+  width: 32%;
+  margin-right: 1%;
+}
+
+.control {
+  margin-bottom: 10px;
+}
+
+.control-row {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
+.control-half {
+  width: 50%;
+}
+
+.control-label {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.area {
+  height: 66px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #000000;
+  font-size: 16px;
+}

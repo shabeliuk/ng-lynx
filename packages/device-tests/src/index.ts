@@ -6,6 +6,8 @@ import { bootstrapLynxApplication, whenFlushed } from 'ng-lynx';
 import { provideLynxHttpClient } from 'ng-lynx/http';
 import { provideLynxRouter } from 'ng-lynx/router';
 
+// The controls' default look, before the app's own styles so those win.
+import 'ng-lynx/forms/theme.css';
 import './app.css';
 import { AppComponent } from './app.component.js';
 import { routes } from './routes.js';

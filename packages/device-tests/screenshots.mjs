@@ -101,12 +101,12 @@ function taken(artifacts, name) {
  * Returns the failures. A screen size nobody has saved pictures for is only reported:
  * there's nothing to compare it with.
  */
-export function checkScreenshots({ platform, artifacts, flow, update }) {
+export function checkScreenshots({ platform, artifacts, flows, update }) {
   const failures = [];
   let compared = 0;
   const unknown = new Set();
   for (const [name_, names] of Object.entries(COMPARED)) {
-    if (flow && flow !== name_) continue;
+    if (!flows.includes(name_)) continue;
     for (const name of names) {
       const picture = taken(artifacts, name);
       if (!picture) {

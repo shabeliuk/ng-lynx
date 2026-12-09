@@ -30,22 +30,6 @@
     ]
   },
   {
-    "reason": "Phase 1: forms",
-    "items": [
-      "ng-lynx/forms#LynxAutocomplete",
-      "ng-lynx/forms#LynxDatePicker",
-      "ng-lynx/forms#LynxRadioGroup",
-      "ng-lynx/forms#LynxSegmentedControl",
-      "ng-lynx/forms#LynxSelect",
-      "ng-lynx/forms#LynxStepper",
-      "ng-lynx/forms#LynxTimePicker",
-      "ng-lynx/forms#LynxToggle",
-      "ng-lynx/forms#theme.css",
-      "ng-lynx#LynxModel",
-      "element#textarea"
-    ]
-  },
-  {
     "reason": "Phase 2: elements and lists",
     "items": [
       "element#video",

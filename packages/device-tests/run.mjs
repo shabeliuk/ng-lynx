@@ -2,8 +2,10 @@
 // then checks what only shows outside the screen: what the device fetched from the
 // server, and what the engine logged. See docs/41-device-testing.md.
 //
-// Usage:  node run.mjs --platform <ios|android> [--flow <name>] [--timeout <minutes>]
-//                     [--screen <ci|device>] [--update-baselines]
+// Usage:  node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>]
+//                     [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]
+//
+// --shard 1/2 runs every other flow, so CI can split a run across two machines.
 //
 // Some screenshots are compared with the saved ones in baselines/ (screenshots.mjs).
 // --update-baselines saves this run's instead.
@@ -17,7 +19,7 @@
 // On Android the run uses CI's screen size (--screen ci, the default) and puts the
 // device's own size back afterwards; --screen device keeps the device's.
 import { execFileSync, spawn } from 'node:child_process';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +33,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const { values: args } = parseArgs({
   options: {
     platform: { type: 'string' },
-    flow: { type: 'string' },
-    timeout: { type: 'string', default: '35' },
+    flow: { type: 'string', multiple: true },
+    shard: { type: 'string' },
+    timeout: { type: 'string', default: '60' },
     screen: { type: 'string', default: 'ci' },
     'update-baselines': { type: 'boolean', default: false },
   },
@@ -43,9 +46,26 @@ if (args.screen !== 'ci' && args.screen !== 'device') {
   process.exit(1);
 }
 if (platform !== 'ios' && platform !== 'android') {
-  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>] [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]');
+  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>] [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]');
   process.exit(1);
 }
+
+/** The flows this run drives, by name. */
+function selectFlows() {
+  const all = readdirSync(path.join(here, 'flows'))
+    .filter((file) => file.endsWith('.yaml'))
+    .map((file) => file.slice(0, -'.yaml'.length))
+    .sort();
+  const unknown = (args.flow ?? []).filter((name) => !all.includes(name));
+  if (unknown.length) throw new Error(`No flows/${unknown[0]}.yaml`);
+  const named = args.flow ?? all;
+  if (!args.shard) return named;
+  const [index, count] = args.shard.split('/').map(Number);
+  if (!(index >= 1 && index <= count)) throw new Error('--shard is <i>/<n>, like 1/2');
+  return named.filter((_, at) => at % count === index - 1);
+}
+const flows = selectFlows();
+const partial = Boolean(args.flow || args.shard);
 
 const PORT = 8791; // lynx.config.ts's assetPrefix
 /**
@@ -138,7 +158,7 @@ function javaHome() {
 }
 
 function runMaestro(maestro, deviceId) {
-  const targets = args.flow ? [path.join(here, 'flows', `${args.flow}.yaml`)] : [path.join(here, 'flows')];
+  const targets = partial ? flows.map((name) => path.join(here, 'flows', `${name}.yaml`)) : [path.join(here, 'flows')];
   const argv = ['--device', deviceId, 'test',
     '--format', 'junit', '--output', path.join(artifacts, 'report.xml'),
     '--test-output-dir', path.join(artifacts, 'maestro'),
@@ -180,7 +200,7 @@ const SERVED = [
 function checkRequests(requests) {
   const failures = [];
   for (const { flow, label, test } of SERVED) {
-    if (args.flow && args.flow !== flow) continue;
+    if (!flows.includes(flow)) continue;
     if (!requests.some(({ pathname, status }) => status === 200 && test.test(pathname))) {
       failures.push(`The server never served ${label}.`);
     }
@@ -219,7 +239,7 @@ function checkLog(file) {
     .map((line) => `Engine log: ${line.slice(0, 300)}`);
   // Android only: the iOS log doesn't carry the app's console output, so there the
   // flow can only show that leaving the page raises no error.
-  const wantsDestroy = platform === 'android' && (!args.flow || args.flow === 'page-exit');
+  const wantsDestroy = platform === 'android' && flows.includes('page-exit');
   if (wantsDestroy && !lines.some((line) => line.includes('[device-tests] app destroyed'))) {
     failures.push("Leaving the page never ran the app's destroy hook.");
   }
@@ -269,7 +289,7 @@ const failures = [
   ...checkRequests(server.requests),
   ...checkLog(logFile),
   // A failed run's pictures never become what "right" means.
-  ...checkScreenshots({ platform, artifacts, flow: args.flow, update: args['update-baselines'] && flowsPassed }),
+  ...checkScreenshots({ platform, artifacts, flows, update: args['update-baselines'] && flowsPassed }),
 ];
 if (failures.length) {
   console.error(`\n✗ ${failures.length} failure(s) on ${platform}:`);

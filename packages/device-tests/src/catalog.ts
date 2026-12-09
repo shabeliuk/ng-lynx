@@ -5,7 +5,10 @@
 import type { Type } from '@angular/core';
 
 import { AttributesComponent } from './screens/elements/attributes.component.js';
+import { ControlsComponent } from './screens/forms/controls.component.js';
+import { FormComponent } from './screens/forms/form.component.js';
 import { InputComponent } from './screens/forms/input.component.js';
+import { PickersComponent } from './screens/forms/pickers.component.js';
 import { LazyListComponent } from './screens/lists/lazy-list.component.js';
 import { ListComponent } from './screens/lists/list.component.js';
 import { BundleComponent } from './screens/platform/bundle.component.js';
@@ -73,7 +76,12 @@ export const CATALOG: Area[] = [
   },
   {
     title: 'Forms',
-    screens: [{ path: 'input', label: 'Open input', component: InputComponent, flows: ['input'] }],
+    screens: [
+      { path: 'input', label: 'Open input', component: InputComponent, flows: ['input'] },
+      { path: 'controls', label: 'Open controls', component: ControlsComponent, flows: ['controls'] },
+      { path: 'pickers', label: 'Open pickers', component: PickersComponent, flows: ['pickers'] },
+      { path: 'form', label: 'Open form', component: FormComponent, flows: ['form'] },
+    ],
   },
   {
     title: 'Worklets and gestures',

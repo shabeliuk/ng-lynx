@@ -1,0 +1,58 @@
+# Select, multi-select, date picker, time picker and autocomplete: each opens a dialog, a
+# pick reaches the model, and the dialog closes.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      # Android can only read the controls' text with flattening off: lynx.config.ts.
+      BUNDLE: readable
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open pickers
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open pickers
+- extendedWaitUntil:
+    visible: 'Country none'
+    timeout: 5000
+- tapOn: Pick a country
+- tapOn: Japan
+- extendedWaitUntil:
+    visible: 'Country jp'
+    timeout: 5000
+# A single pick closed the dialog.
+- assertNotVisible: Germany
+- tapOn: Pick hobbies
+- tapOn: Music
+- tapOn: Travel
+- takeScreenshot: pickers-multiple
+- tapOn: Done
+- extendedWaitUntil:
+    visible: 'Hobbies music\+travel'
+    timeout: 5000
+- tapOn: Select date
+- tapOn: '02'
+- tapOn: March
+- tapOn: '2002'
+- takeScreenshot: pickers-date
+- tapOn: Done
+- extendedWaitUntil:
+    visible: 'Born 2002-03-02, at no time'
+    timeout: 5000
+- tapOn: Select time
+- tapOn: '02'
+- tapOn: '45'
+- tapOn: Done
+- extendedWaitUntil:
+    visible: 'Born 2002-03-02, at 02:45'
+    timeout: 5000
+- tapOn: Find a city
+- extendedWaitUntil:
+    visible: Boston
+    timeout: 5000
+- takeScreenshot: pickers-autocomplete
+- tapOn: Berlin
+- extendedWaitUntil:
+    visible: 'City Berlin'
+    timeout: 5000

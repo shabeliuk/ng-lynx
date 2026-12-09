@@ -1,6 +1,7 @@
 /* One global stylesheet, a file per area. Shared classes are in base.css. */
 @import './styles/base.css';
 @import './styles/lists.css';
+@import './styles/forms.css';
 @import './styles/worklets.css';
 @import './styles/elements.css';
 @import './styles/styling.css';
