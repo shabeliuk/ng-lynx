@@ -118,12 +118,14 @@ final class DeviceFlows: XCTestCase {
         case "scrollUntilVisible":
             try scrollUntilVisible(step)
         case "input":
+            try requireKeyboardFocus()
             app.typeText(step["text"] as? String ?? "")
         case "key":
             let key = step["key"] as? String ?? ""
             guard key.lowercased() == "enter" else {
                 throw FlowError(description: "unsupported key \(key)")
             }
+            try requireKeyboardFocus()
             app.typeText("\n")
         case "screenshot":
             attach(step["name"] as? String ?? "screenshot")
@@ -193,6 +195,18 @@ final class DeviceFlows: XCTestCase {
 
     private func tap(_ step: [String: Any]) throws {
         if let point = step["point"] as? String {
+            if let text = step["text"] as? String {
+                // Maestro: the point is a share of the element's own frame, not of the screen.
+                guard let element = waitVisible(text, timeout: 10, relativeTo: step) else {
+                    throw FlowError(description: "nothing to tap: \"\(text)\"\(describe(step))")
+                }
+                let frame = element.frame
+                let parts = point.split(separator: ",").map {
+                    (Double($0.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "%", with: "")) ?? 50) / 100
+                }
+                origin().withOffset(CGVector(dx: frame.minX + frame.width * parts[0], dy: frame.minY + frame.height * parts[1])).tap()
+                return
+            }
             coordinate(percent: point).tap()
             return
         }
@@ -271,6 +285,17 @@ final class DeviceFlows: XCTestCase {
         throw FlowError(description: "scrolled \(timeout)s without reaching \"\(text)\"")
     }
 
+    /// typeText with nothing focused records a test failure that ends the whole run, so check first.
+    private func requireKeyboardFocus() throws {
+        let focused = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true"))
+        let deadline = Date().addingTimeInterval(3)
+        repeat {
+            if focused.firstMatch.exists { return }
+            Thread.sleep(forTimeInterval: 0.3)
+        } while Date() < deadline
+        throw FlowError(description: "no field has keyboard focus")
+    }
+
     // MARK: Finding elements
 
     private func query(_ text: String) -> XCUIElementQuery {
@@ -286,8 +311,18 @@ final class DeviceFlows: XCTestCase {
         return !frame.isEmpty && app.frame.intersects(frame)
     }
 
+    /// Everything that matches `text`: by label, identifier or value, and a text field's value as a pattern too
+    /// (Maestro matches regexes, and a native input has no label of its own, only its value).
+    private func candidates(_ text: String) -> [XCUIElement] {
+        var found = query(text).allElementsBoundByIndex
+        for type in [XCUIElement.ElementType.textField, .textView, .secureTextField, .searchField] {
+            found += app.descendants(matching: type).matching(NSPredicate(format: "value MATCHES %@", text)).allElementsBoundByIndex
+        }
+        return found
+    }
+
     private func findVisible(_ text: String) -> XCUIElement? {
-        query(text).allElementsBoundByIndex.first(where: isOnScreen)
+        candidates(text).first(where: isOnScreen)
     }
 
     /// A match that also lies under `below` and over `above` when the step names them.
@@ -299,7 +334,7 @@ final class DeviceFlows: XCTestCase {
         let aboveFrame = aboveText.flatMap { findVisible($0)?.frame }
         if belowText != nil, belowFrame == nil { return nil }
         if aboveText != nil, aboveFrame == nil { return nil }
-        return query(text).allElementsBoundByIndex.first { element in
+        return candidates(text).first { element in
             guard isOnScreen(element) else { return false }
             let frame = element.frame
             if let below = belowFrame, frame.minY < below.maxY - 2 { return false }

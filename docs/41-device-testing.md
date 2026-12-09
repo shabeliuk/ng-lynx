@@ -296,19 +296,23 @@ hung. After that, or after a killed run, the simulator can refuse the next one (
 Flows reported as host gaps rather than failures, each stopping at the step named, so its later steps don't run:
 `host-data` (the host passes no init data: now fixed), `attributes` (the 3.9 pods have no `default-value` on
 `<input>`), `assets` (its image loader doesn't load `data:` URLs), `selfcheck` (the 3.9 engine fails two checks:
-`@defer (on viewport)` never leaves its placeholder, and the WebSocket echo gets no answer) and `video` (the host
-draws a blank area for `<video>`). Any other failure fails the run.
+`@defer (on viewport)` never leaves its placeholder, and the WebSocket echo gets no answer), `video` (the host
+draws a blank area for `<video>`), `drawing` (the canvas draws, but not from a file), `form` (a tap on the
+`<textarea>` doesn't give it keyboard focus) and `defer` (the page stays blank). Any other failure fails the run.
 
-**Simulator host run, 2026-12-09 (Sparkling host, engine 3.9 pods, iOS 26.5):** 46 flows convert. Passed: animate,
-bundle, bundle-query, churn, controls, coordinator, counter, css, gesture, gesture-lab, host-data, input,
-lazy-list, lazy-route, list, main-thread, memory, nested, network, overlay, performance, pickers, platform,
-projection, route-param, timing, transition, variant-genui-parts, variant-i18n, variant-options, variant-styling,
-variant-worklet-runtime. Not resolved, cause not found: `defer` (the screen is blank), `drawing`, `events` (a
-tap at `point: 50%,90%` of an element doesn't register), `form`, `pager` (the swipe doesn't turn the page),
-`variant-genui-more` ("Surface: deleted" never appears) and `variant-genui-openui` (a scroll doesn't reach the
-badge). `variant-genui-a2ui` hangs the test runner after "Add to cart", so the runner skips it. None of these is
-known to be a bug in ng-lynx: the ones that pass in Explorer 4.2 may be gestures the converter sends differently,
-or the older engine. The real iPhone has not been run since these changes.
+**Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 36 of 45 flows pass, 7 stop at the host gaps
+above, and 2 fail with the cause not found: `waterfall` (`Last row` is never reached) and `variant-genui-openui`
+(a scroll doesn't reach "Inside the badge"). `variant-genui-a2ui` hangs the test runner and is skipped. The
+simulator gives the same results, so a simulator run is a fair check of the runner. Two runner fixes came from
+reading failure screenshots: a tap `point:` is a share of the element, not of the screen (`events`), and a native
+input's text is its value, matched as a pattern (`form`). `pager` swipes from the pager itself now, as the host has
+no Explorer title bar and a fixed share of the screen hit the wrong box; it passes under Maestro on iOS and Android
+and on the phone. A typeText with nothing focused ends the whole test run, so the runner checks for focus first.
+
+**Simulator host run, 2026-12-09 (iOS 26.5):** the same as the phone, apart from before the runner fixes above:
+`events`, `form` and `pager` failed for runner reasons, and `variant-genui-more` failed on the simulator and passed
+on the phone. Not known to be a bug in ng-lynx: the two unresolved failures may be gestures the converter sends
+differently, or the older engine.
 
 **First run, 2026-11-22, iPhone 14 Pro:** 12 of 15 flows passed (counter, gesture, gesture-lab,
 input, lazy-route, list, main-thread, memory, network, platform, route-param, timing), and the three

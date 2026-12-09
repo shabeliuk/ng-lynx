@@ -16,8 +16,8 @@ appId: ${APP_ID}
     timeout: 10000
 # Across the pager, which sits at this height on both screen shapes.
 - swipe:
-    start: 90%, 40%
-    end: 10%, 40%
+    from: First page
+    direction: LEFT
     duration: 300
 - extendedWaitUntil:
     visible: 'On page 2, refreshed 0'
