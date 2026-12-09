@@ -10,6 +10,7 @@ import { pluginSass } from '@rsbuild/plugin-sass';
 import { defineConfig, type RsbuildPlugin } from '@lynx-js/rspeedy';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
+import { pluginNoFlatten } from './plugin-no-flatten.js';
 import { FIRST_SCREEN_SNAPSHOT, VARIANTS } from './variants.mjs';
 
 const name = process.env.DEVICE_TESTS_VARIANT ?? '';
@@ -57,6 +58,8 @@ const PLUGINS: Record<string, () => RsbuildPlugin[]> = {
     pluginAngularLynx({ ...common, firstScreen: `./${FIRST_SCREEN_SNAPSHOT}` }),
   ],
   'worklet-runtime': () => [pluginAngularLynx({ ...common, workletRuntime: true })],
+  // GenUI's components are plain views and texts: on Android a flow reads them only with flattening off.
+  genui: () => [pluginAngularLynx({ ...common }), pluginNoFlatten('main')],
 };
 
 const appDist = process.env.DEVICE_TESTS_DIST ?? 'dist';

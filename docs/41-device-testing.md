@@ -178,6 +178,10 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `variant-styling` | Sass nesting and arithmetic, and Tailwind utilities, in one build | A stylesheet that compiles to nothing |
 | `variant-first-screen` | A build with a snapshot captured by `ng-lynx-capture`: the app boots and responds | A snapshot that breaks the first frame |
 | `variant-worklet-runtime` | `workletRuntime: true` in an app with no worklets: `<lynx-slider>` drags | |
+| `variant-genui-a2ui` | A2UI v1.0 messages scripted offline: basic-catalog components, `@path` bindings, `formatString`, a template of children, `@checks` blocking a button, a catalog component of our own with a child node, and the actions an agent answers by updating the data model | A binding that doesn't follow the model, or an action with the wrong context |
+| `variant-genui-more` | Tabs, modal, radio group, choice picker, date input, icon, line and pie charts, a component the catalog lacks (a notice), and an agent deleting and creating a surface | A control that doesn't write back, or a surface that survives `deleteSurface` |
+| `variant-genui-openui` | An OpenUI response replayed in chunks: streaming into a finished tree, `$state` with `@Set`/`@Append`, `@Each`, a bound field, a `Query` through a tool provider with `@Run`, `@ToAssistant`, and a component of our own in the library | A half-streamed tree that never completes, or a query that never answers |
+| `variant-genui-parts` | The pieces of `ng-lynx/genui` no screen draws, checked as the tab opens: catalog helpers, prop and check resolution on a session, signal tracking, message normalizing, both parsers and the libraries' classes | A helper that throws |
 | `lifecycle` | `lynxForeground()` when another page covers this one (iOS) | The signal not following the host |
 
 **The timing screen** ("Open timing") shows numbers to take from a real phone:
@@ -594,6 +598,14 @@ and OpenUI tabs.
 with a plugin option or tool the main app leaves out: `run.mjs` builds only the ones a run asks for, into
 `<dist>/variants/<name>/` (`variants.mjs` lists them). The first-screen one is captured first with
 `ng-lynx-capture`. They have no iPhone run yet (`iphone.mjs` skips them).
+
+The `genui` variant is one app with a tab per flow and no LLM: agents are scripts (messages pushed into a store,
+a response sliced into chunks, a tool provider that answers after a delay). It is built without flattening on
+Android, like the `readable` bundle (`plugin-no-flatten.ts`), because its text is plain `<text>` the driver
+reads only as a view. Two things about the basic catalog to know before writing a flow: `List` is a scroll
+view with `flex: 1`, so it gets a surface of its own in a box of fixed height (in an unbounded parent it takes
+the screen and swallows vertical swipes), and the native `<input>` of `TextField` has no text of its own, so a
+flow taps `below:` its label.
 
 Two findings from building them: `customCSSInheritanceList: ['color']` still let a parent's `font-size`
 through on Explorer 4.2 for iOS, while `['direction']` stopped it; and the options variant has a control,

@@ -1,0 +1,92 @@
+# The rest of the A2UI basic catalog: tabs, a modal, radio buttons, a choice picker, a date input, an icon, two charts, a component the catalog doesn't have (a notice), and an agent deleting and creating a surface.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/genui/main
+      READY: 'GenUI'
+- tapOn: 'A2UI more'
+- extendedWaitUntil:
+    visible: 'Surface: created'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'First tab'
+    timeout: 10000
+- assertVisible: 'Second tab'
+- assertVisible: 'Tab one content'
+- tapOn: 'Second tab'
+- extendedWaitUntil:
+    visible: 'Tab two content'
+    timeout: 5000
+- scrollUntilVisible:
+    element: 'Open modal'
+    direction: DOWN
+    timeout: 15000
+- tapOn: 'Open modal'
+- extendedWaitUntil:
+    visible: 'Modal body text'
+    timeout: 5000
+- takeScreenshot: genui-more-modal
+# Tapping outside closes it: the backdrop is above the card.
+- tapOn:
+    point: 50%,15%
+- extendedWaitUntil:
+    notVisible: 'Modal body text'
+    timeout: 5000
+- scrollUntilVisible:
+    element: 'Size: Medium'
+    direction: DOWN
+    timeout: 15000
+- tapOn: 'Large'
+- extendedWaitUntil:
+    visible: 'Size: Large'
+    timeout: 5000
+- scrollUntilVisible:
+    element: 'Colors:.*'
+    direction: DOWN
+    timeout: 15000
+- tapOn: 'Red'
+- extendedWaitUntil:
+    visible: 'Colors: \["red"\]'
+    timeout: 5000
+- scrollUntilVisible:
+    element: 'Delivery'
+    direction: DOWN
+    timeout: 15000
+- assertVisible: '2026-03-01'
+- scrollUntilVisible:
+    element: '1 series.*3 points'
+    direction: DOWN
+    timeout: 15000
+- takeScreenshot: genui-more-charts
+- scrollUntilVisible:
+    element: 'A: 3 .*'
+    direction: DOWN
+    timeout: 15000
+- assertVisible: 'Share'
+# An unknown component draws a notice instead of failing the surface.
+- scrollUntilVisible:
+    element: 'Unsupported component in ghost'
+    direction: DOWN
+    timeout: 15000
+# An agent deletes the surface and creates it again.
+- scrollUntilVisible:
+    element: 'Delete surface'
+    direction: UP
+    timeout: 15000
+- tapOn: 'Delete surface'
+- extendedWaitUntil:
+    visible: 'Surface: deleted'
+    timeout: 5000
+- extendedWaitUntil:
+    notVisible: 'Tab two content'
+    timeout: 5000
+- tapOn: 'Create surface'
+- extendedWaitUntil:
+    visible: 'Surface: created again'
+    timeout: 5000
+- extendedWaitUntil:
+    visible: 'First tab'
+    timeout: 5000
+- assertVisible: 'Tab one content'

@@ -64,7 +64,17 @@ export const OTHER_FLOWS = {
   home: ['counter', 'host-data', 'page-exit'],
   'assets bundle': ['assets'],
   // Small apps of their own, built by lynx.config.variants.ts (variants.mjs).
-  variants: ['variant-options', 'variant-i18n', 'variant-styling', 'variant-first-screen', 'variant-worklet-runtime'],
+  variants: [
+    'variant-options',
+    'variant-i18n',
+    'variant-styling',
+    'variant-first-screen',
+    'variant-worklet-runtime',
+    'variant-genui-a2ui',
+    'variant-genui-more',
+    'variant-genui-openui',
+    'variant-genui-parts',
+  ],
 };
 
 export const CATALOG: Area[] = [
