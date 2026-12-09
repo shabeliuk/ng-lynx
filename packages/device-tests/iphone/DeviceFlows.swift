@@ -258,7 +258,13 @@ final class DeviceFlows: XCTestCase {
             case "RIGHT": (start, end) = (coordinate(percent: "20%,50%"), coordinate(percent: "80%,50%"))
             case "LEFT": (start, end) = (coordinate(percent: "80%,50%"), coordinate(percent: "20%,50%"))
             case "DOWN": (start, end) = (coordinate(percent: "50%,30%"), coordinate(percent: "50%,65%"))
-            default: (start, end) = (coordinate(percent: "50%,65%"), coordinate(percent: "50%,30%"))
+            default:
+                if step["scroll"] as? Bool == true {
+                    // Maestro's `scroll` starts mid-screen; a list shorter than the screen would miss a lower start.
+                    (start, end) = (coordinate(percent: "50%,50%"), coordinate(percent: "50%,20%"))
+                } else {
+                    (start, end) = (coordinate(percent: "50%,65%"), coordinate(percent: "50%,30%"))
+                }
             }
         }
         drag(from: start, to: end, duration: duration)
@@ -300,7 +306,8 @@ final class DeviceFlows: XCTestCase {
 
     private func query(_ text: String) -> XCUIElementQuery {
         let predicate = NSPredicate(
-            format: "label MATCHES %@ OR label == %@ OR identifier MATCHES %@ OR identifier == %@ OR value == %@",
+            // Maestro matches text without regard to case.
+            format: "label MATCHES[c] %@ OR label ==[c] %@ OR identifier MATCHES[c] %@ OR identifier ==[c] %@ OR value ==[c] %@",
             text, text, text, text, text)
         return app.descendants(matching: .any).matching(predicate)
     }
@@ -316,7 +323,7 @@ final class DeviceFlows: XCTestCase {
     private func candidates(_ text: String) -> [XCUIElement] {
         var found = query(text).allElementsBoundByIndex
         for type in [XCUIElement.ElementType.textField, .textView, .secureTextField, .searchField] {
-            found += app.descendants(matching: type).matching(NSPredicate(format: "value MATCHES %@", text)).allElementsBoundByIndex
+            found += app.descendants(matching: type).matching(NSPredicate(format: "value MATCHES[c] %@", text)).allElementsBoundByIndex
         }
         return found
     }

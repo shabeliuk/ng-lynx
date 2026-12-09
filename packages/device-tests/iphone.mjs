@@ -159,7 +159,7 @@ function convert(commands) {
       }
       case 'scroll':
         // Maestro's `scroll` moves the content down a screen, so the finger moves up.
-        steps.push({ type: 'swipe', direction: 'UP' });
+        steps.push({ type: 'swipe', direction: 'UP', scroll: true });
         break;
       case 'repeat':
         steps.push({ type: 'repeat', times: value.times, whileNotVisible: text(value.while?.notVisible), commands: convert(value.commands) });
