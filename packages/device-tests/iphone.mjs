@@ -14,7 +14,8 @@
 // `npm run ios:device` in examples/genui (signing, and trusting your developer profile).
 // See docs/41-device-testing.md, "On a real iPhone".
 //
-// Usage:  node iphone.mjs [--flow <name>] [--device <udid>] [--plan]
+// Usage:  node iphone.mjs [--flow <name>]... [--device <udid> | --simulator <udid>] [--plan]
+//         (--simulator runs the same host app on a simulator: no phone needed to try the runner)
 //         (--plan prints the converted steps and stops)
 import { execFileSync, spawn } from 'node:child_process';
 import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -26,12 +27,13 @@ import { parseArgs } from 'node:util';
 import { parseAllDocuments } from 'yaml';
 
 import { serve } from './server.mjs';
+import { EXAMPLES } from './examples.mjs';
 import { VARIANTS } from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const genuiIos = path.join(here, '../../examples/genui/ios');
 const { values: args } = parseArgs({
-  options: { flow: { type: 'string' }, device: { type: 'string' }, plan: { type: 'boolean' } },
+  options: { flow: { type: 'string', multiple: true }, device: { type: 'string' }, simulator: { type: 'string' }, plan: { type: 'boolean' } },
 });
 
 const PORT = 8791;
@@ -40,8 +42,10 @@ const ASSETS_PORT = 8792;
 const SKIPPED = {
   'page-exit': "leaves the page through Explorer's back button; the host app has none",
   lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
-  // The host opens its own main bundle, and the variants are separate builds (variants.mjs).
-  ...Object.fromEntries(VARIANTS.map((name) => [`variant-${name}`, 'is a variant build the host app does not open'])),
+  // The first-screen variant is captured by a tool that has no phone build yet.
+  'variant-first-screen': 'needs ng-lynx-capture with the host engine, which has not been tried',
+  // The examples are built for the simulators (examples.mjs); this runner doesn't build them for the host's engine.
+  ...Object.fromEntries(EXAMPLES.map((name) => [`example-${name}`, 'is an example app this runner does not build'])),
 };
 /**
  * Steps that check something Explorer provides and the genui host doesn't (2026-11-22). A flow
@@ -72,6 +76,7 @@ function connectedIphone() {
   execFileSync('xcrun', ['devicectl', 'list', 'devices', '--json-output', file], { stdio: 'ignore' });
   const { result } = JSON.parse(readFileSync(file, 'utf8'));
   rmSync(file, { force: true });
+  if (args.simulator) return args.simulator;
   const phones = result.devices.filter(
     (device) => device.hardwareProperties?.reality === 'physical' && device.hardwareProperties?.platform === 'iOS',
   );
@@ -117,14 +122,21 @@ function convert(commands) {
         break;
       case 'assertVisible':
       case 'assertNotVisible':
-        steps.push({ type: key, text: text(value) });
+        steps.push({ type: key, text: text(value), below: value?.below, above: value?.above });
         break;
       case 'tapOn':
         steps.push(
           typeof value === 'string'
             ? { type: 'tap', text: value }
-            : { type: 'tap', text: text(value), point: value.point, optional: value.optional },
+            : { type: 'tap', text: text(value), point: value.point, optional: value.optional, below: value.below, above: value.above },
         );
+        break;
+      case 'waitForAnimationToEnd':
+        // Nothing to ask the engine on a phone: give an animation the time it takes.
+        steps.push({ type: 'sleep', ms: value?.timeout ?? 1000 });
+        break;
+      case 'hideKeyboard':
+        steps.push({ type: 'hideKeyboard' });
         break;
       case 'longPressOn':
         steps.push({ type: 'longPress', text: text(value) });
@@ -165,7 +177,7 @@ function convert(commands) {
 
 function plan() {
   const names = args.flow
-    ? [args.flow]
+    ? args.flow
     : readdirSync(path.join(here, 'flows'))
         .filter((file) => file.endsWith('.yaml'))
         .map((file) => file.slice(0, -5))
@@ -195,6 +207,13 @@ const host = wifiAddress();
 if (!host) fail("This Mac has no Wi-Fi address for the phone to reach.");
 const { team, suffix } = signing();
 const flows = plan();
+/** Every bundle the flows open, found in their steps. */
+function bundlesOf(steps) {
+  return steps.flatMap((step) => [...(step.type === 'open' ? [step.bundle] : []), ...bundlesOf(step.commands ?? [])]);
+}
+const bundles = [...new Set(flows.flatMap((flow) => bundlesOf(flow.steps)))].filter((name) => name !== 'main');
+/** The host always opens /main.lynx.bundle, so each other bundle gets a port that answers it with that bundle. */
+const bundlePorts = Object.fromEntries(bundles.map((name, index) => [name, name === 'assets' ? ASSETS_PORT : ASSETS_PORT + 1 + index]));
 console.log(`iPhone ${udid}, server http://${host}:${PORT}/, ${flows.length} flow(s)`);
 
 console.log('Building the test app');
@@ -218,8 +237,25 @@ for (const fetcher of ['fetch-bundle', 'query-component']) {
   });
 }
 
+// The variant apps the flows open, built for the host's engine like the app.
+for (const variant of VARIANTS.filter((name) => bundles.some((bundle) => bundle.startsWith(`variants/${name}/`)))) {
+  execFileSync('pnpm', ['exec', 'rspeedy', 'build', '--config', 'lynx.config.variants.ts'], {
+    cwd: here,
+    stdio: 'pipe',
+    env: { ...buildEnv, DEVICE_TESTS_VARIANT: variant },
+  });
+}
+
 const main = await serve(dist, PORT, { host: '0.0.0.0' });
-const assets = await serve(dist, ASSETS_PORT, { host: '0.0.0.0', main: 'assets' });
+const bundleServers = await Promise.all(
+  Object.entries(bundlePorts).map(([name, port]) => serve(dist, port, { host: '0.0.0.0', main: name })),
+);
+const assets = {
+  get requests() {
+    return bundleServers.flatMap((server) => server.requests);
+  },
+  close: () => bundleServers.forEach((server) => server.close()),
+};
 
 const runner = path.join(genuiIos, 'SparklingGoUITests/DeviceFlows.swift');
 copyFileSync(path.join(here, 'iphone/DeviceFlows.swift'), runner);
@@ -254,7 +290,7 @@ try {
           TEST_RUNNER_FLOW_PLAN: Buffer.from(JSON.stringify(flows)).toString('base64'),
           TEST_RUNNER_FLOW_HOST: host,
           TEST_RUNNER_FLOW_PORT: String(PORT),
-          TEST_RUNNER_FLOW_ASSETS_PORT: String(ASSETS_PORT),
+          TEST_RUNNER_FLOW_BUNDLE_PORTS: JSON.stringify(bundlePorts),
         },
       },
     );

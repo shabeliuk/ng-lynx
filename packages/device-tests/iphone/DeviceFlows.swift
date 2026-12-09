@@ -77,14 +77,19 @@ final class DeviceFlows: XCTestCase {
             }
         case "assertVisible":
             let text = step["text"] as? String ?? ""
-            guard waitVisible(text, timeout: 7) != nil else {
-                throw FlowError(description: "\"\(text)\" is not visible")
+            guard waitVisible(text, timeout: 7, relativeTo: step) != nil else {
+                throw FlowError(description: "\"\(text)\" is not visible\(describe(step))")
             }
         case "assertNotVisible":
             let text = step["text"] as? String ?? ""
-            guard waitGone(text, timeout: 7) else {
-                throw FlowError(description: "\"\(text)\" is visible")
+            guard waitGone(text, timeout: 7, relativeTo: step) else {
+                throw FlowError(description: "\"\(text)\" is visible\(describe(step))")
             }
+        case "sleep":
+            Thread.sleep(forTimeInterval: seconds(step["ms"], default: 1))
+        case "hideKeyboard":
+            // The keyboard covers the lower half: a tap above it, on the page's top edge, lets go of the field.
+            if app.keyboards.count > 0 { coordinate(percent: "50%,4%").tap() }
         case "tap":
             try tap(step)
         case "longPress":
@@ -136,9 +141,22 @@ final class DeviceFlows: XCTestCase {
         guard let host = environment["FLOW_HOST"], let port = environment["FLOW_PORT"] else {
             throw FlowError(description: "no FLOW_HOST/FLOW_PORT")
         }
-        let bundlePort = bundle == "main" ? port : (environment["FLOW_ASSETS_PORT"] ?? port)
+        var bundlePort = port
+        if bundle != "main" {
+            // One port per bundle: the host always opens /main.lynx.bundle, and that port answers it with this one.
+            let ports = (environment["FLOW_BUNDLE_PORTS"]?.data(using: .utf8))
+                .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Int] } ?? [:]
+            guard let own = ports[bundle] else { throw FlowError(description: "no server for the \(bundle) bundle") }
+            bundlePort = String(own)
+        }
         app.terminate()
-        app.launchEnvironment = ["SPARKLING_DEV_SERVER_HOST": host, "SPARKLING_DEV_SERVER_PORT": bundlePort]
+        app.launchEnvironment = [
+            "SPARKLING_DEV_SERVER_HOST": host,
+            "SPARKLING_DEV_SERVER_PORT": bundlePort,
+            // What Lynx Explorer gives a page and the host doesn't (DebugDevURLSupport.applyDeviceTestHooks).
+            "SPARKLING_TEST_INIT_DATA": "Hello Lynx Explorer",
+            "SPARKLING_TEST_ELEMENTS": "1",
+        ]
         app.launch()
         allowLocalNetworkOnce()
         guard waitVisible(ready, timeout: 30) != nil else {
@@ -163,11 +181,20 @@ final class DeviceFlows: XCTestCase {
             coordinate(percent: point).tap()
             return
         }
-        let text = step["text"] as? String ?? ""
         let optional = step["optional"] as? Bool ?? false
-        guard let element = waitVisible(text, timeout: optional ? 3 : 10) else {
+        if step["text"] as? String == nil, let anchor = step["below"] as? String {
+            // Maestro's `below:` alone: the first thing under that text, which for a field is its native input.
+            guard let element = waitInputBelow(anchor, timeout: optional ? 3 : 10) else {
+                if optional { return }
+                throw FlowError(description: "nothing to tap below \"\(anchor)\"")
+            }
+            center(of: element).tap()
+            return
+        }
+        let text = step["text"] as? String ?? ""
+        guard let element = waitVisible(text, timeout: optional ? 3 : 10, relativeTo: step) else {
             if optional { return }
-            throw FlowError(description: "nothing to tap: \"\(text)\"")
+            throw FlowError(description: "nothing to tap: \"\(text)\"\(describe(step))")
         }
         center(of: element).tap()
     }
@@ -248,19 +275,62 @@ final class DeviceFlows: XCTestCase {
         query(text).allElementsBoundByIndex.first(where: isOnScreen)
     }
 
-    private func waitVisible(_ text: String, timeout: TimeInterval) -> XCUIElement? {
+    /// A match that also lies under `below` and over `above` when the step names them.
+    private func findVisible(_ text: String, relativeTo step: [String: Any]) -> XCUIElement? {
+        let belowText = step["below"] as? String
+        let aboveText = step["above"] as? String
+        if belowText == nil, aboveText == nil { return findVisible(text) }
+        let belowFrame = belowText.flatMap { findVisible($0)?.frame }
+        let aboveFrame = aboveText.flatMap { findVisible($0)?.frame }
+        if belowText != nil, belowFrame == nil { return nil }
+        if aboveText != nil, aboveFrame == nil { return nil }
+        return query(text).allElementsBoundByIndex.first { element in
+            guard isOnScreen(element) else { return false }
+            let frame = element.frame
+            if let below = belowFrame, frame.minY < below.maxY - 2 { return false }
+            if let above = aboveFrame, frame.maxY > above.minY + 2 { return false }
+            return true
+        }
+    }
+
+    private func describe(_ step: [String: Any]) -> String {
+        [("below", step["below"]), ("above", step["above"])]
+            .compactMap { key, value in (value as? String).map { " \(key) \"\($0)\"" } }
+            .joined()
+    }
+
+    /// The nearest text field under an anchor's text, else the nearest element of any kind.
+    private func waitInputBelow(_ anchor: String, timeout: TimeInterval) -> XCUIElement? {
         let deadline = Date().addingTimeInterval(timeout)
         repeat {
-            if let element = findVisible(text) { return element }
+            if let anchorFrame = findVisible(anchor)?.frame {
+                let below = { (element: XCUIElement) -> Bool in
+                    self.isOnScreen(element) && element.frame.minY >= anchorFrame.maxY - 2
+                }
+                let fields = [app.textFields, app.textViews, app.secureTextFields]
+                    .flatMap { $0.allElementsBoundByIndex }
+                    .filter(below)
+                    .sorted { $0.frame.minY < $1.frame.minY }
+                if let field = fields.first { return field }
+            }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < deadline
         return nil
     }
 
-    private func waitGone(_ text: String, timeout: TimeInterval) -> Bool {
+    private func waitVisible(_ text: String, timeout: TimeInterval, relativeTo step: [String: Any] = [:]) -> XCUIElement? {
         let deadline = Date().addingTimeInterval(timeout)
         repeat {
-            if findVisible(text) == nil { return true }
+            if let element = findVisible(text, relativeTo: step) { return element }
+            Thread.sleep(forTimeInterval: 0.3)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func waitGone(_ text: String, timeout: TimeInterval, relativeTo step: [String: Any] = [:]) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if findVisible(text, relativeTo: step) == nil { return true }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < deadline
         return false

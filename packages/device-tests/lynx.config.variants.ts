@@ -26,7 +26,13 @@ const pluginNoPublicDir: RsbuildPlugin = {
   },
 };
 
-const common = { enableCSSSelector: true, enableCSSInheritance: true, tsconfig: 'tsconfig.variants.json' };
+// iphone.mjs sets DEVICE_TESTS_ENGINE_VERSION to its host's engine, as for the main app.
+const common = {
+  enableCSSSelector: true,
+  enableCSSInheritance: true,
+  tsconfig: 'tsconfig.variants.json',
+  ...(process.env.DEVICE_TESTS_ENGINE_VERSION ? { engineVersion: process.env.DEVICE_TESTS_ENGINE_VERSION } : {}),
+};
 
 const PLUGINS: Record<string, () => RsbuildPlugin[]> = {
   options: () => [
