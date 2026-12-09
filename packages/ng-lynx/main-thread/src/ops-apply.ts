@@ -28,9 +28,11 @@ import {
   createListElement,
   flushListUpdates,
   insertListItem,
+  isItemElementAttr,
   isListParent,
   isPlatformInfoAttr,
   removeListItem,
+  removePlatformInfoProp,
   resetListState,
   setLazyRows,
   setPlatformInfoProp,
@@ -243,8 +245,11 @@ export function applyOps(rawOps: unknown[], epoch?: string, beforeCommit?: () =>
           // A lazy list's rows (LynxLazyFor): kept, not set on the element.
           setLazyRows(id, value as LazyRows);
         } else if (isPlatformInfoAttr(key)) {
-          // list-item placement attrs travel via update-list-info, not __SetAttribute.
+          // A list-item placement attribute: the list gets it through
+          // update-list-info, and the item's own layout from the element.
           setPlatformInfoProp(id, key, value);
+          const el = elements.get(id);
+          if (el && isItemElementAttr(key)) __SetAttribute(el, key, value);
         } else {
           const el = elements.get(id);
           if (el) {
@@ -268,6 +273,10 @@ export function applyOps(rawOps: unknown[], epoch?: string, beforeCommit?: () =>
         const el = elements.get(id);
         if (key === LAZY_ROWS_ATTR) {
           setLazyRows(id, undefined);
+        } else if (isPlatformInfoAttr(key)) {
+          removePlatformInfoProp(id, key);
+          // biome-ignore lint/suspicious/noExplicitAny: undefined clears an attribute in PAPI
+          if (el && isItemElementAttr(key)) __SetAttribute(el, key, undefined as any);
         } else if (el) {
           if (key.startsWith('data-')) __AddDataset(el, key.slice('data-'.length), undefined);
           // biome-ignore lint/suspicious/noExplicitAny: undefined clears an attribute in PAPI

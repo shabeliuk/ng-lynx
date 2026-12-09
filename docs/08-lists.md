@@ -50,6 +50,9 @@ These attributes describe a cell's placement/recycling and are handled specially
 `estimated-height`, `reuse-identifier`, `full-span`, `sticky-top`,
 `sticky-bottom`, `recyclable`.
 
+Bind the flags as booleans, `[full-span]="true"`: the list ignores a string, which is what
+`full-span="true"` or `[attr.full-span]` sends.
+
 ## How it works
 
 A `<list>` is **not** built by appending children. On the Main Thread it is
@@ -66,8 +69,10 @@ So ng-lynx does this:
 2. **Main Thread** — `INSERT` into a list parent doesn't `__AppendElement`;
    instead the item is **collected**
    ([list-apply.ts](../packages/ng-lynx/main-thread/src/list-apply.ts),
-   `insertListItem`). Platform-info attributes are collected too, not applied via
-   `__SetAttribute`.
+   `insertListItem`). Platform-info attributes are collected too, for `update-list-info`,
+   and also set on the item's element, which is laid out full width only with `full-span` on it
+   (`reuse-identifier` and `recyclable` are only collected). One that changes later is sent as an
+   `updateAction`.
 3. **After each ops batch** — `flushListUpdates()` diffs the current item order
    against what was last announced and updates the native list through the
    `update-list-info` attribute (`{ insertAction, removeAction, updateAction }`),
