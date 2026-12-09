@@ -92,6 +92,8 @@ export default defineConfig({
     // its own folder, since a phone can't reach 127.0.0.1.
     assetPrefix: process.env.DEVICE_TESTS_ORIGIN ?? 'http://127.0.0.1:8791/',
     ...(process.env.DEVICE_TESTS_DIST ? { distPath: { root: process.env.DEVICE_TESTS_DIST } } : {}),
+    // The video screen's clip: examples/media's, rather than a second copy in the repo.
+    copy: [{ from: '../../examples/media/public/media/earth-from-iss.mp4', to: 'media/clip.mp4' }],
   },
   plugins: [
     // `npm run dev` prints a code to scan with Lynx Explorer on a phone.

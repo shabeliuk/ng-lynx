@@ -298,6 +298,12 @@ All ten `accessibility-*` / `ios-platform-accessibility-id` attributes on
 `StandardProps` are typed on `LynxStandardElement` (so every element gets
 them) — see [34 — Accessibility](34-accessibility.md) for the full reference.
 
+> ⚠️ **Lynx Explorer 4.2 has no `<list-row>`**: creating one raises `list-row ui not found`
+> (LynxError 990100) on iOS. It is typed because `@lynx-js/types` declares it.
+
+> **`<scroll-coordinator-slot-drag>` goes inside the slot.** The engine takes only the header, the
+> slot and the toolbar as `<scroll-coordinator>`'s own children, and reports anything else.
+
 ## What isn't typed yet
 
 - **`capture-*` and `global-bind` events, and most `catch*` variants.** They work

@@ -1,0 +1,29 @@
+# <video>: play() and pause() through invoke, and the events they raise.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open video
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open video
+- extendedWaitUntil:
+    visible: 'Video stopped'
+    timeout: 10000
+- tapOn: Play video
+- extendedWaitUntil:
+    visible: 'Video playing'
+    timeout: 10000
+- takeScreenshot: video
+- tapOn: Pause video
+- extendedWaitUntil:
+    visible: 'Video paused'
+    timeout: 10000
+- tapOn: Play video
+- extendedWaitUntil:
+    visible: 'Video playing'
+    timeout: 10000

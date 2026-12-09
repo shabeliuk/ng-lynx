@@ -113,7 +113,7 @@ behaviour.
 pnpm --filter ng-lynx-device-tests check:coverage
 ```
 
-**Screenshots compared.** The `css` flow's five pictures are compared with the ones in
+**Screenshots compared.** The `css` flow's five pictures and `drawing`'s one are compared with the ones in
 `packages/device-tests/baselines/<platform>-<width>x<height>/`, leaving out the status bar and the home
 indicator. A screen size with no saved pictures is reported and not compared. After a change that should
 look different, run the flow with `--update-baselines`, look at the new pictures, and commit them:
@@ -144,6 +144,13 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `controls` | Checkbox, toggle, radio group, segmented control and stepper: taps, writes from code, and locked controls | A control that ignores the model, or a disabled one that still answers |
 | `pickers` | Select, multi-select, date picker, time picker and autocomplete, each through its dialog | A dialog that doesn't open or close, or a pick that never reaches the model |
 | `form` | A reactive form with validators, `<textarea>`, `[(lynxModel)]`, and fill and reset from code, read back from the native fields | A field showing empty while its model holds a value: native inputs have no `value` attribute |
+| `overlay` | `<overlay>` shown, kept open by a tap on its card, closed by its button and by the backdrop | The overlay's content out of reach of touches, or left on screen after closing |
+| `drawing` | `<svg>` from markup and from a file, `<webview>` with inline HTML, `<blur-view>`, compared with a saved picture | An element that mounts and draws nothing |
+| `video` | `<video>`: `play` and `pause` through `invoke`, and their events | The clip not loading, or the events not arriving |
+| `pager` | `<viewpager>` swiped and driven by `selectTab`; `<refresh>` pulled and driven by `autoStartRefresh` | A gesture the element never sees |
+| `coordinator` | `<scroll-coordinator>`: scrolling the rows collapses the header under the toolbar | The header not following the scroll |
+| `waterfall` | A two-column waterfall `<list>` with a full-width sticky head, and `(scrolltolower)` | `full-span` and `sticky-top` not reaching the list: the head took one column and scrolled away |
+| `virtual` | `LynxVirtualFor`'s window moving as the list scrolls, and staying small | The window stuck at its first rows |
 | `main-thread` | A worklet on a tap, `runOnBackground`, `runOnMainThread`; a worklet whose `stopPropagation()` keeps its tap from the box around it, reporting a live `currentTarget` with its `dataset` and `uid`; a `<lynx-slider>` dragged both ways on the Main Thread; two inline `'main thread'` functions, one bound to a tap and one called with `runOnMainThread` | Worklets not reaching the engine; the worklet runtime's event result or event targets breaking (docs/42); the slider's Main-Thread measurement; an inline function missing from one of the two bundles |
 | `gesture` | A native pan, dragged twice | The detector stopping after the first drag on Android |
 | `gesture-lab` | Tap and long-press detectors, a tap that waits for a long press, `ctx.gesture.fail()` and `end()` in a pan, and a fling after a fast swipe | `fail()`/`end()` throwing `not a function` |

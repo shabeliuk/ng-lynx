@@ -5,12 +5,19 @@
 import type { Type } from '@angular/core';
 
 import { AttributesComponent } from './screens/elements/attributes.component.js';
+import { CoordinatorComponent } from './screens/elements/coordinator.component.js';
+import { DrawingComponent } from './screens/elements/drawing.component.js';
+import { OverlayComponent } from './screens/elements/overlay.component.js';
+import { PagerComponent } from './screens/elements/pager.component.js';
+import { VideoComponent } from './screens/elements/video.component.js';
 import { ControlsComponent } from './screens/forms/controls.component.js';
 import { FormComponent } from './screens/forms/form.component.js';
 import { InputComponent } from './screens/forms/input.component.js';
 import { PickersComponent } from './screens/forms/pickers.component.js';
 import { LazyListComponent } from './screens/lists/lazy-list.component.js';
 import { ListComponent } from './screens/lists/list.component.js';
+import { VirtualComponent } from './screens/lists/virtual.component.js';
+import { WaterfallComponent } from './screens/lists/waterfall.component.js';
 import { BundleComponent } from './screens/platform/bundle.component.js';
 import { NetworkComponent } from './screens/platform/network.component.js';
 import { PerformanceComponent } from './screens/platform/performance.component.js';
@@ -72,6 +79,8 @@ export const CATALOG: Area[] = [
     screens: [
       { path: 'list', label: 'Open list', component: ListComponent, flows: ['list'] },
       { path: 'lazy-list', label: 'Open lazy list', component: LazyListComponent, flows: ['lazy-list'] },
+      { path: 'virtual', label: 'Open virtual', component: VirtualComponent, flows: ['virtual'] },
+      { path: 'waterfall', label: 'Open waterfall', component: WaterfallComponent, flows: ['waterfall'] },
     ],
   },
   {
@@ -93,7 +102,14 @@ export const CATALOG: Area[] = [
   },
   {
     title: 'Elements',
-    screens: [{ path: 'attributes', label: 'Open attributes', component: AttributesComponent, flows: ['attributes'] }],
+    screens: [
+      { path: 'attributes', label: 'Open attributes', component: AttributesComponent, flows: ['attributes'] },
+      { path: 'overlay', label: 'Open overlay', component: OverlayComponent, flows: ['overlay'] },
+      { path: 'drawing', label: 'Open drawing', component: DrawingComponent, flows: ['drawing'] },
+      { path: 'video', label: 'Open video', component: VideoComponent, flows: ['video'] },
+      { path: 'pager', label: 'Open pager', component: PagerComponent, flows: ['pager'] },
+      { path: 'coordinator', label: 'Open coordinator', component: CoordinatorComponent, flows: ['coordinator'] },
+    ],
   },
   {
     title: 'Styling and animation',

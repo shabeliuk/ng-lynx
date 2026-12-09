@@ -193,6 +193,8 @@ const SERVED = [
   { flow: 'bundle', label: 'the fetchBundle card bundle', test: /^\/remote\/remote-fetch\.lynx\.bundle$/ },
   { flow: 'bundle-query', label: 'the QueryComponent card bundle', test: /^\/remote\/remote-query\.lynx\.bundle$/ },
   { flow: 'platform', label: 'the server-sent events stream', test: /^\/sse$/ },
+  { flow: 'drawing', label: 'the SVG file', test: /^\/drawing\.svg$/ },
+  { flow: 'video', label: 'the video clip', test: /^\/media\/clip\.mp4$/ },
   { flow: 'network', label: 'the lazy chunk on a slow network', test: /^\/static\/js\/async\/lazy-route\.[^/]+\.js$/ },
   { flow: 'network', label: "HttpClient's GET to the headers echo", test: /^\/__headers\/get$/ },
 ];

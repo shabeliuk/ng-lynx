@@ -12,7 +12,7 @@ import { inflateSync } from 'node:zlib';
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 /** Each flow whose screenshots are compared. */
-export const COMPARED = { css: ['css-1', 'css-2', 'css-3', 'css-4', 'css-5'] };
+export const COMPARED = { css: ['css-1', 'css-2', 'css-3', 'css-4', 'css-5'], drawing: ['drawing'] };
 
 // The status bar's clock and the home indicator change by themselves: leave them out.
 const TOP = 0.14;

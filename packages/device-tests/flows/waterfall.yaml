@@ -1,0 +1,33 @@
+# A waterfall <list>: two columns, a head that sticks, and (scrolltolower).
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open waterfall
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open waterfall
+- extendedWaitUntil:
+    visible: 'End reached no'
+    timeout: 10000
+- assertVisible: Card 2
+- takeScreenshot: waterfall
+- repeat:
+    times: 12
+    while:
+      notVisible: Last row
+    commands:
+      - scroll
+- extendedWaitUntil:
+    visible: 'Last row'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'End reached yes'
+    timeout: 10000
+# Scrolled to the end, and the head is still there.
+- assertVisible: Sticky head
+- takeScreenshot: waterfall-end

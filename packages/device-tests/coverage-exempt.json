@@ -7,7 +7,9 @@
       "ng-lynx/router#LynxPlatformLocation",
       "ng-lynx/elements#LynxElementBase",
       "ng-lynx/elements#LynxStandardElement",
-      "ng-lynx/elements#LynxTextFieldBase"
+      "ng-lynx/elements#LynxTextFieldBase",
+      "ng-lynx#LynxLazyForContext",
+      "ng-lynx#LynxVirtualForContext"
     ]
   },
   {
@@ -30,26 +32,9 @@
     ]
   },
   {
-    "reason": "Phase 2: elements and lists",
+    "reason": "Lynx Explorer 4.2 has no <list-row>: creating one raises \"list-row ui not found\" (LynxError 990100), found 2026-12-09",
     "items": [
-      "element#video",
-      "element#svg",
-      "element#overlay",
-      "element#refresh",
-      "element#refresh-header",
-      "element#viewpager",
-      "element#viewpager-item",
-      "element#scroll-coordinator",
-      "element#scroll-coordinator-header",
-      "element#scroll-coordinator-slot",
-      "element#scroll-coordinator-slot-drag",
-      "element#scroll-coordinator-toolbar",
-      "element#blur-view",
-      "element#webview",
-      "element#list-row",
-      "ng-lynx#LynxVirtualFor",
-      "ng-lynx#LynxVirtualForContext",
-      "ng-lynx#LynxLazyForContext"
+      "element#list-row"
     ]
   },
   {

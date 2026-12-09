@@ -1,0 +1,44 @@
+# <viewpager> swiped and driven by selectTab; <refresh> pulled and driven by code.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open pager
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open pager
+- extendedWaitUntil:
+    visible: 'On page 1, refreshed 0'
+    timeout: 10000
+# Across the pager, which sits at this height on both screen shapes.
+- swipe:
+    start: 90%, 40%
+    end: 10%, 40%
+    duration: 300
+- extendedWaitUntil:
+    visible: 'On page 2, refreshed 0'
+    timeout: 10000
+- tapOn: Last page
+- extendedWaitUntil:
+    visible: 'On page 3, refreshed 0'
+    timeout: 10000
+- assertVisible: Third page
+- swipe:
+    from: Pull from here
+    direction: DOWN
+    duration: 600
+- extendedWaitUntil:
+    visible: 'On page 3, refreshed 1'
+    timeout: 10000
+# The header takes a moment to close.
+- waitForAnimationToEnd:
+    timeout: 5000
+- tapOn: Refresh by code
+- extendedWaitUntil:
+    visible: 'On page 3, refreshed 2'
+    timeout: 10000
+- takeScreenshot: pager

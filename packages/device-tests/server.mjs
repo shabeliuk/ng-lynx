@@ -121,6 +121,18 @@ function respond(root, pathname, requests, res) {
     res.writeHead(404).end();
     return;
   }
-  res.writeHead(200, { 'Access-Control-Allow-Origin': '*' });
-  createReadStream(file).pipe(res);
+  const headers = { 'Access-Control-Allow-Origin': '*', 'Accept-Ranges': 'bytes' };
+  if (pathname.endsWith('.mp4')) headers['Content-Type'] = 'video/mp4';
+  const { size } = statSync(file);
+  const range = /^bytes=(\d*)-(\d*)$/.exec(res.req.headers.range ?? '');
+  if (!range || (!range[1] && !range[2])) {
+    res.writeHead(200, { ...headers, 'Content-Length': size });
+    createReadStream(file).pipe(res);
+    return;
+  }
+  // iOS's video player only asks for parts of the file.
+  const start = range[1] ? Number(range[1]) : size - Number(range[2]);
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
+  createReadStream(file, { start, end }).pipe(res);
 }
