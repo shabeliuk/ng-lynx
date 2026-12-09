@@ -118,6 +118,7 @@ final class DeviceFlows: XCTestCase {
         case "scrollUntilVisible":
             try scrollUntilVisible(step)
         case "input":
+            // typeText with no focused field records a test failure that ends the whole run, so check first.
             try requireKeyboardFocus()
             app.typeText(step["text"] as? String ?? "")
         case "key":
@@ -221,9 +222,17 @@ final class DeviceFlows: XCTestCase {
             return
         }
         let text = step["text"] as? String ?? ""
-        guard let element = waitVisible(text, timeout: optional ? 3 : 10, relativeTo: step) else {
+        guard var element = waitVisible(text, timeout: optional ? 3 : 10, relativeTo: step) else {
             if optional { return }
             throw FlowError(description: "nothing to tap: \"\(text)\"\(describe(step))")
+        }
+        // A field under the keyboard (it stays up after typing in the one above) would be tapped through to a
+        // key. Maestro on a taller screen never meets this: let go of the field, then find the target again.
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists, keyboard.frame.contains(CGPoint(x: element.frame.midX, y: element.frame.midY)) {
+            coordinate(percent: "50%,4%").tap()
+            Thread.sleep(forTimeInterval: 0.6)
+            if let again = waitVisible(text, timeout: 5, relativeTo: step) { element = again }
         }
         center(of: element).tap()
     }
@@ -292,14 +301,18 @@ final class DeviceFlows: XCTestCase {
     }
 
     /// typeText with nothing focused records a test failure that ends the whole run, so check first.
-    private func requireKeyboardFocus() throws {
+    private func hasKeyboardFocus() -> Bool {
         let focused = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true"))
-        let deadline = Date().addingTimeInterval(3)
+        let deadline = Date().addingTimeInterval(2)
         repeat {
-            if focused.firstMatch.exists { return }
+            if focused.firstMatch.exists { return true }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < deadline
-        throw FlowError(description: "no field has keyboard focus")
+        return false
+    }
+
+    private func requireKeyboardFocus() throws {
+        guard hasKeyboardFocus() else { throw FlowError(description: "no field has keyboard focus") }
     }
 
     // MARK: Finding elements

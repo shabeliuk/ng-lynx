@@ -63,8 +63,8 @@ const HOST_GAPS = {
   attributes: ['"Preset" is not visible', "the host's engine (3.9 pods) has no default-value on <input>"],
   selfcheck: ['"Failures: none" is not visible', "the 3.9 engine fails two checks: @defer (on viewport) never leaves its placeholder, and the WebSocket echo gets no answer"],
   drawing: ['"Drawn yes, from a file yes" never became visible', "the host draws on the canvas but doesn't load the image from a file into it"],
-  defer: ['"Immediate block rendered" never became visible', "the page stays blank in the host; its selfcheck also shows @defer (on viewport) never leaving its placeholder"],
-  form: ['no field has keyboard focus', "a tap on the <textarea> doesn't give it keyboard focus in the host"],
+  defer: ['"Immediate block rendered" never became visible', "the page stays blank in the host, back button included; cause not found (the host app logs nothing we can read)"],
+  form: ['no field has keyboard focus', "XCUITest can't type into the host's <textarea>: a tap draws its caret, but XCUITest reports no keyboard focus"],
   video: ['"Video playing" never became visible', "the host draws nothing for <video> (a blank area)"],
   assets: ['Inlined image loaded', "the host's image loader doesn't load data: URLs"],
 };

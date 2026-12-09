@@ -298,7 +298,8 @@ Flows reported as host gaps rather than failures, each stopping at the step name
 `<input>`), `assets` (its image loader doesn't load `data:` URLs), `selfcheck` (the 3.9 engine fails two checks:
 `@defer (on viewport)` never leaves its placeholder, and the WebSocket echo gets no answer), `video` (the host
 draws a blank area for `<video>`), `drawing` (the canvas draws, but not from a file), `form` (a tap on the
-`<textarea>` doesn't give it keyboard focus) and `defer` (the page stays blank). Any other failure fails the run.
+`<textarea>` draws a caret, but XCUITest reports no keyboard focus and typing through it ends the test run) and
+`defer` (the page stays blank, back button included; the host app logs nothing readable, so the cause is not found). Any other failure fails the run.
 
 **Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 38 of 45 flows pass, the other 7 stop at the
 host gaps above, and none fails. `variant-genui-a2ui` hangs the test runner and is skipped. The simulator gives the
