@@ -27,6 +27,7 @@ import { parseArgs } from 'node:util';
 
 import { checkScreenshots } from './screenshots.mjs';
 import { serve } from './server.mjs';
+import { EXAMPLES, buildExample } from './examples.mjs';
 import { FIRST_SCREEN_SNAPSHOT, VARIANTS } from './variants.mjs';
 import { ensureExplorer, ensureMaestro, tools } from './tools.mjs';
 
@@ -283,6 +284,11 @@ for (const variant of VARIANTS.filter((name) => flows.some((flow) => flow === `v
     cwd: here,
     env: { ...buildEnv, DEVICE_TESTS_VARIANT: variant },
   });
+}
+// The examples, for the flows that open them: each into <dist>/examples/<name>/, not its own dist/.
+for (const example of EXAMPLES.filter((name) => flows.includes(`example-${name}`))) {
+  // Android's driver reads only views: the examples are built without flattening there, as the genui variant is.
+  buildExample(example, { ...buildEnv, ...(platform === 'android' ? { DEVICE_TESTS_NO_FLATTEN: 'true' } : {}) });
 }
 console.log('Preparing the tools and the device');
 const maestro = await ensureMaestro();

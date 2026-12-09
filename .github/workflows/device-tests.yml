@@ -29,7 +29,7 @@ jobs:
       matrix:
         angular: [21, 22]
         # Two emulators each run half the flows: one run of all of them nears the timeout.
-        shard: [1, 2]
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
 
@@ -78,7 +78,7 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: node packages/device-tests/run.mjs --platform android --shard ${{ matrix.shard }}/2
+          script: node packages/device-tests/run.mjs --platform android --shard ${{ matrix.shard }}/3
 
       - uses: actions/upload-artifact@v7
         if: always()
