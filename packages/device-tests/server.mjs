@@ -1,6 +1,7 @@
 // A static server for dist/ that remembers what the device asked for: the requests
 // show which chunks and assets really loaded.
 import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
@@ -80,6 +81,11 @@ export function serve(root, port, { host = '127.0.0.1', main = 'main' } = {}) {
     }
     respond(root, pathname, requests, res);
   });
+  server.on('upgrade', (req, socket) => {
+    if (new URL(req.url, 'http://x').pathname !== '/ws') return socket.destroy();
+    requests.push({ pathname: '/ws', status: 200 });
+    echoWebSocket(req, socket);
+  });
   return new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, host, () => resolve({ requests, close: () => server.close() }));
@@ -135,4 +141,38 @@ function respond(root, pathname, requests, res) {
   const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
   res.writeHead(206, { ...headers, 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
   createReadStream(file, { start, end }).pipe(res);
+}
+
+/**
+ * For the selfcheck screen's WebSocket: the handshake, then every text message
+ * answered with `echo: <message>`. Only what one short text frame needs.
+ */
+function echoWebSocket(req, socket) {
+  const accept = createHash('sha1')
+    .update(`${req.headers['sec-websocket-key']}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`)
+    .digest('base64');
+  socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+  socket.on('error', () => {});
+  let buffered = Buffer.alloc(0);
+  socket.on('data', (chunk) => {
+    buffered = Buffer.concat([buffered, chunk]);
+    while (buffered.length >= 6) {
+      const opcode = buffered[0] & 0x0f;
+      let length = buffered[1] & 0x7f;
+      let offset = 2;
+      if (length === 126) {
+        if (buffered.length < 4) return;
+        length = buffered.readUInt16BE(2);
+        offset = 4;
+      }
+      if (buffered.length < offset + 4 + length) return;
+      const mask = buffered.subarray(offset, offset + 4);
+      const body = Buffer.from(buffered.subarray(offset + 4, offset + 4 + length).map((byte, at) => byte ^ mask[at % 4]));
+      buffered = buffered.subarray(offset + 4 + length);
+      if (opcode === 0x8) return socket.end(Buffer.from([0x88, 0x00]));
+      if (opcode !== 0x1) continue;
+      const reply = Buffer.from(`echo: ${body.toString()}`);
+      socket.write(Buffer.concat([Buffer.from([0x81, reply.length]), reply]));
+    }
+  });
 }

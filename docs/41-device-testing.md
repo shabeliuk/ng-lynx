@@ -166,7 +166,8 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `transition` | `lynxEnter` and `lynxLeave`, and a CSS transition's `transitionend` | A leaving element removed at once, or only by its timeout |
 | `churn` | 400 swaps, reorders and leave animations | Tree operations the engine refuses |
 | `css` | Five pages of CSS properties, compared with saved screenshots | A property the engine stops drawing, which raises no error |
-| `performance` | The entries `lynx.performance` delivers, and a flagged update's pipeline entry | The engine changing what it reports |
+| `performance` | The entries `lynx.performance` delivers, and a flagged update's pipeline entry, and what the type guards make of them | The engine changing what it reports |
+| `selfcheck` | 19 checks the screen runs on its own: selector queries (`fields`, `path`, `lynxSelectAll`), `LynxIntersectionObserver`, `(uiappear)`, `@defer (on viewport)`, session storage, global events, `LynxPerformance`, `requestAnimationFrame`, the error handler, native modules, op logging, system info, shared modules, `fetchBundle`, and a WebSocket echo from the test server | An API that works headlessly and not on an engine. The flow fails on any line under `Failures:`. `DEVICE_TESTS_SELECTOR_QUERIES=true` builds it with the other `enableSelectorQueries` mode |
 | `lifecycle` | `lynxForeground()` when another page covers this one (iOS) | The signal not following the host |
 
 **The timing screen** ("Open timing") shows numbers to take from a real phone:

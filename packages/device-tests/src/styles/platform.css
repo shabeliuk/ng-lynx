@@ -12,3 +12,16 @@
   border-radius: 8px;
   background-color: #3b82f6;
 }
+
+/* selfcheck.component.ts: three boxes the queries measure, all on screen. */
+.selfcheck-probes {
+  display: flex;
+  flex-direction: row;
+  margin-top: 8px;
+}
+.selfcheck-probe {
+  width: 60px;
+  height: 24px;
+  margin-right: 8px;
+  background-color: #3b7ddd;
+}

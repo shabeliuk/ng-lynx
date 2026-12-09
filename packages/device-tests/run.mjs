@@ -193,6 +193,8 @@ const SERVED = [
   { flow: 'bundle', label: 'the fetchBundle card bundle', test: /^\/remote\/remote-fetch\.lynx\.bundle$/ },
   { flow: 'bundle-query', label: 'the QueryComponent card bundle', test: /^\/remote\/remote-query\.lynx\.bundle$/ },
   { flow: 'platform', label: 'the server-sent events stream', test: /^\/sse$/ },
+  { flow: 'selfcheck', label: 'the WebSocket upgrade', test: /^\/ws$/ },
+  { flow: 'selfcheck', label: 'the card bundle the self-check loads', test: /^\/remote\/remote-fetch\.lynx\.bundle$/ },
   { flow: 'drawing', label: 'the SVG file', test: /^\/drawing\.svg$/ },
   { flow: 'video', label: 'the video clip', test: /^\/media\/clip\.mp4$/ },
   { flow: 'network', label: 'the lazy chunk on a slow network', test: /^\/static\/js\/async\/lazy-route\.[^/]+\.js$/ },
@@ -232,7 +234,8 @@ const ENGINE_ERRORS = [
 ];
 // The last two are the network flow cutting the lazy chunk's connection on purpose, and the bundle
 // flow asking for a bundle that isn't there (the server's empty 404 reads as an empty template).
-const NOISE = /Duplicated Behavior|timing_map|lynx_plugin: load original|load external js script failed! url: http:\/\/127\.0\.0\.1:8791\/static\/js\/async\/lazy-route\.|Load lazy bundle failed, the error message is: template binary is empty/;
+// The self-check reports an error through its error handler on purpose: the engine shows it as a toast.
+const NOISE = /device-tests deliberate error|Duplicated Behavior|timing_map|lynx_plugin: load original|load external js script failed! url: http:\/\/127\.0\.0\.1:8791\/static\/js\/async\/lazy-route\.|Load lazy bundle failed, the error message is: template binary is empty/;
 
 function checkLog(file) {
   const lines = readFileSync(file, 'utf8').split('\n');

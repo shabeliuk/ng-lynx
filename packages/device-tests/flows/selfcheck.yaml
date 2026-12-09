@@ -1,0 +1,21 @@
+# The platform APIs that need no touch: the screen runs its checks as it opens (queries,
+# observers, session storage, global events, performance, requestAnimationFrame, the error
+# handler, native modules, op logging, system info, shared modules, fetchBundle, a
+# WebSocket echo from run.mjs's server) and lists each failure. See selfcheck.component.ts.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open selfcheck
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open selfcheck
+- extendedWaitUntil:
+    visible: Self-check finished
+    timeout: 90000
+- assertVisible: 'Failures: none'
+- takeScreenshot: selfcheck

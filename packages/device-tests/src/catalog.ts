@@ -21,6 +21,7 @@ import { WaterfallComponent } from './screens/lists/waterfall.component.js';
 import { BundleComponent } from './screens/platform/bundle.component.js';
 import { NetworkComponent } from './screens/platform/network.component.js';
 import { PerformanceComponent } from './screens/platform/performance.component.js';
+import { SelfcheckComponent } from './screens/platform/selfcheck.component.js';
 import { PlatformComponent } from './screens/platform/platform.component.js';
 import { UserComponent } from './screens/routing/user.component.js';
 import { ChurnComponent } from './screens/stability/churn.component.js';
@@ -122,6 +123,7 @@ export const CATALOG: Area[] = [
     title: 'Platform',
     screens: [
       { path: 'platform', label: 'Open platform', component: PlatformComponent, flows: ['platform', 'lifecycle'] },
+      { path: 'selfcheck', label: 'Open selfcheck', component: SelfcheckComponent, flows: ['selfcheck'] },
       { path: 'performance', label: 'Open performance', component: PerformanceComponent, flows: ['performance'] },
       { path: 'network', label: 'Open network', component: NetworkComponent, flows: ['network'] },
       { path: 'bundle', label: 'Open bundle', component: BundleComponent, flows: ['bundle', 'bundle-query'] },

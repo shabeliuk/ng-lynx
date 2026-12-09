@@ -111,6 +111,9 @@ export default defineConfig({
             removeDescendantSelectorScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
           }
         : {}),
+      // The selfcheck screen's queries go through this. DEVICE_TESTS_SELECTOR_QUERIES=true runs
+      // them the other way: every element has its reference attribute from the start.
+      enableSelectorQueries: process.env.DEVICE_TESTS_SELECTOR_QUERIES === 'true' ? true : 'lazy',
       enableCSSSelector: true,
       enableCSSInheritance: true,
       enableNewGesture: true,
