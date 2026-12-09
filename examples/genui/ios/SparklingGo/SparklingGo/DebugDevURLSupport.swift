@@ -6,6 +6,7 @@ import Foundation
 import Sparkling
 import UIKit
 #if DEBUG
+import Lynx
 import XElement
 #endif
 
@@ -101,9 +102,9 @@ enum DebugDevURLSupport {
         }
         if environment["SPARKLING_TEST_ELEMENTS"] == "1" {
             // The <markdown> tag of Lynx Explorer: this host's XElement pod registers it as x-markdown only.
-            context.customUIElements = (context.customUIElements ?? []) + [
-                SparklingLynxElement(lynxElementName: "markdown", lynxElementClassName: LynxMarkdownUI.self)
-            ]
+            // It needs its shadow node as well as its UI, or it measures zero and never draws.
+            LynxComponentRegistry.registerShadowNode(LynxMarkdownShadowNode.self, withName: "markdown")
+            LynxComponentRegistry.registerUI(LynxMarkdownUI.self, withName: "markdown")
         }
     }
     #endif

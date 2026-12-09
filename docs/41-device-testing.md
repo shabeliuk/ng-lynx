@@ -278,19 +278,37 @@ the server.
 
 The host app's debug builds read two launch variables from the runner (`DebugDevURLSupport.applyDeviceTestHooks`):
 `SPARKLING_TEST_INIT_DATA` becomes `mockData` in the page's init data, as Explorer passes it, and
-`SPARKLING_TEST_ELEMENTS=1` registers `LynxMarkdownUI` under the name `markdown` (the XElement pod registers it
-only as `x-markdown`). They compile and the app builds for the simulator; **no flow has yet shown them working**,
-because the two runs made after writing them never reached a flow (2026-12-09: the phone refused the test
-runner with "Lost pending connection to the test runner before launch", and the simulator run sat until its
-timeout with a macOS prompt open on the Mac). The `HOST_GAPS` list is unchanged until a run says otherwise.
-The runner now converts `waitForAnimationToEnd` (a pause), `hideKeyboard`, `below:` and `above:`
+`SPARKLING_TEST_ELEMENTS=1` registers `markdown` (the XElement pod registers it only as `x-markdown`), as both a
+UI and a shadow node: with the UI alone the element measures zero and never draws. Both work on a simulator
+(2026-12-09): `host-data` passes, and `attributes` gets past `Markdown drawn: yes`.
+The runner converts `waitForAnimationToEnd` (a pause), `hideKeyboard`, `below:` and `above:`
 (`assertVisible`, `tapOn`) and a bare `tapOn: {below: <label>}` (the nearest text field under the label),
-and `node iphone.mjs --plan` converts all of `flows/`.
+and `node iphone.mjs --plan` converts all of `flows/`. It matches text against an element's label,
+identifier or value.
 
-Three flows stop at something Explorer provides and the host doesn't, and are reported as host gaps
-rather than failures: `host-data` (the host passes no init data), `attributes` (it doesn't register
-`<markdown>`) and `assets` (its image loader doesn't load `data:` URLs). Each stops at that step, so its
-later steps don't run on the phone. Any other failure fails the run.
+On a simulator the test runner's output doesn't reach `xcodebuild`, so the runner writes each step and verdict
+to a file the Mac reads (`FLOW_LOG`), and each failure's screenshot to `artifacts-iphone/` (`FLOW_SHOTS`). It
+doesn't call `XCTFail`: recording an issue blocks the test runner for minutes while XCTest snapshots a big
+screen. A run that reports nothing for four minutes (`IPHONE_STALL_SECONDS`) is killed and its flow marked as
+hung. After that, or after a killed run, the simulator can refuse the next one ("Busy"): `xcrun simctl --set
+~/Library/Developer/XCTestDevices delete all` clears it.
+
+Flows reported as host gaps rather than failures, each stopping at the step named, so its later steps don't run:
+`host-data` (the host passes no init data: now fixed), `attributes` (the 3.9 pods have no `default-value` on
+`<input>`), `assets` (its image loader doesn't load `data:` URLs), `selfcheck` (the 3.9 engine fails two checks:
+`@defer (on viewport)` never leaves its placeholder, and the WebSocket echo gets no answer) and `video` (the host
+draws a blank area for `<video>`). Any other failure fails the run.
+
+**Simulator host run, 2026-12-09 (Sparkling host, engine 3.9 pods, iOS 26.5):** 46 flows convert. Passed: animate,
+bundle, bundle-query, churn, controls, coordinator, counter, css, gesture, gesture-lab, host-data, input,
+lazy-list, lazy-route, list, main-thread, memory, nested, network, overlay, performance, pickers, platform,
+projection, route-param, timing, transition, variant-genui-parts, variant-i18n, variant-options, variant-styling,
+variant-worklet-runtime. Not resolved, cause not found: `defer` (the screen is blank), `drawing`, `events` (a
+tap at `point: 50%,90%` of an element doesn't register), `form`, `pager` (the swipe doesn't turn the page),
+`variant-genui-more` ("Surface: deleted" never appears) and `variant-genui-openui` (a scroll doesn't reach the
+badge). `variant-genui-a2ui` hangs the test runner after "Add to cart", so the runner skips it. None of these is
+known to be a bug in ng-lynx: the ones that pass in Explorer 4.2 may be gestures the converter sends differently,
+or the older engine. The real iPhone has not been run since these changes.
 
 **First run, 2026-11-22, iPhone 14 Pro:** 12 of 15 flows passed (counter, gesture, gesture-lab,
 input, lazy-route, list, main-thread, memory, network, platform, route-param, timing), and the three

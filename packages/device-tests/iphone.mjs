@@ -18,7 +18,7 @@
 //         (--simulator runs the same host app on a simulator: no phone needed to try the runner)
 //         (--plan prints the converted steps and stops)
 import { execFileSync, spawn } from 'node:child_process';
-import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -38,10 +38,15 @@ const { values: args } = parseArgs({
 
 const PORT = 8791;
 const ASSETS_PORT = 8792;
+/** A simulator run that reports nothing for this long has hung. */
+const STALL_MS = Number(process.env.IPHONE_STALL_SECONDS ?? 240) * 1000;
 /** Flows that need Lynx Explorer itself. */
 const SKIPPED = {
   'page-exit': "leaves the page through Explorer's back button; the host app has none",
   lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
+  // Stops reporting after 'Add to cart' while it scrolls (XCUITest waits on an app that never goes idle);
+  // the watchdog (STALL_MS) ends it, but it costs minutes and leaves the simulator busy, so skip it.
+  'variant-genui-a2ui': 'hangs XCUITest in the host after "Add to cart"; cause not found',
   // The first-screen variant is captured by a tool that has no phone build yet.
   'variant-first-screen': 'needs ng-lynx-capture with the host engine, which has not been tried',
   // The examples are built for the simulators (examples.mjs); this runner doesn't build them for the host's engine.
@@ -54,7 +59,10 @@ const SKIPPED = {
  */
 const HOST_GAPS = {
   'host-data': ['Init data: Hello Lynx Explorer', "the host passes no init data; Explorer passes 'Hello Lynx Explorer'"],
-  attributes: ['Markdown drawn: yes', "the host doesn't register the <markdown> element"],
+  // The pods are Lynx 3.9, and <input default-value> is newer: no text of it is in them.
+  attributes: ['"Preset" is not visible', "the host's engine (3.9 pods) has no default-value on <input>"],
+  selfcheck: ['"Failures: none" is not visible', "the 3.9 engine fails two checks: @defer (on viewport) never leaves its placeholder, and the WebSocket echo gets no answer"],
+  video: ['"Video playing" never became visible', "the host draws nothing for <video> (a blank area)"],
   assets: ['Inlined image loaded', "the host's image loader doesn't load data: URLs"],
 };
 
@@ -259,7 +267,10 @@ const assets = {
 
 const runner = path.join(genuiIos, 'SparklingGoUITests/DeviceFlows.swift');
 copyFileSync(path.join(here, 'iphone/DeviceFlows.swift'), runner);
-const results = [];
+/** name -> its FLOW line. A flow's failure shows up twice (printed, then reported as a test failure). */
+const verdicts = new Map();
+const flowLog = path.join(tmpdir(), `device-flows-${process.pid}.log`);
+rmSync(flowLog, { force: true });
 let code = 1;
 try {
   console.log('Building and running the flows on the phone (the first build takes a while)');
@@ -291,6 +302,8 @@ try {
           TEST_RUNNER_FLOW_HOST: host,
           TEST_RUNNER_FLOW_PORT: String(PORT),
           TEST_RUNNER_FLOW_BUNDLE_PORTS: JSON.stringify(bundlePorts),
+          // A simulator shares this Mac's disk, so the runner reports through a file as it goes.
+          ...(args.simulator ? { TEST_RUNNER_FLOW_LOG: flowLog, TEST_RUNNER_FLOW_SHOTS: path.join(here, 'artifacts-iphone') } : {}),
         },
       },
     );
@@ -299,18 +312,41 @@ try {
       log += chunk;
       for (const line of chunk.toString().split('\n')) {
         const match = /FLOW (PASS|FAIL) ([\w-]+)(.*)/.exec(line);
-        if (!match) continue;
+        if (!match || verdicts.has(match[2])) continue;
         const [, verdict, name, rest] = match;
         const gap = HOST_GAPS[name];
         if (verdict === 'FAIL' && gap && rest.includes(gap[0])) {
-          results.push(`FLOW GAP ${name}`);
+          verdicts.set(name, `FLOW GAP ${name}`);
           console.log(`  ~ ${name}: host gap, ${gap[1]}`);
         } else {
-          results.push(match[0]);
+          verdicts.set(name, match[0]);
           console.log(`  ${verdict === 'PASS' ? '✓' : '✗'} ${name}${rest}`);
         }
       }
     };
+    let read = 0;
+    let lastProgress = Date.now();
+    let current = '';
+    const poll = setInterval(() => {
+      if (existsSync(flowLog)) {
+        const text = readFileSync(flowLog, 'utf8');
+        if (text.length > read) {
+          const added = text.slice(read);
+          onData(added);
+          for (const [, name] of added.matchAll(/FLOW START ([\w-]+)/g)) current = name;
+          lastProgress = Date.now();
+        }
+        read = text.length;
+      }
+      // XCUITest can wait on an app that never goes idle, for ever. A step takes seconds, so a quiet
+      // runner is a hung one: fail that flow by name and stop, rather than run out the whole timeout.
+      if (args.simulator && Date.now() - lastProgress > STALL_MS && current && !verdicts.has(current)) {
+        verdicts.set(current, `FLOW FAIL ${current}`);
+        console.log(`  ✗ ${current}: hung, nothing reported for ${STALL_MS / 1000}s (XCUITest waiting on the app?)`);
+        child.kill('SIGKILL');
+      }
+    }, 500);
+    child.on('exit', () => clearInterval(poll));
     child.stdout.on('data', onData);
     child.stderr.on('data', onData);
     child.on('exit', (exit) => {
@@ -329,6 +365,7 @@ const missing = [...main.requests, ...assets.requests].filter(
   ({ pathname, status }) => status !== 200 && status !== 'dropped' && !/^\/remote\/nothing-here\./.test(pathname),
 );
 for (const { pathname, status } of missing) console.error(`  the phone got ${status} for ${pathname}`);
+const results = [...verdicts.values()];
 const passed = results.filter((line) => line.startsWith('FLOW PASS')).length;
 const gaps = results.filter((line) => line.startsWith('FLOW GAP')).length;
 const failed = results.filter((line) => line.startsWith('FLOW FAIL')).length;

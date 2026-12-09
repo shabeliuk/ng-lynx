@@ -37,24 +37,39 @@ final class DeviceFlows: XCTestCase {
             let name = flow["name"] as? String ?? "?"
             let steps = flow["steps"] as? [[String: Any]] ?? []
             let started = Date()
+            note("FLOW START \(name)")
             do {
                 try run(steps)
-                print("FLOW PASS \(name) \(Int(Date().timeIntervalSince(started)))s")
+                note("FLOW PASS \(name) \(Int(Date().timeIntervalSince(started)))s")
             } catch {
                 attach("\(name)-failure")
-                print("FLOW FAIL \(name): \(error)")
+                note("FLOW FAIL \(name): \(error)")
+                // No XCTFail here: recording an issue blocks the runner for minutes while XCTest snapshots
+                // a large screen. iphone.mjs reads the FLOW lines and fails the run itself.
                 failed.append(name)
             }
-        }
-        if !failed.isEmpty {
-            XCTFail("Failed flows: \(failed.joined(separator: ", "))")
         }
     }
 
     // MARK: Steps
 
+    /// Prints, and on a simulator (which shares this Mac's disk) also appends to FLOW_LOG, because
+    /// a simulator's test runner doesn't forward its stdout to xcodebuild.
+    private func note(_ line: String) {
+        print(line)
+        guard let path = environment["FLOW_LOG"], let data = (line + "\n").data(using: .utf8) else { return }
+        if let handle = FileHandle(forWritingAtPath: path) {
+            handle.seekToEndOfFile()
+            handle.write(data)
+            handle.closeFile()
+        } else {
+            FileManager.default.createFile(atPath: path, contents: data)
+        }
+    }
+
     private func run(_ steps: [[String: Any]]) throws {
         for step in steps {
+            note("STEP \(step["type"] as? String ?? "?") \(step["text"] as? String ?? step["visible"] as? String ?? "")")
             try perform(step)
         }
     }
@@ -260,8 +275,8 @@ final class DeviceFlows: XCTestCase {
 
     private func query(_ text: String) -> XCUIElementQuery {
         let predicate = NSPredicate(
-            format: "label MATCHES %@ OR label == %@ OR identifier MATCHES %@ OR identifier == %@",
-            text, text, text, text)
+            format: "label MATCHES %@ OR label == %@ OR identifier MATCHES %@ OR identifier == %@ OR value == %@",
+            text, text, text, text, text)
         return app.descendants(matching: .any).matching(predicate)
     }
 
@@ -374,9 +389,15 @@ final class DeviceFlows: XCTestCase {
     }
 
     private func attach(_ name: String) {
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let screenshot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        // A simulator shares this Mac's disk, so the picture also lands where iphone.mjs says.
+        if let directory = environment["FLOW_SHOTS"] {
+            try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+            try? screenshot.pngRepresentation.write(to: URL(fileURLWithPath: "\(directory)/\(name).png"))
+        }
     }
 }
