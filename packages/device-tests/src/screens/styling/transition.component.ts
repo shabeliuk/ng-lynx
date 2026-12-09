@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { LynxEnter, LynxLeave } from 'ng-lynx';
+import { DEFAULT_TRANSITION_TIMEOUT, LynxEnter, LynxLeave } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 import { BackButtonComponent } from '../../shared/back-button.component.js';
@@ -26,6 +26,7 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
         <text class="button-label">Fade box</text>
       </view>
       <text class="line" [flatten]="false">Enter ended: {{ enterEnded() }}</text>
+      <text class="line" [flatten]="false">Default timeout: {{ defaultTimeout }} ms</text>
       <text class="line" [flatten]="false">Transition ended: {{ transitionEnded() }}</text>
       <view class="transition-box" [class.faded]="faded()" (transitionend)="transitionEnded.set(transitionEnded() + 1)"></view>
       @if (open()) {
@@ -44,6 +45,7 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
   `,
 })
 export class TransitionComponent {
+  protected readonly defaultTimeout = DEFAULT_TRANSITION_TIMEOUT;
   protected readonly open = signal(false);
   protected readonly faded = signal(false);
   protected readonly enterEnded = signal(0);

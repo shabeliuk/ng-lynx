@@ -38,23 +38,6 @@
     ]
   },
   {
-    "reason": "Phase 4: Angular features, animations and build options",
-    "items": [
-      "ng-lynx#GESTURE_TYPE",
-      "ng-lynx#DEFAULT_TRANSITION_TIMEOUT",
-      "ng-lynx/worklet#lynxAnimate",
-      "ng-lynx/worklet#lynxTween",
-      "ng-lynx/worklet#registerWorklet",
-      "plugin#enableCSSInvalidation",
-      "plugin#enableAccessibilityElement",
-      "plugin#defaultDisplayLinear",
-      "plugin#customCSSInheritanceList",
-      "plugin#workletRuntime",
-      "plugin#firstScreen",
-      "plugin#i18n"
-    ]
-  },
-  {
     "reason": "Phase 5: GenUI",
     "items": [
       "ng-lynx/genui#A2UI_DEFAULT_CATALOG_ID",

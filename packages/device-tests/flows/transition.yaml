@@ -16,6 +16,7 @@ appId: ${APP_ID}
 - extendedWaitUntil:
     visible: 'Enter ended: 0'
     timeout: 5000
+- assertVisible: 'Default timeout: 2000 ms'
 - assertNotVisible: Animated panel
 - tapOn: Toggle panel
 - extendedWaitUntil:

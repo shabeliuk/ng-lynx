@@ -1,0 +1,42 @@
+# Content projection: a slot by attribute, one by tag with fallback content, the default slot, ngProjectAs, and projected content that stays reactive. `below` and `above` check the slot each piece landed in.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open projection
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open projection
+- extendedWaitUntil:
+    visible: 'Card title original'
+    timeout: 5000
+- assertVisible:
+    text: 'Body text'
+    below: 'Card title original'
+- assertVisible:
+    text: 'Header via ngProjectAs'
+    below: 'Card title original'
+    above: 'Body text'
+- assertVisible:
+    text: 'Default footer'
+    below: 'Body text'
+- assertVisible:
+    text: 'Given footer'
+    below: 'Second title'
+- tapOn: Rename
+- extendedWaitUntil:
+    visible: 'Card title renamed'
+    timeout: 5000
+- tapOn: Show extra
+- extendedWaitUntil:
+    visible: 'Extra body'
+    timeout: 5000
+- assertVisible:
+    text: 'Extra body'
+    below: 'Body text'
+    above: 'Default footer'
+- takeScreenshot: projection

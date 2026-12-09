@@ -1,0 +1,19 @@
+// Compiled to plain CSS before the Lynx stylesheet compiler sees it: a variable, arithmetic,
+// nesting and a mixin. The widths are what the screen measures.
+$unit: 8px;
+
+@mixin box($width) {
+  width: $width;
+  height: $unit * 3;
+  background-color: #3a7bd5;
+}
+
+.sass-outer {
+  @include box($unit * 20);
+  margin-bottom: $unit;
+
+  .sass-inner {
+    @include box($unit * 10);
+    background-color: #e5484d;
+  }
+}

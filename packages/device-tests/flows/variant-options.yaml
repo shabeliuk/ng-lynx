@@ -1,0 +1,19 @@
+# A build with defaultDisplayLinear: false, customCSSInheritanceList: ['direction'], enableCSSInvalidation and enableAccessibilityElement. Each shows in how its boxes laid out (src/variants/options).
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/options/main
+      READY: 'Options'
+- extendedWaitUntil:
+    visible: 'Side by side: yes'
+    timeout: 8000
+- extendedWaitUntil:
+    visible: 'Font size inherited: no.*'
+    timeout: 8000
+- tapOn: 'Turn class on'
+- extendedWaitUntil:
+    visible: 'Invalidation: followed'
+    timeout: 8000
+- takeScreenshot: variant-options

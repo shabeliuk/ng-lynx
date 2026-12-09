@@ -1,0 +1,19 @@
+# A build translated to Ukrainian with pluginAngularLynx({ i18n }): $localize in code with a placeholder, and the i18n attribute (src/variants/i18n).
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/i18n/main
+      READY: 'Ласкаво просимо'
+- extendedWaitUntil:
+    visible: 'Повідомлення з атрибута'
+    timeout: 8000
+- extendedWaitUntil:
+    visible: 'Привіт, Ada!'
+    timeout: 8000
+- tapOn: 'Змінити ім’я'
+- extendedWaitUntil:
+    visible: 'Привіт, Grace!'
+    timeout: 8000
+- takeScreenshot: variant-i18n

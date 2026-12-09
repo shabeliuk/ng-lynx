@@ -46,8 +46,15 @@ const NOT_CHECKED = new Set([
   'ng-lynx/package.json',
 ]);
 /** What the app is built from. */
-const ENTRIES = ['src/index.ts', 'src/assets.ts', 'src/remote/remote-entry.ts'];
-const CONFIGS = ['lynx.config.ts', 'lynx.config.producer.ts'];
+const ENTRIES = [
+  'src/index.ts',
+  'src/assets.ts',
+  'src/remote/remote-entry.ts',
+  ...readdirSync(path.join(here, 'src/variants'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => `src/variants/${entry.name}/index.ts`),
+];
+const CONFIGS = ['lynx.config.ts', 'lynx.config.producer.ts', 'lynx.config.variants.ts'];
 
 const failures = [];
 const parse = (file) => ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);

@@ -4,7 +4,10 @@ import {
   defineMainThreadFunction,
   defineMainThreadRef,
   defineWorklet,
+  lynxAnimate,
+  lynxTween,
   mainThreadLynx,
+  registerWorklet,
   runOnBackground,
   type MainThreadGestureEvent,
   type WorkletContext,
@@ -155,3 +158,54 @@ function flingScrollMT(): void {
   fling.atLastScroll = { frames: fling.frames, longest: fling.longest };
 }
 export const flingScroll = defineWorklet(flingScrollMT);
+
+// The animate screen. `lynxAnimate` fades the element the tap hit, and reports the value it
+// ended on; `lynxTween` hands each value to a function, and a second tween is cancelled
+// part way, so it never finishes.
+function fadeMT(ctx: WorkletContext): void {
+  lynxAnimate(ctx, (value) => `opacity: ${value};`, {
+    from: 1,
+    to: 0.25,
+    duration: 300,
+    onFinish: () => ctx.runOnBackground('faded to 0.25'),
+  });
+}
+export const fade = defineWorklet(fadeMT);
+
+function tweenMT(ctx: WorkletContext): void {
+  let updates = 0;
+  lynxTween({
+    from: 0,
+    to: 100,
+    duration: 300,
+    easing: (t) => t * t,
+    onUpdate: () => {
+      updates++;
+    },
+    onFinish: () => ctx.runOnBackground(`tween ended on 100 after ${updates > 1 ? 'several' : 'one'} updates`),
+  });
+}
+export const tween = defineWorklet(tweenMT);
+
+function cancelledTweenMT(ctx: WorkletContext): void {
+  let last = 0;
+  const handle = lynxTween({
+    from: 0,
+    to: 100,
+    duration: 1000,
+    onUpdate: (value) => {
+      last = value;
+    },
+    onFinish: () => ctx.runOnBackground('cancelled tween finished'),
+  });
+  setTimeout(() => {
+    handle.cancel();
+    ctx.runOnBackground(last < 100 ? 'tween cancelled early' : 'tween cancelled too late');
+  }, 150);
+}
+export const cancelledTween = defineWorklet(cancelledTweenMT);
+
+// Registered under a name of its own, and bound by that string: `{ tap: 'registeredTap' }`.
+registerWorklet('registeredTap', function registeredTapMT(ctx: WorkletContext): void {
+  ctx.runOnBackground('registered by name');
+});

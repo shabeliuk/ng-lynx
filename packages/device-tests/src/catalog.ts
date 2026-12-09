@@ -3,7 +3,13 @@
 // drive it: `npm run check:coverage` fails on a flow no screen claims, and on a claim with
 // no file.
 import type { Type } from '@angular/core';
+import type { Routes } from '@angular/router';
 
+import { AnimateComponent } from './screens/angular/animate.component.js';
+import { DeferComponent } from './screens/angular/defer.component.js';
+import { EventsComponent } from './screens/angular/events.component.js';
+import { NestedComponent, nestedRoutes } from './screens/angular/nested.component.js';
+import { ProjectionComponent } from './screens/angular/projection.component.js';
 import { AttributesComponent } from './screens/elements/attributes.component.js';
 import { CoordinatorComponent } from './screens/elements/coordinator.component.js';
 import { DrawingComponent } from './screens/elements/drawing.component.js';
@@ -41,6 +47,8 @@ export interface Screen {
   /** The home button's text. The flows tap it. */
   label: string;
   component?: Type<unknown>;
+  /** Routes below this one, for a screen that has a router outlet. */
+  children?: Routes;
   loadComponent?: () => Promise<Type<unknown>>;
   /** Names of the flows in flows/ that drive this screen. */
   flows: string[];
@@ -55,6 +63,8 @@ export interface Area {
 export const OTHER_FLOWS = {
   home: ['counter', 'host-data', 'page-exit'],
   'assets bundle': ['assets'],
+  // Small apps of their own, built by lynx.config.variants.ts (variants.mjs).
+  variants: ['variant-options', 'variant-i18n', 'variant-styling', 'variant-first-screen', 'variant-worklet-runtime'],
 };
 
 export const CATALOG: Area[] = [
@@ -73,6 +83,16 @@ export const CATALOG: Area[] = [
         flows: ['lazy-route'],
       },
       { path: 'users/:id', link: '/users/7', label: 'Open user 7', component: UserComponent, flows: ['route-param'] },
+    ],
+  },
+  {
+    title: 'Angular',
+    screens: [
+      { path: 'nested', label: 'Open nested', component: NestedComponent, children: nestedRoutes, flows: ['nested'] },
+      { path: 'defer', label: 'Open defer', component: DeferComponent, flows: ['defer'] },
+      { path: 'projection', label: 'Open projection', component: ProjectionComponent, flows: ['projection'] },
+      { path: 'events', label: 'Open events', component: EventsComponent, flows: ['events'] },
+      { path: 'animate', label: 'Open animate', component: AnimateComponent, flows: ['animate'] },
     ],
   },
   {

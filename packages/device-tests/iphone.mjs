@@ -26,6 +26,7 @@ import { parseArgs } from 'node:util';
 import { parseAllDocuments } from 'yaml';
 
 import { serve } from './server.mjs';
+import { VARIANTS } from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const genuiIos = path.join(here, '../../examples/genui/ios');
@@ -39,6 +40,8 @@ const ASSETS_PORT = 8792;
 const SKIPPED = {
   'page-exit': "leaves the page through Explorer's back button; the host app has none",
   lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
+  // The host opens its own main bundle, and the variants are separate builds (variants.mjs).
+  ...Object.fromEntries(VARIANTS.map((name) => [`variant-${name}`, 'is a variant build the host app does not open'])),
 };
 /**
  * Steps that check something Explorer provides and the genui host doesn't (2026-11-22). A flow

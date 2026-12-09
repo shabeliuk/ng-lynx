@@ -27,6 +27,7 @@ import { parseArgs } from 'node:util';
 
 import { checkScreenshots } from './screenshots.mjs';
 import { serve } from './server.mjs';
+import { FIRST_SCREEN_SNAPSHOT, VARIANTS } from './variants.mjs';
 import { ensureExplorer, ensureMaestro, tools } from './tools.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -270,6 +271,17 @@ for (const fetcher of ['fetch-bundle', 'query-component']) {
   run('pnpm', ['exec', 'rspeedy', 'build', '--config', 'lynx.config.producer.ts'], {
     cwd: here,
     env: { ...buildEnv, DEVICE_TESTS_FETCHER: fetcher },
+  });
+}
+// The variant apps, only for the flows that open them. The first-screen one is captured first.
+for (const variant of VARIANTS.filter((name) => flows.includes(`variant-${name}`))) {
+  if (variant === 'first-screen') {
+    mkdirSync(path.dirname(path.join(here, FIRST_SCREEN_SNAPSHOT)), { recursive: true });
+    run('pnpm', ['exec', 'ng-lynx-capture', 'src/variants/first-screen/entry.ts', FIRST_SCREEN_SNAPSHOT], { cwd: here, env: buildEnv });
+  }
+  run('pnpm', ['exec', 'rspeedy', 'build', '--config', 'lynx.config.variants.ts'], {
+    cwd: here,
+    env: { ...buildEnv, DEVICE_TESTS_VARIANT: variant },
   });
 }
 console.log('Preparing the tools and the device');

@@ -1,0 +1,40 @@
+# A parent route with an outlet: the redirect to its first child, a query parameter that changes in place, a resolver and route data, and a guard that turns a navigation away until the gate opens.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open nested
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open nested
+- extendedWaitUntil:
+    visible: 'Child A, tab: none'
+    timeout: 5000
+- tapOn: Go to A
+- extendedWaitUntil:
+    visible: 'Child A, tab: one'
+    timeout: 5000
+- tapOn: Next tab
+- extendedWaitUntil:
+    visible: 'Child A, tab: two'
+    timeout: 5000
+- tapOn: Go to B
+- extendedWaitUntil:
+    visible: 'Resolved: after a 300 ms resolver'
+    timeout: 5000
+- assertVisible: 'Route data: static data'
+- tapOn: Go to locked
+- extendedWaitUntil:
+    visible: 'Guard turned away: 1'
+    timeout: 5000
+- assertNotVisible: 'Locked child shown'
+- tapOn: Open gate
+- tapOn: Go to locked
+- extendedWaitUntil:
+    visible: 'Locked child shown'
+    timeout: 5000
+- takeScreenshot: nested

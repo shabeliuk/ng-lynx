@@ -1,0 +1,41 @@
+# Event forms: (tap.self) ignores a tap that bubbled from its child, (catchtap) stops a tap before the box around it, (capture-bindtap) runs before the target's own handler, and (global-bindtap) sees a tap anywhere.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open events
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open events
+- extendedWaitUntil:
+    visible: 'Self taps: 0'
+    timeout: 5000
+- tapOn: Inside self
+- assertVisible: 'Self taps: 0'
+- tapOn:
+    text: 'Self area'
+    point: '50%,90%'
+- extendedWaitUntil:
+    visible: 'Self taps: 1'
+    timeout: 5000
+- tapOn: Caught
+- extendedWaitUntil:
+    visible: 'Caught: 1, outer: 0'
+    timeout: 5000
+- scrollUntilVisible:
+    element: Ordered
+    direction: DOWN
+    timeout: 10000
+- tapOn: Ordered
+- extendedWaitUntil:
+    visible: 'Order: capture, inner, outer'
+    timeout: 5000
+- scrollUntilVisible:
+    element: 'Anywhere: seen'
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: events

@@ -1,0 +1,25 @@
+/* A row with no display of its own: `defaultDisplayLinear` decides what it is. */
+.options-row {
+  flex-direction: row;
+}
+.options-cell {
+  width: 40px;
+  height: 40px;
+  background-color: #3a7bd5;
+}
+
+/* Only `color` is on customCSSInheritanceList, so this size stops at the parent. */
+.options-font {
+  font-size: 40px;
+  color: #ffffff;
+}
+
+/* A descendant rule that a class on the ancestor turns on: enableCSSInvalidation. */
+.options-item {
+  width: 40px;
+  height: 24px;
+  background-color: #3a7bd5;
+}
+.options-on .options-item {
+  width: 120px;
+}

@@ -1,0 +1,15 @@
+# workletRuntime: true in an app with no worklet of its own: <lynx-slider> still drags (src/variants/worklet-runtime).
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/worklet-runtime/main
+      READY: 'Volume: 50'
+- swipe:
+    from: Volume slider
+    direction: RIGHT
+- extendedWaitUntil:
+    visible: 'Volume: 100'
+    timeout: 8000
+- takeScreenshot: variant-worklet-runtime

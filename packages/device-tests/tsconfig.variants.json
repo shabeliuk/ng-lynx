@@ -1,0 +1,6 @@
+{
+  // The variant apps, built by lynx.config.variants.ts: the app's build leaves them out.
+  "extends": "./tsconfig.json",
+  "include": ["src/variants", "src/styles", "src/rspeedy-env.d.ts"],
+  "exclude": ["src/variants/first-screen/entry.ts"]
+}

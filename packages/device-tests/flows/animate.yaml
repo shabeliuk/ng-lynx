@@ -1,0 +1,36 @@
+# lynxAnimate fades the tapped box and reports where it ended; lynxTween runs to its end, and a cancelled tween never finishes. A worklet registered under a name is bound by that name.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open animate
+    direction: DOWN
+    timeout: 10000
+- tapOn: Open animate
+- extendedWaitUntil:
+    visible: 'Fade: none'
+    timeout: 5000
+- tapOn: Fade box
+- extendedWaitUntil:
+    visible: 'Fade: faded to 0.25'
+    timeout: 5000
+- tapOn: Run tween
+- extendedWaitUntil:
+    visible: 'Tween: tween ended on 100 after several updates'
+    timeout: 5000
+- tapOn: Cancel tween
+- extendedWaitUntil:
+    visible: 'Cancel: tween cancelled early'
+    timeout: 5000
+- extendedWaitUntil:
+    notVisible: 'cancelled tween finished'
+    timeout: 2000
+- tapOn: Tap by name
+- extendedWaitUntil:
+    visible: 'Named: registered by name'
+    timeout: 5000
+- takeScreenshot: animate

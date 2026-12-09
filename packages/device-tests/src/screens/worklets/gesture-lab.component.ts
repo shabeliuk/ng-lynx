@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { bindWorklet, LynxGesture, type LynxGestures } from 'ng-lynx';
+import { bindWorklet, GESTURE_TYPE, LynxGesture, type LynxGestures } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 import { BackButtonComponent } from '../../shared/back-button.component.js';
@@ -37,6 +37,8 @@ const phased = (label: string) => ({
     <scroll-view class="fill" scroll-orientation="vertical">
     <view class="page">
       <app-back-button></app-back-button>
+      <!-- The numbers the engine is given for these types. -->
+      <text class="lab-log" [flatten]="false">Codes: pan {{ codes.pan }}, tap {{ codes.tap }}, longpress {{ codes.longpress }}</text>
       @for (box of boxes; track box.key) {
         <view
           class="lab-box"
@@ -59,6 +61,7 @@ const phased = (label: string) => ({
   `,
 })
 export class GestureLabComponent {
+  protected readonly codes = GESTURE_TYPE;
   protected readonly boxes: { key: string; gestures: LynxGestures }[] = [
     { key: 'tap', gestures: { tap: { type: 'tap', callbacks: phases('tap', ['begin', 'start', 'end']) } } },
     {

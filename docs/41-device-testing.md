@@ -168,6 +168,16 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `css` | Five pages of CSS properties, compared with saved screenshots | A property the engine stops drawing, which raises no error |
 | `performance` | The entries `lynx.performance` delivers, and a flagged update's pipeline entry, and what the type guards make of them | The engine changing what it reports |
 | `selfcheck` | 19 checks the screen runs on its own: selector queries (`fields`, `path`, `lynxSelectAll`), `LynxIntersectionObserver`, `(uiappear)`, `@defer (on viewport)`, session storage, global events, `LynxPerformance`, `requestAnimationFrame`, the error handler, native modules, op logging, system info, shared modules, `fetchBundle`, and a WebSocket echo from the test server | An API that works headlessly and not on an engine. The flow fails on any line under `Failures:`. `DEVICE_TESTS_SELECTOR_QUERIES=true` builds it with the other `enableSelectorQueries` mode |
+| `nested` | A parent route's outlet, the redirect to its first child, a query parameter changed in place, a resolver with route data, and a guard that turns a navigation away until a gate opens | A child route that doesn't render, or a navigation the guard let through |
+| `defer` | `@defer` on `timer`, `when`, `idle` and `immediate` with their placeholders; `@switch` and `@let` following a signal. `on interaction` and `on hover` wait for DOM events Lynx never sends, so they aren't there | A block stuck on its placeholder |
+| `projection` | `<ng-content>` by attribute, by tag with fallback content and by default, `ngProjectAs`, and projected content staying reactive; `below` and `above` check which slot each landed in | Content in the wrong slot |
+| `events` | `(tap.self)`, `(catchtap)`, `(capture-bindtap)` before the target's own handler, `(global-bindtap)` | A bubbled tap counted by `.self`, or a stopped one still reaching its parent |
+| `animate` | `lynxAnimate` fading the tapped box, `lynxTween` running to its end and one cancelled, a worklet registered under a name and bound by it | A tween that never finishes, or one that finishes after `cancel()` |
+| `variant-options` | A build with `defaultDisplayLinear: false`, `customCSSInheritanceList`, `enableCSSInvalidation` and `enableAccessibilityElement`, read off the laid-out boxes | An option that changes nothing on the engine |
+| `variant-i18n` | A build translated to Ukrainian: `$localize` with a placeholder, and the `i18n` attribute | Untranslated text, or a placeholder left out |
+| `variant-styling` | Sass nesting and arithmetic, and Tailwind utilities, in one build | A stylesheet that compiles to nothing |
+| `variant-first-screen` | A build with a snapshot captured by `ng-lynx-capture`: the app boots and responds | A snapshot that breaks the first frame |
+| `variant-worklet-runtime` | `workletRuntime: true` in an app with no worklets: `<lynx-slider>` drags | |
 | `lifecycle` | `lynxForeground()` when another page covers this one (iOS) | The signal not following the host |
 
 **The timing screen** ("Open timing") shows numbers to take from a real phone:
@@ -577,3 +587,14 @@ and OpenUI tabs.
 - **Log lines that don't mean a failure:** `[List] Fail to erase item holder` when `LynxVirtualFor`
   moves its window while scrolling back, and `DestroyLayoutNodeBeforeRemoveFromParent` when a view is
   destroyed. Both engines log them, and nothing on screen changes.
+
+### Variant builds
+
+`variant-*` flows open a small app of its own (`src/variants/<name>/`), built by `lynx.config.variants.ts`
+with a plugin option or tool the main app leaves out: `run.mjs` builds only the ones a run asks for, into
+`<dist>/variants/<name>/` (`variants.mjs` lists them). The first-screen one is captured first with
+`ng-lynx-capture`. They have no iPhone run yet (`iphone.mjs` skips them).
+
+Two findings from building them: `customCSSInheritanceList: ['color']` still let a parent's `font-size`
+through on Explorer 4.2 for iOS, while `['direction']` stopped it; and the options variant has a control,
+`DEVICE_TESTS_OPTIONS_CONTROL=true`, that builds the defaults and must fail its flow.

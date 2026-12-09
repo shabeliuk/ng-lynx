@@ -14,6 +14,7 @@
     "strictTemplates": true
   },
   "include": ["src"],
-  // Built by lynx.config.producer.ts, and loaded at run time: the app never imports it.
-  "exclude": ["src/remote"]
+  // src/remote is built by lynx.config.producer.ts and loaded at run time: the app never imports it.
+  // src/variants are apps of their own (lynx.config.variants.ts, tsconfig.variants.json).
+  "exclude": ["src/remote", "src/variants"]
 }

@@ -5,7 +5,7 @@ import { HomeComponent } from './home.component.js';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  ...CATALOG.flatMap((area) => area.screens).map(({ path, component, loadComponent }) =>
-    component ? { path, component } : { path, loadComponent: loadComponent! },
+  ...CATALOG.flatMap((area) => area.screens).map(({ path, component, loadComponent, children }) =>
+    component ? { path, component, children } : { path, loadComponent: loadComponent! },
   ),
 ];
