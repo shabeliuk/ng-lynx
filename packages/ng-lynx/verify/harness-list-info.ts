@@ -24,8 +24,9 @@ import { assert, driveList, findByClass, findByType, getPage, installMockPapi, t
   template: `
     <view class="toggle" (tap)="wide.set(!wide())"></view>
     <view class="drop" (tap)="dropped.set(true)"></view>
+    <view class="pin" (tap)="pinned.set(!pinned())"></view>
     <list list-type="waterfall" [span-count]="2">
-      <list-item item-key="head" [full-span]="wide()" [sticky-top]="dropped() ? undefined : true"></list-item>
+      <list-item item-key="head" [full-span]="wide()" [sticky-top]="dropped() ? undefined : true" [recyclable]="!pinned()"></list-item>
       <list-item item-key="other"></list-item>
     </list>
   `,
@@ -33,6 +34,7 @@ import { assert, driveList, findByClass, findByType, getPage, installMockPapi, t
 class AppComponent {
   readonly wide = signal(false);
   readonly dropped = signal(false);
+  readonly pinned = signal(false);
 }
 
 interface Info {
@@ -89,6 +91,13 @@ async function main(): Promise<void> {
 
   await tap('drop');
   assert(info() === undefined, 'nothing is sent when nothing changed');
+
+  console.log('\n=== Assertions: recyclable, which only the list reads ===');
+  await tap('pin');
+  assert(info()?.updateAction[0]?.['recyclable'] === false, 'turning recycling off reaches the list');
+  assert(item.attrs['recyclable'] === undefined, 'and is not set on the element');
+  await tap('pin');
+  assert(info()?.updateAction[0]?.['recyclable'] === true, 'turning it back on too');
 
   console.log('\n✅ list-item placement attributes reach the list after the row was announced.');
 }
