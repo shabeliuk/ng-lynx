@@ -53,6 +53,9 @@ which parts are experimental and may change in a minor release, is in
 
 ### Fixed
 
+- `LynxSessionStorage`: the function `subscribe()` returns now stops the callback. The engine knows a
+  listener by the number it gave it, and was handed the callback, which stopped nothing of that
+  subscription and could stop another one. `ng-lynx/testing`'s mock now does as the engine does.
 - **Hot swap rebuilt components that hadn't changed, losing their state.** A dev template records each
   element's position in its file, so an edit swapped every component below it in the same file, a parent
   among them. Positions are no longer compared.

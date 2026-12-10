@@ -15,8 +15,9 @@ import { Injectable, type OnDestroy } from '@angular/core';
 interface LynxSessionStorageApi {
   getSessionStorageItem(key: string, callback: (data: unknown) => void): void;
   setSessionStorageItem(key: string, value: unknown): void;
-  subscribeSessionStorage(key: string, callback: (data: unknown) => void): void;
-  unsubscribeSessionStorage(key: string, callback: (data: unknown) => void): void;
+  /** Returns the listener's id. */
+  subscribeSessionStorage(key: string, callback: (data: unknown) => void): number | undefined;
+  unsubscribeSessionStorage(key: string, id: number): void;
 }
 
 declare const __DEV__: boolean;
@@ -92,13 +93,18 @@ export class LynxSessionStorage implements OnDestroy {
       }
       return () => {};
     }
-    const handler = (data: unknown): void => callback(data as T);
-    lynx.subscribeSessionStorage(key, handler);
     let removed = false;
+    // Silenced here too, for an engine that gives no id to unsubscribe with.
+    const handler = (data: unknown): void => {
+      if (!removed) callback(data as T);
+    };
+    const id = lynx.subscribeSessionStorage(key, handler);
     const unsubscribe = (): void => {
       if (removed) return;
       removed = true;
-      lynx?.unsubscribeSessionStorage?.(key, handler);
+      // The engine knows a listener by that number. Anything else removes none of ours,
+      // and can remove another subscriber's.
+      if (typeof id === 'number') lynx?.unsubscribeSessionStorage?.(key, id);
     };
     this.unsubscribers.push(unsubscribe);
     return unsubscribe;

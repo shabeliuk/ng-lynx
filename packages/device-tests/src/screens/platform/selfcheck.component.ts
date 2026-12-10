@@ -250,6 +250,23 @@ export class SelfcheckComponent {
         },
       },
       {
+        // Stopping one subscriber leaves the others on the same key alone, whichever came first.
+        name: 'session storage unsubscribe',
+        run: async () => {
+          for (const stopped of [0, 1]) {
+            const key = `selfcheck-stop-${stopped}`;
+            const seen: unknown[][] = [[], []];
+            const stops = seen.map((values) => this.sessionStorage.subscribe(key, (value) => values.push(value)));
+            stops[stopped]!();
+            this.sessionStorage.set(key, 'after');
+            await until(() => seen[1 - stopped]!.includes('after'), `the other subscriber was stopped too (${stopped})`);
+            await sleep(500);
+            expect(seen[stopped]!.length === 0, `a stopped subscriber was still told (${stopped})`);
+            stops[1 - stopped]!();
+          }
+        },
+      },
+      {
         name: 'global events',
         run: async () => {
           const got: unknown[] = [];
