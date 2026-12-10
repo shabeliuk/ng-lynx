@@ -1,0 +1,15 @@
+# Sass and Tailwind in one build: the Sass box is half as wide as its outer box, the w-20 box half a w-40 one (src/variants/styling).
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/styling/main
+      READY: 'Styling'
+- extendedWaitUntil:
+    visible: 'Sass: nesting and maths ok'
+    timeout: 8000
+- extendedWaitUntil:
+    visible: 'Tailwind: utilities ok'
+    timeout: 8000
+- takeScreenshot: variant-styling

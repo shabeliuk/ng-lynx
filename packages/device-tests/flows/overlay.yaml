@@ -1,0 +1,39 @@
+# <overlay>: shown, a tap on the card keeps it open, closed by its button and by the backdrop.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open overlay
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open overlay
+- extendedWaitUntil:
+    visible: 'Shown 0, closed 0'
+    timeout: 10000
+- tapOn: Show overlay
+- extendedWaitUntil:
+    visible: 'In the overlay'
+    timeout: 10000
+- takeScreenshot: overlay
+- tapOn: In the overlay
+- assertVisible: In the overlay
+- tapOn: Close overlay
+- extendedWaitUntil:
+    visible: 'Shown 1, closed 1'
+    timeout: 10000
+- assertNotVisible: In the overlay
+- tapOn: Show overlay
+- extendedWaitUntil:
+    visible: 'In the overlay'
+    timeout: 10000
+# The dimmed backdrop, well above the card.
+- tapOn:
+    point: 50%, 20%
+- extendedWaitUntil:
+    visible: 'Shown 2, closed 2'
+    timeout: 10000
+- assertNotVisible: In the overlay

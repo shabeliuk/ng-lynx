@@ -1,0 +1,29 @@
+# LynxVirtualFor: scrolling moves the window of built rows, which stays small.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open virtual
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open virtual
+- extendedWaitUntil:
+    visible: 'Window moved no, small yes'
+    timeout: 10000
+- repeat:
+    times: 20
+    while:
+      notVisible: Virtual row 60
+    commands:
+      - scroll
+- extendedWaitUntil:
+    visible: 'Virtual row 60'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'Window moved yes, small yes'
+    timeout: 10000
+- takeScreenshot: virtual

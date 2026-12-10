@@ -470,7 +470,10 @@ export interface LynxNodesQueryAll {
     fields: Record<string, boolean>,
     callback: (results: Record<string, unknown>[] | null) => void,
   ): void;
-  /** Call a native UI method on every matched element. */
+  /**
+   * @deprecated Native engines don't support it: `fail` gets code 5, "selectAll not supported
+   * for invoke method" (engine 4.2). Call `invoke` on each element's own query instead.
+   */
   invoke(options: InvokeOptions): void;
   /** Imperatively set native props on every matched element without a re-render. */
   setNativeProps(props: Record<string, unknown>): void;
@@ -478,7 +481,7 @@ export interface LynxNodesQueryAll {
 
 /**
  * Query **all** elements matching `selector` across the Main-Thread tree, for
- * batch reads/writes — the multi-element counterpart to `ShadowElement`'s own
+ * batch reads/writes (`fields`, `setNativeProps`) — the multi-element counterpart to `ShadowElement`'s own
  * (single-element) `fields`/`invoke`/`setNativeProps`. See
  * docs/10-element-queries.md.
  *

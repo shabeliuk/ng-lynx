@@ -623,15 +623,29 @@ export const mainThreadLynx = {
   resumeExposure(): void {
     lynx?.resumeExposure?.();
   },
+  /**
+   * A stored value, as `LynxSessionStorage` on the Background Thread sees it. The engine's
+   * Main Thread call answers at once; the Promise is kept so callers read the same on both.
+   */
   getSessionStorageItem(key: string): Promise<unknown> {
-    return new Promise((resolve) => lynx!.getSessionStorageItem!(key, resolve));
+    return new Promise((resolve) => resolve(lynx!.getSessionStorageItem!(key)));
   },
-  setSessionStorageItem(key: string, value: unknown): void {
+  /** The Main Thread takes objects only: wrap a string or a number in one. */
+  setSessionStorageItem(key: string, value: object): void {
     lynx?.setSessionStorageItem?.(key, value);
   },
-  /** Returns an id for {@link mainThreadLynx.unsubscribeSessionStorage}. */
+  /**
+   * Engine 4.2 has no subscription on the Main Thread, and this throws there: subscribe with
+   * `LynxSessionStorage` on the Background Thread. Returns an id for
+   * {@link mainThreadLynx.unsubscribeSessionStorage}.
+   */
   subscribeSessionStorage(key: string, listener: (value: unknown) => void): number {
-    return lynx!.subscribeSessionStorage!(key, listener);
+    if (typeof lynx?.subscribeSessionStorage !== 'function') {
+      throw new Error(
+        "ng-lynx: mainThreadLynx.subscribeSessionStorage isn't available on this engine; subscribe with LynxSessionStorage on the Background Thread.",
+      );
+    }
+    return lynx.subscribeSessionStorage(key, listener);
   },
   unsubscribeSessionStorage(key: string, id: number): void {
     lynx?.unsubscribeSessionStorage?.(key, id);

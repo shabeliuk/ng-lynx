@@ -16,6 +16,7 @@ appId: ${APP_ID}
 - extendedWaitUntil:
     visible: 'tap: -'
     timeout: 5000
+- assertVisible: 'Codes: pan 0, tap 3, longpress 4'
 - tapOn: tap box
 - extendedWaitUntil:
     visible: 'tap: begin,start,end'

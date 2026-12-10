@@ -91,6 +91,9 @@ await esbuild.build({
   target: 'node18',
   outfile,
   logLevel: 'info',
+  // `npm run coverage` maps what V8 ran back to the sources through this.
+  sourcemap: process.env.NODE_V8_COVERAGE ? 'inline' : false,
+  sourcesContent: false,
   // The example component lives outside this package; resolve bare imports
   // (e.g. @angular/core) from this package's node_modules.
   nodePaths: [resolve(pkg, 'node_modules')],

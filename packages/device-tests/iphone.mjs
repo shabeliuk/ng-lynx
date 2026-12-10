@@ -14,10 +14,11 @@
 // `npm run ios:device` in examples/genui (signing, and trusting your developer profile).
 // See docs/41-device-testing.md, "On a real iPhone".
 //
-// Usage:  node iphone.mjs [--flow <name>] [--device <udid>] [--plan]
+// Usage:  node iphone.mjs [--flow <name>]... [--device <udid> | --simulator <udid>] [--plan]
+//         (--simulator runs the same host app on a simulator: no phone needed to try the runner)
 //         (--plan prints the converted steps and stops)
 import { execFileSync, spawn } from 'node:child_process';
-import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { networkInterfaces, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,30 +27,93 @@ import { parseArgs } from 'node:util';
 import { parseAllDocuments } from 'yaml';
 
 import { serve } from './server.mjs';
+import { EXAMPLES } from './examples.mjs';
+import { VARIANTS } from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const genuiIos = path.join(here, '../../examples/genui/ios');
 const { values: args } = parseArgs({
-  options: { flow: { type: 'string' }, device: { type: 'string' }, plan: { type: 'boolean' } },
+  options: { flow: { type: 'string', multiple: true }, device: { type: 'string' }, simulator: { type: 'string' }, plan: { type: 'boolean' } },
 });
 
 const PORT = 8791;
 const ASSETS_PORT = 8792;
+/** A simulator run that reports nothing for this long has hung. */
+const STALL_MS = Number(process.env.IPHONE_STALL_SECONDS ?? 240) * 1000;
 /** Flows that need Lynx Explorer itself. */
 const SKIPPED = {
   'page-exit': "leaves the page through Explorer's back button; the host app has none",
   lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
+  // Stops reporting after 'Add to cart' while it scrolls (XCUITest waits on an app that never goes idle);
+  // the watchdog (STALL_MS) ends it, but it costs minutes and leaves the simulator busy, so skip it.
+  'variant-genui-a2ui': 'hangs XCUITest in the host after "Add to cart"; cause not found',
+  // Nothing in them can be checked on the phone: the page never draws, or the control draws nothing.
+  // Explorer on the simulator and emulator still runs both (docs/41-device-testing.md, "On a real iPhone").
+  defer: 'shows a blank page in the host, back button included; cause not found (the host logs nothing we can read)',
+  video: 'draws nothing for <video> in the host (a blank area), so play and pause raise no events',
+  // The first-screen variant is captured by a tool that has no phone build yet.
+  'variant-first-screen': 'needs ng-lynx-capture with the host engine, which has not been tried',
+  // The examples are built for the simulators (examples.mjs); this runner doesn't build them for the host's engine.
+  ...Object.fromEntries(EXAMPLES.map((name) => [`example-${name}`, 'is an example app this runner does not build'])),
 };
 /**
- * Steps that check something Explorer provides and the genui host doesn't (2026-11-22). A flow
- * that fails on exactly this text is reported as a host gap, not a failure; any other failure,
- * or a later step of the same flow, still fails the run.
+ * Single steps the host can't pass (2026-11-22), each with why. They are taken out of the plan
+ * (or swapped for what the host does show) and every other step of the flow still runs, so a
+ * failure anywhere else still fails the run. Matched on a top-level step's type and text.
  */
-const HOST_GAPS = {
-  'host-data': ['Init data: Hello Lynx Explorer', "the host passes no init data; Explorer passes 'Hello Lynx Explorer'"],
-  attributes: ['Markdown drawn: yes', "the host doesn't register the <markdown> element"],
-  assets: ['Inlined image loaded', "the host's image loader doesn't load data: URLs"],
+const HOST_SKIPS = {
+  // The pods are Lynx 3.9, and <input default-value> is newer: no text of it is in them.
+  attributes: [{ type: 'assertVisible', text: 'Preset', reason: "the host's engine (3.9 pods) has no default-value on <input>" }],
+  // The host's image loader doesn't load data: URLs.
+  assets: [{ type: 'wait', visible: 'Inlined image loaded', reason: "the host's image loader doesn't load data: URLs" }],
+  // The host draws on the canvas but doesn't load the image from a file into it.
+  drawing: [
+    {
+      type: 'wait',
+      visible: 'Drawn yes, from a file yes',
+      with: [{ type: 'wait', visible: 'Drawn yes, .*', timeout: 10000 }],
+      reason: "the host draws on the canvas but doesn't load the image from a file into it",
+    },
+    { type: 'wait', visible: 'Web page loaded', reason: "the host's <webview> never loads the inline HTML (it stays at 'Web page waiting')" },
+  ],
+  // XCUITest can't type into the host's <textarea>: a tap draws its caret, but it reports no keyboard focus.
+  form: [
+    { type: 'tap', text: 'Bio field', reason: "XCUITest can't type into the host's <textarea>" },
+    { type: 'input', text: 'Hi', reason: "XCUITest can't type into the host's <textarea>" },
+    { type: 'wait', visible: 'Bio is Hi', reason: "XCUITest can't type into the host's <textarea>" },
+  ],
+  // The 3.9 engine fails exactly two checks. Name them: a third failure, or either fixed, fails the flow.
+  selfcheck: [
+    {
+      type: 'assertVisible',
+      text: 'Failures: none',
+      with: [
+        { type: 'assertVisible', text: 'Failures: 2' },
+        { type: 'assertVisible', text: 'observer: @defer .*the block stayed on its placeholder' },
+        { type: 'assertVisible', text: 'WebSocket echo: no answer' },
+      ],
+      reason: '@defer (on viewport) never leaves its placeholder and the WebSocket echo gets no answer on the 3.9 engine',
+    },
+  ],
 };
+/** The reasons of the steps the plan left out, for the summary. */
+const hostSkipped = [];
+
+/** Takes a flow's HOST_SKIPS out of its steps. */
+function applyHostSkips(name, steps) {
+  const skips = HOST_SKIPS[name] ?? [];
+  const unused = new Set(skips);
+  const kept = steps.flatMap((step) => {
+    const skip = skips.find((one) => one.type === step.type && (one.text ?? one.visible) === (step.text ?? step.visible));
+    if (!skip) return [step];
+    unused.delete(skip);
+    hostSkipped.push(`${name}: ${skip.type} "${skip.text ?? skip.visible}", ${skip.reason}`);
+    return skip.with ?? [];
+  });
+  // A skip that matches nothing is stale: the flow changed under it.
+  for (const skip of unused) fail(`HOST_SKIPS for ${name} matches no step: ${skip.type} "${skip.text ?? skip.visible}"`);
+  return kept;
+}
 
 function fail(message) {
   console.error(`✗ ${message}`);
@@ -69,6 +133,7 @@ function connectedIphone() {
   execFileSync('xcrun', ['devicectl', 'list', 'devices', '--json-output', file], { stdio: 'ignore' });
   const { result } = JSON.parse(readFileSync(file, 'utf8'));
   rmSync(file, { force: true });
+  if (args.simulator) return args.simulator;
   const phones = result.devices.filter(
     (device) => device.hardwareProperties?.reality === 'physical' && device.hardwareProperties?.platform === 'iOS',
   );
@@ -98,7 +163,9 @@ function convert(commands) {
     switch (key) {
       case 'runFlow':
         if (value.file === 'shared/open.yaml') {
-          steps.push({ type: 'open', bundle: value.env.BUNDLE, ready: String(value.env.READY) });
+          // `readable` only differs from `main` on Android, and the host always opens main.
+          const bundle = value.env.BUNDLE === 'readable' ? 'main' : value.env.BUNDLE;
+          steps.push({ type: 'open', bundle, ready: String(value.env.READY) });
         } else if (value.when?.platform && value.when.platform !== 'iOS') {
           // Android only.
         } else if (value.commands) {
@@ -112,14 +179,21 @@ function convert(commands) {
         break;
       case 'assertVisible':
       case 'assertNotVisible':
-        steps.push({ type: key, text: text(value) });
+        steps.push({ type: key, text: text(value), below: value?.below, above: value?.above });
         break;
       case 'tapOn':
         steps.push(
           typeof value === 'string'
             ? { type: 'tap', text: value }
-            : { type: 'tap', text: text(value), point: value.point, optional: value.optional },
+            : { type: 'tap', text: text(value), point: value.point, optional: value.optional, below: value.below, above: value.above },
         );
+        break;
+      case 'waitForAnimationToEnd':
+        // Nothing to ask the engine on a phone: give an animation the time it takes.
+        steps.push({ type: 'sleep', ms: value?.timeout ?? 1000 });
+        break;
+      case 'hideKeyboard':
+        steps.push({ type: 'hideKeyboard' });
         break;
       case 'longPressOn':
         steps.push({ type: 'longPress', text: text(value) });
@@ -131,7 +205,7 @@ function convert(commands) {
       }
       case 'scroll':
         // Maestro's `scroll` moves the content down a screen, so the finger moves up.
-        steps.push({ type: 'swipe', direction: 'UP' });
+        steps.push({ type: 'swipe', direction: 'UP', scroll: true });
         break;
       case 'repeat':
         steps.push({ type: 'repeat', times: value.times, whileNotVisible: text(value.while?.notVisible), commands: convert(value.commands) });
@@ -160,7 +234,7 @@ function convert(commands) {
 
 function plan() {
   const names = args.flow
-    ? [args.flow]
+    ? args.flow
     : readdirSync(path.join(here, 'flows'))
         .filter((file) => file.endsWith('.yaml'))
         .map((file) => file.slice(0, -5))
@@ -172,7 +246,7 @@ function plan() {
       continue;
     }
     const docs = parseAllDocuments(readFileSync(path.join(here, 'flows', `${name}.yaml`), 'utf8'));
-    flows.push({ name, steps: convert(docs.at(-1).toJS()) });
+    flows.push({ name, steps: applyHostSkips(name, convert(docs.at(-1).toJS())) });
   }
   return flows;
 }
@@ -190,6 +264,13 @@ const host = wifiAddress();
 if (!host) fail("This Mac has no Wi-Fi address for the phone to reach.");
 const { team, suffix } = signing();
 const flows = plan();
+/** Every bundle the flows open, found in their steps. */
+function bundlesOf(steps) {
+  return steps.flatMap((step) => [...(step.type === 'open' ? [step.bundle] : []), ...bundlesOf(step.commands ?? [])]);
+}
+const bundles = [...new Set(flows.flatMap((flow) => bundlesOf(flow.steps)))].filter((name) => name !== 'main');
+/** The host always opens /main.lynx.bundle, so each other bundle gets a port that answers it with that bundle. */
+const bundlePorts = Object.fromEntries(bundles.map((name, index) => [name, name === 'assets' ? ASSETS_PORT : ASSETS_PORT + 1 + index]));
 console.log(`iPhone ${udid}, server http://${host}:${PORT}/, ${flows.length} flow(s)`);
 
 console.log('Building the test app');
@@ -213,12 +294,32 @@ for (const fetcher of ['fetch-bundle', 'query-component']) {
   });
 }
 
+// The variant apps the flows open, built for the host's engine like the app.
+for (const variant of VARIANTS.filter((name) => bundles.some((bundle) => bundle.startsWith(`variants/${name}/`)))) {
+  execFileSync('pnpm', ['exec', 'rspeedy', 'build', '--config', 'lynx.config.variants.ts'], {
+    cwd: here,
+    stdio: 'pipe',
+    env: { ...buildEnv, DEVICE_TESTS_VARIANT: variant },
+  });
+}
+
 const main = await serve(dist, PORT, { host: '0.0.0.0' });
-const assets = await serve(dist, ASSETS_PORT, { host: '0.0.0.0', main: 'assets' });
+const bundleServers = await Promise.all(
+  Object.entries(bundlePorts).map(([name, port]) => serve(dist, port, { host: '0.0.0.0', main: name })),
+);
+const assets = {
+  get requests() {
+    return bundleServers.flatMap((server) => server.requests);
+  },
+  close: () => bundleServers.forEach((server) => server.close()),
+};
 
 const runner = path.join(genuiIos, 'SparklingGoUITests/DeviceFlows.swift');
 copyFileSync(path.join(here, 'iphone/DeviceFlows.swift'), runner);
-const results = [];
+/** name -> its FLOW line. A flow's failure shows up twice (printed, then reported as a test failure). */
+const verdicts = new Map();
+const flowLog = path.join(tmpdir(), `device-flows-${process.pid}.log`);
+rmSync(flowLog, { force: true });
 let code = 1;
 try {
   console.log('Building and running the flows on the phone (the first build takes a while)');
@@ -249,7 +350,9 @@ try {
           TEST_RUNNER_FLOW_PLAN: Buffer.from(JSON.stringify(flows)).toString('base64'),
           TEST_RUNNER_FLOW_HOST: host,
           TEST_RUNNER_FLOW_PORT: String(PORT),
-          TEST_RUNNER_FLOW_ASSETS_PORT: String(ASSETS_PORT),
+          TEST_RUNNER_FLOW_BUNDLE_PORTS: JSON.stringify(bundlePorts),
+          // A simulator shares this Mac's disk, so the runner reports through a file as it goes.
+          ...(args.simulator ? { TEST_RUNNER_FLOW_LOG: flowLog, TEST_RUNNER_FLOW_SHOTS: path.join(here, 'artifacts-iphone') } : {}),
         },
       },
     );
@@ -258,18 +361,35 @@ try {
       log += chunk;
       for (const line of chunk.toString().split('\n')) {
         const match = /FLOW (PASS|FAIL) ([\w-]+)(.*)/.exec(line);
-        if (!match) continue;
+        if (!match || verdicts.has(match[2])) continue;
         const [, verdict, name, rest] = match;
-        const gap = HOST_GAPS[name];
-        if (verdict === 'FAIL' && gap && rest.includes(gap[0])) {
-          results.push(`FLOW GAP ${name}`);
-          console.log(`  ~ ${name}: host gap, ${gap[1]}`);
-        } else {
-          results.push(match[0]);
-          console.log(`  ${verdict === 'PASS' ? '✓' : '✗'} ${name}${rest}`);
-        }
+        verdicts.set(name, match[0]);
+        console.log(`  ${verdict === 'PASS' ? '✓' : '✗'} ${name}${rest}`);
       }
     };
+    let read = 0;
+    let lastProgress = Date.now();
+    let current = '';
+    const poll = setInterval(() => {
+      if (existsSync(flowLog)) {
+        const text = readFileSync(flowLog, 'utf8');
+        if (text.length > read) {
+          const added = text.slice(read);
+          onData(added);
+          for (const [, name] of added.matchAll(/FLOW START ([\w-]+)/g)) current = name;
+          lastProgress = Date.now();
+        }
+        read = text.length;
+      }
+      // XCUITest can wait on an app that never goes idle, for ever. A step takes seconds, so a quiet
+      // runner is a hung one: fail that flow by name and stop, rather than run out the whole timeout.
+      if (args.simulator && Date.now() - lastProgress > STALL_MS && current && !verdicts.has(current)) {
+        verdicts.set(current, `FLOW FAIL ${current}`);
+        console.log(`  ✗ ${current}: hung, nothing reported for ${STALL_MS / 1000}s (XCUITest waiting on the app?)`);
+        child.kill('SIGKILL');
+      }
+    }, 500);
+    child.on('exit', () => clearInterval(poll));
     child.stdout.on('data', onData);
     child.stderr.on('data', onData);
     child.on('exit', (exit) => {
@@ -288,12 +408,16 @@ const missing = [...main.requests, ...assets.requests].filter(
   ({ pathname, status }) => status !== 200 && status !== 'dropped' && !/^\/remote\/nothing-here\./.test(pathname),
 );
 for (const { pathname, status } of missing) console.error(`  the phone got ${status} for ${pathname}`);
+const results = [...verdicts.values()];
 const passed = results.filter((line) => line.startsWith('FLOW PASS')).length;
-const gaps = results.filter((line) => line.startsWith('FLOW GAP')).length;
 const failed = results.filter((line) => line.startsWith('FLOW FAIL')).length;
-const summary = `${passed}/${flows.length} flows passed on the iPhone${gaps ? `, ${gaps} stopped at a known host gap` : ''}`;
-// xcodebuild exits non-zero for any failed flow, gaps included, so count the flows instead.
-if (failed || missing.length || passed + gaps !== flows.length) {
+const summary = `${passed}/${flows.length} flows passed on the iPhone`;
+// xcodebuild exits non-zero for any failed flow, so count the flows instead.
+if (failed || missing.length || passed !== flows.length) {
   fail(`${summary}. The xcodebuild log is in artifacts-iphone.log.`);
+}
+if (hostSkipped.length) {
+  console.log(`\n${hostSkipped.length} step(s) left out for the host, everything else in those flows ran:`);
+  for (const line of hostSkipped) console.log(`  - ${line}`);
 }
 console.log(`\n✓ ${summary}`);

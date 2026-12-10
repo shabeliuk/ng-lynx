@@ -164,7 +164,8 @@ too — they're what the verify harnesses use.
 - The mock deliberately mirrors real-engine strictness where it has caught
   bugs before: unknown tags throw in `__CreateElement`, `__AddEvent` ignores
   non-PAPI handler shapes, list updates replay `@lynx-js/web-core`'s
-  `update-list-info` arithmetic.
+  `update-list-info` arithmetic, a session storage listener is known by the number
+  `subscribeSessionStorage` returned, and `lynxSelectAll().invoke()` fails with code 5.
 
 ## Verifying
 

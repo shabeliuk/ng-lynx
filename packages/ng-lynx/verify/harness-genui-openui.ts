@@ -40,6 +40,7 @@ import {
   getPage,
   installMockPapi,
   tick,
+  type MockEl,
 } from './mock-papi.js';
 
 const FULL_RESPONSE = [
@@ -297,6 +298,26 @@ async function main(): Promise<void> {
   assert(submitted['$retireAge']?.value === 50, 'submitted form state carries the Slider value (a number)');
   assert(submitted['$monthly']?.value === '500', 'submitted form state carries the edited TextField value');
   assert(submitted['$city']?.value === 'Lisbon', 'an untouched pre-filled TextField still submits its value');
+
+  console.log('\n=== CheckBox: a tap toggles it, and its action runs ===');
+  app.response.set('root = Stack([CheckBox("Agree", false, Action([@ToAssistant("agreed")]), "agree")])');
+  await tick();
+  actions.length = 0;
+  const checkbox = (): MockEl => findByClass(page, 'OpenUICheckBox')!;
+  assert(!findByClass(page, 'OpenUICheckBoxMark'), 'unchecked at first');
+  publishEvent(checkbox().events['tap']!.sign as string, { type: 'tap' });
+  await tick();
+  assert(!!findByClass(page, 'OpenUICheckBoxMark'), 'a tap checks it');
+  assert(actions.length === 1 && actions[0]!.humanFriendlyMessage === 'agreed', 'and runs the action once');
+  publishEvent(checkbox().events['tap']!.sign as string, { type: 'tap' });
+  await tick();
+  assert(!findByClass(page, 'OpenUICheckBoxMark'), 'another unchecks it');
+
+  console.log('\n=== destroying the renderer ===');
+  appRef.destroy();
+  app.response.set(FULL_RESPONSE);
+  await tick();
+  assert(appRef.destroyed, 'a response after it is gone renders nothing and throws nothing');
 
   console.log('\n✅ Angular OpenUI renderer assertions passed.\n');
   process.exit(0);

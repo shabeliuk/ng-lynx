@@ -1,0 +1,24 @@
+# <svg> from markup and from a file, <webview> with inline HTML, <blur-view>. The picture is
+# compared with the saved one: neither svg nor blur says anything a flow can read.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: main
+      READY: 'Count: 0'
+- scrollUntilVisible:
+    element: Open drawing
+    direction: DOWN
+    timeout: 20000
+- tapOn: Open drawing
+- extendedWaitUntil:
+    visible: 'Drawn yes, from a file yes'
+    timeout: 10000
+- extendedWaitUntil:
+    visible: 'Web page loaded'
+    timeout: 10000
+# The web page paints after its load event.
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: drawing

@@ -1,0 +1,30 @@
+.genui-tabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.genui-tab {
+  margin-right: 8px;
+}
+.genui-surface {
+  margin-bottom: 12px;
+  padding: 8px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.genui-banner {
+  padding: 6px;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #3b7ddd;
+  border-radius: 6px;
+}
+.genui-banner-text {
+  font-size: 16px;
+  color: #0b1021;
+}
+
+.genui-list {
+  height: 110px;
+}

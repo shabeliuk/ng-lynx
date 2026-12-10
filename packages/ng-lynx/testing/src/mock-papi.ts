@@ -134,7 +134,9 @@ export function observedSelectors(): string[] {
 // Session storage mock: shared in-memory map + per-key subscriber sets, so a
 // harness can assert cross-"LynxView" behavior without a real device.
 const sessionStorageData = new Map<string, unknown>();
-const sessionStorageListeners = new Map<string, Set<(data: unknown) => void>>();
+/** Per key, the listeners by the id `subscribeSessionStorage` gave them. */
+const sessionStorageListeners = new Map<string, Map<number, (data: unknown) => void>>();
+let nextSessionStorageListenerId = 0;
 
 // `lynx.reportError()` call log — `{ error, options }` per call.
 const reportedErrorsLog: { error: unknown; options?: { level?: string } }[] = [];
@@ -288,6 +290,7 @@ export function installMockPapi(): void {
   perfFlowCounter = 0;
   sessionStorageData.clear();
   sessionStorageListeners.clear();
+  nextSessionStorageListenerId = 0;
   reportedErrorsLog.length = 0;
   exposureCallsLog.length = 0;
   registeredModules.clear();
@@ -411,6 +414,13 @@ export function installMockPapi(): void {
           q._all = true;
           return q;
         },
+        // The page root and a node by unique id, named in `getLastQuery().selector`.
+        selectRoot() {
+          return q.select('[page-root]');
+        },
+        selectUniqueID(uid: string | number) {
+          return q.select(`[uid=${uid}]`);
+        },
         fields(fields: Record<string, boolean>, cb: (r: unknown) => void) {
           g.__LAST_QUERY__ = { selector: q._sel, fields, all: q._all };
           if (q._all) {
@@ -438,6 +448,11 @@ export function installMockPapi(): void {
           // (e.g. `setValue` on inputs, which native elements need; see
           // runtime/src/input-value.ts).
           ((g.__INVOKE_LOG__ ??= []) as unknown[]).push({ selector: q._sel, method: opts.method, params: opts.params });
+          if (q._all) {
+            // As on a native engine.
+            q._run = () => opts.fail?.({ code: 5, data: 'selectAll not supported for invoke method' });
+            return q;
+          }
           // `__INVOKE_FAIL_NEXT__ = n` fails the next n invokes the way Android
           // does when the element isn't found yet (code 2), for harnesses
           // exercising a retry.
@@ -550,6 +565,10 @@ export function installMockPapi(): void {
     reportError: (error: unknown, options?: { level?: string }) => {
       reportedErrorsLog.push({ error, options });
     },
+    // The Main Thread's `lynx.requestAnimationFrame`: the next macrotask here.
+    requestAnimationFrame: (callback: (time: number) => void): number =>
+      setTimeout(() => callback(Date.now()), 0) as unknown as number,
+    cancelAnimationFrame: (handle: number): void => clearTimeout(handle),
     resumeExposure: () => {
       exposureCallsLog.push('resume');
     },
@@ -559,20 +578,27 @@ export function installMockPapi(): void {
     // Session storage mock: a shared map + per-key subscriber sets (module
     // scope, not reset per query) so writes notify every subscriber, mirroring
     // the real cross-LynxView behavior.
-    getSessionStorageItem: (key: string, callback: (data: unknown) => void) => {
+    // With a callback it's the Background Thread's call; without one, the Main Thread's.
+    getSessionStorageItem: (key: string, callback?: (data: unknown) => void) => {
+      if (!callback) return sessionStorageData.get(key);
       callback(sessionStorageData.get(key));
+      return undefined;
     },
     setSessionStorageItem: (key: string, value: unknown) => {
       sessionStorageData.set(key, value);
-      for (const cb of [...(sessionStorageListeners.get(key) ?? [])]) cb(value);
+      for (const cb of [...(sessionStorageListeners.get(key)?.values() ?? [])]) cb(value);
     },
-    subscribeSessionStorage: (key: string, callback: (data: unknown) => void) => {
-      let set = sessionStorageListeners.get(key);
-      if (!set) sessionStorageListeners.set(key, (set = new Set()));
-      set.add(callback);
+    // As on the engine, a listener is known by the number it was given, from 0, and
+    // handing `unsubscribeSessionStorage` the callback instead removes nothing of yours.
+    subscribeSessionStorage: (key: string, callback: (data: unknown) => void): number => {
+      let listeners = sessionStorageListeners.get(key);
+      if (!listeners) sessionStorageListeners.set(key, (listeners = new Map()));
+      const id = nextSessionStorageListenerId++;
+      listeners.set(id, callback);
+      return id;
     },
-    unsubscribeSessionStorage: (key: string, callback: (data: unknown) => void) => {
-      sessionStorageListeners.get(key)?.delete(callback);
+    unsubscribeSessionStorage: (key: string, id: number) => {
+      sessionStorageListeners.get(key)?.delete(id);
     },
     // `getElementById` searches the mock tree by `attrs.id`; the returned
     // handle's `.animate()` records the call and returns a fake Animation

@@ -131,6 +131,17 @@ async function main(): Promise<void> {
   app.sessionStorage.set('draft', 'ignored-after-unsubscribe');
   assert(app.subscribedValue() === 'world', 'unsubscribe() actually stopped delivery');
 
+  // Each stop takes only its own listener, whichever subscribed first.
+  for (const stopped of [0, 1]) {
+    const seen: string[][] = [[], []];
+    const stops = seen.map((values) => app.sessionStorage.subscribe<string>(`two-${stopped}`, (v) => values.push(v)));
+    stops[stopped]!();
+    app.sessionStorage.set(`two-${stopped}`, 'after');
+    assert(seen[stopped]!.length === 0, `stopping subscriber ${stopped + 1} of 2 stopped it`);
+    assert(seen[1 - stopped]![0] === 'after', 'and left the other one listening');
+    stops[1 - stopped]!();
+  }
+
   console.log('\n=== LynxExposure ===');
   assert(exposureCalls().length === 0, 'no exposure calls yet');
   app.exposure.stopExposure();

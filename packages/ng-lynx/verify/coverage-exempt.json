@@ -1,0 +1,43 @@
+[
+  {
+    "reason": "Resets module state between tests; nothing an app calls",
+    "items": [
+      "runtime/src/element-events.ts#resetElementListeners",
+      "runtime/src/ops.ts#resetOpsState",
+      "runtime/src/reload.ts#resetReloadState",
+      "main-thread/src/worklet-apply.ts#resetWorkletState",
+      "testing/src/mock-papi.ts#findEventSign"
+    ]
+  },
+  {
+    "reason": "Only for the type checker: ngc reads it, nothing calls it",
+    "items": ["runtime/src/lazy-for.ts#LynxLazyFor.ngTemplateContextGuard"]
+  },
+  {
+    "reason": "Checked by a real build or on a device instead (verify:thread-macros-build; the device flows platform and selfcheck)",
+    "items": [
+      "runtime/src/thread.ts#isMainThread",
+      "runtime/src/thread.ts#isBackgroundThread",
+      "runtime/src/lynx-object.ts#LynxObject.reload",
+      "main-thread/src/ops-apply.ts#clearPageForReload",
+      "main-thread/src/worklet-apply.ts#LiveRef.reset"
+    ]
+  },
+  {
+    "reason": "Not tested yet: small paths behind a dev warning, an Angular or DOM interface member the library never calls, or a branch no catalog component takes",
+    "items": [
+      "runtime/src/lazy-for.ts#indexTrackBy",
+      "runtime/src/lazy-for.ts#LynxLazyFor.checkKeys",
+      "runtime/src/renderer.ts#LynxRenderer2.data",
+      "runtime/src/renderer.ts#LynxRendererFactory2.whenRenderingDone",
+      "runtime/src/http.ts#cancel",
+      "runtime/src/http.ts#releaseLock",
+      "runtime/src/lynx-object.ts#warnUnavailable",
+      "runtime/src/shadow-element.ts#ShadowElement.setNativeProps",
+      "runtime/src/visibility.ts#LynxDomIntersectionObserver.takeRecords",
+      "runtime/src/genui/basic-catalog.ts#A2uiCatalogBase.bindPath",
+      "runtime/src/genui/openui/node.directive.ts#OpenuiNode.node",
+      "runtime/src/genui/openui/state.ts#isFieldMap"
+    ]
+  }
+]

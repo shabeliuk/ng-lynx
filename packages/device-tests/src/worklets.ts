@@ -4,7 +4,10 @@ import {
   defineMainThreadFunction,
   defineMainThreadRef,
   defineWorklet,
+  lynxAnimate,
+  lynxTween,
   mainThreadLynx,
+  registerWorklet,
   runOnBackground,
   type MainThreadGestureEvent,
   type WorkletContext,
@@ -49,6 +52,58 @@ export const stopTap = defineWorklet(stopTapMT);
 
 export const addOnMainThread = defineMainThreadFunction(async function addOnMainThreadMT(a: number, b: number) {
   return a + b;
+});
+
+/** What `mainThreadLynx` does on a real engine, for the self-check: a failure per line. */
+export const probeMainThreadApi = defineMainThreadFunction(async function probeMainThreadApiMT() {
+  const failures: string[] = [];
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(() => resolve(), ms));
+  // One by one, so a call the engine hasn't got names itself and the rest still run.
+  const check = async (what: string, run: () => unknown) => {
+    try {
+      if (!(await run())) failures.push(what);
+    } catch (error) {
+      failures.push(`${what} (${(error as Error).message})`);
+    }
+  };
+
+  await check('querySelector', () => mainThreadLynx.querySelector('.selfcheck-probe'));
+  await check('querySelectorAll', () => mainThreadLynx.querySelectorAll('.selfcheck-probe').length >= 3);
+  await check('getTextInfo', () => mainThreadLynx.getTextInfo('Angular', { fontSize: '16px' }).width > 0);
+  await check('globalProps', () => typeof mainThreadLynx.globalProps === 'object');
+
+  let frames = 0;
+  let cancelled = 0;
+  await check('requestAnimationFrame', async () => {
+    mainThreadLynx.requestAnimationFrame(() => frames++);
+    await wait(300);
+    return frames === 1;
+  });
+  await check('cancelAnimationFrame', async () => {
+    mainThreadLynx.cancelAnimationFrame(mainThreadLynx.requestAnimationFrame(() => cancelled++));
+    await wait(300);
+    return cancelled === 0;
+  });
+
+  const key = 'selfcheck-main-thread';
+  await check('session storage, written here', async () => {
+    mainThreadLynx.setSessionStorageItem(key, { from: 'main' });
+    return ((await mainThreadLynx.getSessionStorageItem(key)) as { from?: string }).from === 'main';
+  });
+  await check('session storage, written on the Background Thread', async () => {
+    const value = (await mainThreadLynx.getSessionStorageItem('selfcheck-from-background')) as { from?: string };
+    return value.from === 'background';
+  });
+  // Engine 4.2 has no subscription here. If one arrives, this fails: then drop the note in docs/11.
+  await check('subscribeSessionStorage says it is missing', () => {
+    try {
+      mainThreadLynx.subscribeSessionStorage(key, () => {});
+      return false;
+    } catch (error) {
+      return (error as Error).message.includes("isn't available");
+    }
+  });
+  return failures.join(', ');
 });
 
 export const chipRef = defineMainThreadRef('chip');
@@ -155,3 +210,54 @@ function flingScrollMT(): void {
   fling.atLastScroll = { frames: fling.frames, longest: fling.longest };
 }
 export const flingScroll = defineWorklet(flingScrollMT);
+
+// The animate screen. `lynxAnimate` fades the element the tap hit, and reports the value it
+// ended on; `lynxTween` hands each value to a function, and a second tween is cancelled
+// part way, so it never finishes.
+function fadeMT(ctx: WorkletContext): void {
+  lynxAnimate(ctx, (value) => `opacity: ${value};`, {
+    from: 1,
+    to: 0.25,
+    duration: 300,
+    onFinish: () => ctx.runOnBackground('faded to 0.25'),
+  });
+}
+export const fade = defineWorklet(fadeMT);
+
+function tweenMT(ctx: WorkletContext): void {
+  let updates = 0;
+  lynxTween({
+    from: 0,
+    to: 100,
+    duration: 300,
+    easing: (t) => t * t,
+    onUpdate: () => {
+      updates++;
+    },
+    onFinish: () => ctx.runOnBackground(`tween ended on 100 after ${updates > 1 ? 'several' : 'one'} updates`),
+  });
+}
+export const tween = defineWorklet(tweenMT);
+
+function cancelledTweenMT(ctx: WorkletContext): void {
+  let last = 0;
+  const handle = lynxTween({
+    from: 0,
+    to: 100,
+    duration: 1000,
+    onUpdate: (value) => {
+      last = value;
+    },
+    onFinish: () => ctx.runOnBackground('cancelled tween finished'),
+  });
+  setTimeout(() => {
+    handle.cancel();
+    ctx.runOnBackground(last < 100 ? 'tween cancelled early' : 'tween cancelled too late');
+  }, 150);
+}
+export const cancelledTween = defineWorklet(cancelledTweenMT);
+
+// Registered under a name of its own, and bound by that string: `{ tap: 'registeredTap' }`.
+registerWorklet('registeredTap', function registeredTapMT(ctx: WorkletContext): void {
+  ctx.runOnBackground('registered by name');
+});

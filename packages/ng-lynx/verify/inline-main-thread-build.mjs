@@ -35,7 +35,7 @@ try {
     env: { ...process.env, DEVICE_TESTS_DIST: distDir },
   });
   const bundle = readFileSync(path.join(distDir, 'main.lynx.bundle'), 'latin1');
-  const ids = [...new Set(bundle.match(/__ngInline:src\/main-thread\.component\.ts:\d+:\d+/g) ?? [])];
+  const ids = [...new Set(bundle.match(/__ngInline:src\/screens\/worklets\/main-thread\.component\.ts:\d+:\d+/g) ?? [])];
   assert(ids.length === 3, `three inline functions in the bundle (got ${ids.join(', ') || 'none'})`);
   for (const id of ids) {
     const count = bundle.split(id).length - 1;

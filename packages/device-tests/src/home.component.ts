@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { lynxGlobalProps, lynxInitData } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
+import { CATALOG, type Screen } from './catalog.js';
+
 /** First paint, tap handling, and the way to every other screen. */
 @Component({
   selector: 'app-home',
@@ -29,9 +31,14 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
       <view class="button" [flatten]="false" accessibility-label="Increment" (tap)="count.set(count() + 1)">
         <text class="button-label">Increment</text>
       </view>
-      @for (link of links; track link.path) {
-        <view class="button" [flatten]="false" [accessibility-label]="link.label" (tap)="router.navigateByUrl(link.path)">
-          <text class="button-label">{{ link.label }}</text>
+      @for (area of catalog; track area.title) {
+        <text class="menu-area">{{ area.title }}</text>
+        <view class="menu-grid">
+          @for (screen of area.screens; track screen.path) {
+            <view class="button menu-button" [flatten]="false" [accessibility-label]="screen.label" (tap)="open(screen)">
+              <text class="menu-label">{{ screen.label }}</text>
+            </view>
+          }
         </view>
       }
     </view>
@@ -39,29 +46,14 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
   `,
 })
 export class HomeComponent {
-  protected readonly router = inject(Router);
+  private readonly router = inject(Router);
   protected readonly count = signal(0);
   protected readonly parity = computed(() => (this.count() % 2 === 0 ? 'Even' : 'Odd'));
   protected readonly initData = lynxInitData<{ mockData?: string; processed?: string; named?: string }>();
   protected readonly globalProps = lynxGlobalProps<{ hostNote?: string }>();
-  protected readonly links = [
-    { label: 'Open lazy page', path: '/lazy' },
-    { label: 'Open user 7', path: '/users/7' },
-    { label: 'Open list', path: '/list' },
-    { label: 'Open lazy list', path: '/lazy-list' },
-    { label: 'Open input', path: '/input' },
-    { label: 'Open main thread', path: '/main-thread' },
-    { label: 'Open gesture', path: '/gesture' },
-    { label: 'Open gesture lab', path: '/gesture-lab' },
-    { label: 'Open attributes', path: '/attributes' },
-    { label: 'Open platform', path: '/platform' },
-    { label: 'Open timing', path: '/timing' },
-    { label: 'Open performance', path: '/performance' },
-    { label: 'Open css', path: '/css' },
-    { label: 'Open network', path: '/network' },
-    { label: 'Open memory', path: '/memory' },
-    { label: 'Open bundle', path: '/bundle' },
-    { label: 'Open transition', path: '/transition' },
-    { label: 'Open churn', path: '/churn' },
-  ];
+  protected readonly catalog = CATALOG;
+
+  protected open(screen: Screen): void {
+    void this.router.navigateByUrl(screen.link ?? `/${screen.path}`);
+  }
 }

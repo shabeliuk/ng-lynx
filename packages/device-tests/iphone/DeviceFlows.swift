@@ -37,24 +37,39 @@ final class DeviceFlows: XCTestCase {
             let name = flow["name"] as? String ?? "?"
             let steps = flow["steps"] as? [[String: Any]] ?? []
             let started = Date()
+            note("FLOW START \(name)")
             do {
                 try run(steps)
-                print("FLOW PASS \(name) \(Int(Date().timeIntervalSince(started)))s")
+                note("FLOW PASS \(name) \(Int(Date().timeIntervalSince(started)))s")
             } catch {
                 attach("\(name)-failure")
-                print("FLOW FAIL \(name): \(error)")
+                note("FLOW FAIL \(name): \(error)")
+                // No XCTFail here: recording an issue blocks the runner for minutes while XCTest snapshots
+                // a large screen. iphone.mjs reads the FLOW lines and fails the run itself.
                 failed.append(name)
             }
-        }
-        if !failed.isEmpty {
-            XCTFail("Failed flows: \(failed.joined(separator: ", "))")
         }
     }
 
     // MARK: Steps
 
+    /// Prints, and on a simulator (which shares this Mac's disk) also appends to FLOW_LOG, because
+    /// a simulator's test runner doesn't forward its stdout to xcodebuild.
+    private func note(_ line: String) {
+        print(line)
+        guard let path = environment["FLOW_LOG"], let data = (line + "\n").data(using: .utf8) else { return }
+        if let handle = FileHandle(forWritingAtPath: path) {
+            handle.seekToEndOfFile()
+            handle.write(data)
+            handle.closeFile()
+        } else {
+            FileManager.default.createFile(atPath: path, contents: data)
+        }
+    }
+
     private func run(_ steps: [[String: Any]]) throws {
         for step in steps {
+            note("STEP \(step["type"] as? String ?? "?") \(step["text"] as? String ?? step["visible"] as? String ?? "")")
             try perform(step)
         }
     }
@@ -77,14 +92,19 @@ final class DeviceFlows: XCTestCase {
             }
         case "assertVisible":
             let text = step["text"] as? String ?? ""
-            guard waitVisible(text, timeout: 7) != nil else {
-                throw FlowError(description: "\"\(text)\" is not visible")
+            guard waitVisible(text, timeout: 7, relativeTo: step) != nil else {
+                throw FlowError(description: "\"\(text)\" is not visible\(describe(step))")
             }
         case "assertNotVisible":
             let text = step["text"] as? String ?? ""
-            guard waitGone(text, timeout: 7) else {
-                throw FlowError(description: "\"\(text)\" is visible")
+            guard waitGone(text, timeout: 7, relativeTo: step) else {
+                throw FlowError(description: "\"\(text)\" is visible\(describe(step))")
             }
+        case "sleep":
+            Thread.sleep(forTimeInterval: seconds(step["ms"], default: 1))
+        case "hideKeyboard":
+            // The keyboard covers the lower half: a tap above it, on the page's top edge, lets go of the field.
+            if app.keyboards.count > 0 { coordinate(percent: "50%,4%").tap() }
         case "tap":
             try tap(step)
         case "longPress":
@@ -98,12 +118,15 @@ final class DeviceFlows: XCTestCase {
         case "scrollUntilVisible":
             try scrollUntilVisible(step)
         case "input":
+            // typeText with no focused field records a test failure that ends the whole run, so check first.
+            try requireKeyboardFocus()
             app.typeText(step["text"] as? String ?? "")
         case "key":
             let key = step["key"] as? String ?? ""
             guard key.lowercased() == "enter" else {
                 throw FlowError(description: "unsupported key \(key)")
             }
+            try requireKeyboardFocus()
             app.typeText("\n")
         case "screenshot":
             attach(step["name"] as? String ?? "screenshot")
@@ -136,9 +159,22 @@ final class DeviceFlows: XCTestCase {
         guard let host = environment["FLOW_HOST"], let port = environment["FLOW_PORT"] else {
             throw FlowError(description: "no FLOW_HOST/FLOW_PORT")
         }
-        let bundlePort = bundle == "main" ? port : (environment["FLOW_ASSETS_PORT"] ?? port)
+        var bundlePort = port
+        if bundle != "main" {
+            // One port per bundle: the host always opens /main.lynx.bundle, and that port answers it with this one.
+            let ports = (environment["FLOW_BUNDLE_PORTS"]?.data(using: .utf8))
+                .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Int] } ?? [:]
+            guard let own = ports[bundle] else { throw FlowError(description: "no server for the \(bundle) bundle") }
+            bundlePort = String(own)
+        }
         app.terminate()
-        app.launchEnvironment = ["SPARKLING_DEV_SERVER_HOST": host, "SPARKLING_DEV_SERVER_PORT": bundlePort]
+        app.launchEnvironment = [
+            "SPARKLING_DEV_SERVER_HOST": host,
+            "SPARKLING_DEV_SERVER_PORT": bundlePort,
+            // What Lynx Explorer gives a page and the host doesn't (DebugDevURLSupport.applyDeviceTestHooks).
+            "SPARKLING_TEST_INIT_DATA": "Hello Lynx Explorer",
+            "SPARKLING_TEST_ELEMENTS": "1",
+        ]
         app.launch()
         allowLocalNetworkOnce()
         guard waitVisible(ready, timeout: 30) != nil else {
@@ -160,14 +196,43 @@ final class DeviceFlows: XCTestCase {
 
     private func tap(_ step: [String: Any]) throws {
         if let point = step["point"] as? String {
+            if let text = step["text"] as? String {
+                // Maestro: the point is a share of the element's own frame, not of the screen.
+                guard let element = waitVisible(text, timeout: 10, relativeTo: step) else {
+                    throw FlowError(description: "nothing to tap: \"\(text)\"\(describe(step))")
+                }
+                let frame = element.frame
+                let parts = point.split(separator: ",").map {
+                    (Double($0.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "%", with: "")) ?? 50) / 100
+                }
+                origin().withOffset(CGVector(dx: frame.minX + frame.width * parts[0], dy: frame.minY + frame.height * parts[1])).tap()
+                return
+            }
             coordinate(percent: point).tap()
             return
         }
-        let text = step["text"] as? String ?? ""
         let optional = step["optional"] as? Bool ?? false
-        guard let element = waitVisible(text, timeout: optional ? 3 : 10) else {
+        if step["text"] as? String == nil, let anchor = step["below"] as? String {
+            // Maestro's `below:` alone: the first thing under that text, which for a field is its native input.
+            guard let element = waitInputBelow(anchor, timeout: optional ? 3 : 10) else {
+                if optional { return }
+                throw FlowError(description: "nothing to tap below \"\(anchor)\"")
+            }
+            center(of: element).tap()
+            return
+        }
+        let text = step["text"] as? String ?? ""
+        guard var element = waitVisible(text, timeout: optional ? 3 : 10, relativeTo: step) else {
             if optional { return }
-            throw FlowError(description: "nothing to tap: \"\(text)\"")
+            throw FlowError(description: "nothing to tap: \"\(text)\"\(describe(step))")
+        }
+        // A field under the keyboard (it stays up after typing in the one above) would be tapped through to a
+        // key. Maestro on a taller screen never meets this: let go of the field, then find the target again.
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists, keyboard.frame.contains(CGPoint(x: element.frame.midX, y: element.frame.midY)) {
+            coordinate(percent: "50%,4%").tap()
+            Thread.sleep(forTimeInterval: 0.6)
+            if let again = waitVisible(text, timeout: 5, relativeTo: step) { element = again }
         }
         center(of: element).tap()
     }
@@ -202,7 +267,13 @@ final class DeviceFlows: XCTestCase {
             case "RIGHT": (start, end) = (coordinate(percent: "20%,50%"), coordinate(percent: "80%,50%"))
             case "LEFT": (start, end) = (coordinate(percent: "80%,50%"), coordinate(percent: "20%,50%"))
             case "DOWN": (start, end) = (coordinate(percent: "50%,30%"), coordinate(percent: "50%,65%"))
-            default: (start, end) = (coordinate(percent: "50%,65%"), coordinate(percent: "50%,30%"))
+            default:
+                if step["scroll"] as? Bool == true {
+                    // Maestro's `scroll` starts mid-screen; a list shorter than the screen would miss a lower start.
+                    (start, end) = (coordinate(percent: "50%,50%"), coordinate(percent: "50%,20%"))
+                } else {
+                    (start, end) = (coordinate(percent: "50%,65%"), coordinate(percent: "50%,30%"))
+                }
             }
         }
         drag(from: start, to: end, duration: duration)
@@ -229,12 +300,28 @@ final class DeviceFlows: XCTestCase {
         throw FlowError(description: "scrolled \(timeout)s without reaching \"\(text)\"")
     }
 
+    /// typeText with nothing focused records a test failure that ends the whole run, so check first.
+    private func hasKeyboardFocus() -> Bool {
+        let focused = app.descendants(matching: .any).matching(NSPredicate(format: "hasKeyboardFocus == true"))
+        let deadline = Date().addingTimeInterval(2)
+        repeat {
+            if focused.firstMatch.exists { return true }
+            Thread.sleep(forTimeInterval: 0.3)
+        } while Date() < deadline
+        return false
+    }
+
+    private func requireKeyboardFocus() throws {
+        guard hasKeyboardFocus() else { throw FlowError(description: "no field has keyboard focus") }
+    }
+
     // MARK: Finding elements
 
     private func query(_ text: String) -> XCUIElementQuery {
         let predicate = NSPredicate(
-            format: "label MATCHES %@ OR label == %@ OR identifier MATCHES %@ OR identifier == %@",
-            text, text, text, text)
+            // Maestro matches text without regard to case.
+            format: "label MATCHES[c] %@ OR label ==[c] %@ OR identifier MATCHES[c] %@ OR identifier ==[c] %@ OR value ==[c] %@",
+            text, text, text, text, text)
         return app.descendants(matching: .any).matching(predicate)
     }
 
@@ -244,23 +331,76 @@ final class DeviceFlows: XCTestCase {
         return !frame.isEmpty && app.frame.intersects(frame)
     }
 
-    private func findVisible(_ text: String) -> XCUIElement? {
-        query(text).allElementsBoundByIndex.first(where: isOnScreen)
+    /// Everything that matches `text`: by label, identifier or value, and a text field's value as a pattern too
+    /// (Maestro matches regexes, and a native input has no label of its own, only its value).
+    private func candidates(_ text: String) -> [XCUIElement] {
+        var found = query(text).allElementsBoundByIndex
+        for type in [XCUIElement.ElementType.textField, .textView, .secureTextField, .searchField] {
+            found += app.descendants(matching: type).matching(NSPredicate(format: "value MATCHES[c] %@", text)).allElementsBoundByIndex
+        }
+        return found
     }
 
-    private func waitVisible(_ text: String, timeout: TimeInterval) -> XCUIElement? {
+    private func findVisible(_ text: String) -> XCUIElement? {
+        candidates(text).first(where: isOnScreen)
+    }
+
+    /// A match that also lies under `below` and over `above` when the step names them.
+    private func findVisible(_ text: String, relativeTo step: [String: Any]) -> XCUIElement? {
+        let belowText = step["below"] as? String
+        let aboveText = step["above"] as? String
+        if belowText == nil, aboveText == nil { return findVisible(text) }
+        let belowFrame = belowText.flatMap { findVisible($0)?.frame }
+        let aboveFrame = aboveText.flatMap { findVisible($0)?.frame }
+        if belowText != nil, belowFrame == nil { return nil }
+        if aboveText != nil, aboveFrame == nil { return nil }
+        return candidates(text).first { element in
+            guard isOnScreen(element) else { return false }
+            let frame = element.frame
+            if let below = belowFrame, frame.minY < below.maxY - 2 { return false }
+            if let above = aboveFrame, frame.maxY > above.minY + 2 { return false }
+            return true
+        }
+    }
+
+    private func describe(_ step: [String: Any]) -> String {
+        [("below", step["below"]), ("above", step["above"])]
+            .compactMap { key, value in (value as? String).map { " \(key) \"\($0)\"" } }
+            .joined()
+    }
+
+    /// The nearest text field under an anchor's text, else the nearest element of any kind.
+    private func waitInputBelow(_ anchor: String, timeout: TimeInterval) -> XCUIElement? {
         let deadline = Date().addingTimeInterval(timeout)
         repeat {
-            if let element = findVisible(text) { return element }
+            if let anchorFrame = findVisible(anchor)?.frame {
+                let below = { (element: XCUIElement) -> Bool in
+                    self.isOnScreen(element) && element.frame.minY >= anchorFrame.maxY - 2
+                }
+                let fields = [app.textFields, app.textViews, app.secureTextFields]
+                    .flatMap { $0.allElementsBoundByIndex }
+                    .filter(below)
+                    .sorted { $0.frame.minY < $1.frame.minY }
+                if let field = fields.first { return field }
+            }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < deadline
         return nil
     }
 
-    private func waitGone(_ text: String, timeout: TimeInterval) -> Bool {
+    private func waitVisible(_ text: String, timeout: TimeInterval, relativeTo step: [String: Any] = [:]) -> XCUIElement? {
         let deadline = Date().addingTimeInterval(timeout)
         repeat {
-            if findVisible(text) == nil { return true }
+            if let element = findVisible(text, relativeTo: step) { return element }
+            Thread.sleep(forTimeInterval: 0.3)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func waitGone(_ text: String, timeout: TimeInterval, relativeTo step: [String: Any] = [:]) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        repeat {
+            if findVisible(text, relativeTo: step) == nil { return true }
             Thread.sleep(forTimeInterval: 0.3)
         } while Date() < deadline
         return false
@@ -304,9 +444,15 @@ final class DeviceFlows: XCTestCase {
     }
 
     private func attach(_ name: String) {
-        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let screenshot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
+        // A simulator shares this Mac's disk, so the picture also lands where iphone.mjs says.
+        if let directory = environment["FLOW_SHOTS"] {
+            try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+            try? screenshot.pngRepresentation.write(to: URL(fileURLWithPath: "\(directory)/\(name).png"))
+        }
     }
 }

@@ -134,10 +134,12 @@ elements. Their API may still change; their types say `@experimental`. **Harmony
 untested:** it should work by design, but nobody has run it. What 1.0 promises is in
 [43 — Stability](docs/43-stability.md).
 
-Angular 21 and 22 are supported, on Node 22.12 or later. 71 headless harnesses
-(`npm run verify:all`) drive the real runtime against a mock engine, and
-`scripts/verify-consumer.mjs` packs the tarball and builds real apps from it. See
-[07 — Verifying](docs/07-verifying.md).
+Angular 21 and 22 are supported, on Node 22.12 or later. 90 headless harnesses
+(`npm run verify:all`) drive the real runtime against a mock engine, CI fails on a library
+function none of them runs without a written reason, and `scripts/verify-consumer.mjs` packs
+the tarball and builds real apps from it. See [07 — Verifying](docs/07-verifying.md). On a
+real engine, a test app and its flows run on the iOS simulator and the Android emulator:
+[41 — Device testing](docs/41-device-testing.md).
 
 ## Try it
 
@@ -166,8 +168,9 @@ packages/create-ng-lynx/
   index.mjs      # the scaffolding CLI (zero deps)
   templates/     # minimal / router / forms app templates
 packages/device-tests/
-  src/           # a small test app (private, not published)
+  src/           # a test app with a screen per feature (private, not published)
   flows/         # Maestro flows it runs on a real engine; docs/41 explains them
+  baselines/     # the screenshots some flows are compared with
 examples/        # 25 runnable apps, one per feature; docs/41 lists them
 docs/            # the guides below
 scripts/         # CI helpers

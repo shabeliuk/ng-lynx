@@ -188,10 +188,12 @@
     "verify:dynamic-component": "node verify/build.mjs harness-dynamic-component.ts",
     "verify:dynamic-component-build": "node verify/dynamic-component-build.mjs",
     "verify:elements": "node verify/build.mjs harness-elements.ts",
+    "verify:elements-surface": "node verify/build.mjs harness-elements-surface.ts",
     "verify:events": "node verify/build.mjs harness-events.ts",
     "verify:flush-race": "node verify/build.mjs harness-flush-race.ts",
     "verify:form": "node verify/build.mjs harness-form.ts",
     "verify:genui-a2ui": "node verify/build.mjs harness-genui-a2ui.ts",
+    "verify:genui-a2ui-interactions": "node verify/build.mjs harness-genui-a2ui-interactions.ts",
     "verify:genui-openui": "node verify/build.mjs harness-genui-openui.ts",
     "verify:genui-openui-runtime": "node verify/build.mjs harness-genui-openui-runtime.ts",
     "verify:genui-openui-parity": "node verify/build.mjs harness-genui-openui-parity.ts",
@@ -210,6 +212,7 @@
     "verify:lazy-list": "node verify/build.mjs harness-lazy-list.ts",
     "verify:fetch-bundle": "node verify/build.mjs harness-fetch-bundle.ts",
     "verify:list": "node verify/build.mjs harness-list.ts",
+    "verify:list-info": "node verify/build.mjs harness-list-info.ts",
     "verify:list-scroll": "ENABLE_SELECTOR_QUERIES=true node verify/build.mjs harness-list-scroll.ts",
     "verify:memory": "node verify/build.mjs harness-memory.ts",
     "verify:mtref": "node verify/build.mjs harness-mtref.ts",
@@ -223,6 +226,7 @@
     "verify:platform": "node verify/build.mjs harness-platform.ts",
     "verify:polyfills": "node verify/build.mjs harness-polyfills.ts",
     "verify:primitives": "node verify/build.mjs harness-primitives.ts",
+    "verify:public-members": "node verify/build.mjs harness-public-members.ts",
     "verify:projection": "node verify/build.mjs harness-projection.ts",
     "verify:query": "ENABLE_SELECTOR_QUERIES=true node verify/build.mjs harness-query.ts",
     "verify:raf": "node verify/build.mjs harness-raf.ts",
@@ -245,7 +249,8 @@
     "verify:wireproto-measure": "node verify/build.mjs harness-wireproto-measure.ts",
     "verify:worklet": "node verify/build.mjs harness-worklet.ts",
     "verify:worklet-runtime": "node verify/build.mjs harness-worklet-runtime.ts",
-    "verify:websocket-build": "node verify/websocket-build.mjs"
+    "verify:websocket-build": "node verify/websocket-build.mjs",
+    "coverage": "node verify/coverage-report.mjs"
   },
   "dependencies": {
     "@babel/core": "^7.29.17",

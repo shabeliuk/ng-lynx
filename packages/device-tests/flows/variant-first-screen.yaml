@@ -1,0 +1,13 @@
+# A build with a first-screen snapshot captured by ng-lynx-capture: the app comes up and responds to a tap (src/variants/first-screen). Whether the snapshot matched is only logged by a development build, so this shows the embedded build boots and responds; verify:ifr covers the match.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/first-screen/main
+      READY: 'Count: 0'
+- tapOn: 'Add one'
+- extendedWaitUntil:
+    visible: 'Count: 1'
+    timeout: 8000
+- takeScreenshot: variant-first-screen

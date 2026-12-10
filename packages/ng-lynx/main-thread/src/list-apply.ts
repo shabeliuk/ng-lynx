@@ -151,6 +151,20 @@ const PLATFORM_INFO_ATTRS = new Set([
   'recyclable',
 ]);
 
+/**
+ * Items whose placement attributes changed since the last flush. The native list learns
+ * of them only through `update-list-info`, so a row it already holds needs an update.
+ */
+const changedInfo = new Set<number>();
+
+/** What a placement flag goes back to when its attribute is removed. */
+const REMOVED_FLAGS: Record<string, boolean> = {
+  'full-span': false,
+  'sticky-top': false,
+  'sticky-bottom': false,
+  recyclable: true,
+};
+
 function appendOnce(list: LynxElement, childBgId: number, item: LynxElement): void {
   if (appendedItems.has(childBgId)) return;
   appendedItems.add(childBgId);
@@ -284,6 +298,14 @@ export function isPlatformInfoAttr(key: string): boolean {
   return PLATFORM_INFO_ATTRS.has(key);
 }
 
+/**
+ * Does the item's element need the attribute too? `full-span` decides the width the item
+ * is laid out in. `reuse-identifier` and `recyclable` are only the list's, as in ReactLynx.
+ */
+export function isItemElementAttr(key: string): boolean {
+  return key !== 'reuse-identifier' && key !== 'recyclable';
+}
+
 /** CREATE: make a native `<list>` and set up its tracking state. */
 export function createListElement(id: number): LynxElement {
   listElementIds.add(id);
@@ -354,9 +376,17 @@ export function removeListItem(listBgId: number, childId: number): void {
 /** SET_ATTR: stash a platform-info attribute for a list item. */
 export function setPlatformInfoProp(id: number, key: string, value: unknown): void {
   const info = listItemPlatformInfo.get(id);
-  if (info) info[key] = value;
-  else listItemPlatformInfo.set(id, { [key]: value });
+  if (!info) listItemPlatformInfo.set(id, { [key]: value });
+  else if (info[key] === value) return;
+  else info[key] = value;
+  changedInfo.add(id);
   if (key === 'item-key') itemKeyMap.set(id, String(value));
+}
+
+/** REMOVE_ATTR of a placement flag. The list keeps a flag until it's told otherwise. */
+export function removePlatformInfoProp(id: number, key: string): void {
+  const value = REMOVED_FLAGS[key];
+  if (value !== undefined && listItemPlatformInfo.has(id)) setPlatformInfoProp(id, key, value);
 }
 
 /**
@@ -694,18 +724,25 @@ export function flushListUpdates(): void {
 
     const currentKeys = order.map(itemKeyOf);
     const prevKeys = listPrevKeys.get(listBgId) ?? [];
-    if (arraysEqual(currentKeys, prevKeys)) continue;
+    const changed = changedInfo.size ? order.flatMap((id, i) => (changedInfo.has(id) ? [i] : [])) : [];
+    if (changed.length === 0 && arraysEqual(currentKeys, prevKeys)) continue;
 
     const { removeAction, insertPositions } = diffKeys(prevKeys, currentKeys);
     const insertAction = insertPositions.map((i) => makeInsertAction(order[i]!, i));
+    // An inserted row carries its attributes already.
+    const inserted = new Set(insertPositions);
+    const updateAction = changed
+      .filter((i) => !inserted.has(i))
+      .map((i) => {
+        const { position, ...info } = makeInsertAction(order[i]!, i);
+        return { ...info, from: i, to: i, flush: false };
+      });
+    if (!insertAction.length && !removeAction.length && !updateAction.length) continue;
 
-    __SetAttribute(listEl, 'update-list-info', {
-      insertAction,
-      removeAction,
-      updateAction: [],
-    });
+    __SetAttribute(listEl, 'update-list-info', { insertAction, removeAction, updateAction });
     listPrevKeys.set(listBgId, currentKeys);
   }
+  changedInfo.clear();
 
   // Rows that left a list no longer drawn as lazy (its LynxLazyFor went away).
   lazyDetach.clear();
@@ -744,6 +781,7 @@ export function resetListState(): void {
   listChildEls.clear();
   itemKeyMap.clear();
   listItemPlatformInfo.clear();
+  changedInfo.clear();
   listPrevKeys.clear();
   pendingItemCleanup.clear();
   appendedItems.clear();

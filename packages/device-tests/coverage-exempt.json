@@ -1,0 +1,40 @@
+[
+  {
+    "reason": "An app does not call these: bootstrap, router and typed elements use them",
+    "items": [
+      "ng-lynx#provideLynx",
+      "ng-lynx#LynxRendererFactory2",
+      "ng-lynx/router#LynxPlatformLocation",
+      "ng-lynx/elements#LynxElementBase",
+      "ng-lynx/elements#LynxStandardElement",
+      "ng-lynx/elements#LynxTextFieldBase",
+      "ng-lynx#LynxLazyForContext",
+      "ng-lynx#LynxVirtualForContext"
+    ]
+  },
+  {
+    "reason": "Build and dev-server behaviour with nothing of its own to show on a device; headless harnesses cover it",
+    "items": [
+      "plugin#aot",
+      "plugin#debugInfoOutside",
+      "plugin#templateSourceMap",
+      "plugin#inlineMainThread",
+      "plugin#sharedModules",
+      "ng-lynx#hotSwapComponent"
+    ]
+  },
+  {
+    "reason": "Cannot run on a phone as it stands: title-bar-view is desktop only, frame and nativeElements need a host that provides them",
+    "items": [
+      "element#title-bar-view",
+      "element#frame",
+      "plugin#nativeElements"
+    ]
+  },
+  {
+    "reason": "Lynx Explorer 4.2 has no <list-row>: creating one raises \"list-row ui not found\" (LynxError 990100), found 2026-12-09",
+    "items": [
+      "element#list-row"
+    ]
+  }
+]

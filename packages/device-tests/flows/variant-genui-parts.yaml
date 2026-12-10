@@ -1,0 +1,14 @@
+# The parts of ng-lynx/genui no screen draws, checked as the tab opens: catalog helpers, props and checks resolved on a session, signal tracking, message normalizing, the OpenUI parsers and libraries.
+appId: ${APP_ID}
+---
+- runFlow:
+    file: shared/open.yaml
+    env:
+      BUNDLE: variants/genui/main
+      READY: 'GenUI'
+- tapOn: 'Parts'
+- extendedWaitUntil:
+    visible: 'Parts finished'
+    timeout: 10000
+- assertVisible: 'Failures: none'
+- takeScreenshot: genui-parts

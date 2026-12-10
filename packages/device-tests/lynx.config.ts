@@ -4,6 +4,7 @@ import { pluginLynxConfig } from '@lynx-js/config-rsbuild-plugin';
 import { pluginQRCode } from '@lynx-js/qrcode-rsbuild-plugin';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
+import { pluginNoFlatten } from './plugin-no-flatten.js';
 import { sendServerEvents } from './server.mjs';
 
 /** `npm run dev`: serve the platform screen's /sse, as run.mjs's server does. */
@@ -36,6 +37,9 @@ export default defineConfig({
       // A second bundle with no lazy chunks: lynxAssetUrl() once only worked in
       // a production build that had one.
       assets: './src/assets.ts',
+      // The app again, for the flows that read text inside ng-lynx's form controls:
+      // pluginNoFlatten turns flattening off in this bundle only.
+      readable: './src/index.ts',
     },
   },
   environments: {
@@ -48,6 +52,8 @@ export default defineConfig({
     // its own folder, since a phone can't reach 127.0.0.1.
     assetPrefix: process.env.DEVICE_TESTS_ORIGIN ?? 'http://127.0.0.1:8791/',
     ...(process.env.DEVICE_TESTS_DIST ? { distPath: { root: process.env.DEVICE_TESTS_DIST } } : {}),
+    // The video screen's clip: examples/media's, rather than a second copy in the repo.
+    copy: [{ from: '../../examples/media/public/media/earth-from-iss.mp4', to: 'media/clip.mp4' }],
   },
   plugins: [
     // `npm run dev` prints a code to scan with Lynx Explorer on a phone.
@@ -65,6 +71,9 @@ export default defineConfig({
             removeDescendantSelectorScope: process.env.DEVICE_TESTS_CSS_SCOPE === 'true',
           }
         : {}),
+      // The selfcheck screen's queries go through this. DEVICE_TESTS_SELECTOR_QUERIES=true runs
+      // them the other way: every element has its reference attribute from the start.
+      enableSelectorQueries: process.env.DEVICE_TESTS_SELECTOR_QUERIES === 'true' ? true : 'lazy',
       enableCSSSelector: true,
       enableCSSInheritance: true,
       enableNewGesture: true,
@@ -75,6 +84,7 @@ export default defineConfig({
     }),
     // lynxEventSource reads its stream through fetch's standard streaming.
     pluginLynxConfig({ enableFetchAPIStandardStreaming: true }),
+    pluginNoFlatten('readable'),
     pluginServerEvents,
   ],
 });

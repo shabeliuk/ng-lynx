@@ -64,8 +64,15 @@ jobs:
       - name: Typecheck
         run: pnpm --filter ng-lynx typecheck
 
-      - name: Verify (all harnesses)
-        run: pnpm --filter ng-lynx verify:all
+      # Fails when ng-lynx publishes something the device test app neither uses nor
+      # exempts with a reason. See docs/41-device-testing.md.
+      - name: Device test coverage
+        run: pnpm --filter ng-lynx-device-tests check:coverage
+
+      # Every harness, and a failure for a library function none of them runs unless
+      # verify/coverage-exempt.json says why. See docs/36-ci.md.
+      - name: Verify (all harnesses, with coverage)
+        run: pnpm --filter ng-lynx coverage --check
 
   # Real AOT builds of representative examples — a compile + package smoke test
   # (catches template/AOT/config regressions the mock harnesses can't). Covers

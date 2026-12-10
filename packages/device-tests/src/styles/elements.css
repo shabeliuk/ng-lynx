@@ -1,0 +1,183 @@
+/* attributes.component.ts: the 1.0 elements */
+.markdown {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 8px;
+}
+
+.images {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.thumb {
+  width: 48px;
+  height: 48px;
+  margin-right: 12px;
+}
+
+.inline {
+  width: 16px;
+  height: 16px;
+}
+
+.overlay {
+  position: fixed;
+  overflow: visible;
+}
+
+.overlay-backdrop {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.overlay-card {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #1f2a44;
+}
+
+.drawing-row {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
+.drawing-svg {
+  width: 96px;
+  height: 96px;
+  margin-right: 12px;
+}
+
+.drawing-web {
+  width: 100%;
+  height: 60px;
+  margin-bottom: 10px;
+}
+
+.drawing-backdrop {
+  position: relative;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-image: linear-gradient(90deg, #dd0031, #4fc3f7, #ffce54);
+}
+
+.drawing-sharp {
+  font-size: 15px;
+  font-weight: bold;
+  color: #10131c;
+}
+
+.drawing-blur {
+  position: absolute;
+  top: 10px;
+  left: 20%;
+  width: 60%;
+  height: 40px;
+}
+
+.clip {
+  width: 100%;
+  height: 160px;
+  margin-bottom: 12px;
+  background-color: #1f2a44;
+}
+
+.pager {
+  height: 90px;
+  margin-bottom: 10px;
+}
+
+.pager-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #1f2a44;
+}
+
+.refresh {
+  height: 110px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.refresh-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+}
+
+.refresh-body {
+  width: 100%;
+  height: 110px;
+  background-color: #1f2a44;
+}
+
+.coordinator {
+  height: 340px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.coordinator-toolbar {
+  height: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #1f2a44;
+}
+
+.coordinator-header {
+  position: absolute;
+  width: 100%;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  background-color: #dd0031;
+}
+
+.coordinator-drag {
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #3a3f58;
+}
+
+.coordinator-slot {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.coordinator-scroll {
+  flex: 1;
+}
+
+.coordinator-row {
+  height: 40px;
+  padding: 8px 12px;
+  color: #ffffff;
+}

@@ -5,6 +5,10 @@
 import Foundation
 import Sparkling
 import UIKit
+#if DEBUG
+import Lynx
+import XElement
+#endif
 
 #if canImport(Sparkling_DebugTool)
 import Sparkling_DebugTool
@@ -80,8 +84,30 @@ enum DebugDevURLSupport {
     static func makeContext(delegate: SPKContainerLifecycleProtocol? = nil) -> SPKContext {
         let context = SPKContext()
         context.containerLifecycleDelegate = delegate
+        #if DEBUG
+        applyDeviceTestHooks(to: context)
+        #endif
         return context
     }
+
+    #if DEBUG
+    /// What Lynx Explorer gives a page and this host doesn't. Debug builds only, and only when the
+    /// device-test runner (packages/device-tests/iphone.mjs) asks for it with launch environment
+    /// variables, so the app behaves as it did for everyone else.
+    private static func applyDeviceTestHooks(to context: SPKContext) {
+        let environment = ProcessInfo.processInfo.environment
+        if let text = environment["SPARKLING_TEST_INIT_DATA"] {
+            // Explorer always passes `mockData`: the device-test app reads it with lynxInitData().
+            context.initialData = ["mockData": text]
+        }
+        if environment["SPARKLING_TEST_ELEMENTS"] == "1" {
+            // The <markdown> tag of Lynx Explorer: this host's XElement pod registers it as x-markdown only.
+            // It needs its shadow node as well as its UI, or it measures zero and never draws.
+            LynxComponentRegistry.registerShadowNode(LynxMarkdownShadowNode.self, withName: "markdown")
+            LynxComponentRegistry.registerUI(LynxMarkdownUI.self, withName: "markdown")
+        }
+    }
+    #endif
 
     static func storedDevURL(fallback: String) -> String {
         #if canImport(Sparkling_DebugTool)

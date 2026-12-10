@@ -93,7 +93,11 @@ export class DraftService {
 
 `get` wraps the callback-based real API in a `Promise`; `subscribe` returns an
 unsubscribe function (also called automatically when the application/root
-injector is destroyed, matching `LynxGlobalEvents.listen`).
+injector is destroyed, matching `LynxGlobalEvents.listen`). Up to ng-lynx 1.1.1 that
+function didn't stop the callback.
+
+This service is for the Background Thread. In a worklet, `mainThreadLynx` reads and writes the
+same storage, with narrower rules ([11](11-worklets.md#mainthreadlynx-the-rest-of-the-main-thread-api)).
 
 Lynx's typings also list `setSharedData` / `getSharedData` and their observers. ng-lynx
 doesn't wrap them: they aren't on Lynx's API site, and the data is a plain object inside the
@@ -312,7 +316,8 @@ Two things a real app met:
 ids, comments, CRLF, events split across chunks) and the Observable (filtering,
 completion, abort on unsubscribe, the missing-stream error). On a device, the
 device-tests `platform` flow covers `reload()`, `lynxEventSource()`,
-`lynxSelectRoot()` and `lynxSelectUniqueID()`.
+`lynxSelectRoot()` and `lynxSelectUniqueID()`, and its `selfcheck` flow covers session storage and
+global events, stopping a listener included.
 
 `npm run verify:platform` covers everything on this page: `injectSystemInfo()`
 reads real typed fields; `LynxErrorHandler` forwards an `Error` to a mocked

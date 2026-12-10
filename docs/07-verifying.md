@@ -45,7 +45,43 @@ npm run verify:polyfills    # PrimJS polyfills install correctly when absent, an
 npm run verify:main-thread-api  # runOnMainThread, runOnBackground, bindWorklet, MainThread.Element (docs/11)
 npm run verify:gesture      # native gesture detectors (docs/32)
 npm run verify:animate      # lynxAnimate tween helper (docs/33)
+npm run verify:elements-surface  # every typed element input and output, against a snapshot
+npm run verify:public-members    # public members no area's own harness calls
+npm run verify:list-info         # <list-item> flags reaching the native list (docs/08)
+npm run verify:genui-a2ui-interactions  # using the A2UI basic catalog's controls (docs/28)
 ```
+
+That list is a selection: `VERIFY_LIST=1 npm run verify:all` prints every harness.
+
+### Smoke testing an upgrade
+
+After a change to Angular, the Lynx toolchain or ng-lynx itself, from the repository root:
+
+```bash
+pnpm --filter ng-lynx build
+```
+
+```bash
+pnpm --filter ng-lynx typecheck
+```
+
+```bash
+pnpm --filter ng-lynx coverage --check
+```
+
+```bash
+pnpm --filter ng-lynx-device-tests test:ios
+```
+
+```bash
+pnpm --filter ng-lynx-device-tests test:android
+```
+
+`coverage --check` runs every harness and fails if a library function ran in none of them and
+`verify/coverage-exempt.json` doesn't say why ([36](36-ci.md)). The last two need a Mac with Xcode
+and a booted Android emulator, take about half an hour each, and are the ones that talk to a real
+engine ([41](41-device-testing.md)). A harness can't replace them: the mock does what we believe the
+engine does, and the device app's `selfcheck` screen has found three places where that was wrong.
 
 `verify:list` additionally **simulates the native list runtime** — after the ops
 batch announces cells via `update-list-info`, it invokes the `componentAtIndex`

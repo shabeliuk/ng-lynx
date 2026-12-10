@@ -62,6 +62,7 @@ project.
 | `examples/primitives/public/media/lynx-classes.svg`, `lynx-inline.svg` (one drawing, coloured two ways) | Drawn for this project on 2026-11-09 | This project's licence | ✅ |
 | `examples/threejs-rpg-skeleton/public/resources/robot/RobotExpressive.glb` | Model by Tomás Laulhé ([Quaternius](https://www.patreon.com/quaternius)), with changes by Don McCurdy, from the [three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive) | CC0 1.0, stated in that folder's README | ✅ Confirmed |
 | `packages/device-tests/public/square.png` | Made for the tests | This project's licence | ✅ |
+| `packages/device-tests/public/drawing.svg` | Made for the tests | This project's licence | ✅ |
 
 `examples/threejs-water` reimplements the physics of
 [threejs-water](https://github.com/jeantimex/threejs-water) (MIT; Evan Wallace, Yong Su) on
