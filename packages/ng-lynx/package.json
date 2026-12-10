@@ -193,6 +193,7 @@
     "verify:flush-race": "node verify/build.mjs harness-flush-race.ts",
     "verify:form": "node verify/build.mjs harness-form.ts",
     "verify:genui-a2ui": "node verify/build.mjs harness-genui-a2ui.ts",
+    "verify:genui-a2ui-interactions": "node verify/build.mjs harness-genui-a2ui-interactions.ts",
     "verify:genui-openui": "node verify/build.mjs harness-genui-openui.ts",
     "verify:genui-openui-runtime": "node verify/build.mjs harness-genui-openui-runtime.ts",
     "verify:genui-openui-parity": "node verify/build.mjs harness-genui-openui-parity.ts",
