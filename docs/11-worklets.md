@@ -513,8 +513,7 @@ Run on Lynx Explorer 4.2, on the iOS simulator and the Android emulator:
 `querySelector`, `querySelectorAll`, `invoke`, `getComputedStyleProperty`, `getTextInfo`,
 `registerDataProcessors`.
 `animate` was seen mid-fade on Android, and ran without an error on iOS. The session storage
-and `requestAnimationFrame` members ran on the Android emulator (2026-12-10, the device tests'
-self-check). `stopExposure` and `resumeExposure` have only run against the mock.
+and `requestAnimationFrame` members ran on both (2026-12-10, the device tests' self-check). `stopExposure` and `resumeExposure` have only run against the mock.
 
 ## How it works
 

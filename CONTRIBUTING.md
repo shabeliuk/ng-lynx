@@ -23,12 +23,14 @@ Run what CI runs:
 pnpm --filter ng-lynx build
 pnpm --filter ng-lynx typecheck
 pnpm --filter ng-lynx-device-tests check:coverage
-pnpm --filter ng-lynx verify:all
+pnpm --filter ng-lynx coverage --check
 node scripts/verify-consumer.mjs 22
 ```
 
-`verify:all` runs the headless harnesses against a mock engine
-([docs/07](docs/07-verifying.md)). `verify-consumer.mjs` packs the package and builds
+`coverage --check` runs every headless harness against a mock engine
+([docs/07](docs/07-verifying.md)), and fails if a library function ran in none of them and
+`verify/coverage-exempt.json` doesn't say why. `verify:all` runs the same harnesses without
+that. `verify-consumer.mjs` packs the package and builds
 fresh apps from it, the way a user would. If your change is visible on screen, also
 run it on a simulator or emulator, and say in the pull request what you tried
 ([docs/41](docs/41-device-testing.md)).

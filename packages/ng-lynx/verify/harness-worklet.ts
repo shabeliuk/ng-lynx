@@ -45,6 +45,7 @@ function registerHarnessWorklet(): void {
   registerWorklet('onPressMT', (ctx) => {
     // Mutate the element synchronously on the Main Thread (gesture-rate).
     ctx.setStyle('opacity: 0.5');
+    ctx.setAttribute('data-pressed', 'yes');
     // Read the value back off the element (computed-style read).
     const opacity = ctx.getComputedStyleProperty('opacity');
     // Hand values back to the Background Thread.
@@ -121,6 +122,7 @@ async function main(): Promise<void> {
 
   console.log('\n=== Assertions: worklet ran on the MT ===');
   assert(target.style === 'opacity: 0.5', 'worklet mutated the element synchronously on the MT');
+  assert(target.attrs['data-pressed'] === 'yes', 'ctx.setAttribute reached the element');
   assert(getLastOps().length === 0, 'no Background ops batch was produced for the MT mutation');
 
   await tick();

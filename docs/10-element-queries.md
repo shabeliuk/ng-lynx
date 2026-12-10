@@ -275,7 +275,7 @@ simpler.
 
 **`invoke()` doesn't work on several elements.** The query has the method, but a native
 engine refuses it too: `fail` gets code 5, "selectAll not supported for invoke method"
-(engine 4.2, Android emulator, 2026-12-10). It is deprecated; call `invoke` on each
+(engine 4.2, iOS simulator and Android emulator, 2026-12-10). It is deprecated; call `invoke` on each
 element's own handle.
 
 ## ⚠️ Initializer APIs need AOT

@@ -58,6 +58,7 @@ async function main(): Promise<void> {
     lynxAssetUrl,
     lynxInitData,
     LYNX_NATIVE_MODULES,
+    LynxSessionStorage,
     publishSharedModule,
     readSharedModule,
     sharedModuleExpression,
@@ -95,6 +96,7 @@ async function main(): Promise<void> {
       <text>select {{ select.value }} {{ select.disabled }}</text>
       <text>slider {{ slider.min }} {{ slider.max }} {{ slider.step }}</text>
       <input class="field" [formControl]="field" />
+      <view class="styled" [style.color]="color()" [style.width.px]="10"></view>
     `,
   })(
     class {
@@ -106,6 +108,8 @@ async function main(): Promise<void> {
       ];
       readonly field = new FormControl('');
       readonly modules = inject(LYNX_NATIVE_MODULES);
+      readonly color = signal<string | null>('red');
+      readonly storage = inject(LynxSessionStorage);
       constructor() {
         constructed++;
       }
@@ -161,6 +165,19 @@ async function main(): Promise<void> {
   console.log('\n=== Native modules ===');
   assert((instance.modules['Camera'] as { name: string }).name === 'from the host', "LYNX_NATIVE_MODULES is the host's");
 
+  console.log('\n=== A style binding that becomes null ===');
+  const styled = () => JSON.stringify(findByClass(getPage(), 'styled')!.style);
+  assert(styled().includes('red'), 'the style is set');
+  instance.color.set(null);
+  await settle();
+  assert(!styled().includes('red') && styled().includes('10px'), 'removes that style and leaves the others');
+
+  // A subscription the application never stops itself: destroying it has to.
+  const heard: unknown[] = [];
+  instance.storage.subscribe('left-open', (value) => heard.push(value));
+  instance.storage.set('left-open', 1);
+  assert(heard.length === 1, 'a session storage subscription hears a write');
+
   console.log('\n=== lynx.reload() ===');
   const tt = (g['lynxCoreInject'] as { tt: { onAppReload(data: object): void } }).tt;
   const before = constructed;
@@ -169,6 +186,8 @@ async function main(): Promise<void> {
   await settle();
   assert(constructed === before + 1, 'the application starts again');
   assert(app.destroyed, 'and the one before is destroyed');
+  instance.storage.set('left-open', 2);
+  assert(heard.length === 1, 'with its session storage subscription');
   assert((lynxInitData()() as { round?: number }).round === 2, "with the reload's init data");
 
   console.log('\n=== The router location ===');

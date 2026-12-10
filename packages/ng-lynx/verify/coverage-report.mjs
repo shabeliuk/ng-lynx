@@ -7,6 +7,7 @@
 // Usage:  node verify/coverage-report.mjs            run the harnesses, then report
 //         node verify/coverage-report.mjs --report   report on the last run
 //         ... --json                                  the missed functions as JSON
+//         ... --check                                 fail on a function coverage-exempt.json doesn't explain
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { SourceMap } from 'node:module';
@@ -103,7 +104,21 @@ for (const root of SOURCES) {
   }
 }
 
-if (process.argv.includes('--json')) {
+if (process.argv.includes('--check')) {
+  const exempt = new Set(
+    JSON.parse(readFileSync(path.join(pkg, 'verify/coverage-exempt.json'), 'utf8')).flatMap((group) => group.items),
+  );
+  const keys = new Set(missed.map((one) => `${one.file}#${one.name}`));
+  const problems = [
+    ...missed
+      .filter((one) => !exempt.has(`${one.file}#${one.name}`))
+      .map((one) => `no harness runs ${one.name} (${one.file}:${one.line}): test it, or list it in verify/coverage-exempt.json`),
+    ...[...exempt].filter((key) => !keys.has(key)).map((key) => `${key} is exempted, but it runs or is gone: take it off the list`),
+  ];
+  for (const problem of problems) console.error(`  ${problem}`);
+  if (problems.length) process.exitCode = 1;
+  console.log(problems.length ? `\n✗ ${problems.length} coverage problem(s)` : `\n✓ every library function runs in a harness, or ${exempt.size} say why not`);
+} else if (process.argv.includes('--json')) {
   console.log(JSON.stringify(missed));
 } else {
   let total = 0;
