@@ -83,6 +83,16 @@ which parts are experimental and may change in a minor release, is in
   its file (an imported function, a parameter) keeps the old behaviour, and the build says which line
   it is. docs/11, harness `verify:worklet-ids`.
 
+### Security
+
+- **Workspace dependencies:** engine.io 6.6.13 and ws 8.23.2 (GHSA-v775-f652-7rv6,
+  GHSA-c8pq-854x-25q2, GHSA-37g9-w4hg-h9qr, high), dompurify 3.5.1 (GHSA-hrxw-jjj6-2g2j, high) and
+  terser 5.51.4 (GHSA-6jpm-p5cq-9q44, moderate). No version range in the published packages changed.
+- **css-what 8 and minimatch 11.0.10 or later through overrides** (GHSA-4x64-245j-54h4,
+  GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, moderate; GHSA-3924-r96c-gp9w, low). css-select 6 and
+  svgo 4 ask for css-what ^7, which has no fix. Overrides apply to this repository only.
+- **`examples/genui`'s iOS tooling:** addressable 2.10.0 (14 advisories, low and moderate).
+
 ### Tests
 
 - CI runs the harnesses through `coverage --check`: a library function that none of them runs fails the

@@ -24,10 +24,6 @@ updates:
       # Major versions are a deliberate change: the supported Angular range, TypeScript, rspeedy.
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
-      # No fix we can reach: deepmerge, from @rsbuild/plugin-sass, has no fixed release.
-      # Drop this once upstream moves. (minimatch is pinned to 11 by an override in
-      # pnpm-workspace.yaml, until typedoc moves off 10.)
-      - dependency-name: deepmerge
       # genui minors are breaking (0.x), and ng-lynx's peer range stops below 0.10: move to a new
       # minor by hand, re-running the genui harnesses. 0.9 patches still come through.
       - dependency-name: '@lynx-js/genui'
