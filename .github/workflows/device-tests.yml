@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       matrix:
         angular: [21, 22]
-        # Two emulators each run half the flows: one run of all of them nears the timeout.
+        # Three emulators each run a third of the flows: one run of all of them nears the timeout.
         shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7

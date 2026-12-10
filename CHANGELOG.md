@@ -63,6 +63,12 @@ which parts are experimental and may change in a minor release, is in
 - `LynxSessionStorage`: the function `subscribe()` returns now stops the callback. The engine knows a
   listener by the number it gave it, and was handed the callback, which stopped nothing of that
   subscription and could stop another one. `ng-lynx/testing`'s mock now does as the engine does.
+- `<list-item>`'s `full-span`, `sticky-top` and `sticky-bottom` had no effect on a native list: a
+  full-width head took one column and scrolled away. The flags now reach the item's element too, and
+  one that changes or is removed later is sent to the list. Bind them as booleans,
+  `[full-span]="true"`. docs/08.
+- `ng-lynx/testing`'s mock fails `lynxSelectAll().invoke()` with code 5, as the engine does, so a test
+  that relied on it succeeding now sees the failure.
 - **Hot swap rebuilt components that hadn't changed, losing their state.** A dev template records each
   element's position in its file, so an edit swapped every component below it in the same file, a parent
   among them. Positions are no longer compared.
@@ -76,6 +82,20 @@ which parts are experimental and may change in a minor release, is in
   bundle). The id is now written into the call before minifying. A call whose id can't be read from
   its file (an imported function, a parameter) keeps the old behaviour, and the build says which line
   it is. docs/11, harness `verify:worklet-ids`.
+
+### Tests
+
+- CI runs the harnesses through `coverage --check`: a library function that none of them runs fails the
+  build unless `verify/coverage-exempt.json` says why. 23 are listed. docs/36.
+- `verify:elements-surface` compares every input and output of the 30 typed elements with a saved
+  snapshot. New harnesses for list item flags, public members no harness called, and using the A2UI
+  basic catalog.
+- The device test app is a catalog of screens with flows for form controls, elements, lists, platform
+  APIs, Angular features, build options, GenUI and every example. `check:coverage` fails on a
+  published export, element or plugin option with neither a screen nor a reason. The weekly Android
+  run is split into three shards. docs/41.
+- `test:iphone` runs variant builds and names each step the host app can't do, instead of reporting a
+  soft "gap". docs/41.
 
 ## [1.1.1] - 2026-11-27
 

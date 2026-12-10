@@ -50,10 +50,10 @@ declarations carry `@experimental` in the types, so editors show it when you hov
 | Native gestures | `LynxGesture`, `GESTURE_TYPE`, the gesture event types, `enableNewGesture` | pinch and rotation never fire on either engine; no web support ([32](32-gestures.md)) |
 | Dynamic components | `loadDynamicComponent`, `fetchBundle`, `loadBundleScript`, the shared-runtime exports, `dynamicComponent`, `dynamicComponentFetcher`, `dynamicComponentHost`, `sharedModules` | Lynx's own mechanism is young ([38](38-dynamic-component.md)) |
 | GenUI | all of `ng-lynx/genui` | follows `@lynx-js/genui`, which is `0.x`; speaks A2UI v1.0 since ng-lynx 1.1 ([28](28-genui.md)) |
-| Inline `'main thread'` functions | the transform in `pluginAngularLynx` (`inlineMainThread`), `MainThreadInlineFunction` | new; run on the iOS simulator and the Android emulator, not yet on a phone ([11](11-worklets.md#inline-main-thread-functions)) |
-| Calls with a render | `runOnMainThreadWithRender` | new; run on the iOS simulator and the Android emulator, not yet on a phone ([11](11-worklets.md#in-the-same-frame-as-a-render-runonmainthreadwithrender)) |
-| Lazy lists | `LynxLazyFor`, `LynxLazyForContext` | new; run on the iOS simulator and the Android emulator, not yet on a phone ([30](30-virtual-list.md)) |
-| Enter and leave animations | `LynxEnter`, `LynxLeave`, `DEFAULT_TRANSITION_TIMEOUT` | new; run on the iOS simulator, the Android emulator and the web preview, not yet on a phone ([33](33-animations.md#enter-and-leave-lynxenter--lynxleave)) |
+| Inline `'main thread'` functions | the transform in `pluginAngularLynx` (`inlineMainThread`), `MainThreadInlineFunction` | new; run on the iOS simulator, the Android emulator and a real iPhone (engine 3.9), not on a real Android phone ([11](11-worklets.md#inline-main-thread-functions)) |
+| Calls with a render | `runOnMainThreadWithRender` | new; run on the iOS simulator, the Android emulator and a real iPhone (engine 3.9), not on a real Android phone ([11](11-worklets.md#in-the-same-frame-as-a-render-runonmainthreadwithrender)) |
+| Lazy lists | `LynxLazyFor`, `LynxLazyForContext` | new; run on the iOS simulator, the Android emulator and a real iPhone (engine 3.9), not on a real Android phone ([30](30-virtual-list.md)) |
+| Enter and leave animations | `LynxEnter`, `LynxLeave`, `DEFAULT_TRANSITION_TIMEOUT` | new; run on the iOS simulator, the Android emulator, a real iPhone (engine 3.9) and the web preview, not on a real Android phone ([33](33-animations.md#enter-and-leave-lynxenter--lynxleave)) |
 | Desktop-only elements | `LynxTitleBarView` (`<title-bar-view>`) | never run: Clay desktop only |
 | HarmonyOS | — | should work by design, never tested (see [Engines](#engines)) |
 

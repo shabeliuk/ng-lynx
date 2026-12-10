@@ -5,7 +5,7 @@
 // Usage:  node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>]
 //                     [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]
 //
-// --shard 1/2 runs every other flow, so CI can split a run across two machines.
+// --shard 1/3 runs every third flow, so CI can split a run across three machines.
 //
 // Some screenshots are compared with the saved ones in baselines/ (screenshots.mjs).
 // --update-baselines saves this run's instead.

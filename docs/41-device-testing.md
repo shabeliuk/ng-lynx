@@ -90,7 +90,7 @@ device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", 
 `~/.cache/ng-lynx-e2e` on first use (about 520 MB) and checks each against the SHA-256 in
 [`tools.json`](../packages/device-tests/tools.json). Bump Explorer there together with the Lynx
 toolchain. Add `--flow <name>` to run one flow, or several with several `--flow`s; `--shard 1/3` runs every
-other flow, which CI uses to split Android across two emulators. Results land in `packages/device-tests/artifacts/`:
+third flow, which CI uses to split Android across three emulators. Results land in `packages/device-tests/artifacts/`:
 screenshots, the JUnit report, the engine log and every request the device made.
 
 **The app's layout.** [`src/catalog.ts`](../packages/device-tests/src/catalog.ts) lists every screen by
@@ -107,7 +107,8 @@ labels with flattening on hasn't been checked.
 element or a plugin option that the app neither uses nor lists, with a reason, in
 [`coverage-exempt.json`](../packages/device-tests/coverage-exempt.json). It also fails on a flow no screen
 claims. CI runs it on every pull request. It reads sources, so "used" doesn't mean a flow asserts the
-behaviour.
+behaviour, and it counts exports, not their methods and options. Which functions the headless harnesses
+run is checked separately ([36](36-ci.md)).
 
 ```bash
 pnpm --filter ng-lynx-device-tests check:coverage
@@ -167,7 +168,7 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `churn` | 400 swaps, reorders and leave animations | Tree operations the engine refuses |
 | `css` | Five pages of CSS properties, compared with saved screenshots | A property the engine stops drawing, which raises no error |
 | `performance` | The entries `lynx.performance` delivers, and a flagged update's pipeline entry, and what the type guards make of them | The engine changing what it reports |
-| `selfcheck` | 19 checks the screen runs on its own: selector queries (`fields`, `path`, `lynxSelectAll`), `LynxIntersectionObserver`, `(uiappear)`, `@defer (on viewport)`, session storage, global events, `LynxPerformance`, `requestAnimationFrame`, the error handler, native modules, op logging, system info, shared modules, `fetchBundle`, and a WebSocket echo from the test server | An API that works headlessly and not on an engine. The flow fails on any line under `Failures:`. `DEVICE_TESTS_SELECTOR_QUERIES=true` builds it with the other `enableSelectorQueries` mode |
+| `selfcheck` | 25 checks the screen runs on its own: selector queries (`fields`, `path`, `setNativeProps`, `lynxSelectAll` and its refused `invoke`, `lynxSelectRoot`, `lynxSelectUniqueID`), `LynxIntersectionObserver`, `(uiappear)`, `@defer (on viewport)`, session storage and global events with a stopped listener, `mainThreadLynx` (queries, text info, global props, animation frames, session storage), the foreground signal, `LynxPerformance`, `requestAnimationFrame`, the error handler, native modules, op logging, threads and system info, shared modules, `fetchBundle` and `loadBundleScript`, the fetch shim, and a WebSocket echo from the test server | An API that works headlessly and not on an engine. The flow fails on any line under `Failures:`. `DEVICE_TESTS_SELECTOR_QUERIES=true` builds it with the other `enableSelectorQueries` mode |
 | `nested` | A parent route's outlet, the redirect to its first child, a query parameter changed in place, a resolver with route data, and a guard that turns a navigation away until a gate opens | A child route that doesn't render, or a navigation the guard let through |
 | `defer` | `@defer` on `timer`, `when`, `idle` and `immediate` with their placeholders; `@switch` and `@let` following a signal. `on interaction` and `on hover` wait for DOM events Lynx never sends, so they aren't there | A block stuck on its placeholder |
 | `projection` | `<ng-content>` by attribute, by tag with fallback content and by default, `ngProjectAs`, and projected content staying reactive; `below` and `above` check which slot each landed in | Content in the wrong slot |
@@ -312,9 +313,11 @@ once reported "7 stopping at known host gaps and none failing", which hid how li
 
 Any other failure fails the run.
 
-**Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 38 of 45 flows pass, the other 7 stop at the
-host gaps above, and none fails. `variant-genui-a2ui` hangs the test runner and is skipped. The simulator gives the
-same results, so a simulator run is a fair check of the runner. Five runner fixes came from reading failure
+**Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 38 of 45 flows passed, the other 7 stopped
+partway at what the host can't do, and none failed otherwise. Those 7 are what the exclusions above were written
+from. **The phone hasn't run since:** not with the exclusions, and not the six checks `selfcheck` has gained
+(2026-12-10), so its expected count of 2 failures may need changing. `variant-genui-a2ui` hangs the test runner
+and is skipped. The simulator gave the same results, so a simulator run is a fair check of the runner. Five runner fixes came from reading failure
 screenshots: a tap `point:` is a share of the element, not of the screen (`events`); a native input's text is its
 value, matched as a pattern (`form`); text matches without regard to case, as in Maestro (`variant-genui-openui`
 wants "Inside the badge" for the text "inside the badge"); `scroll` starts mid-screen, so a list shorter than the
@@ -359,9 +362,10 @@ it can reach the middle).
 with no View of its own, so every element a flow taps or reads sets `[flatten]="false"`. iOS doesn't need
 it. A new screen that a flow can't find on Android is usually missing this.
 
-**What this doesn't cover:** live editing, which needs a dev server; anything visual, such as the
-invisible slider thumb; touch feel, screen readers and performance; the 25 examples, which still run by
-hand.
+**What this doesn't cover:** live editing, which needs a dev server; anything visual beyond the compared
+screenshots, such as the invisible slider thumb; touch feel, screen readers and performance; the examples'
+features, as their flows only open each one and tap once. `<list-row>`, `<frame>`, `<title-bar-view>` and a
+low-memory warning have no device coverage.
 
 > **"Engine 3.7" below.** Early passes were recorded as "Explorer 4.0.0", but that
 > Explorer logged `lynx sdk version: 3.7`: it was installed before 4.0.0's release.
@@ -374,7 +378,7 @@ A phone's app can be newer, and has differed:
 | Engine | Where | Automated flows |
 |---|---|---|
 | 3.7, 4.1 | iOS simulator and Android emulator | checked by hand, in the table below |
-| 3.9 | the `genui` example's own iOS app (CocoaPods) | no |
+| 3.9 | the `genui` example's own iOS app (CocoaPods) | by hand, through [`test:iphone`](#on-a-real-iphone) |
 | **4.2** | Lynx Explorer, iOS simulator and Android emulator | **yes** |
 | 4.3.0-rc.1 | Lynx Explorer, released 2026-11-13 | not run |
 | 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-08) |
@@ -657,7 +661,7 @@ catches an example that stopped building, opening or answering a tap.
 `variant-*` flows open a small app of its own (`src/variants/<name>/`), built by `lynx.config.variants.ts`
 with a plugin option or tool the main app leaves out: `run.mjs` builds only the ones a run asks for, into
 `<dist>/variants/<name>/` (`variants.mjs` lists them). The first-screen one is captured first with
-`ng-lynx-capture`. They have no iPhone run yet (`iphone.mjs` skips them).
+`ng-lynx-capture`. `iphone.mjs` runs them too, except `variant-first-screen` and `variant-genui-a2ui`.
 
 The `genui` variant is one app with a tab per flow and no LLM: agents are scripts (messages pushed into a store,
 a response sliced into chunks, a tool provider that answers after a delay). It is built without flattening on

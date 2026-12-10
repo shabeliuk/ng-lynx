@@ -193,6 +193,10 @@ streaming `fetch` don't exist yet — both need 3.7. Lynx 4.1 has no iOS pod
 yet; the newest is 4.0.3. The bundle's `targetSdkVersion` (3.2) loads on all
 of them.
 
+**Also the device tests' host.** `test:iphone` in `packages/device-tests` loads its own bundles into this app
+on a phone, with two launch variables that only Debug builds read
+([docs/41](../../docs/41-device-testing.md#on-a-real-iphone)).
+
 ## How it fits together
 
 ```

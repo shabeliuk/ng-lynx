@@ -162,7 +162,8 @@ window's edge to row 4950. It passes on the iOS simulator and the Android emulat
 cells the list keeps ready around them, and the buffers. Explorer 4.2 runs the C++
 list container on both platforms (its log says `enable_native_list=true`), so that's
 the path the flow covers. The iOS collection list, which a host gets with the native
-list turned off, is covered only by reading its source. Not yet run on a phone.
+list turned off, is covered only by reading its source. The flow also passed on a real
+iPhone 14 Pro in the genui app's host (engine 3.9, 2026-12-09); no real Android phone has run it.
 
 ## `LynxVirtualFor`: a window you move
 
