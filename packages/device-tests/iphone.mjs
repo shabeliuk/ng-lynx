@@ -47,27 +47,73 @@ const SKIPPED = {
   // Stops reporting after 'Add to cart' while it scrolls (XCUITest waits on an app that never goes idle);
   // the watchdog (STALL_MS) ends it, but it costs minutes and leaves the simulator busy, so skip it.
   'variant-genui-a2ui': 'hangs XCUITest in the host after "Add to cart"; cause not found',
+  // Nothing in them can be checked on the phone: the page never draws, or the control draws nothing.
+  // Explorer on the simulator and emulator still runs both (docs/41-device-testing.md, "On a real iPhone").
+  defer: 'shows a blank page in the host, back button included; cause not found (the host logs nothing we can read)',
+  video: 'draws nothing for <video> in the host (a blank area), so play and pause raise no events',
   // The first-screen variant is captured by a tool that has no phone build yet.
   'variant-first-screen': 'needs ng-lynx-capture with the host engine, which has not been tried',
   // The examples are built for the simulators (examples.mjs); this runner doesn't build them for the host's engine.
   ...Object.fromEntries(EXAMPLES.map((name) => [`example-${name}`, 'is an example app this runner does not build'])),
 };
 /**
- * Steps that check something Explorer provides and the genui host doesn't (2026-11-22). A flow
- * that fails on exactly this text is reported as a host gap, not a failure; any other failure,
- * or a later step of the same flow, still fails the run.
+ * Single steps the host can't pass (2026-11-22), each with why. They are taken out of the plan
+ * (or swapped for what the host does show) and every other step of the flow still runs, so a
+ * failure anywhere else still fails the run. Matched on a top-level step's type and text.
  */
-const HOST_GAPS = {
-  'host-data': ['Init data: Hello Lynx Explorer', "the host passes no init data; Explorer passes 'Hello Lynx Explorer'"],
+const HOST_SKIPS = {
   // The pods are Lynx 3.9, and <input default-value> is newer: no text of it is in them.
-  attributes: ['"Preset" is not visible', "the host's engine (3.9 pods) has no default-value on <input>"],
-  selfcheck: ['"Failures: none" is not visible', "the 3.9 engine fails two checks: @defer (on viewport) never leaves its placeholder, and the WebSocket echo gets no answer"],
-  drawing: ['"Drawn yes, from a file yes" never became visible', "the host draws on the canvas but doesn't load the image from a file into it"],
-  defer: ['"Immediate block rendered" never became visible', "the page stays blank in the host, back button included; cause not found (the host app logs nothing we can read)"],
-  form: ['no field has keyboard focus', "XCUITest can't type into the host's <textarea>: a tap draws its caret, but XCUITest reports no keyboard focus"],
-  video: ['"Video playing" never became visible', "the host draws nothing for <video> (a blank area)"],
-  assets: ['Inlined image loaded', "the host's image loader doesn't load data: URLs"],
+  attributes: [{ type: 'assertVisible', text: 'Preset', reason: "the host's engine (3.9 pods) has no default-value on <input>" }],
+  // The host's image loader doesn't load data: URLs.
+  assets: [{ type: 'wait', visible: 'Inlined image loaded', reason: "the host's image loader doesn't load data: URLs" }],
+  // The host draws on the canvas but doesn't load the image from a file into it.
+  drawing: [
+    {
+      type: 'wait',
+      visible: 'Drawn yes, from a file yes',
+      with: [{ type: 'wait', visible: 'Drawn yes, .*', timeout: 10000 }],
+      reason: "the host draws on the canvas but doesn't load the image from a file into it",
+    },
+    { type: 'wait', visible: 'Web page loaded', reason: "the host's <webview> never loads the inline HTML (it stays at 'Web page waiting')" },
+  ],
+  // XCUITest can't type into the host's <textarea>: a tap draws its caret, but it reports no keyboard focus.
+  form: [
+    { type: 'tap', text: 'Bio field', reason: "XCUITest can't type into the host's <textarea>" },
+    { type: 'input', text: 'Hi', reason: "XCUITest can't type into the host's <textarea>" },
+    { type: 'wait', visible: 'Bio is Hi', reason: "XCUITest can't type into the host's <textarea>" },
+  ],
+  // The 3.9 engine fails exactly two checks. Name them: a third failure, or either fixed, fails the flow.
+  selfcheck: [
+    {
+      type: 'assertVisible',
+      text: 'Failures: none',
+      with: [
+        { type: 'assertVisible', text: 'Failures: 2' },
+        { type: 'assertVisible', text: 'observer: @defer .*the block stayed on its placeholder' },
+        { type: 'assertVisible', text: 'WebSocket echo: no answer' },
+      ],
+      reason: '@defer (on viewport) never leaves its placeholder and the WebSocket echo gets no answer on the 3.9 engine',
+    },
+  ],
 };
+/** The reasons of the steps the plan left out, for the summary. */
+const hostSkipped = [];
+
+/** Takes a flow's HOST_SKIPS out of its steps. */
+function applyHostSkips(name, steps) {
+  const skips = HOST_SKIPS[name] ?? [];
+  const unused = new Set(skips);
+  const kept = steps.flatMap((step) => {
+    const skip = skips.find((one) => one.type === step.type && (one.text ?? one.visible) === (step.text ?? step.visible));
+    if (!skip) return [step];
+    unused.delete(skip);
+    hostSkipped.push(`${name}: ${skip.type} "${skip.text ?? skip.visible}", ${skip.reason}`);
+    return skip.with ?? [];
+  });
+  // A skip that matches nothing is stale: the flow changed under it.
+  for (const skip of unused) fail(`HOST_SKIPS for ${name} matches no step: ${skip.type} "${skip.text ?? skip.visible}"`);
+  return kept;
+}
 
 function fail(message) {
   console.error(`✗ ${message}`);
@@ -200,7 +246,7 @@ function plan() {
       continue;
     }
     const docs = parseAllDocuments(readFileSync(path.join(here, 'flows', `${name}.yaml`), 'utf8'));
-    flows.push({ name, steps: convert(docs.at(-1).toJS()) });
+    flows.push({ name, steps: applyHostSkips(name, convert(docs.at(-1).toJS())) });
   }
   return flows;
 }
@@ -317,14 +363,8 @@ try {
         const match = /FLOW (PASS|FAIL) ([\w-]+)(.*)/.exec(line);
         if (!match || verdicts.has(match[2])) continue;
         const [, verdict, name, rest] = match;
-        const gap = HOST_GAPS[name];
-        if (verdict === 'FAIL' && gap && rest.includes(gap[0])) {
-          verdicts.set(name, `FLOW GAP ${name}`);
-          console.log(`  ~ ${name}: host gap, ${gap[1]}`);
-        } else {
-          verdicts.set(name, match[0]);
-          console.log(`  ${verdict === 'PASS' ? '✓' : '✗'} ${name}${rest}`);
-        }
+        verdicts.set(name, match[0]);
+        console.log(`  ${verdict === 'PASS' ? '✓' : '✗'} ${name}${rest}`);
       }
     };
     let read = 0;
@@ -370,11 +410,14 @@ const missing = [...main.requests, ...assets.requests].filter(
 for (const { pathname, status } of missing) console.error(`  the phone got ${status} for ${pathname}`);
 const results = [...verdicts.values()];
 const passed = results.filter((line) => line.startsWith('FLOW PASS')).length;
-const gaps = results.filter((line) => line.startsWith('FLOW GAP')).length;
 const failed = results.filter((line) => line.startsWith('FLOW FAIL')).length;
-const summary = `${passed}/${flows.length} flows passed on the iPhone${gaps ? `, ${gaps} stopped at a known host gap` : ''}`;
-// xcodebuild exits non-zero for any failed flow, gaps included, so count the flows instead.
-if (failed || missing.length || passed + gaps !== flows.length) {
+const summary = `${passed}/${flows.length} flows passed on the iPhone`;
+// xcodebuild exits non-zero for any failed flow, so count the flows instead.
+if (failed || missing.length || passed !== flows.length) {
   fail(`${summary}. The xcodebuild log is in artifacts-iphone.log.`);
+}
+if (hostSkipped.length) {
+  console.log(`\n${hostSkipped.length} step(s) left out for the host, everything else in those flows ran:`);
+  for (const line of hostSkipped) console.log(`  - ${line}`);
 }
 console.log(`\n✓ ${summary}`);

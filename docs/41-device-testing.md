@@ -293,13 +293,24 @@ screen. A run that reports nothing for four minutes (`IPHONE_STALL_SECONDS`) is 
 hung. After that, or after a killed run, the simulator can refuse the next one ("Busy"): `xcrun simctl --set
 ~/Library/Developer/XCTestDevices delete all` clears it.
 
-Flows reported as host gaps rather than failures, each stopping at the step named, so its later steps don't run:
-`host-data` (the host passes no init data: now fixed), `attributes` (the 3.9 pods have no `default-value` on
-`<input>`), `assets` (its image loader doesn't load `data:` URLs), `selfcheck` (the 3.9 engine fails two checks:
-`@defer (on viewport)` never leaves its placeholder, and the WebSocket echo gets no answer), `video` (the host
-draws a blank area for `<video>`), `drawing` (the canvas draws, but not from a file), `form` (a tap on the
-`<textarea>` draws a caret, but XCUITest reports no keyboard focus and typing through it ends the test run) and
-`defer` (the page stays blank, back button included; the host app logs nothing readable, so the cause is not found). Any other failure fails the run.
+What the host can't do is written down in `iphone.mjs`, as exclusions and not as a soft "gap" status (the runner
+once reported "7 stopping at known host gaps and none failing", which hid how little of those flows ran):
+
+- **Left out of the phone run** (`SKIPPED`, with a reason, still run on Lynx Explorer on the simulator and the
+  emulator): `defer` (the page stays blank in the host, back button included; the host app logs nothing readable,
+  so the cause is not found) and `video` (the host draws a blank area for `<video>`, so play and pause raise no
+  events), besides the flows that need Explorer's own back button or deep link.
+- **One step left out, the rest of the flow runs** (`HOST_SKIPS`, listed in the run's summary): `attributes`
+  (`Preset`: the 3.9 pods have no `default-value` on `<input>`), `assets` (`Inlined image loaded`: the host's image
+  loader doesn't load `data:` URLs), `drawing` (`from a file yes`: the canvas draws, but not from a file; and
+  `Web page loaded`: the `<webview>` never loads the inline HTML) and `form` (typing into the `<textarea>`: a tap
+  draws a caret, but XCUITest reports no keyboard focus and typing through it ends the test run). A skip that
+  matches no step fails the run, so a changed flow can't leave a stale one behind.
+- **A known failure asserted exactly:** `selfcheck` expects `Failures: 2`, the `@defer (on viewport)` placeholder
+  and `WebSocket echo: no answer`, because the 3.9 engine fails those two checks. A third failure, or either one
+  fixed, fails the flow.
+
+Any other failure fails the run.
 
 **Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 38 of 45 flows pass, the other 7 stop at the
 host gaps above, and none fails. `variant-genui-a2ui` hangs the test runner and is skipped. The simulator gives the
