@@ -225,6 +225,7 @@
     "verify:platform": "node verify/build.mjs harness-platform.ts",
     "verify:polyfills": "node verify/build.mjs harness-polyfills.ts",
     "verify:primitives": "node verify/build.mjs harness-primitives.ts",
+    "verify:public-members": "node verify/build.mjs harness-public-members.ts",
     "verify:projection": "node verify/build.mjs harness-projection.ts",
     "verify:query": "ENABLE_SELECTOR_QUERIES=true node verify/build.mjs harness-query.ts",
     "verify:raf": "node verify/build.mjs harness-raf.ts",
