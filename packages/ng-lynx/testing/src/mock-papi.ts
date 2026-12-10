@@ -414,6 +414,13 @@ export function installMockPapi(): void {
           q._all = true;
           return q;
         },
+        // The page root and a node by unique id, named in `getLastQuery().selector`.
+        selectRoot() {
+          return q.select('[page-root]');
+        },
+        selectUniqueID(uid: string | number) {
+          return q.select(`[uid=${uid}]`);
+        },
         fields(fields: Record<string, boolean>, cb: (r: unknown) => void) {
           g.__LAST_QUERY__ = { selector: q._sel, fields, all: q._all };
           if (q._all) {
@@ -441,6 +448,11 @@ export function installMockPapi(): void {
           // (e.g. `setValue` on inputs, which native elements need; see
           // runtime/src/input-value.ts).
           ((g.__INVOKE_LOG__ ??= []) as unknown[]).push({ selector: q._sel, method: opts.method, params: opts.params });
+          if (q._all) {
+            // As on a native engine.
+            q._run = () => opts.fail?.({ code: 5, data: 'selectAll not supported for invoke method' });
+            return q;
+          }
           // `__INVOKE_FAIL_NEXT__ = n` fails the next n invokes the way Android
           // does when the element isn't found yet (code 2), for harnesses
           // exercising a retry.
@@ -553,6 +565,10 @@ export function installMockPapi(): void {
     reportError: (error: unknown, options?: { level?: string }) => {
       reportedErrorsLog.push({ error, options });
     },
+    // The Main Thread's `lynx.requestAnimationFrame`: the next macrotask here.
+    requestAnimationFrame: (callback: (time: number) => void): number =>
+      setTimeout(() => callback(Date.now()), 0) as unknown as number,
+    cancelAnimationFrame: (handle: number): void => clearTimeout(handle),
     resumeExposure: () => {
       exposureCallsLog.push('resume');
     },
@@ -562,8 +578,11 @@ export function installMockPapi(): void {
     // Session storage mock: a shared map + per-key subscriber sets (module
     // scope, not reset per query) so writes notify every subscriber, mirroring
     // the real cross-LynxView behavior.
-    getSessionStorageItem: (key: string, callback: (data: unknown) => void) => {
+    // With a callback it's the Background Thread's call; without one, the Main Thread's.
+    getSessionStorageItem: (key: string, callback?: (data: unknown) => void) => {
+      if (!callback) return sessionStorageData.get(key);
       callback(sessionStorageData.get(key));
+      return undefined;
     },
     setSessionStorageItem: (key: string, value: unknown) => {
       sessionStorageData.set(key, value);

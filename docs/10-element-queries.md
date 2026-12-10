@@ -255,7 +255,7 @@ lynxSelectAll('.item').fields({ size: true }, (rects) => {
 });
 ```
 
-It returns a small query with `fields` / `invoke` / `setNativeProps` — the same
+It returns a small query with `fields` / `setNativeProps` — the same
 verbs as the single-element handle, but `fields`' callback receives an
 **array** (one entry per match). Class/tag selectors resolve on the native
 engine with `enableCSSSelector` on (the examples set it). Reach for this when
@@ -272,6 +272,11 @@ simpler.
 > after "Usage"). `setNativeProps` on a multi-select (a write, no read-back)
 > is unaffected, and `invoke()` on a multi-select is separately rejected by
 > web-core.
+
+**`invoke()` doesn't work on several elements.** The query has the method, but a native
+engine refuses it too: `fail` gets code 5, "selectAll not supported for invoke method"
+(engine 4.2, Android emulator, 2026-12-10). It is deprecated; call `invoke` on each
+element's own handle.
 
 ## ⚠️ Initializer APIs need AOT
 

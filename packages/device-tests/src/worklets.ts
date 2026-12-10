@@ -54,6 +54,58 @@ export const addOnMainThread = defineMainThreadFunction(async function addOnMain
   return a + b;
 });
 
+/** What `mainThreadLynx` does on a real engine, for the self-check: a failure per line. */
+export const probeMainThreadApi = defineMainThreadFunction(async function probeMainThreadApiMT() {
+  const failures: string[] = [];
+  const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(() => resolve(), ms));
+  // One by one, so a call the engine hasn't got names itself and the rest still run.
+  const check = async (what: string, run: () => unknown) => {
+    try {
+      if (!(await run())) failures.push(what);
+    } catch (error) {
+      failures.push(`${what} (${(error as Error).message})`);
+    }
+  };
+
+  await check('querySelector', () => mainThreadLynx.querySelector('.selfcheck-probe'));
+  await check('querySelectorAll', () => mainThreadLynx.querySelectorAll('.selfcheck-probe').length >= 3);
+  await check('getTextInfo', () => mainThreadLynx.getTextInfo('Angular', { fontSize: '16px' }).width > 0);
+  await check('globalProps', () => typeof mainThreadLynx.globalProps === 'object');
+
+  let frames = 0;
+  let cancelled = 0;
+  await check('requestAnimationFrame', async () => {
+    mainThreadLynx.requestAnimationFrame(() => frames++);
+    await wait(300);
+    return frames === 1;
+  });
+  await check('cancelAnimationFrame', async () => {
+    mainThreadLynx.cancelAnimationFrame(mainThreadLynx.requestAnimationFrame(() => cancelled++));
+    await wait(300);
+    return cancelled === 0;
+  });
+
+  const key = 'selfcheck-main-thread';
+  await check('session storage, written here', async () => {
+    mainThreadLynx.setSessionStorageItem(key, { from: 'main' });
+    return ((await mainThreadLynx.getSessionStorageItem(key)) as { from?: string }).from === 'main';
+  });
+  await check('session storage, written on the Background Thread', async () => {
+    const value = (await mainThreadLynx.getSessionStorageItem('selfcheck-from-background')) as { from?: string };
+    return value.from === 'background';
+  });
+  // Engine 4.2 has no subscription here. If one arrives, this fails: then drop the note in docs/11.
+  await check('subscribeSessionStorage says it is missing', () => {
+    try {
+      mainThreadLynx.subscribeSessionStorage(key, () => {});
+      return false;
+    } catch (error) {
+      return (error as Error).message.includes("isn't available");
+    }
+  });
+  return failures.join(', ');
+});
+
 export const chipRef = defineMainThreadRef('chip');
 const chipGrabX = defineMainThreadRef('chipGrabX', 0);
 const chipX = defineMainThreadRef('chipX', 0);

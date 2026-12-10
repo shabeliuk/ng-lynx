@@ -51,8 +51,15 @@ which parts are experimental and may change in a minor release, is in
 - docs/25 no longer says that no performance entry arrives on 4.2: only a flagged update is reported.
 - HarmonyOS should work by design, and has never been tested.
 
+### Deprecated
+
+- `lynxSelectAll().invoke()`: native engines refuse it (code 5), as the web preview does. docs/10.
+
 ### Fixed
 
+- `mainThreadLynx`'s session storage, against what engine 4.2 does: `getSessionStorageItem` reads the
+  value (it threw), `setSessionStorageItem` is typed to take an object, which is all the engine
+  accepts, and `subscribeSessionStorage`, which the Main Thread lacks, says so. docs/11.
 - `LynxSessionStorage`: the function `subscribe()` returns now stops the callback. The engine knows a
   listener by the number it gave it, and was handed the callback, which stopped nothing of that
   subscription and could stop another one. `ng-lynx/testing`'s mock now does as the engine does.

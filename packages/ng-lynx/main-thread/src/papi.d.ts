@@ -121,8 +121,9 @@ declare var lynx:
       __globalProps?: Record<string, unknown>;
       stopExposure?(options?: Record<string, unknown>): void;
       resumeExposure?(): void;
-      getSessionStorageItem?(key: string, callback: (value: unknown) => void): void;
-      setSessionStorageItem?(key: string, value: unknown): void;
+      /** Synchronous here; the Background Thread's takes a callback. */
+      getSessionStorageItem?(key: string): unknown;
+      setSessionStorageItem?(key: string, value: object): void;
       subscribeSessionStorage?(key: string, listener: (value: unknown) => void): number;
       unsubscribeSessionStorage?(key: string, id: number): void;
     }

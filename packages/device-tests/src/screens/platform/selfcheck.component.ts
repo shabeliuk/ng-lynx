@@ -31,6 +31,7 @@ import {
   LynxExposure,
   LynxGlobalEvents,
   LynxIntersectionObserver,
+  type LynxNodesQuery,
   LynxPerformance,
   LynxSessionStorage,
   lynxAssetUrl,
@@ -38,9 +39,12 @@ import {
   lynxForeground,
   lynxRequestAnimationFrame,
   lynxSelectAll,
+  lynxSelectRoot,
+  lynxSelectUniqueID,
   provideLynxNativeModules,
   publishSharedModule,
   readSharedModule,
+  runOnMainThread,
   ShadowElement,
   sharedModuleExpression,
   sharedModuleKey,
@@ -50,6 +54,7 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { installStreamlessFetchShim } from 'ng-lynx/http';
 
 import { BackButtonComponent } from '../../shared/back-button.component.js';
+import { probeMainThreadApi } from '../../worklets.js';
 
 /** Set by the deferred block's content, which has no other way to tell the screen it rendered. */
 const deferred = signal(false);
@@ -107,8 +112,8 @@ async function until(condition: () => boolean, what: string, ms = 5000): Promise
       <app-back-button></app-back-button>
       <text class="title" [flatten]="false">Self-check</text>
       <view class="selfcheck-probes" [flatten]="false">
-        <view #probe class="selfcheck-probe" [flatten]="false" exposure-id="probe" (uiappear)="appeared.set(true)"></view>
-        <view class="selfcheck-probe" [flatten]="false"></view>
+        <view #probe class="selfcheck-probe" [flatten]="false" exposure-id="probe" (uiappear)="appeared.set($event.target.uid)"></view>
+        <view #resized class="selfcheck-probe selfcheck-resized" [flatten]="false"></view>
         <view class="selfcheck-probe" [flatten]="false"></view>
       </view>
       @defer (on viewport) {
@@ -131,6 +136,7 @@ export class SelfcheckComponent {
   private readonly injector = inject(Injector);
   private readonly environment = inject(EnvironmentInjector);
   private readonly probe = viewChild.required<ElementRef>('probe');
+  private readonly resized = viewChild.required<ElementRef>('resized');
   private readonly sessionStorage = inject(LynxSessionStorage);
   private readonly globalEvents = inject(LynxGlobalEvents);
   private readonly visibility = inject(LynxIntersectionObserver);
@@ -138,7 +144,8 @@ export class SelfcheckComponent {
   private readonly performance = inject(LynxPerformance);
   private readonly foreground = lynxForeground();
 
-  protected readonly appeared = signal(false);
+  /** The probe's unique id, from its `(uiappear)`. */
+  protected readonly appeared = signal<number | undefined>(undefined);
   protected readonly ticks = signal(0);
   protected readonly passed = signal(0);
   protected readonly failures = signal<string[]>([]);
@@ -229,7 +236,7 @@ export class SelfcheckComponent {
         run: async () => {
           this.exposure.resumeExposure();
           this.exposure.setObserverFrameRate({ forExposureCheck: 20 });
-          await until(() => this.appeared(), 'the event never came');
+          await until(() => this.appeared() !== undefined, 'the event never came');
         },
       },
       {
@@ -277,6 +284,85 @@ export class SelfcheckComponent {
           await until(() => got.length > 0 && latest() === 'newest', 'the emitted events never arrived');
           expect(got[0] === 'hello', `payload ${JSON.stringify(got[0])}`);
           stop();
+        },
+      },
+      {
+        name: 'query: lynxSelectRoot and lynxSelectUniqueID',
+        run: async () => {
+          const width = (node: LynxNodesQuery): Promise<number> =>
+            new Promise((resolve, reject) =>
+              node.invoke({
+                method: 'boundingClientRect',
+                success: (res) => resolve(Number((res as { width?: number }).width)),
+                fail: (err) => reject(new Error(`rect failed ${JSON.stringify(err)}`)),
+              }),
+            );
+          expect((await width(lynxSelectRoot())) > 0, 'the root has no width');
+          await until(() => this.appeared() !== undefined, 'no unique id to look up');
+          expect((await width(lynxSelectUniqueID(this.appeared()!))) === 60, 'the unique id found another element');
+          await new Promise<void>((resolve, reject) =>
+            lynxSelectRoot().path((res) => (res ? resolve() : reject(new Error('no path for the root')))),
+          );
+        },
+      },
+      {
+        name: 'query: setNativeProps',
+        run: async () => {
+          // The second probe, so the others keep the size the other checks read.
+          const own = (): ShadowElement => asLynxElement(this.resized().nativeElement);
+          const height = (): Promise<number> =>
+            new Promise((resolve, reject) =>
+              own().invoke({
+                method: 'boundingClientRect',
+                success: (res) => resolve(Number((res as { height?: number }).height)),
+                fail: (err) => reject(new Error(`rect failed ${JSON.stringify(err)}`)),
+              }),
+            );
+          lynxSelectAll('.selfcheck-resized').setNativeProps({ height: '36px' });
+          await sleep(300);
+          const first = await height();
+          expect(first === 36, `lynxSelectAll left it ${first} high`);
+          own().setNativeProps({ height: '30px' });
+          await sleep(300);
+          const second = await height();
+          expect(second === 30, `the element's own left it ${second} high`);
+        },
+      },
+      {
+        // No native engine runs a UI method on several nodes. If one starts to, undeprecate it.
+        name: 'query: lynxSelectAll invoke is refused',
+        run: () =>
+          new Promise<void>((resolve, reject) =>
+            lynxSelectAll('.selfcheck-probe').invoke({
+              method: 'boundingClientRect',
+              success: () => reject(new Error('it succeeded')),
+              fail: () => resolve(),
+            }),
+          ),
+      },
+      {
+        name: 'main thread API',
+        run: async () => {
+          this.sessionStorage.set('selfcheck-from-background', { from: 'background' });
+          await this.sessionStorage.get('selfcheck-from-background');
+          const failures = await runOnMainThread(probeMainThreadApi)();
+          expect(failures === '', `on the Main Thread: ${failures}`);
+          const written = await this.sessionStorage.get<{ from?: string }>('selfcheck-main-thread');
+          expect(written?.from === 'main', `the Background Thread read ${JSON.stringify(written)}`);
+        },
+      },
+      {
+        name: 'global events: a stopped listener',
+        run: async () => {
+          const stopped: unknown[] = [];
+          const kept: unknown[] = [];
+          const stop = this.globalEvents.listen('selfcheck-stop', (payload) => stopped.push(payload));
+          const stopKept = this.globalEvents.listen('selfcheck-stop', (payload) => kept.push(payload));
+          stop();
+          this.globalEvents.emit('selfcheck-stop', ['after']);
+          await until(() => kept.length > 0, 'the other listener was stopped too');
+          stopKept();
+          expect(stopped.length === 0, 'a stopped listener was still told');
         },
       },
       {

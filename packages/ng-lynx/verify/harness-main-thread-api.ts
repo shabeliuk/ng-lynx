@@ -52,7 +52,7 @@ import {
   type WorkletContext,
 } from 'ng-lynx/worklet';
 
-import { assert, fireGestureCallback, findAllByClass, findByClass, fireWorklet, getPage, installMockPapi, tick } from './mock-papi.js';
+import { assert, exposureCalls, fireGestureCallback, findAllByClass, findByClass, fireWorklet, getPage, installMockPapi, tick } from './mock-papi.js';
 
 const g = globalThis as unknown as {
   __MT_INVOKE_LOG__?: { method: string; params: unknown }[];
@@ -364,6 +364,43 @@ async function main(): Promise<void> {
   assert(el('gesture').attrs['flatten'] === false, 'a gesture\'s element isn\'t flattened');
   fireWorklet(el('api'), 'tap', {});
   assert(seen['noGesture'] === undefined, 'any other event has no ctx.gesture');
+
+  console.log('\n=== mainThreadLynx: the rest of it ===');
+  assert(mainThreadLynx.querySelector('.tap-target') !== null, 'querySelector finds the first match');
+  assert(mainThreadLynx.getTextInfo('Angular', { fontSize: '16px' }).width > 0, 'getTextInfo measures');
+  assert(typeof mainThreadLynx.globalProps === 'object', 'globalProps is an object');
+
+  let frames = 0;
+  let cancelledFrames = 0;
+  mainThreadLynx.requestAnimationFrame(() => frames++);
+  mainThreadLynx.cancelAnimationFrame(mainThreadLynx.requestAnimationFrame(() => cancelledFrames++));
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert(frames === 1 && cancelledFrames === 0, 'a frame runs, and a cancelled one does not');
+
+  mainThreadLynx.stopExposure();
+  mainThreadLynx.resumeExposure();
+  assert(exposureCalls().join() === 'stop,resume', 'stopExposure and resumeExposure reach the engine');
+
+  mainThreadLynx.setSessionStorageItem('mt', { n: 1 });
+  assert(((await mainThreadLynx.getSessionStorageItem('mt')) as { n: number }).n === 1, 'session storage reads what it wrote');
+  const heard: unknown[] = [];
+  const id = mainThreadLynx.subscribeSessionStorage('mt', (value) => heard.push(value));
+  mainThreadLynx.unsubscribeSessionStorage('mt', id);
+  mainThreadLynx.setSessionStorageItem('mt', { n: 2 });
+  assert(heard.length === 0, 'unsubscribing by id stops the listener, on an engine that can subscribe');
+
+  // Engine 4.2's Main Thread has no subscribeSessionStorage.
+  const engine = (globalThis as unknown as { lynx: Record<string, unknown> }).lynx;
+  const subscribe = engine['subscribeSessionStorage'];
+  delete engine['subscribeSessionStorage'];
+  let message = '';
+  try {
+    mainThreadLynx.subscribeSessionStorage('mt', () => {});
+  } catch (error) {
+    message = (error as Error).message;
+  }
+  engine['subscribeSessionStorage'] = subscribe;
+  assert(message.includes("isn't available"), 'without it, subscribing says so');
 
   console.log('\n✅ All main-thread API assertions passed.\n');
   app.destroy();

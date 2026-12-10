@@ -19,7 +19,7 @@ import {
   ViewChild,
 } from '@angular/core';
 
-import { asLynxElement, bootstrapLynxApplication, lynxSelectAll } from 'ng-lynx';
+import { asLynxElement, bootstrapLynxApplication, lynxSelectAll, lynxSelectRoot, lynxSelectUniqueID } from 'ng-lynx';
 import { publishEvent } from 'ng-lynx/internal/runtime';
 import 'ng-lynx/main-thread';
 
@@ -115,6 +115,33 @@ async function main(): Promise<void> {
   assert(getLastQuery()?.['all'] === true, 'the query was a selectAll (multi), not a single select');
   // 3 .item elements in the template → fields() callback got a 3-entry array.
   assert(findText(page, 'count=3 top2=100') != null, 'selectAll fields() returned one result per matched element (3), stacked tops');
+
+  console.log('\n=== Assertions: invoke() on several elements ===');
+  const answer = await new Promise<unknown>((resolve) =>
+    lynxSelectAll('.item').invoke({ method: 'focus', success: () => resolve('success'), fail: resolve }),
+  );
+  assert((answer as { code?: number }).code === 5, 'is refused with code 5, as a native engine refuses it');
+
+  console.log('\n=== Assertions: setNativeProps() on several elements ===');
+  lynxSelectAll('.item').setNativeProps({ opacity: 0.5 });
+  await tick();
+  assert(getLastQuery()?.selector === '.item' && getLastQuery()?.['all'] === true, 'reaches every match');
+
+  console.log('\n=== Assertions: the page root and a unique id ===');
+  for (const [name, node, selector] of [
+    ['lynxSelectRoot', lynxSelectRoot(), '[page-root]'],
+    ['lynxSelectUniqueID', lynxSelectUniqueID(7), '[uid=7]'],
+  ] as const) {
+    const fields = await new Promise<unknown>((resolve) => node.fields({ id: true }, resolve));
+    assert(!!fields && getLastQuery()?.selector === selector, `${name}().fields() answers for its node`);
+    await new Promise((resolve) => node.invoke({ method: 'focus', success: resolve }));
+    assert(getLastQuery()?.['method'] === 'focus' && getLastQuery()?.selector === selector, `${name}().invoke() calls the method`);
+    node.setNativeProps({ opacity: 1 });
+    await tick();
+    assert(getLastQuery()?.selector === selector, `${name}().setNativeProps() targets it`);
+    const path = await new Promise<unknown>((resolve) => node.path(resolve));
+    assert(Array.isArray(path), `${name}().path() answers`);
+  }
 
   console.log('\n✅ All query assertions passed — imperative element access works.\n');
 }

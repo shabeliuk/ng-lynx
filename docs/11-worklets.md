@@ -503,7 +503,8 @@ Writes flush in a microtask, so several in one worklet become one commit.
 | `getTextInfo(text, { fontSize })` | Measure text without rendering it. On a device only: the web preview has none, and it throws there. |
 | `globalProps` | The host's global props. |
 | `stopExposure`, `resumeExposure` | Exposure. |
-| `getSessionStorageItem`, `setSessionStorageItem`, `subscribeSessionStorage`, `unsubscribeSessionStorage` | Session storage. |
+| `getSessionStorageItem`, `setSessionStorageItem` | Session storage, shared with `LynxSessionStorage`. Here the value has to be an object. |
+| `subscribeSessionStorage`, `unsubscribeSessionStorage` | Engine 4.2 has neither on the Main Thread: subscribing throws. Subscribe on the Background Thread. |
 | `registerDataProcessors` | Normalise what the host passes, before the app sees it. See [17 — Host data](17-host-data.md#normalising-host-data-data-processors). |
 
 Run on Lynx Explorer 4.2, on the iOS simulator and the Android emulator:
@@ -511,8 +512,9 @@ Run on Lynx Explorer 4.2, on the iOS simulator and the Android emulator:
 `setStyleProperty`, `setStyleProperties`, `getAttribute`, `getAttributeNames`,
 `querySelector`, `querySelectorAll`, `invoke`, `getComputedStyleProperty`, `getTextInfo`,
 `registerDataProcessors`.
-`animate` was seen mid-fade on Android, and ran without an error on iOS. The session
-storage, exposure and `requestAnimationFrame` members have only run against the mock.
+`animate` was seen mid-fade on Android, and ran without an error on iOS. The session storage
+and `requestAnimationFrame` members ran on the Android emulator (2026-12-10, the device tests'
+self-check). `stopExposure` and `resumeExposure` have only run against the mock.
 
 ## How it works
 
