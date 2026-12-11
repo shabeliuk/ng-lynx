@@ -70,7 +70,12 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       # No `profile`: a generic 320x640 screen at 160 dpi. run.mjs uses the same size on
-      # a local emulator, so local runs match this one. See docs/41-device-testing.md.
+      # a local emulator. The screenshots are only compared where the status bar is this
+      # emulator's height too. See docs/41-device-testing.md.
+      #
+      # The emulator has dropped out of adb in the middle of a run, leaving no crash in the
+      # device's log. More memory than the AVD's 2 GB is a guess at the cause; the kernel
+      # log is there to say what it was if it happens again.
       - name: Run the flows
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -78,6 +83,11 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          ram-size: 4096M
+          # The action's own options, then the kernel log into a file.
+          emulator-options: >-
+            -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+            -show-kernel -shell-serial file:${{ runner.temp }}/emulator-kernel.log
           script: node packages/device-tests/run.mjs --platform android --shard ${{ matrix.shard }}/3
 
       - uses: actions/upload-artifact@v7
@@ -85,6 +95,20 @@ jobs:
         with:
           name: device-tests-android-angular-${{ matrix.angular }}-shard-${{ matrix.shard }}
           path: packages/device-tests/artifacts/android
+          if-no-files-found: ignore
+
+      # Whether the runner ran out of memory and killed the emulator.
+      - name: Runner memory after a failure
+        if: failure()
+        run: |
+          free -h
+          sudo dmesg | grep -iE 'out of memory|oom-kill|qemu|segfault' | tail -n 20 || true
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: emulator-kernel-angular-${{ matrix.angular }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/emulator-kernel.log
           if-no-files-found: ignore
 
   ios:

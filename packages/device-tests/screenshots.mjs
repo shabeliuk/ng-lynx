@@ -1,7 +1,9 @@
 // Compares a run's screenshots with the saved ones in baselines/, for what only a picture
 // shows: whether the engine still draws a CSS property.
 //
-// Baselines are per platform and screen size, `baselines/<platform>-<width>x<height>/`.
+// Baselines are per platform and screen size, `baselines/<platform>-<width>x<height>/`. On
+// Android the folder also names the status bar's height (`-bar24`): it differs between
+// emulators of one screen size and moves the whole page.
 // `run.mjs --update-baselines` saves the run's pictures there: look at them before
 // committing, since from then on they're what "right" means.
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
@@ -98,10 +100,11 @@ function taken(artifacts, name) {
 }
 
 /**
- * Returns the failures. A screen size nobody has saved pictures for is only reported:
- * there's nothing to compare it with.
+ * Returns the failures. A screen nobody has saved pictures for is only reported, as there's
+ * nothing to compare it with, unless `required`: CI must not stop comparing without anyone
+ * noticing. `statusBar` is its height in pixels, on Android.
  */
-export function checkScreenshots({ platform, artifacts, flows, update }) {
+export function checkScreenshots({ platform, artifacts, flows, statusBar, update, required }) {
   const failures = [];
   let compared = 0;
   const unknown = new Set();
@@ -114,7 +117,8 @@ export function checkScreenshots({ platform, artifacts, flows, update }) {
         continue;
       }
       const shot = readPng(picture);
-      const folder = path.join(here, 'baselines', `${platform}-${shot.width}x${shot.height}`);
+      const bar = statusBar ? `-bar${statusBar}` : '';
+      const folder = path.join(here, 'baselines', `${platform}-${shot.width}x${shot.height}${bar}`);
       const baseline = path.join(folder, `${name}.png`);
       if (update) {
         mkdirSync(folder, { recursive: true });
@@ -135,7 +139,9 @@ export function checkScreenshots({ platform, artifacts, flows, update }) {
     }
   }
   for (const folder of unknown) {
-    console.warn(`  ! no saved screenshots in ${folder}/, so none were compared. Save them with --update-baselines.`);
+    const message = `No saved screenshots in ${folder}/, so none were compared. Save them with --update-baselines.`;
+    if (required) failures.push(message);
+    else console.warn(`  ! ${message}`);
   }
   if (compared) console.log(`  compared ${compared} screenshot(s) with baselines/`);
   return failures;
