@@ -32,6 +32,9 @@ export function buildExample(name, env) {
         env: {
           ...process.env,
           ...env,
+          // The genui example bakes the key in its .env.local into the bundle when asked to. A test
+          // bundle never carries one, so a run here asks for what CI, with no .env.local, asks for.
+          PLANNER_EMBED_KEY: 'false',
           // Absolute: the build runs inside the example's folder, and a relative dist would be its own.
           DEVICE_TESTS_DIST: path.resolve(here, env.DEVICE_TESTS_DIST ?? 'dist'),
           DEVICE_TESTS_EXAMPLE: name,

@@ -116,8 +116,18 @@ pnpm --filter ng-lynx-device-tests check:coverage
 
 **Screenshots compared.** The `css` flow's five pictures and `drawing`'s one are compared with the ones in
 `packages/device-tests/baselines/<platform>-<width>x<height>/`, leaving out the status bar and the home
-indicator. A screen size with no saved pictures is reported and not compared. After a change that should
-look different, run the flow with `--update-baselines`, look at the new pictures, and commit them:
+indicator. On Android the folder also names the status bar's height, as in `android-320x640-bar24`:
+`run.mjs` sets every emulator to CI's screen size, but each keeps its own status bar, and a taller one
+moves the whole page down. A screen with no saved pictures is reported and not compared, except on CI,
+where it fails the run. So most local emulators compare nothing on Android. The saved pictures come from
+an emulator made like CI's, with no device profile:
+
+```bash
+avdmanager create avd -n ci_like -k 'system-images;android-35;google_apis;arm64-v8a'
+```
+
+After a change that should look different, run the flow with `--update-baselines`, look at the new
+pictures, and commit them:
 
 ```bash
 pnpm --filter ng-lynx-device-tests test:ios --flow css --update-baselines
@@ -128,7 +138,11 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 - **An error in the engine log:** a JS exception, an `NG0` error, a numbered `LynxError`, or
   `FiberElement re-insert node`.
 - **A missing or failed request:** the bundle, the lazy chunk and the image must each be served, and
-  nothing may get a 404.
+  nothing may get a 404, apart from the bundle the `bundle` flow asks for on purpose and the planner API
+  the `genui` example looks for. Examples are built with `PLANNER_EMBED_KEY=false`, so a key in
+  `examples/genui/.env.local` never reaches a test bundle.
+- **A lost device:** an Android emulator that stops answering during the run is named as such, since
+  every flow after that fails too.
 - **The wrong engine:** the log's `lynx sdk version` must match the pinned Explorer.
 - **A page exit with no destroy hook,** on Android. The iOS log doesn't carry the app's console output,
   so on iOS the flow only shows that leaving the page raises no error. Whether iOS Explorer destroys the

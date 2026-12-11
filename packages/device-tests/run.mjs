@@ -148,10 +148,23 @@ async function prepareDevice() {
     });
     console.log(`  screen ${CI_SCREEN.size} at ${CI_SCREEN.density} dpi, as on CI`);
   }
+  // Read after the size is set. The screenshots are compared only with ones from the same height.
+  const statusBar = /type=statusBars frame=\[0,0\]\[\d+,(\d+)\]/.exec(run(adb, ['-s', id, 'shell', 'dumpsys', 'window']))?.[1];
+  if (!statusBar) throw new Error("Couldn't read the status bar's height from `adb shell dumpsys window`.");
   run(adb, ['-s', id, 'install', '-r', explorer]);
   run(adb, ['-s', id, 'reverse', `tcp:${PORT}`, `tcp:${PORT}`]);
   run(adb, ['-s', id, 'logcat', '-c']);
-  return { id, log: spawn(adb, ['-s', id, 'logcat', '-v', 'time']) };
+  return { id, statusBar, log: spawn(adb, ['-s', id, 'logcat', '-v', 'time']) };
+}
+
+/** Whether the device still answers. An emulator that drops out fails every flow after it. */
+function answers(id) {
+  if (platform === 'ios') return true;
+  try {
+    return run(adbPath(), ['-s', id, 'get-state'], { timeout: 30_000 }).trim() === 'device';
+  } catch {
+    return false;
+  }
 }
 
 function javaHome() {
@@ -220,6 +233,8 @@ function checkRequests(requests) {
   for (const { pathname, status } of requests) {
     // The network flow cuts the lazy chunk's connection on purpose, and the bundle flow asks for a bundle that isn't there.
     if (/^\/remote\/nothing-here\./.test(pathname)) continue;
+    // The genui example asks whether a planner API is there. This server has none, so it plays its script.
+    if (pathname === '/examples/genui/api/health') continue;
     if (status !== 200 && status !== 'dropped') failures.push(`The device got ${status} for ${pathname}.`);
   }
   return failures;
@@ -239,14 +254,14 @@ const ENGINE_ERRORS = [
 // The self-check reports an error through its error handler on purpose: the engine shows it as a toast.
 const NOISE = /device-tests deliberate error|Duplicated Behavior|timing_map|lynx_plugin: load original|load external js script failed! url: http:\/\/127\.0\.0\.1:8791\/static\/js\/async\/lazy-route\.|Load lazy bundle failed, the error message is: template binary is empty/;
 
-function checkLog(file) {
+function checkLog(file, { deviceLost }) {
   const lines = readFileSync(file, 'utf8').split('\n');
   const failures = lines
     .filter((line) => /lynx/i.test(line) && !NOISE.test(line) && ENGINE_ERRORS.some((pattern) => pattern.test(line)))
     .map((line) => `Engine log: ${line.slice(0, 300)}`);
   // Android only: the iOS log doesn't carry the app's console output, so there the
   // flow can only show that leaving the page raises no error.
-  const wantsDestroy = platform === 'android' && flows.includes('page-exit');
+  const wantsDestroy = platform === 'android' && flows.includes('page-exit') && !deviceLost;
   if (wantsDestroy && !lines.some((line) => line.includes('[device-tests] app destroyed'))) {
     failures.push("Leaving the page never ran the app's destroy hook.");
   }
@@ -300,6 +315,7 @@ const server = await serve(dist, PORT);
 
 console.log(`Running the flows on ${platform} (${device.id})`);
 const flowsPassed = await runMaestro(maestro, device.id);
+const deviceLost = !answers(device.id);
 
 device.log.kill();
 server.close();
@@ -308,11 +324,19 @@ await new Promise((resolve) => logStream.end(resolve));
 writeFileSync(path.join(artifacts, 'requests.json'), JSON.stringify(server.requests, null, 2));
 
 const failures = [
+  ...(deviceLost ? ['The device stopped answering during the run: flows after that point failed for that reason.'] : []),
   ...(flowsPassed ? [] : ['A Maestro flow failed: see the output above and artifacts/.']),
   ...checkRequests(server.requests),
-  ...checkLog(logFile),
+  ...checkLog(logFile, { deviceLost }),
   // A failed run's pictures never become what "right" means.
-  ...checkScreenshots({ platform, artifacts, flows, update: args['update-baselines'] && flowsPassed }),
+  ...checkScreenshots({
+    platform,
+    artifacts,
+    flows,
+    statusBar: device.statusBar,
+    update: args['update-baselines'] && flowsPassed,
+    required: Boolean(process.env.CI),
+  }),
 ];
 if (failures.length) {
   console.error(`\n✗ ${failures.length} failure(s) on ${platform}:`);
