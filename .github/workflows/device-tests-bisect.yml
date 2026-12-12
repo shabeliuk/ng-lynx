@@ -1,0 +1,99 @@
+name: Device tests bisect
+
+# Throwaway: finds what crashes the Android emulator on example-gallery in shard 2
+# (docs/36-ci.md). Runs on a push to a `ci-bisect/**` branch, never from main.
+# Each arm is one emulator running the flows named, under one set of emulator options.
+on:
+  push:
+    branches: ['ci-bisect/**']
+
+env:
+  DO_NOT_TRACK: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  arm:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: gallery, api: 35, gpu: swiftshader_indirect, extra: '', flows: example-gallery }
+          - { name: gallery-no-vulkan, api: 35, gpu: swiftshader_indirect, extra: '-feature -Vulkan', flows: example-gallery }
+          - { name: gallery-guest-gpu, api: 35, gpu: guest, extra: '', flows: example-gallery }
+          - { name: gallery-api-34, api: 34, gpu: swiftshader_indirect, extra: '', flows: example-gallery }
+          - { name: lists, api: 35, gpu: swiftshader_indirect, extra: '', flows: 'list lazy-list waterfall' }
+          - { name: shard-2-without-gallery, api: 35, gpu: swiftshader_indirect, extra: '', flows: shard-2-without-gallery }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: node scripts/set-angular-version.mjs 21
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm --filter ng-lynx build
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/ng-lynx-e2e
+          key: device-tests-android-${{ hashFiles('packages/device-tests/tools.json') }}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # shard-2-without-gallery is shard 2's flows (every third, from the second) minus the gallery.
+      - name: Pick the flows
+        id: pick
+        run: |
+          node -e "
+            const fs = require('fs');
+            const names = fs.readdirSync('packages/device-tests/flows').filter((f) => f.endsWith('.yaml')).map((f) => f.slice(0, -5)).sort();
+            const want = '${{ matrix.flows }}' === 'shard-2-without-gallery'
+              ? names.filter((_, i) => i % 3 === 1).filter((n) => n !== 'example-gallery')
+              : '${{ matrix.flows }}'.split(' ');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'args=' + want.map((n) => '--flow ' + n).join(' ') + '\n');
+          "
+          cat "$GITHUB_OUTPUT"
+
+      - name: Run the flows
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          ram-size: 4096M
+          emulator-options: >-
+            -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim
+            -show-kernel -shell-serial file:${{ runner.temp }}/emulator-kernel.log
+            ${{ matrix.extra }}
+          script: node packages/device-tests/run.mjs --platform android ${{ steps.pick.outputs.args }}
+
+      - name: After a failure
+        if: failure()
+        run: |
+          free -h
+          sudo dmesg | grep -iE 'out of memory|oom-kill|qemu|segfault' | tail -n 20 || true
+          ls -laR /tmp/android-runner | head -n 40 || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bisect-${{ matrix.name }}
+          path: |
+            packages/device-tests/artifacts/android/engine.log
+            packages/device-tests/artifacts/android/report.xml
+            ${{ runner.temp }}/emulator-kernel.log
+            /tmp/android-runner/
+          if-no-files-found: ignore
