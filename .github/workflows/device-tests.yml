@@ -73,9 +73,12 @@ jobs:
       # a local emulator. The screenshots are only compared where the status bar is this
       # emulator's height too. See docs/41-device-testing.md.
       #
-      # The emulator has dropped out of adb in the middle of a run, leaving no crash in the
-      # device's log. More memory than the AVD's 2 GB is a guess at the cause; the kernel
-      # log is there to say what it was if it happens again.
+      # `-gpu guest`: with the default host-side rendering (swiftshader_indirect) the emulator
+      # process crashed about a second after example-gallery's list first rendered (shard 2):
+      # `adb emu kill` afterwards found nothing on port 5554, and neither the device's log nor
+      # the kernel's said why. More memory didn't help, nor did turning Vulkan off. Rendering
+      # inside the guest does not crash, nor does Android 34, and guest rendering keeps the
+      # screenshot baselines. Any crash dumps are in /tmp/android-runner, uploaded below.
       - name: Run the flows
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -86,7 +89,7 @@ jobs:
           ram-size: 4096M
           # The action's own options, then the kernel log into a file.
           emulator-options: >-
-            -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+            -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
             -show-kernel -shell-serial file:${{ runner.temp }}/emulator-kernel.log
           script: node packages/device-tests/run.mjs --platform android --shard ${{ matrix.shard }}/3
 
@@ -103,12 +106,21 @@ jobs:
         run: |
           free -h
           sudo dmesg | grep -iE 'out of memory|oom-kill|qemu|segfault' | tail -n 20 || true
+          ls -laR /tmp/android-runner | head -n 40 || true
 
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: emulator-kernel-angular-${{ matrix.angular }}-shard-${{ matrix.shard }}
           path: ${{ runner.temp }}/emulator-kernel.log
+          if-no-files-found: ignore
+
+      # The emulator's own crash dumps, if it crashed.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: emulator-crash-angular-${{ matrix.angular }}-shard-${{ matrix.shard }}
+          path: /tmp/android-runner/
           if-no-files-found: ignore
 
   ios:

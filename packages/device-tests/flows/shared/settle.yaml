@@ -1,0 +1,12 @@
+# Lets the screen catch up with the view tree before a screenshot. Not a flow of its own.
+# On the CI emulator a picture taken right after "CSS 2 of 5" was visible still showed page 1:
+# Maestro reads the view tree, which changes before the pixels do. The pause is an optional
+# wait for text that never appears, since Maestro has no plain sleep.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: 'nothing says this'
+    timeout: 1500
+    optional: true
+- waitForAnimationToEnd:
+    timeout: 5000
