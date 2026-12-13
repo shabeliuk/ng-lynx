@@ -155,6 +155,12 @@ async function prepareDevice() {
     });
     console.log(`  screen ${CI_SCREEN.size} at ${CI_SCREEN.density} dpi, as on CI`);
   }
+  // A slow CI runner can stall a system app, and Android's "isn't responding" dialog then covers
+  // Explorer for every flow after it. Show no new ones, and close one that is already up.
+  if (process.env.CI) {
+    run(adb, ['-s', id, 'shell', 'settings', 'put', 'global', 'hide_error_dialogs', '1']);
+    run(adb, ['-s', id, 'shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
+  }
   // Read after the size is set. The screenshots are compared only with ones from the same height.
   const statusBar = /type=statusBars frame=\[0,0\]\[\d+,(\d+)\]/.exec(run(adb, ['-s', id, 'shell', 'dumpsys', 'window']))?.[1];
   if (!statusBar) throw new Error("Couldn't read the status bar's height from `adb shell dumpsys window`.");
