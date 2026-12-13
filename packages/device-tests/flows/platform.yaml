@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open platform
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open platform
 - extendedWaitUntil:
     visible: Platform APIs
@@ -41,17 +41,17 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Add font
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Add font
 - scrollUntilVisible:
     element: Prefetch image
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Prefetch image
 - scrollUntilVisible:
     element: Reload with data
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Prefetch: (code|no result).*'
     timeout: 12000

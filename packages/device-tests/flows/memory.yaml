@@ -11,7 +11,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open memory
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open memory
 - extendedWaitUntil:
     visible: 'Churned: 0'

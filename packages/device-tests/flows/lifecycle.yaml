@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open platform
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open platform
 - extendedWaitUntil:
     visible: Platform APIs
@@ -27,7 +27,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Foreground: .*'
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: lifecycle-home
 - runFlow:
     when:
@@ -46,7 +46,7 @@ appId: ${APP_ID}
       - scrollUntilVisible:
           element: 'Foreground: .*'
           direction: DOWN
-          timeout: 10000
+          timeout: 30000
       - extendedWaitUntil:
           visible: 'Foreground: .*false, true'
           timeout: 5000

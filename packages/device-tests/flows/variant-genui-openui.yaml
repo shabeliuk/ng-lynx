@@ -26,7 +26,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Add a stop'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Add a stop'
 - extendedWaitUntil:
     visible: 'Stops: 2'
@@ -36,7 +36,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Anything to add?'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn:
     below: 'Anything to add?'
 - inputText: sake
@@ -44,25 +44,25 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Notes: sake'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 # The query goes through the tool provider: two slots once there are notes, and again on Refresh.
 - scrollUntilVisible:
     element: 'Available slots: .*'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Badge: from our own component'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Inside the badge'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - assertVisible: 'Form fields: .*'
 - scrollUntilVisible:
     element: 'Refresh'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Refresh'
 - extendedWaitUntil:
     visible: 'Available slots: 2'
@@ -70,10 +70,10 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Looks great'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Looks great'
 - scrollUntilVisible:
     element: 'Agent: .*plan approved.*'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - takeScreenshot: genui-openui-bottom

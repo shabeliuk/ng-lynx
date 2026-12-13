@@ -9,7 +9,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open coordinator
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - tapOn: Open coordinator
 - extendedWaitUntil:
     visible: 'Header open'

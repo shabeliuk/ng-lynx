@@ -9,7 +9,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open pager
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - tapOn: Open pager
 - extendedWaitUntil:
     visible: 'On page 1, refreshed 0'

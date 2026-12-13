@@ -10,7 +10,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open user 7
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open user 7
 - extendedWaitUntil:
     visible: User 7

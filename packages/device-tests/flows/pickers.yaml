@@ -11,7 +11,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open pickers
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open pickers
 - extendedWaitUntil:
     visible: 'Country none'

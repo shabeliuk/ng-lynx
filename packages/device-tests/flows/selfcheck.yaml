@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open selfcheck
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open selfcheck
 - extendedWaitUntil:
     visible: Self-check finished

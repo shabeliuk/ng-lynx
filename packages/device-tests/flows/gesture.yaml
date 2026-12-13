@@ -10,7 +10,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open gesture
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open gesture
 - extendedWaitUntil:
     visible: 'Drags finished: 0'

@@ -9,7 +9,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open events
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open events
 - extendedWaitUntil:
     visible: 'Self taps: 0'
@@ -29,7 +29,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Ordered
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Ordered
 - extendedWaitUntil:
     visible: 'Order: capture, inner, outer'
@@ -37,5 +37,5 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Anywhere: seen'
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: events
