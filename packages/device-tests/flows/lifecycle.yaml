@@ -8,15 +8,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open platform
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open platform
-- extendedWaitUntil:
-    visible: Platform APIs
-    timeout: 5000
+      SCREEN: 'platform'
+      READY: Platform APIs
 - pressKey: Home
 - waitForAnimationToEnd:
     timeout: 3000
@@ -39,7 +32,7 @@ appId: ${APP_ID}
           optional: true
       - extendedWaitUntil:
           visible: 'Count: 0'
-          timeout: 20000
+          timeout: 30000
       # Explorer's back button, in its own title bar.
       - tapOn:
           point: 6%,9%
@@ -49,5 +42,5 @@ appId: ${APP_ID}
           timeout: 30000
       - extendedWaitUntil:
           visible: 'Foreground: .*false, true'
-          timeout: 5000
+          timeout: 30000
       - takeScreenshot: lifecycle-covered

@@ -6,18 +6,11 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open drawing
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open drawing
-- extendedWaitUntil:
-    visible: 'Drawn yes, from a file yes'
-    timeout: 10000
+      SCREEN: 'drawing'
+      READY: 'Drawn yes, from a file yes'
 - extendedWaitUntil:
     visible: 'Web page loaded'
-    timeout: 10000
+    timeout: 30000
 # The web page paints after its load event.
 - waitForAnimationToEnd:
     timeout: 5000

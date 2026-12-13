@@ -5,15 +5,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open projection
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open projection
-- extendedWaitUntil:
-    visible: 'Card title original'
-    timeout: 5000
+      SCREEN: 'projection'
+      READY: 'Card title original'
 - assertVisible:
     text: 'Body text'
     below: 'Card title original'
@@ -30,11 +23,11 @@ appId: ${APP_ID}
 - tapOn: Rename
 - extendedWaitUntil:
     visible: 'Card title renamed'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Show extra
 - extendedWaitUntil:
     visible: 'Extra body'
-    timeout: 5000
+    timeout: 30000
 - assertVisible:
     text: 'Extra body'
     below: 'Body text'

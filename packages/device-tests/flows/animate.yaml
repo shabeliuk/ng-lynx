@@ -5,32 +5,25 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open animate
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open animate
-- extendedWaitUntil:
-    visible: 'Fade: none'
-    timeout: 5000
+      SCREEN: 'animate'
+      READY: 'Fade: none'
 - tapOn: Fade box
 - extendedWaitUntil:
     visible: 'Fade: faded to 0.25'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Run tween
 - extendedWaitUntil:
     visible: 'Tween: tween ended on 100 after several updates'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Cancel tween
 - extendedWaitUntil:
     visible: 'Cancel: tween cancelled early'
-    timeout: 5000
+    timeout: 30000
 - extendedWaitUntil:
     notVisible: 'cancelled tween finished'
     timeout: 2000
 - tapOn: Tap by name
 - extendedWaitUntil:
     visible: 'Named: registered by name'
-    timeout: 5000
+    timeout: 30000
 - takeScreenshot: animate

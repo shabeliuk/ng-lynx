@@ -1,11 +1,23 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { lynxGlobalProps, lynxInitData } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 import { CATALOG, type Screen } from './catalog.js';
 
-/** First paint, tap handling, and the way to every other screen. */
+/**
+ * Set once the `screen` a flow asked for has been opened, so going back to this page stays here.
+ * A reload starts a new runtime and opens it again.
+ */
+let screenOpened = false;
+
+/**
+ * First paint, tap handling, and the way to every other screen.
+ *
+ * A flow opens a screen directly by adding `?screen=<route>` to the bundle's URL, which Explorer
+ * hands over in the global props (flows/shared/open.yaml). It used to scroll this menu and tap,
+ * and on a slow CI runner the scroll alone could take longer than its timeout.
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -50,8 +62,17 @@ export class HomeComponent {
   protected readonly count = signal(0);
   protected readonly parity = computed(() => (this.count() % 2 === 0 ? 'Even' : 'Odd'));
   protected readonly initData = lynxInitData<{ mockData?: string; processed?: string; named?: string }>();
-  protected readonly globalProps = lynxGlobalProps<{ hostNote?: string }>();
+  protected readonly globalProps = lynxGlobalProps<{ hostNote?: string; screen?: string }>();
   protected readonly catalog = CATALOG;
+
+  constructor() {
+    effect(() => {
+      const screen = this.globalProps().screen;
+      if (!screen || screenOpened) return;
+      screenOpened = true;
+      void this.router.navigateByUrl(`/${screen}`);
+    });
+  }
 
   protected open(screen: Screen): void {
     void this.router.navigateByUrl(screen.link ?? `/${screen.path}`);

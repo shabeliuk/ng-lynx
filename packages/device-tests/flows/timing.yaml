@@ -7,15 +7,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open timing
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open timing
-- extendedWaitUntil:
-    visible: 'Boot: script start to Angular ready \d+ ms, to first batch applied \d+ ms'
-    timeout: 5000
+      SCREEN: 'timing'
+      READY: 'Boot: script start to Angular ready \d+ ms, to first batch applied \d+ ms'
 - tapOn: Measure updates
 - extendedWaitUntil:
     visible: 'Updates: median .+, p95 .+, max .+ \(50 updates\)'
@@ -30,5 +23,5 @@ appId: ${APP_ID}
     duration: 150
 - extendedWaitUntil:
     visible: 'Fling: \d+ fps over .+, longest frame .+, \d+ scroll events'
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: timing

@@ -11,4 +11,4 @@ appId: ${APP_ID}
 - tapOn: 'Reset on release: On'
 - extendedWaitUntil:
     visible: 'Reset on release: Off'
-    timeout: 8000
+    timeout: 30000

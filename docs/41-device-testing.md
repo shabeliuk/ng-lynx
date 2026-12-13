@@ -93,9 +93,23 @@ toolchain. Add `--flow <name>` to run one flow, or several with several `--flow`
 third flow, which CI uses to split Android across three emulators. Results land in `packages/device-tests/artifacts/`:
 screenshots, the JUnit report, the engine log and every request the device made.
 
+**A run stops at the first failed flow.** A flow has to pass every time: one that fails means the run
+can't be trusted, so nothing after it runs, and the report lists what was left. Add `--keep-going` to
+run every flow anyway and see all that fail at once. On CI one failure stops the whole run: the other
+Android jobs are cancelled (`fail-fast`), `run.mjs` stops within a minute when it sees another job of
+the run has failed, and iOS runs Angular 22 only after 21 passed.
+
 **The app's layout.** [`src/catalog.ts`](../packages/device-tests/src/catalog.ts) lists every screen by
 area, with the flows that drive it. The routes and the home menu are built from it. Screens are in
 `src/screens/<area>/`, their styles in `src/styles/<area>.css`.
+
+**A flow opens its screen directly.** [`flows/shared/open.yaml`](../packages/device-tests/flows/shared/open.yaml)
+takes `SCREEN`, a route, and adds `?screen=<route>` to the bundle's URL. Explorer passes the URL's query to
+the app as global props on both platforms, and the home page navigates there
+([`home.component.ts`](../packages/device-tests/src/home.component.ts)). `READY` is then the first text
+of that screen. Flows used to scroll the home menu and tap, and with some 40 buttons that scroll was the
+slowest and least reliable step of a flow. `platform` still taps its way in, as it reloads the app and
+expects the home page back.
 
 **Text inside the form controls, on Android.** Maestro reads Android views, and Lynx draws most elements
 flat, with none of their own. Your templates can set `[flatten]="false"` on what a flow reads or taps, but
@@ -390,9 +404,18 @@ it can reach the middle).
 with no View of its own, so every element a flow taps or reads sets `[flatten]="false"`. iOS doesn't need
 it. A new screen that a flow can't find on Android is usually missing this.
 
-**Give `scrollUntilVisible` 30 seconds.** Its timeout counts the time Maestro takes to read the screen,
-and on a CI macOS runner one read once took over 10 seconds: `lifecycle` failed with "No visible element
-found" while the button was on screen. A longer timeout costs nothing on a run that passes.
+**Give a wait for something to appear 30 seconds** (`scrollUntilVisible`, and `extendedWaitUntil` with
+`visible`). The timeout counts the time Maestro takes to read the screen, and on a CI macOS runner one
+read once took over 10 seconds: `lifecycle` failed with "No visible element found" while the button was
+on screen. A longer timeout costs nothing on a run that passes.
+
+**Don't check a moment that passes quickly.** A check of a state that lasts a few seconds fails when one
+read of the screen is slower than that. `transition`'s panel stays still for 8 of its 10 second leave
+animation. The slow network's 3 seconds can't grow (the engine gives up on a script after 5), so the
+`network` flow no longer looks for "loading": the screen keeps how long the load took, and the flow reads
+it on coming back. An `assertVisible`
+right after a tap is a wait (`extendedWaitUntil`, 30 seconds) instead, and each tap whose effect a later
+step depends on is confirmed before the next.
 
 **What this doesn't cover:** live editing, which needs a dev server; anything visual beyond the compared
 screenshots, such as the invisible slider thumb; touch feel, screen readers and performance; the examples'

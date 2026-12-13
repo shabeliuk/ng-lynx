@@ -29,9 +29,10 @@ export function sendServerEvents(res) {
 
 /**
  * The network the lazy route's chunk sees, for the network screen: `normal`, `slow`
- * (3 s before the response) or `dropped` (the connection is cut). The screen sets it
- * with `/__network/<mode>`, and opening the main bundle resets it, so a flow that
- * fails halfway doesn't leave the next one on a dropped network.
+ * (3 s before the response: the engine gives up on a script after 5 s) or `dropped`
+ * (the connection is cut). The screen sets it with `/__network/<mode>`, and opening the
+ * main bundle resets it, so a flow that fails halfway doesn't leave the next one on a
+ * dropped network.
  */
 const NETWORK_MODES = ['normal', 'slow', 'dropped'];
 const LAZY_CHUNK = /^\/static\/js\/async\/lazy-route\./;

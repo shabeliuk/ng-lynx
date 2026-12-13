@@ -9,10 +9,10 @@
   animation: panel-in 400ms ease-out;
 }
 
-/* Still for most of its 3 s, so Maestro, which waits for the screen to settle
-   after a tap, can see the panel still there while it leaves. */
+/* Still for 8 of its 10 s, so Maestro can see the panel still there while it leaves:
+   on a slow CI runner one read of the screen has taken over 10 s, so 3 s wasn't enough. */
 .panel-out {
-  animation: panel-out 3000ms linear forwards;
+  animation: panel-out 10000ms linear forwards;
 }
 
 @keyframes panel-in {

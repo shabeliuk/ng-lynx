@@ -8,4 +8,6 @@ appId: ${APP_ID}
       BUNDLE: examples/i18n/main
       READY: 'Welcome'
 - tapOn: 'Say hello'
-- assertVisible: 'Hello, .*!'
+- extendedWaitUntil:
+    visible: 'Hello, .*!'
+    timeout: 30000

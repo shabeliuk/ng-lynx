@@ -9,16 +9,16 @@ appId: ${APP_ID}
 - tapOn: 'A2UI more'
 - extendedWaitUntil:
     visible: 'Surface: created'
-    timeout: 10000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'First tab'
-    timeout: 10000
+    timeout: 30000
 - assertVisible: 'Second tab'
 - assertVisible: 'Tab one content'
 - tapOn: 'Second tab'
 - extendedWaitUntil:
     visible: 'Tab two content'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Open modal'
     direction: DOWN
@@ -26,7 +26,7 @@ appId: ${APP_ID}
 - tapOn: 'Open modal'
 - extendedWaitUntil:
     visible: 'Modal body text'
-    timeout: 5000
+    timeout: 30000
 - takeScreenshot: genui-more-modal
 # Tapping outside closes it: the backdrop is above the card.
 - tapOn:
@@ -41,7 +41,7 @@ appId: ${APP_ID}
 - tapOn: 'Large'
 - extendedWaitUntil:
     visible: 'Size: Large'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Colors:.*'
     direction: DOWN
@@ -49,7 +49,7 @@ appId: ${APP_ID}
 - tapOn: 'Red'
 - extendedWaitUntil:
     visible: 'Colors: \["red"\]'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Delivery'
     direction: DOWN
@@ -78,15 +78,15 @@ appId: ${APP_ID}
 - tapOn: 'Delete surface'
 - extendedWaitUntil:
     visible: 'Surface: deleted'
-    timeout: 5000
+    timeout: 30000
 - extendedWaitUntil:
     notVisible: 'Tab two content'
     timeout: 5000
 - tapOn: 'Create surface'
 - extendedWaitUntil:
     visible: 'Surface: created again'
-    timeout: 5000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'First tab'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Tab one content'

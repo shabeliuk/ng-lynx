@@ -7,22 +7,15 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open churn
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open churn
-- extendedWaitUntil:
-    visible: Start churn
-    timeout: 5000
+      SCREEN: 'churn'
+      READY: Start churn
 - tapOn: Start churn
 - extendedWaitUntil:
     visible: 'Churn: 400 of 400'
     timeout: 90000
 - extendedWaitUntil:
     visible: Row 3
-    timeout: 5000
+    timeout: 30000
 - assertVisible: Row 1
 - assertVisible: Row 2
 - takeScreenshot: churn

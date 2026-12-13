@@ -9,4 +9,6 @@ appId: ${APP_ID}
       READY: 'Sign up'
 - tapOn: 'Your name'
 - inputText: Ada
-- assertVisible: '.*Ada.*'
+- extendedWaitUntil:
+    visible: '.*Ada.*'
+    timeout: 30000

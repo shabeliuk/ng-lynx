@@ -14,4 +14,4 @@ appId: ${APP_ID}
 - tapOn: 'Fill example'
 - extendedWaitUntil:
     visible: 'Filled from code'
-    timeout: 8000
+    timeout: 30000

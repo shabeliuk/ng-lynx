@@ -5,37 +5,30 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open defer
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open defer
-- extendedWaitUntil:
-    visible: 'Immediate block rendered'
-    timeout: 5000
+      SCREEN: 'defer'
+      READY: 'Immediate block rendered'
 - extendedWaitUntil:
     visible: 'Timer block rendered'
-    timeout: 5000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Idle block rendered'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Condition placeholder'
 - assertNotVisible: 'Condition block rendered'
 - tapOn: Make ready
 - extendedWaitUntil:
     visible: 'Condition block rendered'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Switch case one'
 - assertVisible: 'Let: 0'
 - tapOn: Next mode
 - extendedWaitUntil:
     visible: 'Switch case two'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Let: 2'
 - tapOn: Next mode
 - extendedWaitUntil:
     visible: 'Switch default'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Let: 4'
 - takeScreenshot: defer

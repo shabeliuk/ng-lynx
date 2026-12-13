@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Tap me'
 - extendedWaitUntil:
     visible: 'Tapped 1 times'
-    timeout: 8000
+    timeout: 30000

@@ -7,19 +7,12 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open attributes
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open attributes
-- extendedWaitUntil:
-    visible: 'Long presses: 0'
-    timeout: 5000
+      SCREEN: 'attributes'
+      READY: 'Long presses: 0'
 - longPressOn: Long press me
 - extendedWaitUntil:
     visible: 'Long presses: 1'
-    timeout: 5000
+    timeout: 30000
 # Explorer 4.2.0's Android APK crashes on <markdown> and has no <filter-image>, so the
 # screen leaves both out there.
 - runFlow:
@@ -28,10 +21,10 @@ appId: ${APP_ID}
     commands:
       - extendedWaitUntil:
           visible: 'Markdown drawn: yes'
-          timeout: 5000
+          timeout: 30000
       - extendedWaitUntil:
           visible: 'Filter image loaded: yes'
-          timeout: 5000
+          timeout: 30000
 - runFlow:
     when:
       platform: Android
@@ -45,4 +38,4 @@ appId: ${APP_ID}
 - tapOn: Go back
 - extendedWaitUntil:
     visible: 'Count: 0'
-    timeout: 5000
+    timeout: 30000
