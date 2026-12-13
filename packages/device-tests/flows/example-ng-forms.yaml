@@ -10,7 +10,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Fill example'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Fill example'
 - extendedWaitUntil:
     visible: 'Filled from code'

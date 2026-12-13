@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open performance
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open performance
 - tapOn: Read entries
 - tapOn: Read entries

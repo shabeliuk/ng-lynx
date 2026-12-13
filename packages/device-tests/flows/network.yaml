@@ -16,7 +16,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open network
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open network
 - extendedWaitUntil:
     visible: 'Network: normal'
@@ -50,7 +50,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'POST lower-case sends: .+'
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'POST lower-case sends: application/json'
     timeout: 10000

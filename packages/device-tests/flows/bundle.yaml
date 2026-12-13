@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open bundle
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open bundle
 - extendedWaitUntil:
     visible: 'Card: not loaded'

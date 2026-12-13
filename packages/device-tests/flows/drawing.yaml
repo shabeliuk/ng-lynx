@@ -10,7 +10,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open drawing
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - tapOn: Open drawing
 - extendedWaitUntil:
     visible: 'Drawn yes, from a file yes'

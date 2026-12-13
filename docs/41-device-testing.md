@@ -390,6 +390,10 @@ it can reach the middle).
 with no View of its own, so every element a flow taps or reads sets `[flatten]="false"`. iOS doesn't need
 it. A new screen that a flow can't find on Android is usually missing this.
 
+**Give `scrollUntilVisible` 30 seconds.** Its timeout counts the time Maestro takes to read the screen,
+and on a CI macOS runner one read once took over 10 seconds: `lifecycle` failed with "No visible element
+found" while the button was on screen. A longer timeout costs nothing on a run that passes.
+
 **What this doesn't cover:** live editing, which needs a dev server; anything visual beyond the compared
 screenshots, such as the invisible slider thumb; touch feel, screen readers and performance; the examples'
 features, as their flows only open each one and tap once. `<list-row>`, `<frame>`, `<title-bar-view>` and a

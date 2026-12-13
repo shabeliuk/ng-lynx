@@ -9,7 +9,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open video
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - tapOn: Open video
 - extendedWaitUntil:
     visible: 'Video stopped'

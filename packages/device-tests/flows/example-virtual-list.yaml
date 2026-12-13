@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: '#20 — item 20'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000

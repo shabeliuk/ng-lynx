@@ -9,7 +9,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open overlay
     direction: DOWN
-    timeout: 20000
+    timeout: 30000
 - tapOn: Open overlay
 - extendedWaitUntil:
     visible: 'Shown 0, closed 0'

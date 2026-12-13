@@ -11,7 +11,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open timing
     direction: DOWN
-    timeout: 10000
+    timeout: 30000
 - tapOn: Open timing
 - extendedWaitUntil:
     visible: 'Boot: script start to Angular ready \d+ ms, to first batch applied \d+ ms'

@@ -22,7 +22,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Open modal'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Open modal'
 - extendedWaitUntil:
     visible: 'Modal body text'
@@ -37,7 +37,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Size: Medium'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Large'
 - extendedWaitUntil:
     visible: 'Size: Large'
@@ -45,7 +45,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Colors:.*'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Red'
 - extendedWaitUntil:
     visible: 'Colors: \["red"\]'
@@ -53,28 +53,28 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Delivery'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - assertVisible: '2026-03-01'
 - scrollUntilVisible:
     element: '1 series.*3 points'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - takeScreenshot: genui-more-charts
 - scrollUntilVisible:
     element: 'A: 3 .*'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 - assertVisible: 'Share'
 # An unknown component draws a notice instead of failing the surface.
 - scrollUntilVisible:
     element: 'Unsupported component in ghost'
     direction: DOWN
-    timeout: 15000
+    timeout: 30000
 # An agent deletes the surface and creates it again.
 - scrollUntilVisible:
     element: 'Delete surface'
     direction: UP
-    timeout: 15000
+    timeout: 30000
 - tapOn: 'Delete surface'
 - extendedWaitUntil:
     visible: 'Surface: deleted'
