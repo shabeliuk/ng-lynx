@@ -133,6 +133,20 @@ pictures, and commit them:
 pnpm --filter ng-lynx-device-tests test:ios --flow css --update-baselines
 ```
 
+The `css` flow pauses before each picture (`flows/shared/settle.yaml`): on the CI emulator a picture taken
+as soon as "CSS 2 of 5" was in the view tree still showed page 1, since Maestro reads the tree, which changes
+before the pixels do.
+
+### The Android emulator on CI is x86_64
+
+Explorer 4.2's Android APK ships `libserval_svg.so`, `libserval_markdown.so`, `liblynxtextra.so`,
+`libanimax_textra.so` and `libharfbuzz.so` for arm64 and armeabi-v7a only. On the x86_64 emulator CI
+uses, loading one fails (`libserval_svg.so not found`, then an `UnsatisfiedLinkError` that stops the SVG
+thread), so `<svg>` never draws and never fires `load`. `run.mjs` skips the `drawing` flow when the
+device's ABI is x86_64 and says so; it runs on arm64 devices, such as an Apple silicon Mac's emulator
+or the iPhone. A flow that needs one of those libraries goes into `NEEDS_ARM64` in
+[`run.mjs`](../packages/device-tests/run.mjs).
+
 A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 
 - **An error in the engine log:** a JS exception, an `NG0` error, a numbered `LynxError`, or
@@ -160,7 +174,7 @@ A flow passing on screen isn't enough, so `run.mjs` also fails the run on:
 | `pickers` | Select, multi-select, date picker, time picker and autocomplete, each through its dialog | A dialog that doesn't open or close, or a pick that never reaches the model |
 | `form` | A reactive form with validators, `<textarea>`, `[(lynxModel)]`, and fill and reset from code, read back from the native fields | A field showing empty while its model holds a value: native inputs have no `value` attribute |
 | `overlay` | `<overlay>` shown, kept open by a tap on its card, closed by its button and by the backdrop | The overlay's content out of reach of touches, or left on screen after closing |
-| `drawing` | `<svg>` from markup and from a file, `<webview>` with inline HTML, `<blur-view>`, compared with a saved picture | An element that mounts and draws nothing |
+| `drawing` | `<svg>` from markup and from a file, `<webview>` with inline HTML, `<blur-view>`, compared with a saved picture. Skipped on an x86_64 Android emulator, which is what CI has: see [below](#the-android-emulator-on-ci-is-x86_64) | An element that mounts and draws nothing |
 | `video` | `<video>`: `play` and `pause` through `invoke`, and their events | The clip not loading, or the events not arriving |
 | `pager` | `<viewpager>` swiped and driven by `selectTab`; `<refresh>` pulled and driven by `autoStartRefresh` | A gesture the element never sees |
 | `coordinator` | `<scroll-coordinator>`: scrolling the rows collapses the header under the toolbar | The header not following the scroll |

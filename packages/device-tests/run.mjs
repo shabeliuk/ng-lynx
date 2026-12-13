@@ -66,8 +66,15 @@ function selectFlows() {
   if (!(index >= 1 && index <= count)) throw new Error('--shard is <i>/<n>, like 1/2');
   return named.filter((_, at) => at % count === index - 1);
 }
-const flows = selectFlows();
-const partial = Boolean(args.flow || args.shard);
+let flows = selectFlows();
+let partial = Boolean(args.flow || args.shard);
+
+/**
+ * Flows that can't run on an x86_64 Android emulator, which is what CI has. The pinned Explorer's APK
+ * ships no x86_64 build of libserval_svg.so (nor of libserval_markdown, liblynxtextra, libanimax_textra
+ * or libharfbuzz), so an <svg> fails with an UnsatisfiedLinkError. They run on arm64 devices.
+ */
+const NEEDS_ARM64 = { drawing: 'its <svg> elements need libserval_svg.so, which Explorer 4.2 has no x86_64 build of' };
 
 const PORT = 8791; // lynx.config.ts's assetPrefix
 /**
@@ -154,7 +161,8 @@ async function prepareDevice() {
   run(adb, ['-s', id, 'install', '-r', explorer]);
   run(adb, ['-s', id, 'reverse', `tcp:${PORT}`, `tcp:${PORT}`]);
   run(adb, ['-s', id, 'logcat', '-c']);
-  return { id, statusBar, log: spawn(adb, ['-s', id, 'logcat', '-v', 'time']) };
+  const abi = run(adb, ['-s', id, 'shell', 'getprop', 'ro.product.cpu.abi']).trim();
+  return { id, statusBar, abi, log: spawn(adb, ['-s', id, 'logcat', '-v', 'time']) };
 }
 
 /** Whether the device still answers. An emulator that drops out fails every flow after it. */
@@ -308,6 +316,14 @@ for (const example of EXAMPLES.filter((name) => flows.includes(`example-${name}`
 console.log('Preparing the tools and the device');
 const maestro = await ensureMaestro();
 const device = await prepareDevice();
+if (device.abi === 'x86_64') {
+  for (const [flow, reason] of Object.entries(NEEDS_ARM64)) {
+    if (!flows.includes(flow)) continue;
+    console.log(`  skipping ${flow}: ${reason}`);
+    flows = flows.filter((name) => name !== flow);
+    partial = true;
+  }
+}
 const logFile = path.join(artifacts, 'engine.log');
 const logStream = createWriteStream(logFile);
 device.log.stdout.pipe(logStream);
