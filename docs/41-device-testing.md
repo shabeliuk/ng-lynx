@@ -97,7 +97,13 @@ screenshots, the JUnit report, the engine log and every request the device made.
 can't be trusted, so nothing after it runs, and the report lists what was left. Add `--keep-going` to
 run every flow anyway and see all that fail at once. On CI one failure stops the whole run: the other
 Android jobs are cancelled (`fail-fast`), `run.mjs` stops within a minute when it sees another job of
-the run has failed, and iOS runs Angular 22 only after 21 passed.
+the run has failed, and iOS runs Angular 22 only after 21 passed. A failed flow isn't run again.
+
+**Explorer starts fresh for each flow.** [`flows/shared/open.yaml`](../packages/device-tests/flows/shared/open.yaml)
+launches it and opens the deep link. On iOS it first stops the last flow's Explorer and waits for the
+home screen: on a busy CI simulator a launch straight after the stop arrived while the old process was
+still being torn down, and failed with "No such process". The deep link alone is tried again (twice at
+most), as the first one after a boot can be dropped.
 
 **The app's layout.** [`src/catalog.ts`](../packages/device-tests/src/catalog.ts) lists every screen by
 area, with the flows that drive it. The routes and the home menu are built from it. Screens are in

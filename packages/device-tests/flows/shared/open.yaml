@@ -8,6 +8,21 @@ appId: ${APP_ID}
 # permission the app lists, which on Android means copying its 175 MB APK off the
 # emulator on each launch. launchApp also stops the app first, so every flow starts
 # from a fresh process.
+#
+# On iOS, stop the last flow's Explorer first and wait for the home screen: SpringBoard
+# shows it only once it has finished with the old process. launchApp's own stop is
+# followed at once by the launch, and on a busy CI simulator that launch arrived while
+# the old Explorer was still being torn down: "Simulator device failed to launch … No
+# such process". Maestro's retry can't catch that error, and needn't.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - stopApp
+      - extendedWaitUntil:
+          visible:
+            id: 'Home screen icons'
+          timeout: 30000
 - launchApp:
     permissions:
       camera: allow
