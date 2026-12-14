@@ -318,8 +318,8 @@
     }
   },
   "devDependencies": {
-    "@angular-devkit/core": "^21.2.32",
-    "@angular-devkit/schematics": "^21.2.32",
+    "@angular-devkit/core": "^21.2.33",
+    "@angular-devkit/schematics": "^21.2.33",
     "@angular/common": "^21.2.27",
     "@angular/compiler": "^21.2.27",
     "@angular/compiler-cli": "21.2.27",
@@ -329,7 +329,7 @@
     "@angular/router": "^21.2.27",
     "@lynx-js/genui": "^0.9.1",
     "@lynx-js/rspeedy": "^0.19.2",
-    "@ngtools/webpack": "21.2.32",
+    "@ngtools/webpack": "21.2.33",
     "@openuidev/lang-core": "^0.4.1",
     "@types/node": "^20.19.43",
     "acorn": "^8.19.0",
