@@ -146,7 +146,12 @@ jobs:
     # type hosted"), and even queued one behind the other the second job's request
     # failed the same way. One job asks once. Angular 22 runs only when 21 passed: one
     # failed flow fails the run.
-    timeout-minutes: 150
+    #
+    # Each version's run step has taken 47 to 66 minutes, about 12 of them building and
+    # booting before the first flow. run.mjs gets 90 minutes for its flows (--timeout) and
+    # the job 220: two slow runs and the setup, with room to spare. A run that passes
+    # takes no longer for it.
+    timeout-minutes: 220
     steps:
       - uses: actions/checkout@v7
 
@@ -186,7 +191,7 @@ jobs:
         run: pnpm --filter ng-lynx build
 
       - name: Run the flows (Angular 21)
-        run: node packages/device-tests/run.mjs --platform ios
+        run: node packages/device-tests/run.mjs --platform ios --timeout 90
         env:
           GITHUB_TOKEN: ${{ github.token }}
           # Maestro's default wait for its iOS driver is too short for a cold
@@ -213,7 +218,7 @@ jobs:
         run: pnpm --filter ng-lynx build
 
       - name: Run the flows (Angular 22)
-        run: node packages/device-tests/run.mjs --platform ios
+        run: node packages/device-tests/run.mjs --platform ios --timeout 90
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
