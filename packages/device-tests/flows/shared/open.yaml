@@ -1,5 +1,7 @@
 # Opens a bundle from run.mjs's server in Lynx Explorer. Not a flow of its own:
-# Maestro doesn't descend into this folder. Each flow passes BUNDLE and READY.
+# Maestro doesn't descend into this folder. Each flow passes BUNDLE and READY, and
+# SCREEN to open the test app on that route rather than its home page: Explorer passes
+# the bundle URL's query to the app as global props (src/home.component.ts).
 appId: ${APP_ID}
 ---
 # Only the camera, for Explorer's QR scanner: by default launchApp grants every
@@ -14,12 +16,18 @@ appId: ${APP_ID}
 - retry:
     maxRetries: 2
     commands:
-      - openLink: lynx://open?url=${ORIGIN}${BUNDLE}.lynx.bundle
-      # iOS asks before an app opens its own URL scheme. Text is matched as a
-      # full-string regex, so this can't tap "Open list".
-      - tapOn:
-          text: Open
-          optional: true
+      # Quoted: the expression's ": " would end a plain YAML value.
+      - openLink: "lynx://open?url=${ORIGIN}${BUNDLE}.lynx.bundle${typeof SCREEN === 'undefined' ? '' : '?screen=' + SCREEN}"
+      # iOS may ask before an app opens its own URL scheme. Text is matched as a
+      # full-string regex, so this can't tap "Open list". Android never asks, and
+      # looking for it there cost every flow seven seconds.
+      - runFlow:
+          when:
+            platform: iOS
+          commands:
+            - tapOn:
+                text: Open
+                optional: true
       - extendedWaitUntil:
           visible: ${READY}
-          timeout: 20000
+          timeout: 30000

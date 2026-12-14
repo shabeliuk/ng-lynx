@@ -8,4 +8,6 @@ appId: ${APP_ID}
       BUNDLE: examples/primitives/main
       READY: 'Built-in Primitives'
 - tapOn: 'Bigger circle'
-- assertVisible: 'Reset'
+- extendedWaitUntil:
+    visible: 'Reset'
+    timeout: 30000

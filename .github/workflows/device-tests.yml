@@ -18,14 +18,18 @@ env:
 
 permissions:
   contents: read
+  # run.mjs reads this run's jobs, to stop when another one has failed.
+  actions: read
 
 jobs:
   android:
     name: Android, Angular ${{ matrix.angular }}, shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # One failed flow fails the run (docs/36-ci.md): the other Android jobs are cancelled,
+    # and run.mjs stops the iOS job within a minute too.
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         angular: [21, 22]
         # Three emulators each run a third of the flows: one run of all of them nears the timeout.
@@ -92,6 +96,8 @@ jobs:
             -no-window -gpu guest -no-snapshot -noaudio -no-boot-anim
             -show-kernel -shell-serial file:${{ runner.temp }}/emulator-kernel.log
           script: node packages/device-tests/run.mjs --platform android --shard ${{ matrix.shard }}/3
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -138,8 +144,8 @@ jobs:
     # two runners, and the preview image's pool is small: with both asking at once one
     # waited 11 minutes and the other was never given one ("not acquired by Runner of
     # type hosted"), and even queued one behind the other the second job's request
-    # failed the same way. One job asks once. The second version's steps run even when
-    # the first one's flows failed, so one run still tells both results.
+    # failed the same way. One job asks once. Angular 22 runs only when 21 passed: one
+    # failed flow fails the run.
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
@@ -182,6 +188,7 @@ jobs:
       - name: Run the flows (Angular 21)
         run: node packages/device-tests/run.mjs --platform ios
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           # Maestro's default wait for its iOS driver is too short for a cold
           # GitHub macOS runner: it timed out once and no flow ran at all.
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
@@ -197,21 +204,18 @@ jobs:
 
       # ---- Angular 22 ----
       - name: Pin Angular 22
-        if: ${{ !cancelled() }}
         run: node scripts/set-angular-version.mjs 22
 
       - name: Install (Angular 22)
-        if: ${{ !cancelled() }}
         run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx (Angular 22)
-        if: ${{ !cancelled() }}
         run: pnpm --filter ng-lynx build
 
       - name: Run the flows (Angular 22)
-        if: ${{ !cancelled() }}
         run: node packages/device-tests/run.mjs --platform ios
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
 
       - name: Set the Angular 22 artifacts aside

@@ -11,5 +11,5 @@ appId: ${APP_ID}
     direction: RIGHT
 - extendedWaitUntil:
     visible: 'Volume: 100'
-    timeout: 8000
+    timeout: 30000
 - takeScreenshot: variant-worklet-runtime

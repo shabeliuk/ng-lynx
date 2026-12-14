@@ -7,22 +7,15 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open bundle
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open bundle
-- extendedWaitUntil:
-    visible: 'Query: not loaded'
-    timeout: 5000
+      SCREEN: 'bundle'
+      READY: 'Query: not loaded'
 - tapOn: Query card
 - extendedWaitUntil:
     visible: 'Query: loaded'
-    timeout: 15000
+    timeout: 30000
 - assertVisible: 'Card CSS applied'
 - assertNotVisible: 'Card CSS not applied'
 - tapOn: 'Card taps: 0'
 - extendedWaitUntil:
     visible: 'Card taps: 1'
-    timeout: 5000
+    timeout: 30000

@@ -6,15 +6,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open list
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open list
-- extendedWaitUntil:
-    visible: 'Rows: 120'
-    timeout: 5000
+      SCREEN: 'list'
+      READY: 'Rows: 120'
 - assertVisible: Row 0
 - scrollUntilVisible:
     element: Row 60

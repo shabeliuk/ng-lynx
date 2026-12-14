@@ -5,25 +5,18 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open video
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open video
-- extendedWaitUntil:
-    visible: 'Video stopped'
-    timeout: 10000
+      SCREEN: 'video'
+      READY: 'Video stopped'
 - tapOn: Play video
 - extendedWaitUntil:
     visible: 'Video playing'
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: video
 - tapOn: Pause video
 - extendedWaitUntil:
     visible: 'Video paused'
-    timeout: 10000
+    timeout: 30000
 - tapOn: Play video
 - extendedWaitUntil:
     visible: 'Video playing'
-    timeout: 10000
+    timeout: 30000

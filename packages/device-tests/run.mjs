@@ -3,9 +3,13 @@
 // server, and what the engine logged. See docs/41-device-testing.md.
 //
 // Usage:  node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>]
-//                     [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]
+//                     [--timeout <minutes>] [--screen <ci|device>] [--update-baselines] [--keep-going]
 //
 // --shard 1/3 runs every third flow, so CI can split a run across three machines.
+//
+// The run stops at the first flow that fails: a flow must pass every time, and one that
+// failed says the run can't be trusted. --keep-going runs the rest anyway, to see
+// everything that fails at once.
 //
 // Some screenshots are compared with the saved ones in baselines/ (screenshots.mjs).
 // --update-baselines saves this run's instead.
@@ -40,6 +44,7 @@ const { values: args } = parseArgs({
     timeout: { type: 'string', default: '60' },
     screen: { type: 'string', default: 'ci' },
     'update-baselines': { type: 'boolean', default: false },
+    'keep-going': { type: 'boolean', default: false },
   },
 });
 const { platform } = args;
@@ -48,7 +53,7 @@ if (args.screen !== 'ci' && args.screen !== 'device') {
   process.exit(1);
 }
 if (platform !== 'ios' && platform !== 'android') {
-  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>] [--timeout <minutes>] [--screen <ci|device>] [--update-baselines]');
+  console.error('usage: node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>] [--timeout <minutes>] [--screen <ci|device>] [--update-baselines] [--keep-going]');
   process.exit(1);
 }
 
@@ -186,6 +191,29 @@ function javaHome() {
   return ['/opt/homebrew/opt/openjdk@17', '/Applications/Android Studio.app/Contents/jbr/Contents/Home'].find(existsSync);
 }
 
+/**
+ * On GitHub Actions, the name of another job of this run that has failed, if one has: one
+ * failure means the run has failed, so every job stops rather than run on. Needs the token
+ * (`actions: read`); without it, or if GitHub doesn't answer, this job just runs on.
+ */
+async function anotherJobFailed() {
+  const { GITHUB_ACTIONS, GITHUB_TOKEN, GITHUB_API_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_RUN_ATTEMPT } = process.env;
+  if (!GITHUB_ACTIONS || !GITHUB_TOKEN || args['keep-going']) return undefined;
+  const url = `${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/attempts/${GITHUB_RUN_ATTEMPT}/jobs?per_page=100`;
+  try {
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${GITHUB_TOKEN}`, Accept: 'application/vnd.github+json' } });
+    if (!response.ok) return undefined;
+    // This job is still running, so a failed one is another.
+    return (await response.json()).jobs.find((job) => job.conclusion === 'failure')?.name;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Runs the flows, and stops Maestro at the first one that fails unless --keep-going.
+ * Resolves to the flows that passed and the one that failed, from Maestro's own lines.
+ */
 function runMaestro(maestro, deviceId) {
   const targets = partial ? flows.map((name) => path.join(here, 'flows', `${name}.yaml`)) : [path.join(here, 'flows')];
   const argv = ['--device', deviceId, 'test',
@@ -201,14 +229,50 @@ function runMaestro(maestro, deviceId) {
     MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000',
   };
   return new Promise((resolve) => {
-    const child = spawn(maestro, argv, { env, stdio: 'inherit', cwd: artifacts });
+    // Its own process group, so stopping it also stops the iOS driver (xcodebuild) it started.
+    const child = spawn(maestro, argv, { env, stdio: ['ignore', 'pipe', 'inherit'], cwd: artifacts, detached: true });
+    const stop = () => {
+      try {
+        process.kill(-child.pid, 'SIGKILL');
+      } catch {}
+    };
+    // Detached, it no longer gets the terminal's Ctrl+C.
+    process.prependOnceListener('SIGINT', stop);
+    const passed = [];
+    const failed = [];
+    let stoppedFor;
+    let pending = '';
+    const watch = setInterval(async () => {
+      const job = await anotherJobFailed();
+      if (!job || stoppedFor) return;
+      stoppedFor = job;
+      console.error(`\nStopping the run: "${job}" failed.`);
+      stop();
+    }, 60_000);
+    child.stdout.on('data', (chunk) => {
+      process.stdout.write(chunk);
+      pending += chunk;
+      const lines = pending.split('\n');
+      pending = lines.pop();
+      for (const line of lines) {
+        const result = /^\[(Passed|Failed)\] (\S+)/.exec(line);
+        if (!result) continue;
+        (result[1] === 'Passed' ? passed : failed).push(result[2]);
+        if (result[1] === 'Failed' && !args['keep-going']) {
+          console.error(`\nStopping the run: ${result[2]} failed.`);
+          stop();
+        }
+      }
+    });
     const timer = setTimeout(() => {
       console.error(`Maestro was still running after ${args.timeout} minutes. Stopping it.`);
-      child.kill('SIGKILL');
+      stop();
     }, Number(args.timeout) * 60_000);
     child.on('exit', (code) => {
       clearTimeout(timer);
-      resolve(code === 0);
+      clearInterval(watch);
+      process.removeListener('SIGINT', stop);
+      resolve({ ok: code === 0 && !failed.length && !stoppedFor, passed, failed, stoppedFor });
     });
   });
 }
@@ -336,8 +400,13 @@ device.log.stdout.pipe(logStream);
 const server = await serve(dist, PORT);
 
 console.log(`Running the flows on ${platform} (${device.id})`);
-const flowsPassed = await runMaestro(maestro, device.id);
+const result = await runMaestro(maestro, device.id);
+const flowsPassed = result.ok;
 const deviceLost = !answers(device.id);
+// The checks below look only at flows that passed: a stopped run never reached the rest,
+// and the failed flow's own failure is the one to read.
+const notRun = flows.filter((name) => !result.passed.includes(name) && !result.failed.includes(name));
+flows = result.passed;
 
 device.log.kill();
 server.close();
@@ -347,7 +416,14 @@ writeFileSync(path.join(artifacts, 'requests.json'), JSON.stringify(server.reque
 
 const failures = [
   ...(deviceLost ? ['The device stopped answering during the run: flows after that point failed for that reason.'] : []),
-  ...(flowsPassed ? [] : ['A Maestro flow failed: see the output above and artifacts/.']),
+  ...(flowsPassed ? [] : [
+    result.failed.length
+      ? `${result.failed.join(', ')} failed: see the output above and artifacts/${platform}/maestro.`
+      : result.stoppedFor
+        ? `Stopped because "${result.stoppedFor}" failed.`
+        : 'Maestro stopped before reporting every flow: see the output above.',
+  ]),
+  ...(notRun.length ? [`Not run, as the run stopped: ${notRun.join(', ')}.`] : []),
   ...checkRequests(server.requests),
   ...checkLog(logFile, { deviceLost }),
   // A failed run's pictures never become what "right" means.

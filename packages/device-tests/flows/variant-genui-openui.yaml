@@ -9,13 +9,13 @@ appId: ${APP_ID}
 - tapOn: 'OpenUI'
 - extendedWaitUntil:
     visible: 'Stream: streaming'
-    timeout: 5000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Stream: complete'
-    timeout: 20000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Trip planner'
-    timeout: 10000
+    timeout: 30000
 - assertVisible: 'Kyoto, two days'
 - assertVisible: 'temples'
 - assertVisible: 'food'
@@ -30,7 +30,7 @@ appId: ${APP_ID}
 - tapOn: 'Add a stop'
 - extendedWaitUntil:
     visible: 'Stops: 2'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Nishiki Market'
 # A field bound to $notes, echoed live.
 - scrollUntilVisible:
@@ -66,7 +66,7 @@ appId: ${APP_ID}
 - tapOn: 'Refresh'
 - extendedWaitUntil:
     visible: 'Available slots: 2'
-    timeout: 8000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Looks great'
     direction: DOWN

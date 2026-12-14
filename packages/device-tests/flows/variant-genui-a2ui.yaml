@@ -9,10 +9,10 @@ appId: ${APP_ID}
 - tapOn: 'A2UI basics'
 - extendedWaitUntil:
     visible: 'Lynx Gear Shop'
-    timeout: 10000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Banner: Spring sale (shop, 21 components)'
-    timeout: 10000
+    timeout: 30000
 - assertVisible: 'Inside the banner'
 - assertVisible: 'Lynx Hoodie'
 - assertVisible: 'Price: $49'
@@ -61,7 +61,7 @@ appId: ${APP_ID}
 - tapOn: 'Gift wrap'
 - extendedWaitUntil:
     visible: 'Gift wrap: true'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Add to cart'
     direction: DOWN

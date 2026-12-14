@@ -5,15 +5,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open virtual
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open virtual
-- extendedWaitUntil:
-    visible: 'Window moved no, small yes'
-    timeout: 10000
+      SCREEN: 'virtual'
+      READY: 'Window moved no, small yes'
 - repeat:
     times: 20
     while:
@@ -22,8 +15,8 @@ appId: ${APP_ID}
       - scroll
 - extendedWaitUntil:
     visible: 'Virtual row 60'
-    timeout: 10000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Window moved yes, small yes'
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: virtual

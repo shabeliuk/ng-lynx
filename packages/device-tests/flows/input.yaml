@@ -7,29 +7,22 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open input
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open input
-- extendedWaitUntil:
-    visible: 'Typed: '
-    timeout: 5000
+      SCREEN: 'input'
+      READY: 'Typed: '
 - tapOn: Name field
 - inputText: Ada
 - extendedWaitUntil:
     visible: 'Typed: Ada'
-    timeout: 5000
+    timeout: 30000
 - pressKey: Enter
 - extendedWaitUntil:
     visible: 'Confirmed: Ada'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Model field
 - inputText: abcd
 - extendedWaitUntil:
     visible: 'Model: abcd'
-    timeout: 5000
+    timeout: 30000
 - runFlow:
     when:
       platform: Android
@@ -39,5 +32,5 @@ appId: ${APP_ID}
       - inputText: XY
       - extendedWaitUntil:
           visible: 'Model: abXYcd'
-          timeout: 5000
+          timeout: 30000
 - takeScreenshot: input

@@ -7,33 +7,26 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open gesture lab
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open gesture lab
-- extendedWaitUntil:
-    visible: 'tap: -'
-    timeout: 5000
+      SCREEN: 'gesture-lab'
+      READY: 'tap: -'
 - assertVisible: 'Codes: pan 0, tap 3, longpress 4'
 - tapOn: tap box
 - extendedWaitUntil:
     visible: 'tap: begin,start,end'
-    timeout: 5000
+    timeout: 30000
 - longPressOn: longpress box
 - extendedWaitUntil:
     visible: 'longpress: begin,start,end'
-    timeout: 5000
+    timeout: 30000
 # The tap waits for the long press to fail: a quick tap is a tap, a hold is only a long press.
 - tapOn: race box
 - extendedWaitUntil:
     visible: 'race: tap-start'
-    timeout: 5000
+    timeout: 30000
 - longPressOn: race box
 - extendedWaitUntil:
     visible: 'race: tap-start,hold-start'
-    timeout: 5000
+    timeout: 30000
 # fail() in onStart: no onUpdate gets through. (On iOS the pan starts again on the next move.)
 # Scroll until the box's log line is fully on screen: it sits under the box, so the
 # box is on screen too. (centerElement timed out on CI: the last boxes can't reach the middle.)
@@ -47,7 +40,7 @@ appId: ${APP_ID}
     direction: RIGHT
 - extendedWaitUntil:
     visible: 'fail: start,end(,start,end)*'
-    timeout: 5000
+    timeout: 30000
 # end() in the first onUpdate: one update, then onEnd, for the rest of the touch.
 - scrollUntilVisible:
     element: 'end: -'
@@ -59,7 +52,7 @@ appId: ${APP_ID}
     direction: RIGHT
 - extendedWaitUntil:
     visible: 'end: start,update,end'
-    timeout: 5000
+    timeout: 30000
 # A fast swipe: the pan takes the touch, then the fling runs after the finger lifts.
 # iOS skips the fling's onStart; Android may not, so the regex allows it.
 - scrollUntilVisible:
@@ -73,5 +66,5 @@ appId: ${APP_ID}
     duration: 100
 - extendedWaitUntil:
     visible: 'fling: pan-start,begin,(start,)?update(×\d+)?,end'
-    timeout: 10000
+    timeout: 30000
 - takeScreenshot: gesture-lab

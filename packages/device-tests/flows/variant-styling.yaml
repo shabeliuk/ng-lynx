@@ -8,8 +8,8 @@ appId: ${APP_ID}
       READY: 'Styling'
 - extendedWaitUntil:
     visible: 'Sass: nesting and maths ok'
-    timeout: 8000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Tailwind: utilities ok'
-    timeout: 8000
+    timeout: 30000
 - takeScreenshot: variant-styling

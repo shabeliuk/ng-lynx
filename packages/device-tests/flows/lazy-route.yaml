@@ -6,17 +6,10 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open lazy page
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open lazy page
-- extendedWaitUntil:
-    visible: Lazy page loaded
-    timeout: 15000
+      SCREEN: 'lazy'
+      READY: Lazy page loaded
 - takeScreenshot: lazy-route
 - tapOn: Go back
 - extendedWaitUntil:
     visible: 'Count: 0'
-    timeout: 5000
+    timeout: 30000

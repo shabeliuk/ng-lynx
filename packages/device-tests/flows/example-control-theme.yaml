@@ -8,4 +8,6 @@ appId: ${APP_ID}
       BUNDLE: examples/control-theme/main
       READY: 'Themed control kit'
 - tapOn: 'Imperial'
-- assertVisible: 'Metric'
+- extendedWaitUntil:
+    visible: 'Metric'
+    timeout: 30000

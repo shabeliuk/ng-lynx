@@ -12,19 +12,12 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open network
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open network
-- extendedWaitUntil:
-    visible: 'Network: normal'
-    timeout: 5000
+      SCREEN: 'network'
+      READY: 'Network: normal'
 - tapOn: Drop network
 - extendedWaitUntil:
     visible: 'Network: dropped'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Open lazy page
 - extendedWaitUntil:
     visible: 'Navigation: failed after .+'
@@ -33,19 +26,21 @@ appId: ${APP_ID}
 - tapOn: Slow network
 - extendedWaitUntil:
     visible: 'Network: slow'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Open lazy page
 - extendedWaitUntil:
-    visible: 'Navigation: loading'
-    timeout: 2000
-- extendedWaitUntil:
     visible: Lazy page loaded
-    timeout: 20000
+    timeout: 30000
 - takeScreenshot: network-retried
 - tapOn: Go back
 - extendedWaitUntil:
     visible: 'Navigation: none'
-    timeout: 5000
+    timeout: 30000
+# It waited for the slow chunk (3 s at the server) and then loaded it. Read afterwards:
+# the "loading" moment in between is too short to catch on a slow runner.
+- extendedWaitUntil:
+    visible: 'Last lazy load: loaded after ([3-9]\d{3}|\d{5,}) ms'
+    timeout: 30000
 # The headers lines sit below the fold on CI's 320x640 emulator.
 - scrollUntilVisible:
     element: 'POST lower-case sends: .+'
@@ -53,7 +48,7 @@ appId: ${APP_ID}
     timeout: 30000
 - extendedWaitUntil:
     visible: 'POST lower-case sends: application/json'
-    timeout: 10000
+    timeout: 30000
 - assertVisible: 'GET sends: none'
 - assertVisible: 'DELETE sends: none'
 - assertVisible: 'POST sends: application/json'

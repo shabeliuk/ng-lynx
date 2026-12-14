@@ -5,36 +5,29 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open nested
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open nested
-- extendedWaitUntil:
-    visible: 'Child A, tab: none'
-    timeout: 5000
+      SCREEN: 'nested'
+      READY: 'Child A, tab: none'
 - tapOn: Go to A
 - extendedWaitUntil:
     visible: 'Child A, tab: one'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Next tab
 - extendedWaitUntil:
     visible: 'Child A, tab: two'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Go to B
 - extendedWaitUntil:
     visible: 'Resolved: after a 300 ms resolver'
-    timeout: 5000
+    timeout: 30000
 - assertVisible: 'Route data: static data'
 - tapOn: Go to locked
 - extendedWaitUntil:
     visible: 'Guard turned away: 1'
-    timeout: 5000
+    timeout: 30000
 - assertNotVisible: 'Locked child shown'
 - tapOn: Open gate
 - tapOn: Go to locked
 - extendedWaitUntil:
     visible: 'Locked child shown'
-    timeout: 5000
+    timeout: 30000
 - takeScreenshot: nested

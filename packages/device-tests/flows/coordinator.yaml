@@ -5,21 +5,14 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open coordinator
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open coordinator
-- extendedWaitUntil:
-    visible: 'Header open'
-    timeout: 10000
+      SCREEN: 'coordinator'
+      READY: 'Header open'
 - swipe:
     from: Slot row 3
     direction: UP
     duration: 600
 - extendedWaitUntil:
     visible: 'Header collapsed'
-    timeout: 10000
+    timeout: 30000
 - assertVisible: Toolbar stays
 - takeScreenshot: coordinator

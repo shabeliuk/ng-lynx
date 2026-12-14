@@ -7,15 +7,8 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open memory
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open memory
-- extendedWaitUntil:
-    visible: 'Churned: 0'
-    timeout: 5000
+      SCREEN: 'memory'
+      READY: 'Churned: 0'
 - tapOn: Churn 1000
 - extendedWaitUntil:
     visible: 'Churned: 1000'

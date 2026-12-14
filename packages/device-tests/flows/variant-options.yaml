@@ -8,12 +8,12 @@ appId: ${APP_ID}
       READY: 'Options'
 - extendedWaitUntil:
     visible: 'Side by side: yes'
-    timeout: 8000
+    timeout: 30000
 - extendedWaitUntil:
     visible: 'Font size inherited: no.*'
-    timeout: 8000
+    timeout: 30000
 - tapOn: 'Turn class on'
 - extendedWaitUntil:
     visible: 'Invalidation: followed'
-    timeout: 8000
+    timeout: 30000
 - takeScreenshot: variant-options

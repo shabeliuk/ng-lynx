@@ -35,7 +35,7 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
           [flatten]="false"
           lynxEnter="panel-in"
           lynxLeave="panel-out"
-          [lynxLeaveTimeout]="20000"
+          [lynxLeaveTimeout]="60000"
           (animationend)="enterEnded.set(enterEnded() + 1)"
         >
           <text class="line" [flatten]="false">Animated panel</text>

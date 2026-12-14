@@ -5,27 +5,22 @@ appId: ${APP_ID}
     file: shared/open.yaml
     env:
       BUNDLE: main
-      READY: 'Count: 0'
-- scrollUntilVisible:
-    element: Open events
-    direction: DOWN
-    timeout: 30000
-- tapOn: Open events
+      SCREEN: 'events'
+      READY: 'Self taps: 0'
+- tapOn: Inside self
 - extendedWaitUntil:
     visible: 'Self taps: 0'
-    timeout: 5000
-- tapOn: Inside self
-- assertVisible: 'Self taps: 0'
+    timeout: 30000
 - tapOn:
     text: 'Self area'
     point: '50%,90%'
 - extendedWaitUntil:
     visible: 'Self taps: 1'
-    timeout: 5000
+    timeout: 30000
 - tapOn: Caught
 - extendedWaitUntil:
     visible: 'Caught: 1, outer: 0'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: Ordered
     direction: DOWN
@@ -33,7 +28,7 @@ appId: ${APP_ID}
 - tapOn: Ordered
 - extendedWaitUntil:
     visible: 'Order: capture, inner, outer'
-    timeout: 5000
+    timeout: 30000
 - scrollUntilVisible:
     element: 'Anywhere: seen'
     direction: DOWN

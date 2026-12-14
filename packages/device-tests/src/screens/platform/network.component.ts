@@ -7,6 +7,14 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
+ * How the last lazy navigation from this screen went. Kept outside the component: the
+ * navigation ends after this screen is gone, and the flow reads it on coming back. A
+ * moment like "loading" passes before a slow CI runner may read the screen, so the flow
+ * checks this instead: loaded, after at least the slow network's 3 s.
+ */
+let lastLazyLoad = 'none';
+
+/**
  * A lazy route on a bad network. run.mjs's server slows the lazy chunk down, or cuts
  * its connection, when this screen asks (`/__network/<mode>`). Navigation shows what
  * the router did, and how long it took.
@@ -38,6 +46,7 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
         <text class="button-label">Open lazy page</text>
       </view>
       <text class="line" [flatten]="false">Navigation: {{ navigation() }}</text>
+      <text class="line" [flatten]="false">Last lazy load: {{ lastLazyLoad }}</text>
       @for (check of headerChecks; track check.name) {
         <text class="line" [flatten]="false">{{ check.name }} sends: {{ check.sent() }}</text>
       }
@@ -55,6 +64,7 @@ export class NetworkComponent {
     { value: 'slow', label: 'Slow network' },
     { value: 'normal', label: 'Restore network' },
   ];
+  protected readonly lastLazyLoad = lastLazyLoad;
   private started = 0;
   private readonly http = inject(HttpClient);
   /** `expect` is what run.mjs checks the server saw; the screen shows what it did see. */
@@ -102,7 +112,13 @@ export class NetworkComponent {
   }
 
   protected openLazy(): void {
+    const started = Date.now();
     // A failed navigation rejects too; NavigationError above already shows it.
-    this.router.navigateByUrl('/lazy').catch(() => undefined);
+    this.router.navigateByUrl('/lazy').then(
+      (done) => {
+        if (done) lastLazyLoad = `loaded after ${Date.now() - started} ms`;
+      },
+      () => undefined,
+    );
   }
 }
