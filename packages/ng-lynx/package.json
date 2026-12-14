@@ -253,7 +253,7 @@
     "coverage": "node verify/coverage-report.mjs"
   },
   "dependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^7.29.19",
     "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.6",
     "@lynx-js/template-webpack-plugin": "^0.16.11",
     "@lynx-js/types": "^4.4.2",
@@ -332,7 +332,7 @@
     "@ngtools/webpack": "21.2.32",
     "@openuidev/lang-core": "^0.4.1",
     "@types/node": "^20.19.43",
-    "acorn": "^8.19.0",
+    "acorn": "^8.19.2",
     "esbuild": "^0.28.2",
     "rxjs": "^7.8.2",
     "typescript": "~5.9.3",
