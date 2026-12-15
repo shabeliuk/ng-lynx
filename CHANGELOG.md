@@ -8,6 +8,13 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
+Closes gaps with Lynx's own API (thread macros, the testing queries, performance entries), makes
+hot swap and `mainThreadModules` behave, and adds the device test catalog that found most of
+what is fixed here. Nothing is removed. One type is wider (`LynxPipelineEntry.pipelineStart` is
+optional) and one call is deprecated (`lynxSelectAll().invoke()`).
+
 ### Added
 
 - `runOnMainThreadWithRender()` (experimental): a Main Thread function that runs in the same update as
@@ -106,6 +113,10 @@ which parts are experimental and may change in a minor release, is in
   run is split into three shards. docs/41.
 - `test:iphone` runs variant builds and names each step the host app can't do, instead of reporting a
   soft "gap". docs/41.
+- The device tests pass on CI. Android baselines are saved per status bar height, and the emulator
+  renders in the guest; a flow stops the run at the first failure instead of being retried; 52 flows
+  open their screen through `?screen=<route>`; iOS waits for the old Explorer to go before it
+  launches, and gets 90 minutes a run and 220 for the job (Angular 21, then 22). docs/36, docs/41.
 
 ## [1.1.1] - 2026-11-27
 
@@ -491,7 +502,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.0.0...v1.0.1
