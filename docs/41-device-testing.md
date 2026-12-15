@@ -698,6 +698,9 @@ and OpenUI tabs.
   ([12 — Events](12-events.md)).
 - **`<video>` has no `autoplay`, and iOS ignores a `src` equal to the current one.** Call `play` from
   `(firstframe)`, and change the URL to load the same file again ([18 — Typed templates](18-typed-templates.md#video)).
+- **A `pause` sent as a looping `<video>` wraps is lost on iOS**, on Explorer 4.2. At the end of the clip
+  the player has already stopped, so the pause raises no `paused`, and about 170 ms later Explorer's loop
+  starts it playing again. A pause sent from `(looped)` loses every time. Not yet tried on Android.
 - **`<video>` fires both `pause` and `paused` on iOS**, and only one on Android, so binding both, as
   `examples/media` does, counts a pause twice on iOS.
 - **Explorer keeps images on disk between launches,** on both platforms, so a repeated URL loads without
