@@ -21,7 +21,7 @@ const CELL = 78; // tile 70 + gap 8
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxEnter],
   template: `
     <demo-page title="FLIP" family="Other">
-      <demo-case title="Grid shuffle, sort, filter" note="Moves animate with a slight stagger; filtered tiles shrink away, returning ones pop in." status="test">
+      <demo-case title="Grid shuffle, sort, filter" note="Moves animate with a slight stagger. Filtering runs in two phases: the odd tiles shrink in place with animate(), then they're removed and the rest FLIP into the gaps. Returning tiles pop in with lynxEnter." status="ok">
         <view class="row">
           <view class="btn" (tap)="shuffle()"><text class="btn-label">Shuffle</text></view>
           <view class="btn" (tap)="sort()"><text class="btn-label">Sort</text></view>
@@ -63,7 +63,22 @@ export class OtherFlipDemo {
 
   protected toggleEven(): void {
     this.evenOnly.update((on) => !on);
-    this.apply(this.evenOnly() ? this.tiles().filter((n) => n % 2 === 0) : this.all);
+    if (!this.evenOnly()) {
+      // The odd tiles come back with their lynxEnter pop; the rest FLIP.
+      this.apply(this.all);
+      return;
+    }
+    // Two phases: the odd tiles shrink in place first, then they're removed and
+    // the even ones FLIP into the gaps. Removing them at once would collapse
+    // the grid before anything could shrink.
+    const leaving = this.tiles().filter((n) => n % 2 !== 0);
+    for (const n of leaving) {
+      this.lynx.getElementById(`tile-${n}`)?.animate(
+        [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0.2)', opacity: 0 }],
+        { duration: 260, easing: 'ease-in', fill: 'forwards', name: `out${n}-${Date.now()}` },
+      );
+    }
+    setTimeout(() => this.apply(this.tiles().filter((n) => n % 2 === 0)), 260);
   }
 
   private apply(next: number[]): void {

@@ -29,7 +29,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
       <demo-case title="layout: width + height" status="ok">
         <view class="lk-layout"></view>
       </demo-case>
-      <demo-case title="border width + color" status="test">
+      <demo-case title="border width + color" status="ok">
         <view class="lk-bmp"></view>
       </demo-case>
       <demo-case title="Sparse stops" note="The @keyframes reference example: 0% blue/0, 30% opacity .3, 72% yellow, 100% red/1 — properties missing from a stop are interpolated." status="ok">

@@ -10,7 +10,8 @@ const svg = (body: string, view = '0 0 300 120') =>
 /**
  * SMIL, the animation elements inside an SVG (w3schools "SVG Animation", MDN's
  * SMIL guide). Lynx draws an `<svg>` as one native picture from its `content`,
- * so whether these move is up to its SVG renderer.
+ * so whether these move is up to its SVG renderer. On iOS and Android none of
+ * them move: each sample draws its first frame and stays there.
  */
 @Component({
   selector: 'o-svg-smil',
@@ -21,7 +22,7 @@ const svg = (body: string, view = '0 0 300 120') =>
   template: `
     <demo-page title="SVG SMIL" family="Other">
       @for (sample of samples; track sample.title) {
-        <demo-case [title]="sample.title" [note]="sample.note" status="test">
+        <demo-case [title]="sample.title" [note]="sample.note" status="no">
           <svg class="svg-wide" [content]="sample.svg"></svg>
         </demo-case>
       }

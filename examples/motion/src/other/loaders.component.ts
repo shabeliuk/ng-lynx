@@ -13,7 +13,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Loaders" family="Other">
-      <demo-case title="Spinners" note="Ring, dual ring, orbit, pulse." status="test">
+      <demo-case title="Spinners" note="Ring, dual ring, orbit, pulse." status="ok">
         <view class="ld-row">
           <view class="ld-cell"><view class="ld-ring"></view></view>
           <view class="ld-cell"><view class="ld-dual"></view></view>
@@ -21,7 +21,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
           <view class="ld-cell"><view class="ld-pulse"></view><view class="ld-pulse ld-pulse2"></view></view>
         </view>
       </demo-case>
-      <demo-case title="Dots and bars" note="Staggered by animation-delay classes." status="test">
+      <demo-case title="Dots and bars" note="Staggered by animation-delay classes. The flipping square uses the perspective property: perspective() inside its keyframes would freeze it." status="ok">
         <view class="ld-row">
           <view class="ld-cell ld-dots">
             <view class="ld-dot"></view><view class="ld-dot ld-d2"></view><view class="ld-dot ld-d3"></view>
@@ -35,11 +35,11 @@ import { DemoPage } from '../shared/demo-page.component.js';
           </view>
         </view>
       </demo-case>
-      <demo-case title="Progress" note="Indeterminate bar (a sliding segment) and a heartbeat." status="test">
+      <demo-case title="Progress" note="Indeterminate bar (a sliding segment) and a heartbeat." status="ok">
         <view class="ld-indet"><view class="ld-indet-bar"></view></view>
         <view class="ld-row"><text class="ld-heart">❤</text></view>
       </demo-case>
-      <demo-case title="Skeleton shimmer" note="A gradient band slides over grey placeholders." status="test">
+      <demo-case title="Skeleton shimmer" note="A gradient band slides over grey placeholders." status="ok">
         @for (i of [0, 1, 2]; track i) {
           <view class="ld-skel-row">
             <view class="ld-skel ld-skel-avatar"><view class="ld-shimmer"></view></view>

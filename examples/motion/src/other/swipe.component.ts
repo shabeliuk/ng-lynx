@@ -37,7 +37,7 @@ const DECK: Omit<Card, 'id'>[] = [
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxMainThreadRef],
   template: `
     <demo-page title="Swipe cards" family="Other" [scroll]="false">
-      <demo-case title="Like or nope" note="Drag the top card sideways. Past 110px it's thrown; otherwise it springs back." status="test">
+      <demo-case title="Like or nope" note="Drag the top card sideways. Past 110px it's thrown; otherwise it springs back." status="ok">
         <view class="sw-stage">
           @for (card of stack(); track card.id; let i = $index) {
             @if (i < 3) {

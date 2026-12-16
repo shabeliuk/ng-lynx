@@ -20,7 +20,7 @@ import { CLOUD, HILLS, MOON, SUN_CORE } from './svg-art.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxMainThreadRef],
   template: `
     <demo-page title="Parallax" family="Other" [scroll]="false">
-      <demo-case title="Scroll the card list" note="Sky 0.1×, sun 0.3× (and it sets), clouds 0.5×, hills 0.8×; the title shrinks and fades; a progress bar tracks the scroll." status="test">
+      <demo-case title="Scroll the card list" note="Sky 0.1×, sun 0.3× (and it sets), clouds 0.5×, hills 0.8×; the title shrinks and fades; a progress bar tracks the scroll." status="ok">
         <view class="px-frame">
           <view class="px-sky" [lynxMainThreadRef]="sky"></view>
           <svg class="px-sun" [lynxMainThreadRef]="sun" [content]="sunSvg"></svg>
