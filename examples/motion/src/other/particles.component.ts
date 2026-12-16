@@ -28,7 +28,7 @@ const COLORS = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f72585', '#4cc9f0'
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread],
   template: `
     <demo-page title="Particles" family="Other">
-      <demo-case title="Fireworks: animate() per spark" note="Tap anywhere in the sky: 28 sparks, each animate() with its own angle, distance, gravity drop and fade." status="test">
+      <demo-case title="Fireworks: animate() per spark" note="Tap anywhere in the sky: 28 sparks, each animate() with its own angle, distance, gravity drop and fade. The burst point is the touch's own x / y (relative to the sky); the event's detail.x / y are page coordinates." status="ok">
         <view class="pt-sky" (tap)="burst($event)">
           @for (s of sparks(); track s.id) {
             <view [id]="'spark-' + s.id" class="pt-spark" [style.left]="s.x + 'px'" [style.top]="s.y + 'px'" [style.background-color]="s.color"></view>
@@ -37,7 +37,7 @@ const COLORS = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f72585', '#4cc9f0'
         </view>
       </demo-case>
 
-      <demo-case title="Confetti: Main-Thread physics" note="40 pieces; one loop applies velocity, gravity, drag and spin to each, every frame." status="test">
+      <demo-case title="Confetti: Main-Thread physics" note="40 pieces; one loop applies velocity, gravity, drag and spin to each, every frame." status="ok">
         <view class="pt-confetti-stage">
           @for (i of pieces; track i) {
             <view class="pt-piece" [style.background-color]="colors[i % colors.length]"></view>
@@ -46,7 +46,7 @@ const COLORS = ['#ef476f', '#ffd166', '#06d6a0', '#118ab2', '#f72585', '#4cc9f0'
         <view class="row"><view class="btn" [lynxMainThread]="{ tap: confetti }"><text class="btn-label">🎉 Confetti</text></view></view>
       </demo-case>
 
-      <demo-case title="Snow: CSS only" note="24 flakes share two keyframes; size, x, duration and delay are bound per flake." status="test">
+      <demo-case title="Snow: CSS only" note="24 flakes share two keyframes; size, x, duration and delay are bound per flake." status="ok">
         <view class="pt-snow-stage">
           @for (f of flakes; track $index) {
             <view
@@ -78,9 +78,11 @@ export class OtherParticlesDemo {
   private nextId = 0;
 
   protected burst(event: LynxTouchEvent): void {
-    const detail = event.detail as unknown as { x?: number; y?: number };
-    const x = detail?.x ?? 150;
-    const y = detail?.y ?? 100;
+    // detail.x / y are page coordinates; a touch's x / y are relative to the
+    // element that got the tap: the sky.
+    const touch = event.changedTouches?.[0];
+    const x = touch?.x ?? 150;
+    const y = touch?.y ?? 100;
     const color = COLORS[Math.floor(Math.random() * COLORS.length)]!;
     const fresh: Spark[] = Array.from({ length: 28 }, () => ({ id: this.nextId++, x, y, color: Math.random() < 0.3 ? '#ffffff' : color }));
     this.sparks.update((sparks) => [...sparks, ...fresh]);

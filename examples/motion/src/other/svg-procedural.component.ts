@@ -21,17 +21,17 @@ import { barsSvg, drawSvg, heartPoints, morphSvg, ringSvg } from './svg-shapes.j
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxMainThreadRef],
   template: `
     <demo-page title="Procedural SVG" family="Other">
-      <demo-case title="Line drawing (Main Thread)" note="stroke-dashoffset from the path length to 0, then a fill. 120-segment heart; content rebuilt each frame." status="test">
+      <demo-case title="Line drawing (Main Thread)" note="stroke-dashoffset from the path length to 0, then a fill. 120-segment heart; content rebuilt each frame." status="ok">
         <svg class="osp-wide" [lynxMainThreadRef]="heart" [content]="heartStart"></svg>
         <view class="row"><view class="btn" [lynxMainThread]="{ tap: drawHeart }"><text class="btn-label">Draw</text></view></view>
       </demo-case>
 
-      <demo-case title="Morph circle ↔ star (Main Thread)" note="A 10-point polygon whose inner radius and hue are tweened: the morph SVG can't do with SMIL here." status="test">
+      <demo-case title="Morph circle ↔ star (Main Thread)" note="A 10-point polygon whose inner radius and hue are tweened: the morph SVG can't do with SMIL here. Lynx's SVG doesn't parse hsl() fills (they draw grey), so the hue goes through hslHex()." status="ok">
         <svg class="osp-square" [lynxMainThreadRef]="star" [content]="starStart"></svg>
         <view class="row"><view class="btn" [lynxMainThread]="{ tap: morph }"><text class="btn-label">Morph</text></view></view>
       </demo-case>
 
-      <demo-case title="Progress ring: Main Thread vs Background Thread" note="Left: a Main-Thread loop sets content. Right: a 16ms setInterval on the Background Thread updates a signal bound to [content]. Both report frames per second." status="test">
+      <demo-case title="Progress ring: Main Thread vs Background Thread" note="Left: a Main-Thread loop sets content. Right: a 16ms setInterval on the Background Thread updates a signal bound to [content]. Both report frames per second." status="ok">
         <view class="row osp-rings">
           <view class="col osp-ring-col">
             <svg class="osp-ring" [lynxMainThreadRef]="ringMt" [content]="ringStart"></svg>
@@ -47,7 +47,7 @@ import { barsSvg, drawSvg, heartPoints, morphSvg, ringSvg } from './svg-shapes.j
         </view>
       </demo-case>
 
-      <demo-case title="Visualiser bars (Main Thread loop)" note="24 bars recomputed each frame into one SVG." status="test">
+      <demo-case title="Visualiser bars (Main Thread loop)" note="24 bars recomputed each frame into one SVG." status="ok">
         <svg class="osp-bars" [lynxMainThreadRef]="bars" [content]="barsStart"></svg>
         <view class="row">
           <view class="btn" [lynxMainThread]="{ tap: startBars }"><text class="btn-label">Start</text></view>

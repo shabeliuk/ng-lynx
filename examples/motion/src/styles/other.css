@@ -64,7 +64,7 @@
 .osp-anchor { position: absolute; left: 50%; top: 50%; margin-left: -6px; margin-top: -6px; width: 12px; height: 12px; border-radius: 6px; background-color: rgba(255, 255, 255, 0.3); }
 .osp-ball { width: 64px; height: 64px; border-radius: 32px; background-color: #f72585; }
 .osp-chain-pad { display: block; }
-.osp-chain { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 12px; background-color: #4cc9f0; }
+.osp-chain { position: absolute; left: -12px; top: -12px; width: 24px; height: 24px; border-radius: 12px; background-color: #4cc9f0; transform: translate(40px, 40px); }
 .osp-chain-1 { width: 22px; height: 22px; opacity: 0.9; background-color: #4895ef; }
 .osp-chain-2 { width: 20px; height: 20px; opacity: 0.8; background-color: #4361ee; }
 .osp-chain-3 { width: 18px; height: 18px; opacity: 0.7; background-color: #3f37c9; }

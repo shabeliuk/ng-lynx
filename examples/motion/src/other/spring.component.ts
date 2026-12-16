@@ -20,7 +20,7 @@ import { lockPageScroll } from '../shared/page-scroll.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxMainThreadRef],
   template: `
     <demo-page title="Spring physics" family="Other" [scroll]="false">
-      <demo-case title="Throw the ball" note="Drag and let go: it keeps your release velocity and springs back to the centre. Pick a spring." status="test">
+      <demo-case title="Throw the ball" note="Drag and let go: it keeps your release velocity and springs back to the centre. Pick a spring." status="ok">
         <view class="row">
           <view class="btn" [class.btn-on]="preset() === 'wobbly'" [lynxMainThread]="{ tap: wobbly }" (tap)="preset.set('wobbly')"><text class="btn-label">wobbly</text></view>
           <view class="btn" [class.btn-on]="preset() === 'gentle'" [lynxMainThread]="{ tap: gentle }" (tap)="preset.set('gentle')"><text class="btn-label">gentle</text></view>
@@ -38,15 +38,15 @@ import { lockPageScroll } from '../shared/page-scroll.js';
         <text class="mono">release speed {{ speed() }} px/s</text>
       </demo-case>
 
-      <demo-case title="Follow the leader" note="Drag in the box: the first dot follows your finger, each next dot springs after the one before it." status="test">
+      <demo-case title="Follow the leader" note="Drag in the box: the first dot follows your finger, each next dot springs after the one before it. The pad's origin is the touch's clientX/Y minus its x/y; the dots set user-interaction-enabled false so the pad is always the target." status="ok">
         <view class="osp-pad osp-chain-pad" [lynxMainThread]="{ touchstart: chainStart, touchmove: chainMove, touchend: chainEnd, touchcancel: chainEnd }">
           @for (i of chain; track i) {
-            <view class="osp-chain osp-chain-{{ i }}"></view>
+            <view class="osp-chain osp-chain-{{ i }}" [user-interaction-enabled]="false"></view>
           }
         </view>
       </demo-case>
 
-      <demo-case title="Jelly button" note="Press: squash to 0.85 on a stiff spring. Release: spring back with overshoot, scaleX and scaleY out of phase." status="test">
+      <demo-case title="Jelly button" note="Press: squash to 0.85 on a stiff spring. Release: spring back with overshoot, scaleX and scaleY out of phase." status="ok">
         <view class="osp-jelly-row">
           <view class="osp-jelly" [lynxMainThreadRef]="jelly" [lynxMainThread]="{ touchstart: press, touchend: unpress, touchcancel: unpress }">
             <text class="osp-jelly-text">Press me</text>
@@ -148,13 +148,16 @@ export class OtherSpringDemo {
     'main thread';
     lockPageScroll(true);
     const dots = mainThreadLynx.querySelectorAll('.osp-chain');
-    this.target.current = [ctx.event.touches[0]!.clientX, ctx.event.touches[0]!.clientY];
+    const touch = ctx.event.touches[0]!;
+    // A touch's x / y are relative to the pad (the dots don't take touches),
+    // client x / y to the screen: their difference is the pad's origin.
+    this.chainOrigin.current = [touch.clientX - touch.x, touch.clientY - touch.y];
+    this.target.current = [touch.clientX, touch.clientY];
     if (this.chainTimer.current) return;
     const pos = this.chainPos.current;
     const vel = this.chainVel.current;
-    // The pad's origin, so touches (page coordinates) map into it.
-    const origin = this.chainOrigin.current;
     const step = () => {
+      const origin = this.chainOrigin.current;
       for (let i = 0; i < dots.length; i++) {
         const tx = i === 0 ? this.target.current[0]! - origin[0]! : pos[(i - 1) * 2]!;
         const ty = i === 0 ? this.target.current[1]! - origin[1]! : pos[(i - 1) * 2 + 1]!;
@@ -168,13 +171,7 @@ export class OtherSpringDemo {
       }
       this.chainTimer.current = setTimeout(step, 16) as unknown as number;
     };
-    void dots[0]?.invoke('boundingClientRect').then((r) => {
-      const rect = r as { left: number; top: number };
-      // The first dot's own rect, minus where it was moved to, is the pad origin.
-      origin[0] = rect.left - pos[0]! + 0;
-      origin[1] = rect.top - pos[1]! + 0;
-      step();
-    });
+    step();
   };
 
   readonly chainMove = (ctx: WorkletContext<MainThreadTouchEvent>) => {
@@ -234,7 +231,8 @@ export class OtherSpringDemo {
   private readonly samples = mainThreadRef<number[][]>([]);
   private readonly target = mainThreadRef<number[]>([0, 0]);
   private readonly chainTimer = mainThreadRef(0);
-  private readonly chainPos = mainThreadRef<number[]>([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+  /** Where the dots sit before the first drag: stacked 40px into the pad. */
+  private readonly chainPos = mainThreadRef<number[]>(Array.from({ length: 12 }, () => 40));
   private readonly chainVel = mainThreadRef<number[]>([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
   private readonly chainOrigin = mainThreadRef<number[]>([0, 0]);
   private readonly jellyS = mainThreadRef(1);
