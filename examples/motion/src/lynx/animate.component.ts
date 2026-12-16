@@ -115,8 +115,8 @@ export class LynxAnimateDemo {
         '50%': { transform: 'translateX(60px) scale(1.4)', left: '40px' },
         '100%': { transform: 'translateX(120px) scale(1)', left: '80px' },
       } as never,
-      { duration: 900, delay: 300, iterations: 4, direction: 'alternate', // ng-lynx 1.2's LynxAnimationOptions types fill without 'both', which Lynx documents.
-        fill: 'both' as 'forwards', easing: 'ease-in-out', name: `obj-${Date.now()}` },
+      { duration: 900, delay: 300, iterations: 4, direction: 'alternate',
+        fill: 'both', easing: 'ease-in-out', name: `obj-${Date.now()}` },
     );
   }
 

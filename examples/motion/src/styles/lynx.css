@@ -854,3 +854,5 @@
 .ax-surface { height: 200px; margin-top: 6px; border-radius: 14px; background-color: #f1f3f8; align-items: center; justify-content: center; }
 .ax-surface-small { height: 80px; }
 .ax-view { width: 200px; height: 200px; }
+.lm-stage { height: 110px; margin-top: 6px; border-radius: 14px; background-color: #0e1430; align-items: center; justify-content: center; }
+.lm-square { width: 56px; height: 56px; border-radius: 12px; background-color: #06d6a0; }

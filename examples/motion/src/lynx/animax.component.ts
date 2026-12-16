@@ -153,7 +153,7 @@ function detailOf(event: unknown): AnimaxDetail {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <demo-page title="AnimaX (Lottie)" family="Lynx">
-      <demo-case title="Inline JSON, autoplay, loop" note="A hand-written Lottie (squash-and-stretch bounce over a shadow) passed through the json attribute. Needs nativeElements: ['animax-view'] in the plugin options: without it ng-lynx turns the unknown tag into a plain view and nothing draws." status="ok">
+      <demo-case title="Inline JSON, autoplay, loop" note="A hand-written Lottie (squash-and-stretch bounce over a shadow) passed through the json attribute. Needs nativeElements: ['animax-view'] in the plugin options: without it ng-lynx turns the unknown tag into a plain view, nothing draws, and a dev build warns with the option to set." status="ok">
         <view class="ax-surface">
           <animax-view class="ax-view" [json]="bounce" [autoplay]="true" [loop]="true" (ready)="log('inline', 'ready', $event)" (error)="log('inline', 'error', $event)"></animax-view>
         </view>

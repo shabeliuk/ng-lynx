@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { backgroundFunction, LynxMainThread, LynxMainThreadRef, mainThreadRef } from 'ng-lynx';
+import { backgroundFunction, type BackgroundFunctionHandle, LynxMainThread, LynxMainThreadRef, mainThreadRef } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { runOnBackground, type MainThreadElement } from 'ng-lynx/worklet';
 import { animate as miniAnimate } from '@lynx-js/motion/mini';
@@ -13,8 +13,9 @@ import { DemoPage } from '../shared/demo-page.component.js';
  * functions. The package is written for ReactLynx: its own files carry
  * 'main thread' directives and a `runtime: "shared"` import attribute that the
  * ReactLynx toolchain compiles. The ng-lynx build compiles them too, since they
- * are ordinary 'main thread' functions. mini works as it is; the full API needs an
- * element shaped like ReactLynx's MainThread.Element.
+ * are ordinary 'main thread' functions. mini works as it is, and the full API
+ * takes ng-lynx elements and selectors: ng-lynx's Main-Thread elements expose the
+ * native element as `element`, as ReactLynx's MainThread.Element does.
  */
 @Component({
   selector: 'l-motion',
@@ -30,20 +31,25 @@ import { DemoPage } from '../shared/demo-page.component.js';
         <text class="mono">{{ miniLog() }}</text>
       </demo-case>
 
-      <demo-case title="full animate(): the ng-lynx handle" note="animate(handle, { x: 200 }, { type: 'spring' }). Motion spots a Main-Thread element by an element field, which ng-lynx keeps private, so it animates the handle as a plain object: the promise resolves at once and nothing moves." status="no">
+      <demo-case title="full animate(): an ng-lynx element" note="animate(ref.current, { x: 200 }, { type: 'spring' }), the way the ReactLynx docs use it. Motion finds a Main-Thread element by its element field, which ng-lynx's Main-Thread elements expose. Springs on iOS and Android." status="ok">
         <view class="lm-track"><view class="lm-ball lm-ball-2" [lynxMainThreadRef]="ball2"></view></view>
         <view class="row"><view class="btn" [lynxMainThread]="{ tap: springHandle }"><text class="btn-label">Spring</text></view></view>
+        <text class="mono">{{ handleLog() }}</text>
       </demo-case>
 
-      <demo-case title="full animate(): a selector" note="animate('#lm-ball-sel', …) finds the ball through the Main-Thread lynx.querySelectorAll and springs it, but Motion's computed-style read gets no native element and the engine reports a FiberGetComputedStyleByKey error." status="partial">
+      <demo-case title="full animate(): a selector" note="animate('#lm-ball-sel', …): Motion looks the ball up through the Main-Thread lynx.querySelectorAll, whose results have the element field too. Springs on iOS and Android, with no engine errors." status="ok">
         <view class="lm-track"><view id="lm-ball-sel" class="lm-ball lm-ball-3"></view></view>
         <view class="row"><view class="btn" [lynxMainThread]="{ tap: springSelector }"><text class="btn-label">Spring</text></view></view>
+        <text class="mono">{{ selectorLog() }}</text>
       </demo-case>
 
-      <demo-case title="full animate(): a ReactLynx-shaped adapter" note="{ element: native, setStyleProperty, setStyleProperties } is what Motion expects of a ReactLynx MainThread.Element. With it the full API springs cleanly. The native element comes from ng-lynx's private _el today." status="ok">
-        <view class="lm-track"><view class="lm-ball lm-ball-4" [lynxMainThreadRef]="ball4"></view></view>
-        <view class="row"><view class="btn" [lynxMainThread]="{ tap: springAdapter }"><text class="btn-label">Spring</text></view></view>
-        <text class="mono">{{ fullLog() }}</text>
+      <demo-case title="Keyframes on repeat, then stop" note="animate(el, { scale: [1, 1.3, 1], rotate: [0, 90, 0] }, { duration: 1.2, ease: 'easeInOut', repeat: Infinity }), as in Lynx's Motion example; Stop calls the controls' stop(), which holds the pose it reached. Loops and stops on iOS and Android." status="ok">
+        <view class="lm-stage"><view class="lm-square" [lynxMainThreadRef]="square"></view></view>
+        <view class="row">
+          <view class="btn" [lynxMainThread]="{ tap: loopStart }"><text class="btn-label">Loop</text></view>
+          <view class="btn" [lynxMainThread]="{ tap: loopStop }"><text class="btn-label">Stop</text></view>
+        </view>
+        <text class="mono">{{ loopLog() }}</text>
       </demo-case>
     </demo-page>
   `,
@@ -54,12 +60,16 @@ export class LynxMotionLibDemo {
   private readonly out = mainThreadRef(false);
   private readonly out2 = mainThreadRef(false);
   private readonly out3 = mainThreadRef(false);
-  private readonly out4 = mainThreadRef(false);
-  protected readonly ball4 = mainThreadRef<MainThreadElement | null>(null);
+  protected readonly square = mainThreadRef<MainThreadElement | null>(null);
+  private readonly loop = mainThreadRef<{ stop(): void } | null>(null);
   protected readonly miniLog = signal('not run yet');
-  protected readonly fullLog = signal('not run yet');
+  protected readonly handleLog = signal('not run yet');
+  protected readonly selectorLog = signal('not run yet');
+  protected readonly loopLog = signal('not run yet');
   private readonly reportMini = backgroundFunction((text: string) => this.miniLog.set(text));
-  private readonly reportFull = backgroundFunction((text: string) => this.fullLog.set(text));
+  private readonly reportHandle = backgroundFunction((text: string) => this.handleLog.set(text));
+  private readonly reportSelector = backgroundFunction((text: string) => this.selectorLog.set(text));
+  private readonly reportLoop = backgroundFunction((text: string) => this.loopLog.set(text));
 
   readonly springMini = () => {
     'main thread';
@@ -81,36 +91,37 @@ export class LynxMotionLibDemo {
     }
   };
 
-  /** The ng-lynx handle as it is: no `element` field, so Motion sees a plain object. */
   readonly springHandle = () => {
     'main thread';
-    this.runFull('handle', this.ball2.current, this.out2);
+    this.runFull(this.reportHandle, this.ball2.current, this.out2);
   };
 
-  /** A selector: Motion looks it up through the Main-Thread `lynx.querySelectorAll`. */
   readonly springSelector = () => {
     'main thread';
-    this.runFull('selector', '#lm-ball-sel', this.out3);
+    this.runFull(this.reportSelector, '#lm-ball-sel', this.out3);
   };
 
-  /**
-   * What Motion expects of a ReactLynx `MainThread.Element`: the native element
-   * under `element`, and style writes. ng-lynx keeps the native element in a
-   * private `_el`, so this reaches into it.
-   */
-  readonly springAdapter = () => {
+  readonly loopStart = () => {
     'main thread';
-    const handle = this.ball4.current;
-    const native = handle ? (handle as unknown as { _el: unknown })._el : null;
-    const adapter = handle && {
-      element: native,
-      setStyleProperty: (name: string, value: string) => handle.setStyleProperty(name, value),
-      setStyleProperties: (styles: Record<string, string>) => handle.setStyleProperties(styles),
-    };
-    this.runFull('adapter', adapter, this.out4);
+    this.loop.current?.stop();
+    const el = this.square.current;
+    if (!el) return;
+    try {
+      this.loop.current = animate(el as never, { scale: [1, 1.3, 1], rotate: [0, 90, 0] } as never, { duration: 1.2, ease: 'easeInOut', repeat: Infinity } as never);
+      void runOnBackground(this.reportLoop)('looping');
+    } catch (error) {
+      void runOnBackground(this.reportLoop)(`threw ${String(error)}`);
+    }
   };
 
-  private runFull(label: string, subject: unknown, out: { current: boolean }): void {
+  readonly loopStop = () => {
+    'main thread';
+    this.loop.current?.stop();
+    this.loop.current = null;
+    void runOnBackground(this.reportLoop)('stopped where it was');
+  };
+
+  private runFull(report: BackgroundFunctionHandle<[text: string], void>, subject: unknown, out: { current: boolean }): void {
     'main thread';
     const x = out.current ? 0 : 200;
     out.current = !out.current;
@@ -118,9 +129,9 @@ export class LynxMotionLibDemo {
     try {
       if (!subject) throw new Error('no subject');
       const controls = animate(subject as never, { x } as never, { type: 'spring', stiffness: 180, damping: 12 } as never);
-      void controls.then(() => runOnBackground(this.reportFull)(`${label}: finished in ${Date.now() - started} ms`));
+      void controls.then(() => runOnBackground(report)(`finished in ${Date.now() - started} ms`));
     } catch (error) {
-      void runOnBackground(this.reportFull)(`${label}: threw ${String(error)}`);
+      void runOnBackground(report)(`threw ${String(error)}`);
     }
   }
 }

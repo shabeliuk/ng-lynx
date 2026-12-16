@@ -112,8 +112,8 @@ The guide has three sections, each backed by a runnable source in
   (`type: 'spring', stiffness, damping`), `motionValue`, `mapValue`,
   `transformValue`, `styleEffect`, `stagger`. Its element adapter expects a
   ReactLynx `MainThread.Element` (an object with `.element` = the raw PAPI
-  element) and its hooks import `@lynx-js/react`, so using it from ng-lynx needs a
-  small adapter — tried in the demo.
+  element), which ng-lynx's `MainThreadElement` matches; its hooks import
+  `@lynx-js/react`, so those stay out of reach — tried in the demo.
 - **`<animax-view>`** (`lynx-examples/examples/animax`): Lynx's Lottie-compatible
   player (`src`/`json`, `autoplay`, `loop`, `speed`, `progress`, events `ready`,
   `firstframe`, `update`, `completion`, methods `play/pause/seek/playSegment`). It
@@ -228,7 +228,7 @@ Android emulator (Pixel, API 35, Lynx Explorer 4.2, PrimJS), 2026-12-16. Every d
 case carries its verdict on screen (**works**, **partly**, **not on Lynx**); the
 per-screen list is in [`examples/motion/README.md`](examples/motion/README.md).
 
-**128 cases: 97 work, 9 work partly, 22 don't.** The 22 are mostly the parts of
+**128 cases: 99 work, 8 work partly, 21 don't.** The 21 are mostly the parts of
 Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
 `animate.*` forms), each shown next to the ng-lynx way that does work.
 
@@ -243,6 +243,7 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
 | Springs, drag, flick, physics, gesture-linked parallax | a `'main thread'` loop writing `setStyleProperty` (or `lynxTween`) | iOS + Android |
 | A scene with a timeline (play, pause, scrub) | one MT clock evaluating keyed tracks per frame (`showcase/timeline.ts`) | iOS + Android |
 | Spring maths without writing it | `@lynx-js/motion/mini` `animate(callback, to, { type: 'spring' })` | iOS + Android |
+| Motion's API on an element (springs, keyframes on repeat) | `@lynx-js/motion` `animate(ref.current, …)` from a `'main thread'` handler | iOS + Android |
 | Designer-made vector animation | `<animax-view>` (Lottie JSON), with `nativeElements: ['animax-view']` | iOS + Android |
 | Vector art that moves | layered `<svg>` views animated as views, or regenerated `content` from the MT | iOS + Android |
 | A ticking or stepped animation | hold-stop keyframes, or a signal on a timer with a short transition | iOS + Android |
@@ -271,7 +272,8 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
     behave as specified.
 - **Events**: `animationstart`, `-iteration`, `-end`, `-cancel` and
   `transitionstart`, `-end`, `-cancel` all fire on both platforms. The animation
-  name arrives in `event.detail.animation_name`, not at the top level.
+  name and type arrive in `event.detail` (`animation_name`, `animation_type`),
+  which is where ng-lynx's `LynxAnimationEvent` now types them.
 - **`animate()`**: from the BG with pause/play/cancel; on the MT on
   `ctx.element`; `%`-keyed keyframes with `fill: 'both'`; and over a running CSS
   animation (it wins, and the CSS one resumes afterwards). Unlike CSS,
@@ -285,18 +287,21 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
     them as they are. Its React peer dependency is only for hooks, which a demo
     that doesn't import them never pulls in.
   - **`/mini` works as it is**: a spring into a callback, `onComplete` included.
-  - **The full `animate(element, …)` doesn't take an ng-lynx handle.** Motion spots
-    a Main-Thread element by an `element` field holding the native element, which
-    ng-lynx keeps private. Given the handle, Motion animates it as a plain object
-    and resolves in about 15 ms with nothing moving.
-  - A selector string springs the element but raises a
-    `FiberGetComputedStyleByKey` error.
-  - A three-line adapter, `{ element: native, setStyleProperty, setStyleProperties }`,
-    makes the full API spring cleanly on both platforms.
+  - **The full `animate(element, …)` takes an ng-lynx element.** Motion spots a
+    Main-Thread element by an `element` field holding the native element.
+    ng-lynx's `MainThreadElement` used to keep it private, so Motion animated the
+    handle as a plain object and resolved in about 15 ms with nothing moving.
+    It now exposes it, as ReactLynx's `MainThread.Element` does, and
+    `animate(ref.current, { x: 200 }, { type: 'spring' })` springs on both
+    platforms.
+  - A selector string springs the element too. It used to raise a
+    `FiberGetComputedStyleByKey` error; it no longer does.
+  - Keyframes on repeat (`{ scale: [1, 1.3, 1], rotate: [0, 90, 0] }`,
+    `repeat: Infinity`) loop, and the controls' `stop()` holds the pose reached.
 - **`<animax-view>`**:
   - Lynx Explorer ships AnimaX on both platforms. It works once the tag is listed
     in the plugin's `nativeElements`; without that, ng-lynx renders a plain
-    `<view>`, with nothing drawn and no error.
+    `<view>` with nothing drawn. A dev build now warns, naming the option.
   - Verified: inline `json`, a `src` URL, `speed`, `auto-reverse`, and
     play/pause/resume/stop/seek through `invoke()`. Events `ready`, `start`,
     `cancel`, `completion`, `update` and `error` fire.
@@ -365,21 +370,35 @@ All three run on both platforms:
 
 ### 6. Gaps in ng-lynx this turned up
 
-1. `LynxAnimationEvent` declares `animation_name` / `animation_type` at the top
-   level; they arrive in `event.detail`.
-2. `LynxAnimationOptions.fill` is missing `'both'`, which the engine accepts.
-3. A `'main thread'` helper imported from a plain `.ts` file that isn't in
-   `mainThreadModules` reaches the Main Thread as its Background-Thread stub and
-   throws when called. There is no build-time warning.
-4. `MainThreadElement` hides its native element, so `@lynx-js/motion`'s full API
-   needs a hand-made adapter that reaches into a private field. A public accessor
-   (or a Motion adapter in ng-lynx) would make it work as documented.
-5. An unknown tag silently becomes a `<view>`. A dev-mode warning naming
-   `nativeElements` would have saved the AnimaX detour.
-6. The project's `tsc` doesn't type-check templates; only the rspeedy build does,
-   so template errors show up only there.
-7. On an element Angular doesn't know (`CUSTOM_ELEMENTS_SCHEMA`), `$event` is typed
-   as a DOM `Event`, so reading `detail` needs a cast.
+Items 1–5 are fixed in ng-lynx on this branch; 6 and 7 are not.
+
+1. **Fixed.** `LynxAnimationEvent` declared `animation_name` / `animation_type` at
+   the top level, but they arrive in `event.detail`. `LynxAnimationEvent` and
+   `LynxTransitionEvent` now type `detail` as `LynxAnimationEventDetail`
+   (`animation_name`, `animation_type`, `new_animator`). The top-level fields stay,
+   marked deprecated.
+2. **Fixed.** `LynxAnimationOptions.fill` was missing `'both'`, which the engine
+   accepts. It has it now, as the Main-Thread options already did.
+3. **Fixed.** A `'main thread'` helper imported from a plain `.ts` file that isn't
+   in `mainThreadModules` reached the Main Thread as its Background-Thread stub
+   and threw a misleading error when called. The build now warns, naming the file
+   and the option. On the Main Thread the stub's error now says the same.
+4. **Fixed.** `MainThreadElement` hid its native element, so `@lynx-js/motion`'s
+   full API needed a hand-made adapter that reached into a private field. The
+   handle now exposes the native element as `element`, like ReactLynx's
+   `MainThread.Element`. The getter isn't enumerable, so it doesn't show up when
+   the handle is serialised. `animate(ref.current, …)` and selectors work as
+   documented.
+5. **Fixed.** An unknown tag silently became a `<view>`. A dev build now warns
+   once per tag when an element is neither a Lynx element, an Angular component
+   nor in `nativeElements`, and says to add it to `nativeElements`.
+6. **Not fixed.** The project's `tsc` doesn't type-check templates; only the
+   rspeedy build does, so template errors show up only there. That is how the
+   example is set up, not something in the library.
+7. **Not fixed.** On an element Angular doesn't know (`CUSTOM_ELEMENTS_SCHEMA`),
+   `$event` is typed as a DOM `Event`, so reading `detail` needs a cast. Angular's
+   compiler types it, and ng-lynx has no hook into that short of declaring each
+   native element as a directive.
 
 ### 7. How it was tested
 

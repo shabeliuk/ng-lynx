@@ -69,8 +69,8 @@ export class LynxEventsDemo {
   }
 
   protected log(type: string, event: LynxAnimationEvent | LynxTransitionEvent): void {
-    const name = (event as LynxAnimationEvent).animation_name ?? event.detail?.['animation_name' as never] ?? '';
-    const kind = event.animation_type ?? '';
+    const name = event.detail?.animation_name ?? '';
+    const kind = event.detail?.animation_type ?? '';
     const at = ((Date.now() - this.t0) / 1000).toFixed(2);
     this.lines.update((lines) => [`${at}s ${type} ${String(name)} ${kind}`.trim(), ...lines].slice(0, 14));
   }
