@@ -466,6 +466,28 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  examples/motion:
+    dependencies:
+      '@angular/compiler':
+        specifier: 21.2.26
+        version: 21.2.26
+      '@angular/core':
+        specifier: 21.2.26
+        version: 21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)
+      ng-lynx:
+        specifier: workspace:*
+        version: link:../../packages/ng-lynx
+    devDependencies:
+      '@lynx-js/qrcode-rsbuild-plugin':
+        specifier: ^0.7.5
+        version: 0.7.5(@lynx-js/rspeedy@0.19.2(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/rspeedy':
+        specifier: ^0.19.2
+        version: 0.19.2(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
   examples/ng-forms:
     dependencies:
       '@angular/compiler':
@@ -2373,6 +2395,11 @@ packages:
   acorn-walk@8.3.5:
     resolution: {integrity: sha512-HEHNfbars9v4pgpW6SO1KSPkfoS0xVOM/9UzkJltjlsHZmJasxg8aXkuZa7SMf8vKGIBhpUsPluQSqhJFCqebw==}
     engines: {node: '>=0.4.0'}
+
+  acorn@8.19.0:
+    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+    engines: {node: '>=0.4.0'}
+    hasBin: true
 
   acorn@8.19.2:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
@@ -6151,6 +6178,8 @@ snapshots:
     dependencies:
       acorn: 8.19.2
 
+  acorn@8.19.0: {}
+
   acorn@8.19.2: {}
 
   ajv-formats@3.0.1:
@@ -7967,7 +7996,7 @@ snapshots:
   terser@5.51.4:
     dependencies:
       '@jridgewell/source-map': 0.3.11
-      acorn: 8.19.2
+      acorn: 8.19.0
       commander: 2.20.3
       source-map-support: 0.5.21
 
