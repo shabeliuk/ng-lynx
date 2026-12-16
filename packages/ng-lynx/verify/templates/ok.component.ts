@@ -3,14 +3,36 @@
  * `npm run verify:element-templates`, never run. Binds the attributes and events
  * typed from `@lynx-js/types` that used to need `NO_ERRORS_SCHEMA`.
  */
-import { Component } from '@angular/core';
+import { Component, Directive, type EventEmitter, Input } from '@angular/core';
 import { LynxLazyFor } from 'ng-lynx';
-import { LYNX_ELEMENTS, type LynxListAnimationEvent, type LynxListAnimationUpdateEvent } from 'ng-lynx/elements';
+import {
+  LYNX_ELEMENTS,
+  LynxAnimaxView,
+  LynxStandardElement,
+  type LynxAnimaxErrorEvent,
+  type LynxEvent,
+  type LynxListAnimationEvent,
+  type LynxListAnimationUpdateEvent,
+} from 'ng-lynx/elements';
+
+/**
+ * The pattern docs/18 gives for a native element of the app's own: a directive that
+ * extends `LynxStandardElement`, so its attributes and events are typed too.
+ */
+@Directive({ selector: 'map-view', standalone: true, outputs: ['regionchange'] })
+export class MapView extends LynxStandardElement {
+  get regionchange(): EventEmitter<LynxEvent<{ latitude: number; longitude: number; zoom: number }>> {
+    return this.event('regionchange');
+  }
+  @Input() set zoom(v: number | undefined) {
+    this.setAttr('zoom', v);
+  }
+}
 
 @Component({
   selector: 'app-ok',
   standalone: true,
-  imports: [LYNX_ELEMENTS, LynxLazyFor],
+  imports: [LYNX_ELEMENTS, LynxAnimaxView, MapView, LynxLazyFor],
   template: `
     <view
       [consume-slide-event]="[[-30, 30]]"
@@ -51,6 +73,21 @@ import { LYNX_ELEMENTS, type LynxListAnimationEvent, type LynxListAnimationUpdat
     <scroll-coordinator ios-scroll-exclude="A,B" [ios-scroll-view-filter]="0.3" [android-consume-gesture]="true"></scroll-coordinator>
     <blur-view [experimental-update-blur-radius]="true"></blur-view>
     <webview [ios-hide-keyboard-accessory-view]="true" [params]="{ a: 1 }" initjs="1" [cookies]="[{ name: 'a', value: 'b' }]" [use-osr]="false"></webview>
+    <animax-view
+      src="a.json"
+      [autoplay]="true"
+      [speed]="0.5"
+      [loop-count]="2"
+      [auto-reverse]="true"
+      objectfit="contain"
+      (ready)="progress = $event.detail.total"
+      (update)="progress = $event.detail.current"
+      (completion)="progress = $event.detail.loopIndex"
+      (error)="onAnimaxError($event)"
+      (taplayers)="played = $event.detail.layerList.join()"
+      (tap)="played = $event.type"
+    ></animax-view>
+    <map-view [zoom]="12" (regionchange)="progress = $event.detail.zoom" (tap)="played = $event.type"></map-view>
     <list>
       <list-item *lynxLazyFor="let row of rows; trackBy: byId; estimatedSize: sizeOf; buffer: 30; let i = index; let last = last">
         <text>{{ row.name.toUpperCase() }} {{ i + 1 }} {{ last ? 'end' : '' }}</text>
@@ -66,6 +103,9 @@ export class OkComponent {
   progress = 0;
   onAnimation(event: LynxListAnimationEvent): void {
     this.played = event.detail.type;
+  }
+  onAnimaxError(event: LynxAnimaxErrorEvent): void {
+    this.played = `${event.detail.code} ${event.detail.msg}`;
   }
   onUpdate(event: LynxListAnimationUpdateEvent): void {
     this.progress = event.detail.progress;

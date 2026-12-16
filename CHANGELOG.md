@@ -23,6 +23,14 @@ Gaps the motion lab (`examples/motion`, `motion.md`) turned up.
   docs/18.
 - A build warning for a file whose `'main thread'` functions Main-Thread code imports but that
   isn't in `mainThreadModules`. docs/11.
+- `LynxAnimaxView` in `ng-lynx/elements`: typed attributes and events for `<animax-view>`, Lynx's
+  Lottie player, so `$event` is `LynxAnimaxReadyEvent`, `LynxAnimaxErrorEvent` and so on instead
+  of a DOM `Event`. Not in `LYNX_ELEMENTS`, since the host app has to ship AnimaX; it still needs
+  `nativeElements: ['animax-view']`. docs/18.
+- `asLynxElement<'animax-view'>(el).invoke(…)` types AnimaX's methods, with the results measured
+  on Explorer 4.2. docs/10.
+- docs/18 shows how an app types a native element of its own: a directive that extends
+  `LynxStandardElement`.
 
 ### Changed
 

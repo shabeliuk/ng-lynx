@@ -268,6 +268,7 @@ version below on a device. Measured on Explorer 4.1 and 4.2:
 | `LynxWebview` (`<webview>`) | [webview](https://lynxjs.org/next/api/elements/built-in/webview.html) | Engine 4.0. Embeds a web page; needs fixed width/height, can't nest inside a scrollable. |
 
 ### `ui not found`, and native elements of your own
+<a id="animax-view-and-native-elements-of-your-own"></a>
 
 An engine older than the element throws `LynxCreateUIException: <tag> ui not found
 when create UI` (error `9901`/`990100`). The engine resolves a tag to a
@@ -290,8 +291,69 @@ tag that turns into a `<view>` without being a component, naming this option:
 pluginAngularLynx({ nativeElements: ['map-view'] })
 ```
 
-Use it in a template with `schemas: [CUSTOM_ELEMENTS_SCHEMA]` (dashed names) or
-`NO_ERRORS_SCHEMA`. No host app has been run with this yet.
+Without a directive for the tag, a template needs `schemas: [CUSTOM_ELEMENTS_SCHEMA]`
+(dashed names) or `NO_ERRORS_SCHEMA`, and Angular types its `$event` as a DOM `Event`,
+so reading `detail` takes a cast. A directive whose selector is the tag fixes both,
+the way `LYNX_ELEMENTS` does for the built-in ones.
+
+**`<animax-view>`**, Lynx's Lottie player, has one: `LynxAnimaxView`, in
+`ng-lynx/elements` but not in `LYNX_ELEMENTS`, since only a host app that ships
+AnimaX has the element. Lynx Explorer does, on iOS and Android.
+
+```ts
+import { lynxAssetUrl } from 'ng-lynx';
+import { LYNX_ELEMENTS, LynxAnimaxView, type LynxAnimaxReadyEvent } from 'ng-lynx/elements';
+
+@Component({
+  imports: [LYNX_ELEMENTS, LynxAnimaxView],
+  template: `
+    <animax-view [src]="url" [autoplay]="true" [loop-count]="2" (ready)="onReady($event)"
+      (completion)="done = true" (error)="failed = $event.detail.msg"></animax-view>
+  `,
+})
+export class Player {
+  url = lynxAssetUrl('logo.json');
+  frames = 0;
+  done = false;
+  failed = '';
+  onReady(event: LynxAnimaxReadyEvent) {
+    this.frames = event.detail.total;
+  }
+}
+```
+
+`nativeElements: ['animax-view']` is still needed: the directive types the tag, and the
+option makes it a native element instead of a `<view>`. Its methods are typed through
+`asLynxElement<'animax-view'>(el).invoke(…)` ([10](10-element-queries.md#typed-invoke)).
+The attributes and events come from the typings in Lynx's AnimaX example, with every
+payload checked on Explorer 4.2. Two differ from those typings: `error` carries `msg`,
+not `data`, and `objectfit` changed nothing on either platform.
+
+**An element of your own** gets the same with a directive that extends
+`LynxStandardElement`. Its `event()` gives an output its payload type, and `setAttr()`
+sends an input to the element as an attribute:
+
+```ts
+import { Directive, type EventEmitter, Input } from '@angular/core';
+import { type LynxEvent, LynxStandardElement } from 'ng-lynx/elements';
+
+@Directive({ selector: 'map-view', standalone: true, outputs: ['regionchange'] })
+export class MapView extends LynxStandardElement {
+  get regionchange(): EventEmitter<LynxEvent<{ latitude: number; longitude: number; zoom: number }>> {
+    return this.event('regionchange');
+  }
+  @Input() set zoom(v: number | undefined) {
+    this.setAttr('zoom', v);
+  }
+}
+```
+
+Import it next to `LYNX_ELEMENTS` and drop the schema. `[zoom]="'close'"` is then a
+compile error, and `$event.detail.zoom` is a number. As with the built-in directives,
+the outputs only type the event: delivery stays on the element's own listener, so bind
+the event in the template, not through `viewChild(MapView).regionchange.subscribe()`.
+`verify:element-templates` compiles this directive and `LynxAnimaxView` with
+`strictTemplates`; no host app with an element of its own has been run.
 
 ## Accessibility attributes
 

@@ -128,8 +128,31 @@ type LynxListUIMethods =
       params: Omit<ScrollToPositionParams, 'index'> & ({ position: number } | { index: number });
     });
 
+/** One native method: its name, `params` if it takes any, and what `success` gets. */
+type NativeMethod<M extends string, P = undefined, R = unknown> = {
+  method: M;
+  success?: (res: R) => void;
+  fail?: (err: unknown) => void;
+} & (P extends undefined ? { params?: undefined } : { params: P });
+
+/**
+ * `<animax-view>`'s methods, as Lynx's AnimaX example calls them
+ * (`lynx-examples/examples/animax/src`). Not in `@lynx-js/types`. The results are
+ * measured on Explorer 4.2, the same on iOS and Android: `getDuration` gives
+ * milliseconds in `data`, `getCurrentFrame` gives the frame itself, not wrapped.
+ */
+type AnimaxUIMethods =
+  | NativeMethod<'play' | 'pause' | 'resume' | 'stop'>
+  | NativeMethod<'seek', { frame: number }>
+  | NativeMethod<'playSegment', { startFrame: number; endFrame: number }>
+  | NativeMethod<'subscribeUpdateEvent' | 'unsubscribeUpdateEvent', { frame: number }>
+  | NativeMethod<'subscribeUpdateEvents' | 'unsubscribeUpdateEvents', { frames: number[] }>
+  | NativeMethod<'getDuration', undefined, { data: number }>
+  | NativeMethod<'getCurrentFrame', undefined, number>
+  | NativeMethod<'isAnimating', undefined, { data: boolean }>;
+
 /** `@lynx-js/types`' per-element method map, with the corrections above. */
-type LynxUIMethods = Omit<UIMethods, 'list'> & { list: LynxListUIMethods };
+type LynxUIMethods = Omit<UIMethods, 'list'> & { list: LynxListUIMethods; 'animax-view': AnimaxUIMethods };
 
 /**
  * The elements whose native methods are typed: `'video'`, `'scroll-view'`,
