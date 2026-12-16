@@ -11,7 +11,7 @@ import { color, num, sceneAt } from './timeline.js';
 /** Clip length, seconds. */
 const LENGTH = 20;
 /** Scrubber track width, px: the touch's x over this is the seek position. */
-const TRACK = 220;
+const TRACK = 206;
 const SCENE_STARTS = [0, 3.5, 7.5, 11.5, 15, 17.5];
 const SCENES = ['Morning on the hill', 'Off for a walk', 'The sun goes down', 'Home at last', 'Lights on', 'Good night'];
 const IDS = ['day', 'sunset', 'sun', 'moon', 'stars', 'dim', 'hero', 'arm', 'birds', 'window', 'glow', 'smoke', 'fill'] as const;

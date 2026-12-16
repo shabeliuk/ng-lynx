@@ -14,6 +14,7 @@ import { OtherSwipeDemo } from './other/swipe.component.js';
 import { OtherLoadersDemo } from './other/loaders.component.js';
 import { ShowcaseCartoonDemo } from './showcase/cartoon.component.js';
 import { ShowcaseOnboardingDemo } from './showcase/onboarding.component.js';
+import { ShowcaseProductDemo } from './showcase/product.component.js';
 import { DemoPage } from './shared/demo-page.component.js';
 import { AngularOpenCloseDemo } from './angular/open-close.component.js';
 import { AngularAutoHeightDemo } from './angular/auto-height.component.js';
@@ -71,6 +72,7 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
     OtherLoadersDemo,
     ShowcaseCartoonDemo,
     ShowcaseOnboardingDemo,
+    ShowcaseProductDemo,
   ],
   template: `
     @switch (id()) {
@@ -104,6 +106,7 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
       @case ('o-loaders') { <o-loaders /> }
       @case ('s-cartoon') { <s-cartoon /> }
       @case ('s-onboarding') { <s-onboarding /> }
+      @case ('s-product') { <s-product /> }
       @default {
         <demo-page [title]="demo()?.title ?? id()" family="">
           <text class="case-note">Not built yet.</text>
