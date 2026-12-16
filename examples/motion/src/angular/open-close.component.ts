@@ -19,19 +19,19 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Open / close" family="Angular">
-      <demo-case title="Open / Close Example (open-close.ts)" note="[class.open]=isOpen() with transition-property: height, opacity, background-color, color; 1s, and 0.5s while .open. 'background' shorthand as written." status="test">
+      <demo-case title="Open / Close Example (open-close.ts)" note="[class.open]=isOpen() with transition-property: height, opacity, background-color, color; 1s, and 0.5s while .open. 'background' shorthand as written." status="ok">
         <view class="toggle-btn" (tap)="toggle()"><text class="toggle-btn-text">Toggle Open/Close</text></view>
         <view class="open-close-container" [class.open]="isOpen()">
           <text class="open-close-text" [class.open-text]="isOpen()">The box is now {{ isOpen() ? 'Open' : 'Closed' }}!</text>
         </view>
       </demo-case>
 
-      <demo-case title="Reusable keyframes (sharedAnimation)" note="@keyframes sharedAnimation { to { height: 0; opacity: 1; background-color: red } } on .animated-class (the guide quotes 'red'; unquoted here)." status="test">
+      <demo-case title="Reusable keyframes (sharedAnimation)" note="@keyframes sharedAnimation { to { height: 0; opacity: 1; background-color: red } } on .animated-class (the guide quotes 'red'; unquoted here)." status="ok">
         <view class="toggle-btn" (tap)="replay(shared)"><text class="toggle-btn-text">Add .animated-class</text></view>
         <view class="shared-box" [class.animated-class]="shared()" (animationend)="shared.set(false)"></view>
       </demo-case>
 
-      <demo-case title="Timing: longhands and shorthand" note="animation-duration 1s, delay 500ms, ease-in-out — then transition: margin-right 1s ease-in-out 500ms." status="test">
+      <demo-case title="Timing: longhands and shorthand" note="animation-duration 1s, delay 500ms, ease-in-out — then transition: margin-right 1s ease-in-out 500ms." status="ok">
         <view class="toggle-btn" (tap)="timing.set(!timing())"><text class="toggle-btn-text">Toggle</text></view>
         <view class="example-element" [class.example-run]="timing()"></view>
         <view class="example-shorthand" [class.example-run]="timing()"></view>
@@ -40,12 +40,12 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="Migrated: legacy openClose pulse" note="transition('* => *', animate('1s', keyframes([...offsets 0.1, 0.2, 0.5, 0.7]))) becomes @keyframes with 10% / 20% / 50% / 70%." status="test">
+      <demo-case title="Migrated: legacy openClose pulse" note="transition('* => *', animate('1s', keyframes([...offsets 0.1, 0.2, 0.5, 0.7]))) becomes @keyframes with 10% / 20% / 50% / 70%." status="ok">
         <view class="toggle-btn" (tap)="replay(pulse)"><text class="toggle-btn-text">Pulse</text></view>
         <view class="legacy-pulse" [class.legacy-pulse-run]="pulse()" (animationend)="pulse.set(false)"></view>
       </demo-case>
 
-      <demo-case title="Migrated: legacy active / inactive colours" note="keyframes([blue 0, red 0.8, #754600 1.0]) over 2s, and back the other way." status="test">
+      <demo-case title="Migrated: legacy active / inactive colours" note="keyframes([blue 0, red 0.8, #754600 1.0]) over 2s, and back the other way." status="ok">
         <view class="toggle-btn" (tap)="active.set(!active())"><text class="toggle-btn-text">{{ active() ? 'Make inactive' : 'Make active' }}</text></view>
         <view class="legacy-color" [class.legacy-active]="active()" [class.legacy-inactive]="!active()"></view>
       </demo-case>

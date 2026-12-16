@@ -122,16 +122,47 @@
 }
 .spr-clock { position: relative; width: 140px; height: 140px; border-radius: 70px; border-width: 4px; border-style: solid; border-color: #ffffff; align-self: center; }
 .spr-hand { position: absolute; left: 66px; border-radius: 2px; transform-origin: 50% 100%; }
-.spr-minute { top: 22px; width: 4px; height: 44px; background-color: #ffffff; animation: spr-spin 60s linear infinite; }
+.spr-minute { top: 22px; width: 4px; height: 44px; background-color: #ffffff; animation: spr-spin 3600s linear -600s infinite; }
 .spr-second { top: 10px; width: 2px; left: 67px; height: 56px; background-color: #ef476f; animation: spr-spin 60s steps(60) infinite; }
 .spr-pin { position: absolute; left: 62px; top: 62px; width: 8px; height: 8px; border-radius: 4px; background-color: #ef476f; }
 @keyframes spr-spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+/* steps(8) runs as linear on Lynx: hold each frame, then hop in 0.1% of the cycle. */
+.spr-strip-held { animation: spr-run-held 1.6s linear infinite; }
+.spr-strip-held.spr-strip-fast { animation-duration: 0.8s; }
+@keyframes spr-run-held {
+  0% { transform: translateX(0px); }
+  12.4% { transform: translateX(0px); }
+  12.5% { transform: translateX(-60px); }
+  24.9% { transform: translateX(-60px); }
+  25% { transform: translateX(-120px); }
+  37.4% { transform: translateX(-120px); }
+  37.5% { transform: translateX(-180px); }
+  49.9% { transform: translateX(-180px); }
+  50% { transform: translateX(-240px); }
+  62.4% { transform: translateX(-240px); }
+  62.5% { transform: translateX(-300px); }
+  74.9% { transform: translateX(-300px); }
+  75% { transform: translateX(-360px); }
+  87.4% { transform: translateX(-360px); }
+  87.5% { transform: translateX(-420px); }
+  99.9% { transform: translateX(-420px); }
+  100% { transform: translateX(-420px); }
+}
+.spr-second-tick { animation: none; transition: transform 120ms cubic-bezier(0.3, 1.6, 0.6, 1); }
 .spr-type-row { display: flex; flex-direction: row; align-items: flex-end; flex-wrap: wrap; min-height: 50px; }
 .spr-type { font-size: 16px; color: #ffffff; font-family: monospace; }
 .spr-caret { width: 9px; height: 18px; margin-left: 2px; background-color: #4cc9f0; animation: spr-blink 1s step-end infinite; }
+.spr-caret-held { background-color: #ffd166; animation: spr-blink-held 1s linear infinite; }
+@keyframes spr-blink-held {
+  0% { opacity: 1; }
+  49.9% { opacity: 1; }
+  50% { opacity: 0; }
+  99.9% { opacity: 0; }
+  100% { opacity: 1; }
+}
 @keyframes spr-blink {
   0% { opacity: 1; }
   50% { opacity: 0; }
