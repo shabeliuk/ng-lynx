@@ -223,8 +223,168 @@ screen (screens switch with a `lynxEnter`/`lynxLeave` slide, itself a technique)
 
 ## Results
 
-Filled in from the runs on the iOS simulator (Explorer 4.2, JavaScriptCore) and the
-Android emulator (Explorer 4.2, PrimJS). See the per-demo notes in
-`examples/motion/README.md`.
+Run on the iOS simulator (iPhone 17 Pro, Lynx Explorer 4.2, JavaScriptCore) and the
+Android emulator (Pixel, API 35, Lynx Explorer 4.2, PrimJS), 2026-12-16. Every demo
+case carries its verdict on screen (**works**, **partly**, **not on Lynx**); the
+per-screen list is in [`examples/motion/README.md`](examples/motion/README.md).
 
-_(in progress)_
+**128 cases: 97 work, 9 work partly, 22 don't.** The 22 are mostly the parts of
+Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
+`animate.*` forms), each shown next to the ng-lynx way that does work.
+
+### What to reach for
+
+| You want | Use | Verified |
+| --- | --- | --- |
+| A state change (open/close, selected, theme) | CSS `transition` on a class or `[style.x]` binding | iOS + Android |
+| A loop, a one-shot effect, a cartoon cycle | `@keyframes` in a stylesheet, switched by class | iOS + Android |
+| Keyframes decided at runtime (fly-to-cart arc, like burst) | `LynxObject.getElementById(id).animate()` from the BG, or `ctx.element.animate()` on the MT | iOS + Android |
+| Enter/leave of `@if` / `@for` items, screen transitions | `lynxEnter` / `lynxLeave` | iOS + Android |
+| Springs, drag, flick, physics, gesture-linked parallax | a `'main thread'` loop writing `setStyleProperty` (or `lynxTween`) | iOS + Android |
+| A scene with a timeline (play, pause, scrub) | one MT clock evaluating keyed tracks per frame (`showcase/timeline.ts`) | iOS + Android |
+| Spring maths without writing it | `@lynx-js/motion/mini` `animate(callback, to, { type: 'spring' })` | iOS + Android |
+| Designer-made vector animation | `<animax-view>` (Lottie JSON), with `nativeElements: ['animax-view']` | iOS + Android |
+| Vector art that moves | layered `<svg>` views animated as views, or regenerated `content` from the MT | iOS + Android |
+| A ticking or stepped animation | hold-stop keyframes, or a signal on a timer with a short transition | iOS + Android |
+
+### 1. Lynx-based: results
+
+- **Transitions**: transform, text colour, opacity + background, width/height,
+  border colour and width, a CSS-variable switch by class, `[style.transition]`
+  and `[style.transform]` bindings, a `transition-delay` chain and a reversal
+  half-way all work.
+- **Keyframes**: every property in Lynx's animatable list animates, **except**:
+  - `filter` (`blur`, `grayscale`) renders statically but doesn't animate.
+  - `perspective(Npx)` inside a keyframed `transform` freezes the animation. Plain
+    `rotateX`/`rotateY` with the `perspective` *property* on the element works.
+  - `border-radius` doesn't animate.
+- **Timing**:
+  - In CSS, `ease` (keyword, longhand or its `cubic-bezier`) runs exactly like
+    `linear` on both platforms. Other cubic-beziers, `ease-in`/`-out`/`-in-out`,
+    `step-start` and `step-end` work.
+  - `steps(n)` runs as `linear`, in CSS and in `animate()`. Workaround: hold-stop
+    keyframes (a stop at each step and another just before the next, linear
+    timing), verified on both platforms for a sprite strip and a caret.
+  - A `steps(60)` clock hand glides at about 6°/s (measured from frames).
+  - A three-stop `step-end` opacity blink never turns off (Android).
+  - Direction, fill-mode, iteration count, delay and shorthand-vs-longhands all
+    behave as specified.
+- **Events**: `animationstart`, `-iteration`, `-end`, `-cancel` and
+  `transitionstart`, `-end`, `-cancel` all fire on both platforms. The animation
+  name arrives in `event.detail.animation_name`, not at the top level.
+- **`animate()`**: from the BG with pause/play/cancel; on the MT on
+  `ctx.element`; `%`-keyed keyframes with `fill: 'both'`; and over a running CSS
+  animation (it wins, and the CSS one resumes afterwards). Unlike CSS,
+  `options.easing: 'ease'` is a real curve.
+- **Lynx's spring-as-keyframes, accordion, rotating border**: all work.
+- **`lynxEnter` / `lynxLeave`**: work. The leaving element stays in layout while
+  its animation plays, so don't FLIP its siblings on removal; collapse its
+  `height` and `margin` in the leave keyframes instead.
+- **`@lynx-js/motion` 0.0.9**:
+  - Its sources are plain `'main thread'` functions, so the ng-lynx build compiles
+    them as they are. Its React peer dependency is only for hooks, which a demo
+    that doesn't import them never pulls in.
+  - **`/mini` works as it is**: a spring into a callback, `onComplete` included.
+  - **The full `animate(element, …)` doesn't take an ng-lynx handle.** Motion spots
+    a Main-Thread element by an `element` field holding the native element, which
+    ng-lynx keeps private. Given the handle, Motion animates it as a plain object
+    and resolves in about 15 ms with nothing moving.
+  - A selector string springs the element but raises a
+    `FiberGetComputedStyleByKey` error.
+  - A three-line adapter, `{ element: native, setStyleProperty, setStyleProperties }`,
+    makes the full API spring cleanly on both platforms.
+- **`<animax-view>`**:
+  - Lynx Explorer ships AnimaX on both platforms. It works once the tag is listed
+    in the plugin's `nativeElements`; without that, ng-lynx renders a plain
+    `<view>`, with nothing drawn and no error.
+  - Verified: inline `json`, a `src` URL, `speed`, `auto-reverse`, and
+    play/pause/resume/stop/seek through `invoke()`. Events `ready`, `start`,
+    `cancel`, `completion`, `update` and `error` fire.
+  - `loop` overrides `loop-count`.
+  - On iOS, `loop-count="2"` fires no `repeat` event, and a seek after
+    `completion` reports success but doesn't redraw.
+  - The official sample's CDN didn't resolve from the test network; the demo
+    serves its own Lottie files instead.
+
+### 2. Angular-based: results
+
+| Angular guide example | As written | What works instead |
+| --- | --- | --- |
+| Open/close with class bindings and transitions | works | — |
+| Auto height with `grid-template-rows: 0fr → 1fr` | doesn't animate | `max-height`, or measure then transition `height` |
+| `animate.enter` / `animate.leave` (static and bound) | inert: no animation, element removed at once | `lynxEnter` / `lynxLeave` |
+| `(animate.leave)="fn($event)"` | never called | `lynxLeave` |
+| Leave of a child before its parent | partly | `lynxLeave` on the child |
+| Increment/decrement with `classList` + `addEventListener` | no (BG has no DOM) | signal class + `(animationend)` |
+| Disable with `.no-animation { … !important }` | partly: Lynx ignores `!important` | declare the override later in the stylesheet |
+| Stagger with an inline `--index` and `calc()` delays | no stagger | `[style.animation-delay]` per item |
+| Parallel animations | works | — |
+| Reorder a `@for` list | works with FLIP | FLIP on add; keyframed collapse on remove |
+| `getAnimations()` and control | not on the BG | the handle `animate()` returns |
+| Route transitions (View Transitions) | n/a | `lynxEnter`/`lynxLeave` for shared-axis screens; a hero that transitions `left/top/width/height` from the tile's place |
+
+### 3. Other techniques: results
+
+- **SVG SMIL**: none of the 8 samples move on either platform. Each draws its
+  first frame and stays there.
+- **SVG fills**: an `hsl()` fill inside `<svg content>` draws grey; convert to hex.
+  CSS `hsl()` on elements is fine.
+- **Layered SVG** (one `<svg>` per part, animated as views): windmill, sun with
+  rays, drifting clouds and a balloon, and a picture swap all work. This is the
+  cut-out method the cartoon uses.
+- **Procedural SVG** (progress ring, line draw, morph, bars) works by rewriting
+  `content` from a Main-Thread loop, with its helpers listed in `mainThreadModules`.
+- **Springs, FLIP, particles, parallax, swipe cards, loaders**: all work. The
+  springs, parallax, swipe and particles run on the Main Thread. FLIP computes
+  each tile's old and new cell from its grid index (Lynx's `layoutchange`
+  positions can't be trusted, see below) and plays the inverse with `animate()`.
+- **Sprites and text**: see Timing above for `steps()`. The hold-stop strip, a
+  signal-ticked clock, count-up and letter wave work. The typewriter types but its
+  `step-end` caret never blinks; a hold-stop caret does.
+
+### 4. Showcases
+
+All three run on both platforms:
+
+- **Cartoon clip**: a 20-second day-to-night story. One MT clock drives the sky,
+  sun, moon, walk, lights and smoke tracks; CSS keyframes run the loops (blink,
+  twinkle, wings); the BG crossfades captions. It plays, pauses and scrubs.
+- **Onboarding**: pages follow the finger with three parallax depths per page,
+  stretching dots and a velocity-aware spring snap, all on the MT. The BG only
+  hears the settled page, which grows the chart and pops a badge.
+- **Product card**: a like pop and burst, a colour crossfade, odometer digits, a
+  fly-to-cart arc and a cart bounce, plus a toast via `lynxEnter`/`lynxLeave`.
+
+### 5. Platform differences found
+
+- `layoutchange` `left`/`top`: page-relative on iOS, `0,0` on Android for wrapped
+  tiles. Width and height agree. Don't use them for positions within a parent.
+- A tap's `detail.x/y` are page coordinates; `changedTouches[0].x/y` are relative
+  to the element.
+- AnimaX `repeat` and seek-after-completion, as above.
+
+### 6. Gaps in ng-lynx this turned up
+
+1. `LynxAnimationEvent` declares `animation_name` / `animation_type` at the top
+   level; they arrive in `event.detail`.
+2. `LynxAnimationOptions.fill` is missing `'both'`, which the engine accepts.
+3. A `'main thread'` helper imported from a plain `.ts` file that isn't in
+   `mainThreadModules` reaches the Main Thread as its Background-Thread stub and
+   throws when called. There is no build-time warning.
+4. `MainThreadElement` hides its native element, so `@lynx-js/motion`'s full API
+   needs a hand-made adapter that reaches into a private field. A public accessor
+   (or a Motion adapter in ng-lynx) would make it work as documented.
+5. An unknown tag silently becomes a `<view>`. A dev-mode warning naming
+   `nativeElements` would have saved the AnimaX detour.
+6. The project's `tsc` doesn't type-check templates; only the rspeedy build does,
+   so template errors show up only there.
+7. On an element Angular doesn't know (`CUSTOM_ELEMENTS_SCHEMA`), `$event` is typed
+   as a DOM `Event`, so reading `detail` needs a cast.
+
+### 7. How it was tested
+
+Each screen was opened by deep link in Explorer. Motion was checked from screen
+recordings split into frame strips (Android `screenrecord`), from simulator
+screenshots (iOS), and with small measurements (a hand-angle reader for the
+clock, event logs on screen). The emulator ran Main-Thread loops at about 34 fps
+while recording, so it says nothing about smoothness on a real phone.
