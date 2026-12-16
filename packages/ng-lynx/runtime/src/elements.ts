@@ -255,14 +255,39 @@ export interface LynxLayoutChangeEvent
 export interface LynxUIAppearanceEvent
   extends LynxEvent<{ 'exposure-id'?: string; 'exposure-scene'?: string; unique_id?: number }> {}
 
-/** CSS animation lifecycle payload. @public */
-export interface LynxAnimationEvent extends LynxEvent<Record<string, never>> {
+/**
+ * What the engine puts in `detail` for animation and transition events. Measured
+ * on iOS and Android (Explorer 4.2): for a keyframe animation `animation_name` is
+ * the `@keyframes` name (or `animate()`'s `name`) and `animation_type` is
+ * `'keyframe-animation'`; for a transition `animation_name` is the CSS property
+ * (`'transform'`) and `animation_type` is `'transition-animation'`.
+ * @public
+ */
+export interface LynxAnimationEventDetail {
+  animation_name?: string;
   animation_type?: string;
+  new_animator?: boolean;
+}
+
+/**
+ * CSS animation lifecycle payload (`animationstart`, `animationiteration`,
+ * `animationend`, `animationcancel`). Read the name from `event.detail.animation_name`.
+ * @public
+ */
+export interface LynxAnimationEvent extends LynxEvent<LynxAnimationEventDetail> {
+  /** @deprecated Not set by the engine: read `event.detail.animation_type`. */
+  animation_type?: string;
+  /** @deprecated Not set by the engine: read `event.detail.animation_name`. */
   animation_name?: string;
 }
 
-/** CSS transition lifecycle payload. @public */
-export interface LynxTransitionEvent extends LynxEvent<Record<string, never>> {
+/**
+ * CSS transition lifecycle payload (`transitionstart`, `transitionend`,
+ * `transitioncancel`). `event.detail.animation_name` is the property that moved.
+ * @public
+ */
+export interface LynxTransitionEvent extends LynxEvent<LynxAnimationEventDetail> {
+  /** @deprecated Not set by the engine: read `event.detail.animation_type`. */
   animation_type?: string;
 }
 

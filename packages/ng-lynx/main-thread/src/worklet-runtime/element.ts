@@ -42,6 +42,15 @@ export interface MainThreadAnimationOptions {
  * @public
  */
 export interface MainThreadElement {
+  /**
+   * The engine's own element object, for libraries written against ReactLynx's
+   * `MainThread.Element`, which exposes it the same way: `@lynx-js/motion`'s
+   * `animate(element, …)` and `styleEffect` find an element by this field and pass
+   * it to the engine's style reads. Pass it on to such code; it has no methods of
+   * its own to call. Not enumerable, so printing a handle or sending one to the
+   * Background Thread never reaches it.
+   */
+  readonly element: unknown;
   /** Replace the element's whole inline style with a CSS string. */
   setStyle(css: string): void;
   /** Set one inline style property, keeping the others. */
@@ -111,6 +120,11 @@ export class MainThreadElementImpl implements MainThreadElement {
 
   constructor(el: LynxElement) {
     Object.defineProperty(this, '_el', { value: el });
+  }
+
+  /** The native element. A getter on the prototype, so it is never an own, enumerable field. */
+  get element(): LynxElement {
+    return this._el;
   }
 
   setStyle(css: string): void {

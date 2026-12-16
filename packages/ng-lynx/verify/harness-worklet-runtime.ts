@@ -253,6 +253,10 @@ async function elementHandles(): Promise<void> {
   g['__GetComputedStyleByKey'] = getComputed;
 
   assert(JSON.stringify(handle) === '{}' && Object.keys(handle).length === 0, 'a handle serializes to nothing native');
+
+  // What @lynx-js/motion looks for in a ReactLynx MainThread.Element.
+  assert('element' in handle && handle.element === el, 'element is the native element, as on ReactLynx');
+  assert(!Object.prototype.propertyIsEnumerable.call(handle, 'element') && !Object.keys(handle).includes('element'), 'element is not an own, enumerable field');
 }
 
 function apiEnv(): void {
@@ -302,6 +306,7 @@ function apiEnv(): void {
   try {
     const hit = query('#x');
     assert(hit instanceof MainThreadElementImpl && queryAll('#x').length === 1, 'they search the page, returning live elements');
+    assert(hit!.element === found && queryAll('#x')[0]!.element === found, 'a queried element exposes the native element it wraps');
     hit!.setStyle('top: 1px');
     assert(found.style === 'top: 1px', 'for the element found');
     assert(query('#nothing') === null && queryPage('#x') !== null, 'no match is null; mainThreadLynx uses the same query');

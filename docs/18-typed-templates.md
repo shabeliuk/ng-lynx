@@ -283,7 +283,8 @@ A host app can register its own, per Lynx's
 | HarmonyOS | `BehaviorRegistryMap` | `behaviors` param of the `LynxView` constructor |
 
 Then tell the build about the tag, because any other unknown tag becomes a plain
-`<view>` (that's what a component selector needs):
+`<view>` (that's what a component selector needs). A dev build warns once for each
+tag that turns into a `<view>` without being a component, naming this option:
 
 ```ts
 pluginAngularLynx({ nativeElements: ['map-view'] })

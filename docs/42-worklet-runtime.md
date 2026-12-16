@@ -92,7 +92,8 @@ Writes (`setStyle`, `setStyleProperty`, `setStyleProperties`, `setAttribute`,
 element: see [11 — Worklets](11-worklets.md#bug-history-setstylesetattribute-crashed-the-wasm-context-on-web)
 for why it can't be synchronous.
 
-The native element is kept in a property that isn't enumerable, and
+The native element is kept in a property that isn't enumerable, read through the
+`element` getter (ReactLynx's name for it, which `@lynx-js/motion` looks for), and
 `toJSON()` returns `{ id, uid, dataset }`. So `console.log(event)` and
 `runOnBackground(event)` never touch the native object: Lynx 2.15 and older
 crashed when one was printed or sent between threads.

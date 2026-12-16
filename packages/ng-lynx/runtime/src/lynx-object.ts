@@ -45,7 +45,7 @@ export interface LynxAnimationOptions {
   direction?: 'normal' | 'reverse' | 'alternate' | 'alternate-reverse';
   /** e.g. `'linear'`, `'cubic-bezier(...)'`. */
   easing?: string;
-  fill?: 'none' | 'forwards' | 'backwards';
+  fill?: 'none' | 'forwards' | 'backwards' | 'both';
   /** Custom identifier, surfaced on animation events. */
   name?: string;
   'play-state'?: 'running' | 'paused';

@@ -334,6 +334,25 @@ export function resolveInterned(parsed: unknown[]): unknown[] {
   return flat;
 }
 
+/**
+ * Lynx's built-in element vocabulary
+ * (https://lynxjs.org/api/elements/built-in/ and the `@lynx-js/types` element
+ * map). With the app's `nativeElements`, the tags the native engine can create.
+ * Shared by the Main Thread, which creates anything else as a `<view>`, and the
+ * Background Thread, which warns in dev builds about such a tag that isn't a
+ * component.
+ */
+export const LYNX_BUILT_IN_TAGS: readonly string[] = [
+  'view', 'text', 'image', 'scroll-view', 'list', 'list-item', 'frame',
+  'input', 'textarea', 'overlay', 'svg', 'refresh', 'refresh-header',
+  'title-bar-view', 'viewpager', 'viewpager-item', 'scroll-coordinator',
+  'scroll-coordinator-header', 'scroll-coordinator-slot',
+  'scroll-coordinator-slot-drag', 'scroll-coordinator-toolbar', 'blur-view',
+  'webview',
+  'video', 'markdown', 'filter-image', 'inline-text', 'inline-image', 'inline-truncation',
+  'list-row',
+];
+
 /** anchorId sentinel meaning "append at the end" (no reference sibling). */
 export const APPEND_ANCHOR = -1;
 

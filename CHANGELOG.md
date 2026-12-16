@@ -8,6 +8,36 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+Gaps the motion lab (`examples/motion`, `motion.md`) turned up.
+
+### Added
+
+- `MainThreadElement.element`: the engine's own element, as on ReactLynx's `MainThread.Element`.
+  `@lynx-js/motion`'s full `animate()` now takes an ng-lynx element or a selector. A getter, so
+  it stays out of `JSON.stringify`. docs/11.
+- `LynxAnimationEventDetail`, the type of `detail` on `LynxAnimationEvent` and
+  `LynxTransitionEvent`: `animation_name`, `animation_type`, `new_animator`, where the engine
+  puts them.
+- A dev-build warning, once per tag, when an element that is neither a Lynx element, an Angular
+  component nor in `nativeElements` turns into a plain `<view>`. It names `nativeElements`.
+  docs/18.
+- A build warning for a file whose `'main thread'` functions Main-Thread code imports but that
+  isn't in `mainThreadModules`. docs/11.
+
+### Changed
+
+- Calling such a function on the Main Thread now throws an error that names
+  `mainThreadModules`, instead of the Background-Thread one about binding it.
+
+### Fixed
+
+- `LynxAnimationOptions.fill` accepts `'both'`, as the engine and the Main-Thread options do.
+
+### Deprecated
+
+- The top-level `animation_name` and `animation_type` on `LynxAnimationEvent` /
+  `LynxTransitionEvent`. The engine never sets them there; read `event.detail`.
+
 ## [1.2.0] - 2026-12-15
 
 Closes gaps with Lynx's own API (thread macros, the testing queries, performance entries), makes
