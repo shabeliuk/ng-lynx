@@ -21,7 +21,7 @@ const ROW = 40; // row height + gap, px
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxLeave],
   template: `
     <demo-page title="Reorder list" family="Angular">
-      <demo-case title="As written: track item + animate.leave=&quot;fade&quot;" note="Randomize: rows jump to their new places." status="test">
+      <demo-case title="As written: track item + animate.leave=&quot;fade&quot;" note="Randomize: rows jump to their new places, the same as in a browser (the guide's example doesn't animate moves). Its animate.leave is inert on Lynx, like on the animate.enter / leave screen." status="ok">
         <view class="toggle-btn" (tap)="randomize()"><text class="toggle-btn-text">Randomize</text></view>
         <view class="items">
           @for (item of items(); track item) {
@@ -30,7 +30,7 @@ const ROW = 40; // row height + gap, px
         </view>
       </demo-case>
 
-      <demo-case title="FLIP moves + lynxLeave removal" note="First (old index) → Last (new index) → Invert (translateY by the difference) → Play (animate to 0). Tap a row to remove it." status="test">
+      <demo-case title="FLIP moves + lynxLeave removal" note="First (old index) → Last (new index) → Invert (translateY by the difference) → Play (animate() to 0). Removal skips FLIP: lynxLeave keeps the row in the layout, so its leave keyframes collapse its height and the rows below follow." status="ok">
         <view class="row">
           <view class="toggle-btn" (tap)="shuffleFlip()"><text class="toggle-btn-text">Shuffle</text></view>
           <view class="toggle-btn" (tap)="sortFlip()"><text class="toggle-btn-text">Sort</text></view>
@@ -71,8 +71,9 @@ export class AngularReorderDemo {
   }
 
   protected removeFlip(item: string): void {
-    // The row below a removed one moves up; the removed one leaves.
-    this.move(this.flip().filter((value) => value !== item));
+    // lynxLeave keeps the row in the layout while it plays, so no FLIP here:
+    // its leave keyframes collapse its height, and the rows below follow.
+    this.flip.set(this.flip().filter((value) => value !== item));
   }
 
   /** FLIP: set the new order, then play each moved row from where it was. */

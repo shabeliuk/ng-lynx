@@ -19,21 +19,21 @@ const TEXT = 'The box is now open! Animating to the height of its content is the
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Auto height" family="Angular">
-      <demo-case title="As written: grid-template-rows 0fr → 1fr" note="display: grid with transition: grid-template-rows 1s, and a visibility transition on the content." status="test">
+      <demo-case title="As written: grid-template-rows 0fr → 1fr" note="display: grid with transition: grid-template-rows 1s, as the guide writes it. On iOS and Android the rows don't animate: the content appears and disappears at once, and the box keeps its space." status="no">
         <view class="toggle-btn" (tap)="a.set(!a())"><text class="toggle-btn-text">Toggle Open/Close</text></view>
         <view class="ah-container" [class.open]="a()">
           <view class="ah-content"><text class="ah-text">{{ text }}</text></view>
         </view>
       </demo-case>
 
-      <demo-case title="max-height estimate" note="The Lynx accordion's way: transition max-height 0 → 400px. Simple, but the speed and the end are guesses." status="test">
+      <demo-case title="max-height estimate" note="The Lynx accordion's way: transition max-height 0 → 400px. Simple, but the speed and the end are guesses." status="ok">
         <view class="toggle-btn" (tap)="b.set(!b())"><text class="toggle-btn-text">Toggle Open/Close</text></view>
         <view class="ah-max" [class.ah-max-open]="b()">
           <view class="ah-content-plain"><text class="ah-text">{{ text }}</text></view>
         </view>
       </demo-case>
 
-      <demo-case title="Measured with (layoutchange)" note="The inner view reports its height; the outer transitions height from 0px to that many px. Exact, and it follows content changes." status="test">
+      <demo-case title="Measured with (layoutchange)" note="The inner view reports its height; the outer transitions height from 0px to that many px. Exact, and it follows content changes." status="ok">
         <view class="row">
           <view class="toggle-btn" (tap)="c.set(!c())"><text class="toggle-btn-text">Toggle Open/Close</text></view>
           <view class="toggle-btn" (tap)="lines.set(lines() === 2 ? 6 : 2)"><text class="toggle-btn-text">{{ lines() }} lines</text></view>

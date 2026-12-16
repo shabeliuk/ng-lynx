@@ -21,13 +21,13 @@ type Handle = { play(): void; pause(): void; cancel(): void };
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Programmatic control" family="Angular">
-      <demo-case title="What the Background Thread has" note="The APIs Angular's animation runtime and the guide's examples reach for." status="test">
+      <demo-case title="What the Background Thread has" note="None of these exist on the Background Thread on iOS or Android: no document, getAnimations, startViewTransition, getComputedStyle, requestAnimationFrame (not even lynx.requestAnimationFrame), Element or matchMedia. So Angular's animate.enter/leave stay inert, and so does anything in the guide that reaches for them." status="no">
         @for (line of probe; track line) {
           <text class="mono">{{ line }}</text>
         }
       </demo-case>
 
-      <demo-case title="A player on animate()" note="Play, pause, cancel come from the handle. Reverse and seek-to-start re-create the animation with direction reverse." status="test">
+      <demo-case title="A player on animate()" note="Play, pause, cancel come from the handle. Reverse and seek-to-start re-create the animation with direction reverse." status="ok">
         <view class="prog-track"><view id="prog-bar" class="prog-bar"></view></view>
         <view class="row">
           <view class="toggle-btn" (tap)="start('normal')"><text class="toggle-btn-text">▶ Start</text></view>

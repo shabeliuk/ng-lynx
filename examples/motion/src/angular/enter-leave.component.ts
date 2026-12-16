@@ -20,7 +20,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxEnter, LynxLeave],
   template: `
     <demo-page title="animate.enter / leave" family="Angular">
-      <demo-case title="animate.enter=&quot;enter-animation&quot; (as written)" note="slide-fade 1s from translateY(20px) and opacity 0." status="test">
+      <demo-case title="animate.enter=&quot;enter-animation&quot; (as written)" note="slide-fade 1s from translateY(20px) and opacity 0. On iOS and Android the box appears at once: Angular only runs animate.enter where document.documentElement.getAnimations exists." status="no">
         <view class="toggle-btn" (tap)="e1.set(!e1())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (e1()) {
@@ -29,7 +29,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="… with lynxEnter=&quot;enter-animation&quot;" note="Same class, same keyframes." status="test">
+      <demo-case title="… with lynxEnter=&quot;enter-animation&quot;" note="Same class, same keyframes." status="ok">
         <view class="toggle-btn" (tap)="e2.set(!e2())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (e2()) {
@@ -38,7 +38,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="[animate.enter]=&quot;enterClass()&quot; (binding)" note="The class comes from a signal." status="test">
+      <demo-case title="[animate.enter]=&quot;enterClass()&quot; (binding)" note="The class comes from a signal. Inert like the static form: the box appears at once." status="no">
         <view class="toggle-btn" (tap)="e3.set(!e3())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (e3()) {
@@ -47,7 +47,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="animate.leave=&quot;leaving&quot; (as written)" note="On removal: opacity 0 and translateY(20px) over 500ms. The guide's @starting-style is left out (not in Lynx CSS)." status="test">
+      <demo-case title="animate.leave=&quot;leaving&quot; (as written)" note="On removal: opacity 0 and translateY(20px) over 500ms. On iOS and Android the box is removed at once." status="no">
         <view class="toggle-btn" (tap)="l1.set(!l1())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (l1()) {
@@ -56,7 +56,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="… with lynxLeave=&quot;leaving&quot;" note="The element stays until its transitionend." status="test">
+      <demo-case title="… with lynxLeave=&quot;leaving&quot;" note="The element stays until its transitionend." status="ok">
         <view class="toggle-btn" (tap)="l2.set(!l2())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (l2()) {
@@ -65,7 +65,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="[animate.leave]=&quot;farewell()&quot; (binding)" status="test">
+      <demo-case title="[animate.leave]=&quot;farewell()&quot; (binding)" status="no">
         <view class="toggle-btn" (tap)="l3.set(!l3())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (l3()) {
@@ -74,7 +74,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="Leave of a child before its parent" note="animate.leave on a child inside the removed @if block: Angular animates it before the parent goes. Second box: the same with lynxLeave, which only applies to the block's own root." status="test">
+      <demo-case title="Leave of a child before its parent" note="animate.leave on a child inside the removed @if block is skipped (the first box goes at once). lynxLeave on the block's own root animates (the second box)." status="partial">
         <view class="toggle-btn" (tap)="p.set(!p())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot-tall">
           @if (p()) {
@@ -90,7 +90,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="(animate.leave)=&quot;leavingFn($event)&quot;" note="The function form, for JS animation libraries: Angular calls it with an AnimationCallbackEvent and removes the element at animationComplete(). The log says whether it was called." status="test">
+      <demo-case title="(animate.leave)=&quot;leavingFn($event)&quot;" note="The function form, for JS animation libraries. Angular never calls it on Lynx: the element is removed at once and the log stays at 'not called yet'." status="no">
         <view class="toggle-btn" (tap)="f.set(!f())"><text class="toggle-btn-text">Toggle Element</text></view>
         <view class="ael-slot">
           @if (f()) {

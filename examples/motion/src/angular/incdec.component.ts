@@ -18,7 +18,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Increment / decrement" family="Angular">
-      <demo-case title="As written: classList + addEventListener" note="modify(n) adds .increment / .decrement through nativeElement.classList." status="test">
+      <demo-case title="As written: classList + addEventListener" note="modify(n) adds .increment / .decrement through nativeElement.classList, as the guide writes it. Lynx elements have no classList (or addEventListener) on the Background Thread, so nothing animates on iOS or Android." status="no">
         <view class="incdec-section">
           <text #el class="incdec-number">NUMBER {{ num1() }}</text>
           <view class="incdec-controls">
@@ -29,7 +29,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         <text class="mono">{{ asWrittenLog() }}</text>
       </demo-case>
 
-      <demo-case title="Lynx way: [class] + (animationend)" note="The same 300ms keyframes; a signal holds which class is on, and (animationend) clears it." status="test">
+      <demo-case title="Lynx way: [class] + (animationend)" note="The same 300ms keyframes; a signal holds which class is on, and (animationend) clears it. The engine puts animation_name in event.detail, not on the event where ng-lynx's LynxAnimationEvent types it." status="ok">
         <view class="incdec-section">
           <text
             class="incdec-number"
@@ -79,7 +79,11 @@ export class AngularIncDecDemo {
   }
 
   protected onEnd(event: LynxAnimationEvent): void {
-    this.lastEnd.set(String(event.animation_name ?? 'unnamed'));
+    // ng-lynx types the name at the top level; the engine puts it in detail.
+    const detail = event.detail as { animation_name?: string } | undefined;
+    const name = event.animation_name ?? detail?.animation_name;
+    const where = event.animation_name ? 'event' : detail?.animation_name ? 'event.detail' : 'nowhere';
+    this.lastEnd.set(`${name ?? 'unnamed'} (from ${where})`);
     this.dir.set(0);
   }
 }

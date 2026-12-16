@@ -28,7 +28,7 @@ interface Photo {
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxEnter, LynxLeave],
   template: `
     <demo-page title="Route transitions" family="Angular">
-      <demo-case title="Shared-axis tabs" note="The old tab slides out the way you came from, the new one in from the other side." status="test">
+      <demo-case title="Shared-axis tabs" note="The old tab slides out the way you came from, the new one in from the other side." status="ok">
         <view class="row">
           @for (tab of tabs; track tab; let i = $index) {
             <view class="toggle-btn" [class.tab-on]="tab === current()" (tap)="go(i)"><text class="toggle-btn-text">{{ tab }}</text></view>
@@ -44,7 +44,7 @@ interface Photo {
         </view>
       </demo-case>
 
-      <demo-case title="Shared element (hero) transition" note="Tap a tile: its (layoutchange) rect gives the start; the hero view starts there and transitions to full width; the text fades in after." status="test">
+      <demo-case title="Shared element (hero) transition" note="Tap a tile: the hero view starts at the tile's place and transitions left/top/width/height to full width; the text fades in after. (layoutchange) gives the size, but its left/top are page-relative on iOS and 0, 0 on Android, so the place comes from the tile's grid index." status="ok">
         <view class="hero-stage">
           <view class="hero-grid">
             @for (photo of photos; track photo.id) {
@@ -97,8 +97,18 @@ export class AngularRouteDemo {
     this.current.set(this.tabs[index]!);
   }
 
+  /**
+   * (layoutchange) gives the tile's size, but its left/top differ by
+   * platform: iOS reports them relative to the page, Android reports 0, 0.
+   * Neither is relative to the stage, so the place comes from the tile's
+   * index in the 3-column grid (each tile is 30% wide with a 1.5% margin).
+   */
   protected rect(id: number, event: LynxLayoutChangeEvent): void {
-    const { left, top, width, height } = event.detail;
+    const { width, height } = event.detail;
+    const index = this.photos.findIndex((photo) => photo.id === id);
+    const margin = width * 0.05; // 1.5% of the grid, and the tile is 30% of it
+    const left = margin + (index % 3) * (width + 2 * margin);
+    const top = margin + Math.floor(index / 3) * (height + 2 * margin);
     this.rects.set(id, { left, top, width, height });
   }
 
