@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-import { DemoCase } from '../shared/demo-case.component.js';
+import { type CaseStatus, DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
 
 interface Lane {
@@ -30,7 +30,7 @@ interface Lane {
       </view>
       @for (key of [run()]; track key) {
         @for (group of groups; track group.title) {
-          <demo-case [title]="group.title" [note]="group.note" status="test">
+          <demo-case [title]="group.title" [note]="group.note" [status]="group.status">
             @for (lane of group.lanes; track lane.cls) {
               <view class="lm-lane">
                 <text class="lm-label">{{ lane.label }}</text>
@@ -48,13 +48,16 @@ interface Lane {
 export class LynxTimingDemo {
   protected readonly run = signal(0);
   protected readonly paused = signal(false);
-  protected readonly groups: { title: string; note: string; lanes: Lane[] }[] = [
+  protected readonly groups: { title: string; note: string; status: CaseStatus; lanes: Lane[] }[] = [
     {
       title: 'animation-timing-function',
-      note: '2s, infinite. steps() is not in the Lynx docs.',
+      note: '2s, infinite. On iOS and Android, ease (keyword, longhand, or as cubic-bezier(.25,.1,.25,1)) runs exactly like linear, and steps(5) runs as linear too. step-start, step-end, ease-in/out/in-out and other cubic-beziers work.',
+      status: 'partial',
       lanes: [
         { label: 'linear', cls: 'lm-linear' },
         { label: 'ease', cls: 'lm-ease' },
+        { label: 'ease (longhand)', cls: 'lm-ease-long' },
+        { label: 'cubic-bezier(.25,.1,.25,1)', cls: 'lm-ease-cb' },
         { label: 'ease-in', cls: 'lm-ease-in' },
         { label: 'ease-out', cls: 'lm-ease-out' },
         { label: 'ease-in-out', cls: 'lm-ease-in-out' },
@@ -63,11 +66,13 @@ export class LynxTimingDemo {
         { label: 'steps(5)', cls: 'lm-steps' },
         { label: 'steps(5, start)', cls: 'lm-steps-start' },
         { label: 'step-end', cls: 'lm-step-end' },
+        { label: 'step-start', cls: 'lm-step-start' },
       ],
     },
     {
       title: 'animation-direction',
       note: '1.5s linear infinite.',
+      status: 'ok',
       lanes: [
         { label: 'normal', cls: 'lm-dir-normal' },
         { label: 'reverse', cls: 'lm-dir-reverse' },
@@ -78,6 +83,7 @@ export class LynxTimingDemo {
     {
       title: 'animation-fill-mode',
       note: 'Keyframes go 60px → 240px, with a 1s delay and one run. The dot rests at 0 without fill.',
+      status: 'ok',
       lanes: [
         { label: 'none', cls: 'lm-fill-none' },
         { label: 'forwards', cls: 'lm-fill-forwards' },
@@ -88,6 +94,7 @@ export class LynxTimingDemo {
     {
       title: 'animation-iteration-count',
       note: '800ms each, alternate.',
+      status: 'ok',
       lanes: [
         { label: '1', cls: 'lm-iter-1' },
         { label: '2', cls: 'lm-iter-2' },
@@ -98,6 +105,7 @@ export class LynxTimingDemo {
     {
       title: 'animation-delay',
       note: 'Same 2s run, started later — and a negative delay, which starts part-way through.',
+      status: 'ok',
       lanes: [
         { label: '0', cls: 'lm-delay-0' },
         { label: '500ms', cls: 'lm-delay-500' },
@@ -108,6 +116,7 @@ export class LynxTimingDemo {
     {
       title: 'Longhands vs shorthand',
       note: 'The same animation written as the shorthand and as eight longhands.',
+      status: 'ok',
       lanes: [
         { label: 'shorthand', cls: 'lm-short' },
         { label: 'longhands', cls: 'lm-long' },

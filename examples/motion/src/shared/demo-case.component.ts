@@ -8,6 +8,8 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
  * `status`: `ok` works on both platforms, `partial` works with a difference or a
  * workaround, `no` does nothing on Lynx (kept to show it), `test` not run yet.
  */
+export type CaseStatus = 'ok' | 'partial' | 'no' | 'test';
+
 @Component({
   selector: 'demo-case',
   standalone: true,
@@ -31,7 +33,7 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 export class DemoCase {
   readonly title = input.required<string>();
   readonly note = input('');
-  readonly status = input<'ok' | 'partial' | 'no' | 'test'>('test');
+  readonly status = input<CaseStatus>('test');
 
   protected label(): string {
     switch (this.status()) {

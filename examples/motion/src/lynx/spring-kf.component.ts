@@ -20,14 +20,14 @@ import { springKeyframes, type SpringConfig } from '../shared/spring.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Keyframe spring" family="Lynx">
-      <demo-case title="keyframe_spring (the original)" note="Tap the box: the class goes on, and comes off at animationend so the next tap replays it. The original takes it off after 800 ms." status="test">
+      <demo-case title="keyframe_spring (the original)" note="Tap the box: the class goes on, and comes off at animationend so the next tap replays it. The original takes it off after 800 ms." status="ok">
         <view class="ls-stage">
           <view class="ls-box" [class.ls-animate]="playing()" (tap)="replay()" (animationend)="playing.set(false)">
             <text class="ls-box-text">Click Me!</text>
           </view>
         </view>
       </demo-case>
-      <demo-case title="Generated spring keyframes + animate()" note="springKeyframes() solves a damped spring and samples it into 60 keyframes; animate() plays them with linear easing." status="test">
+      <demo-case title="Generated spring keyframes + animate()" note="springKeyframes() solves a damped spring and samples it into 60 keyframes; animate() plays them with linear easing." status="ok">
         <view class="row">
           @for (preset of presets; track preset.name) {
             <view class="btn" [class.btn-on]="preset === chosen()" (tap)="chosen.set(preset)">

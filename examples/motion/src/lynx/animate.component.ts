@@ -31,7 +31,7 @@ type Handle = { play(): void; pause(): void; cancel(): void };
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread],
   template: `
     <demo-page title="animate() API" family="Lynx">
-      <demo-case title="Background Thread: getElementById().animate()" note="5 keyframes, per-keyframe animation-timing-function, 5000ms, iterations Infinity. Tap the square or Start." status="test">
+      <demo-case title="Background Thread: getElementById().animate()" note="5 keyframes, per-keyframe animation-timing-function, 5000ms, iterations Infinity. Tap the square or Start." status="ok">
         <view class="lan-stage">
           <view id="lan-bg" class="lan-box" (tap)="startBg()"></view>
         </view>
@@ -44,27 +44,27 @@ type Handle = { play(): void; pause(): void; cancel(): void };
         <text class="mono">state: {{ state() }}</text>
       </demo-case>
 
-      <demo-case title="Main Thread: ctx.element.animate()" note="The same keyframes from a 'main thread' tap handler — no Background-Thread round trip. Tap the square." status="test">
+      <demo-case title="Main Thread: ctx.element.animate()" note="The same keyframes from a 'main thread' tap handler — no Background-Thread round trip. Tap the square." status="ok">
         <view class="lan-stage">
           <view class="lan-box lan-box-mt" [lynxMainThread]="{ tap: startMt }"></view>
         </view>
       </demo-case>
 
-      <demo-case title="Keyframes as a percentage object" note="{ '0%', '50%', '100%' } with transform and left, delay 300, direction alternate, fill both, iterations 4." status="test">
+      <demo-case title="Keyframes as a percentage object" note="{ '0%', '50%', '100%' } with transform and left, delay 300, direction alternate, fill both, iterations 4." status="ok">
         <view class="lan-stage">
           <view id="lan-obj" class="lan-box lan-box-obj" (tap)="startObject()"></view>
         </view>
         <view class="row"><view class="btn" (tap)="startObject()"><text class="btn-label">Run</text></view></view>
       </demo-case>
 
-      <demo-case title="animate() vs a CSS animation" note="The circle spins by CSS. animate() a pulse on it: the docs say the later one wins." status="test">
+      <demo-case title="animate() vs a CSS animation" note="The circle spins by CSS. animate() a pulse on it: the docs say the later one wins." status="ok">
         <view class="lan-stage lan-center">
           <view id="lan-css" class="lan-spinner"></view>
         </view>
         <view class="row"><view class="btn" (tap)="override()"><text class="btn-label">animate() over it</text></view></view>
       </demo-case>
 
-      <demo-case title="Every easing name in options" note="One run each, 1200ms, options.easing set to the name." status="test">
+      <demo-case title="Every easing name in options" note="One run each, 1200ms, options.easing set to the name. Here ease is a real curve (unlike CSS, where it runs as linear), but steps(4) still runs as linear on Android." status="partial">
         @for (easing of easings; track easing; let i = $index) {
           <view class="lm-lane">
             <text class="lm-label">{{ easing }}</text>

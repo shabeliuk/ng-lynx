@@ -17,7 +17,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxEnter, LynxLeave],
   template: `
     <demo-page title="lynxEnter / lynxLeave" family="Lynx">
-      <demo-case title="List: add and remove" note="New rows drop in; a tapped row slides out and collapses, then the rows below close the gap." status="test">
+      <demo-case title="List: add and remove" note="New rows drop in; a tapped row slides out and collapses, then the rows below close the gap." status="ok">
         <view class="row"><view class="btn" (tap)="add()"><text class="btn-label">Add item</text></view></view>
         @for (item of items(); track item) {
           <view class="lel-row" lynxEnter="lel-row-in" lynxLeave="lel-row-out" (tap)="remove(item)">
@@ -26,7 +26,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         }
       </demo-case>
 
-      <demo-case title="Panel: @if with a transition-based leave" note="Enter is a keyframe; leave is a transition (lynxLeave waits for transitionend)." status="test">
+      <demo-case title="Panel: @if with a transition-based leave" note="Enter is a keyframe; leave is a transition (lynxLeave waits for transitionend)." status="ok">
         <view class="row"><view class="btn" (tap)="panel.set(!panel())"><text class="btn-label">Toggle panel</text></view></view>
         <view class="lel-panel-slot">
           @if (panel()) {
@@ -37,7 +37,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="Toasts" note="Each toast enters with a spring-ish overshoot and leaves on its own after 2s." status="test">
+      <demo-case title="Toasts" note="Each toast enters with a spring-ish overshoot and leaves on its own after 2s." status="ok">
         <view class="row"><view class="btn" (tap)="toast()"><text class="btn-label">Show toast</text></view></view>
         <view class="lel-toasts">
           @for (t of toasts(); track t) {
@@ -48,7 +48,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
         </view>
       </demo-case>
 
-      <demo-case title="@switch: crossfade between states" note="Three states, each a block inside @switch; the old one leaves while the new one enters on top." status="test">
+      <demo-case title="@switch: crossfade between states" note="Three states, each a block inside @switch; the old one leaves while the new one enters on top." status="ok">
         <view class="row">
           @for (s of states; track s) {
             <view class="btn" [class.btn-on]="state() === s" (tap)="state.set(s)"><text class="btn-label">{{ s }}</text></view>

@@ -14,6 +14,7 @@ import {
 import { DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
 import { easeInOutCubic, easeOutBack, easeOutBounce, easeOutCubic, easeOutElastic, linear } from '../shared/easing.js';
+import { lockPageScroll } from '../shared/page-scroll.js';
 
 /**
  * Motion computed in JavaScript on the Main Thread: ng-lynx's `lynxAnimate` and
@@ -28,7 +29,7 @@ import { easeInOutCubic, easeOutBack, easeOutBounce, easeOutCubic, easeOutElasti
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxMainThreadRef],
   template: `
     <demo-page title="Main-thread tweens" family="Lynx">
-      <demo-case title="lynxAnimate: one number into a style string" note="Fades the card to 0.15 and back over 400ms, from a 'main thread' tap." status="test">
+      <demo-case title="lynxAnimate: one number into a style string" note="Fades the card to 0.15 and back over 400ms, from a 'main thread' tap." status="ok">
         <view class="lw-card" [lynxMainThreadRef]="card"><text class="btn-label">Card</text></view>
         <view class="row">
           <view class="btn" [lynxMainThread]="{ tap: fade }"><text class="btn-label">Fade out</text></view>
@@ -36,7 +37,7 @@ import { easeInOutCubic, easeOutBack, easeOutBounce, easeOutCubic, easeOutElasti
         </view>
       </demo-case>
 
-      <demo-case title="lynxTween with easing functions" note="Each button tweens the ball across with a Penner curve written as a 'main thread' function." status="test">
+      <demo-case title="lynxTween with easing functions" note="Each button tweens the ball across with a Penner curve written as a 'main thread' function." status="ok">
         <view class="lw-track"><view class="lw-ball" [lynxMainThreadRef]="ball"></view></view>
         <view class="row">
           <view class="btn" [lynxMainThread]="{ tap: goLinear }"><text class="btn-label">linear</text></view>
@@ -48,7 +49,7 @@ import { easeInOutCubic, easeOutBack, easeOutBounce, easeOutCubic, easeOutElasti
         </view>
       </demo-case>
 
-      <demo-case title="Drag, then rubber-band back" note="Touch moves follow the finger with resistance; on release lynxTween eases it home with outElastic. Interrupt a return by grabbing it again." status="test">
+      <demo-case title="Drag, then rubber-band back" note="Touch moves follow the finger with resistance; on release lynxTween eases it home with outElastic. Grab it again to interrupt the return. lockPageScroll() stops the page scrolling while you drag." status="ok">
         <view class="lw-pad">
           <view
             class="lw-puck"
@@ -59,7 +60,7 @@ import { easeInOutCubic, easeOutBack, easeOutBounce, easeOutCubic, easeOutElasti
         <text class="mono">released at {{ released() }}</text>
       </demo-case>
 
-      <demo-case title="A per-frame loop (game loop)" note="setTimeout at ~60fps on the Main Thread: three planets orbit, positions from sin/cos each frame." status="test">
+      <demo-case title="A per-frame loop (game loop)" note="setTimeout at ~60fps on the Main Thread: three planets orbit, positions from sin/cos each frame." status="ok">
         <view class="lw-orbit-stage">
           <view class="lw-sun"></view>
           <view class="lw-planet lw-p1" [lynxMainThreadRef]="p1"></view>
@@ -129,6 +130,7 @@ export class LynxMtTweenDemo {
 
   readonly grab = (ctx: WorkletContext<MainThreadTouchEvent>) => {
     'main thread';
+    lockPageScroll(true);
     this.puckTween.current?.cancel();
     const touch = ctx.event.touches[0]!;
     this.grabAt.current = [touch.clientX - this.puckX.current, touch.clientY - this.puckY.current];
@@ -149,6 +151,7 @@ export class LynxMtTweenDemo {
 
   readonly release = () => {
     'main thread';
+    lockPageScroll(false);
     const x0 = this.puckX.current;
     const y0 = this.puckY.current;
     this.puck.current?.setStyleProperty('background-color', '#4361ee');

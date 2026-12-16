@@ -5,6 +5,7 @@ import { mainThreadLynx, runOnBackground, type MainThreadElement, type MainThrea
 
 import { DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
+import { lockPageScroll } from '../shared/page-scroll.js';
 
 /**
  * Spring physics integrated per frame on the Main Thread, the way react-spring and
@@ -38,7 +39,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
       </demo-case>
 
       <demo-case title="Follow the leader" note="Drag in the box: the first dot follows your finger, each next dot springs after the one before it." status="test">
-        <view class="osp-pad osp-chain-pad" [lynxMainThread]="{ touchstart: chainStart, touchmove: chainMove, touchend: chainEnd }">
+        <view class="osp-pad osp-chain-pad" [lynxMainThread]="{ touchstart: chainStart, touchmove: chainMove, touchend: chainEnd, touchcancel: chainEnd }">
           @for (i of chain; track i) {
             <view class="osp-chain osp-chain-{{ i }}"></view>
           }
@@ -85,6 +86,7 @@ export class OtherSpringDemo {
 
   readonly grab = (ctx: WorkletContext<MainThreadTouchEvent>) => {
     'main thread';
+    lockPageScroll(true);
     if (this.timer.current) clearTimeout(this.timer.current);
     this.held.current = true;
     const t = ctx.event.touches[0]!;
@@ -105,6 +107,7 @@ export class OtherSpringDemo {
 
   readonly release = () => {
     'main thread';
+    lockPageScroll(false);
     this.held.current = false;
     const s = this.samples.current;
     let vx = 0;
@@ -143,6 +146,7 @@ export class OtherSpringDemo {
 
   readonly chainStart = (ctx: WorkletContext<MainThreadTouchEvent>) => {
     'main thread';
+    lockPageScroll(true);
     const dots = mainThreadLynx.querySelectorAll('.osp-chain');
     this.target.current = [ctx.event.touches[0]!.clientX, ctx.event.touches[0]!.clientY];
     if (this.chainTimer.current) return;
@@ -180,6 +184,7 @@ export class OtherSpringDemo {
 
   readonly chainEnd = () => {
     'main thread';
+    lockPageScroll(false);
     // Let the chain settle for a second, then stop the loop.
     setTimeout(() => {
       if (this.chainTimer.current) clearTimeout(this.chainTimer.current);

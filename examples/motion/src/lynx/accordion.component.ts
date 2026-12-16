@@ -17,7 +17,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Accordion" family="Lynx">
-      <demo-case title="transition_toggle" note="max-height 2s linear (estimated 200px), chevron transform 0.5s, header background-color 0.5s." status="test">
+      <demo-case title="transition_toggle" note="max-height 2s linear (estimated 200px), chevron transform 0.5s, header background-color 0.5s." status="ok">
         <view class="la-accordion">
           @for (item of items; track item.title; let i = $index) {
             <view class="la-item" [class.la-active]="open()[i]">
@@ -32,7 +32,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
           }
         </view>
       </demo-case>
-      <demo-case title="Why max-height" note="The estimate sets the speed: content shorter than 200px finishes early and then sits still while the transition keeps running; longer content is cut. Angular's grid 0fr→1fr trick is on the Angular 'Auto height' screen." status="test">
+      <demo-case title="Why max-height" note="The estimate sets the speed: content shorter than 200px finishes early and then sits still while the transition keeps running; longer content is cut. Angular's grid 0fr→1fr trick is on the Angular 'Auto height' screen." status="ok">
         <text class="label">Item 1 has ~3 lines (fast close lag), Item 3 has 12 lines (cut at 200px).</text>
       </demo-case>
     </demo-page>

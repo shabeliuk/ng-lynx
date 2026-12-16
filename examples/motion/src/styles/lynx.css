@@ -78,7 +78,8 @@
 .lt-bar-on { width: 260px; }
 
 .lt-interrupt {
-  width: 90px;
+  margin-top: 12px;
+  width: 44px;
   height: 44px;
   border-radius: 10px;
   align-items: center;
@@ -257,6 +258,14 @@
   50% { transform: perspective(400px) rotateY(180deg); }
   100% { transform: perspective(400px) rotateY(360deg); }
 }
+.lk-blur-static { background-color: #ffb703; filter: blur(6px); }
+.lk-flip-plain { animation: lk-flip-plain 2.4s ease-in-out infinite; }
+.lk-flip-prop { perspective: 400px; animation: lk-flip-plain 2.4s ease-in-out infinite; }
+@keyframes lk-flip-plain {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(180deg); }
+  100% { transform: rotateY(360deg); }
+}
 @keyframes lk-coin {
   from { transform: rotateX(0deg); }
   to { transform: rotateX(360deg); }
@@ -372,8 +381,10 @@
   position: absolute;
   left: 3px;
   top: 3px;
-  right: 3px;
-  bottom: 3px;
+  width: 214px;
+  height: 50px;
+  display: flex;
+  justify-content: center;
   border-radius: 25px;
   background-color: #0e1430;
   align-items: center;
@@ -629,7 +640,7 @@
 .lm-label { width: 110px; font-size: 10px; color: rgba(255, 255, 255, 0.7); }
 .lm-track { flex: 1; height: 18px; border-radius: 9px; background-color: #0e1430; position: relative; }
 .lm-dot { position: absolute; left: 0; top: 2px; width: 14px; height: 14px; border-radius: 7px; background-color: #4cc9f0; }
-.lm-paused { animation-play-state: paused; }
+.lm-dot.lm-paused { animation-play-state: paused; }
 
 @keyframes lm-move {
   from { transform: translateX(0px); }
@@ -650,6 +661,9 @@
 .lm-steps { animation: lm-move 2s steps(5) infinite; }
 .lm-steps-start { animation: lm-move 2s steps(5, start) infinite; }
 .lm-step-end { animation: lm-move 2s step-end infinite; }
+.lm-step-start { animation: lm-move 2s step-start infinite; }
+.lm-ease-long { animation: lm-move 2s infinite; animation-timing-function: ease; }
+.lm-ease-cb { animation: lm-move 2s cubic-bezier(0.25, 0.1, 0.25, 1) infinite; }
 
 .lm-dir-normal { animation: lm-move 1.5s linear infinite normal; }
 .lm-dir-reverse { animation: lm-move 1.5s linear infinite reverse; }

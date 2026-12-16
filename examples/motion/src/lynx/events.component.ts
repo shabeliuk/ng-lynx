@@ -16,7 +16,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
   imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
   template: `
     <demo-page title="Animation events" family="Lynx">
-      <demo-case title="animationstart / iteration / end / cancel" note="Start runs 3 iterations of 700ms. Cancel removes the class mid-run." status="test">
+      <demo-case title="animationstart / iteration / end / cancel" note="Start runs 3 iterations of 700ms. Cancel removes the class mid-run." status="ok">
         <view class="row">
           <view class="btn" (tap)="startAnim()"><text class="btn-label">Start</text></view>
           <view class="btn" (tap)="animOn.set(false)"><text class="btn-label">Cancel</text></view>
@@ -30,7 +30,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
           (animationcancel)="log('animationcancel', $event)"
         ></view>
       </demo-case>
-      <demo-case title="transitionstart / end / cancel" note="Toggle runs a 1.2s transition; toggle again mid-way to interrupt it." status="test">
+      <demo-case title="transitionstart / end / cancel" note="Toggle runs a 1.2s transition; toggle again mid-way to interrupt it." status="ok">
         <view class="row">
           <view class="btn" (tap)="moved.set(!moved())"><text class="btn-label">Toggle</text></view>
         </view>
@@ -42,7 +42,7 @@ import { DemoPage } from '../shared/demo-page.component.js';
           (transitioncancel)="log('transitioncancel', $event)"
         ></view>
       </demo-case>
-      <demo-case title="Event log" note="Newest first, with the payload's animation_name / animation_type." status="test">
+      <demo-case title="Event log" note="Newest first, with the payload's animation_name / animation_type." status="ok">
         <view class="row">
           <view class="btn" (tap)="lines.set([])"><text class="btn-label">Clear</text></view>
         </view>

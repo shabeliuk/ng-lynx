@@ -5,6 +5,7 @@ import { lynxTween, mainThreadLynx, runOnBackground, type MainThreadElement, typ
 
 import { DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
+import { lockPageScroll } from '../shared/page-scroll.js';
 
 interface Card {
   id: number;
@@ -69,6 +70,7 @@ const DECK: Omit<Card, 'id'>[] = [
 export class OtherSwipeDemo {
   readonly grab = (ctx: WorkletContext<MainThreadTouchEvent>) => {
     'main thread';
+    lockPageScroll(true);
     this.startX.current = ctx.event.touches[0]!.clientX;
     this.dx.current = 0;
   };
@@ -92,6 +94,7 @@ export class OtherSwipeDemo {
 
   readonly release = () => {
     'main thread';
+    lockPageScroll(false);
     const dx = this.dx.current;
     if (Math.abs(dx) > 110) {
       const to = Math.sign(dx) * 500;

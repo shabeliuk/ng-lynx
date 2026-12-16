@@ -1,11 +1,11 @@
 /**
- * SVG strings built from numbers, as `'main thread'` functions so a Main-Thread loop
- * can call them every frame (they also run on the Background Thread).
+ * SVG strings built from numbers. A main-thread module (`mainThreadModules` in
+ * lynx.config.ts), so a Main-Thread loop can call them every frame; the Background
+ * Thread imports them too, as plain functions.
  */
 
 /** A closed polygon of `n` points, morphing from a circle (k=0) to a star (k=1). */
 export function morphSvg(k: number, hue: number): string {
-  'main thread';
   const n = 10;
   const points: string[] = [];
   for (let i = 0; i < n; i++) {
@@ -18,14 +18,12 @@ export function morphSvg(k: number, hue: number): string {
 
 /** A progress ring at `p` (0..1). */
 export function ringSvg(p: number): string {
-  'main thread';
   const c = 2 * Math.PI * 42;
   return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="42" fill="none" stroke="#1d2544" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#4cc9f0" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - p)).toFixed(2)}" transform="rotate(-90 50 50)"/></svg>`;
 }
 
 /** Points of a heart curve, and its length, for line drawing. */
 export function heartPoints(): { d: string; length: number } {
-  'main thread';
   let d = '';
   let length = 0;
   let px = 0;
@@ -44,13 +42,11 @@ export function heartPoints(): { d: string; length: number } {
 
 /** The heart drawn up to `p` (0..1) with stroke-dashoffset. */
 export function drawSvg(p: number, d: string, length: number): string {
-  'main thread';
   return `<svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg"><path d="${d}" fill="${p >= 1 ? '#f72585' : 'none'}" fill-opacity="${p >= 1 ? '0.25' : '0'}" stroke="#f72585" stroke-width="4" stroke-linejoin="round" stroke-dasharray="${length.toFixed(1)}" stroke-dashoffset="${(length * (1 - p)).toFixed(1)}"/></svg>`;
 }
 
 /** A wave of bars, for an audio-visualiser look. */
 export function barsSvg(t: number): string {
-  'main thread';
   let bars = '';
   for (let i = 0; i < 24; i++) {
     const h = 10 + 40 * (0.5 + 0.5 * Math.sin(t * 4 + i * 0.5)) * (0.6 + 0.4 * Math.sin(t * 1.3 + i));
