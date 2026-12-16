@@ -1,6 +1,12 @@
-import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, type ElementRef, signal, viewChild } from '@angular/core';
-import { asLynxElement, lynxAssetUrl } from 'ng-lynx';
-import { LYNX_ELEMENTS } from 'ng-lynx/elements';
+import { ChangeDetectionStrategy, Component, type ElementRef, signal, viewChild } from '@angular/core';
+import { asLynxElement, type LynxInvokeOptions, lynxAssetUrl } from 'ng-lynx';
+import {
+  LYNX_ELEMENTS,
+  LynxAnimaxView,
+  type LynxAnimaxErrorEvent,
+  type LynxAnimaxEvent,
+  type LynxAnimaxReadyEvent,
+} from 'ng-lynx/elements';
 
 import { DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
@@ -125,44 +131,30 @@ const BOUNCE = JSON.stringify({
   ],
 });
 
-interface AnimaxDetail {
-  current?: number;
-  total?: number;
-  loopIndex?: number;
-  code?: number;
-  data?: string;
-}
-
-/** Angular types an unknown element's $event as a DOM Event; the payload is in detail. */
-function detailOf(event: unknown): AnimaxDetail {
-  return (event as { detail?: AnimaxDetail } | null)?.detail ?? {};
-}
-
 /**
  * `<animax-view>`, Lynx's native Lottie player (AnimaX), built into Lynx Explorer
- * on iOS and Android. Not one of ng-lynx's known elements: the tag goes in the
- * plugin's nativeElements and the component uses CUSTOM_ELEMENTS_SCHEMA. Its
- * methods go through invoke() and its events bind like any other.
+ * on iOS and Android. The tag goes in the plugin's nativeElements, and the
+ * LynxAnimaxView directive types its attributes and events. Its methods go through
+ * asLynxElement<'animax-view'>(el).invoke(), typed too.
  */
 @Component({
   selector: 'l-animax',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'fill' },
-  imports: [LYNX_ELEMENTS, DemoPage, DemoCase],
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  imports: [LYNX_ELEMENTS, LynxAnimaxView, DemoPage, DemoCase],
   template: `
     <demo-page title="AnimaX (Lottie)" family="Lynx">
       <demo-case title="Inline JSON, autoplay, loop" note="A hand-written Lottie (squash-and-stretch bounce over a shadow) passed through the json attribute. Needs nativeElements: ['animax-view'] in the plugin options: without it ng-lynx turns the unknown tag into a plain view, nothing draws, and a dev build warns with the option to set." status="ok">
         <view class="ax-surface">
-          <animax-view class="ax-view" [json]="bounce" [autoplay]="true" [loop]="true" (ready)="log('inline', 'ready', $event)" (error)="log('inline', 'error', $event)"></animax-view>
+          <animax-view class="ax-view" [json]="bounce" [autoplay]="true" [loop]="true" (ready)="log('inline', $event)" (error)="log('inline', $event)"></animax-view>
         </view>
         <text class="mono">{{ inlineLog() }}</text>
       </demo-case>
 
       <demo-case title="src URL, half speed, auto-reverse" note="A Lottie file (a spinning, colour-shifting square) loaded by URL from next to the bundle, with speed 0.5 and auto-reverse. (The official sample's CDN didn't resolve from the test network.)" status="ok">
         <view class="ax-surface">
-          <animax-view class="ax-view" [src]="remote" [autoplay]="true" [loop]="true" [speed]="0.5" auto-reverse="true" (ready)="log('remote', 'ready', $event)" (error)="log('remote', 'error', $event)"></animax-view>
+          <animax-view class="ax-view" [src]="remote" [autoplay]="true" [loop]="true" [speed]="0.5" [auto-reverse]="true" (ready)="log('remote', $event)" (error)="log('remote', $event)"></animax-view>
         </view>
         <text class="mono">{{ remoteLog() }}</text>
       </demo-case>
@@ -174,7 +166,7 @@ function detailOf(event: unknown): AnimaxDetail {
             class="ax-view"
             [json]="bounce"
             [autoplay]="false"
-            loop-count="2"
+            [loop-count]="2"
             (ready)="onReady($event)"
             (start)="event('start')"
             (repeat)="event('repeat')"
@@ -184,18 +176,31 @@ function detailOf(event: unknown): AnimaxDetail {
           ></animax-view>
         </view>
         <view class="row">
-          <view class="btn" (tap)="call('play')"><text class="btn-label">Play</text></view>
-          <view class="btn" (tap)="call('pause')"><text class="btn-label">Pause</text></view>
-          <view class="btn" (tap)="call('resume')"><text class="btn-label">Resume</text></view>
-          <view class="btn" (tap)="call('stop')"><text class="btn-label">Stop</text></view>
+          <view class="btn" (tap)="call({ method: 'play' })"><text class="btn-label">Play</text></view>
+          <view class="btn" (tap)="call({ method: 'pause' })"><text class="btn-label">Pause</text></view>
+          <view class="btn" (tap)="call({ method: 'resume' })"><text class="btn-label">Resume</text></view>
+          <view class="btn" (tap)="call({ method: 'stop' })"><text class="btn-label">Stop</text></view>
           <view class="btn" (tap)="seekTo(30)"><text class="btn-label">Frame 30</text></view>
         </view>
         <text class="mono">frame {{ frame() }} / {{ total() }} · {{ events() }}</text>
       </demo-case>
 
-      <demo-case title="A broken src fires error" note="A URL that doesn't exist should fire (error) with a code. It does on both platforms, with code 1 in the event while Explorer's red box shows code 700." status="ok">
+      <demo-case title="Query methods and playSegment" note="Through the typed invoke(): playSegment plays frames 15 to 45; getDuration gives { data: ms } (1999 for 60 frames at 30 fps), getCurrentFrame the frame as a bare number (45 after the segment), isAnimating { data: true } while it plays. The same on iOS and Android." status="ok">
         <view class="ax-surface ax-surface-small">
-          <animax-view class="ax-view" src="https://example.invalid/missing.json" [autoplay]="true" (error)="log('broken', 'error', $event)" (ready)="log('broken', 'ready', $event)"></animax-view>
+          <animax-view #query class="ax-view" [json]="bounce" [autoplay]="false" [keeplastframe]="true"></animax-view>
+        </view>
+        <view class="row">
+          <view class="btn" (tap)="segment()"><text class="btn-label">15→45</text></view>
+          <view class="btn" (tap)="ask('getDuration')"><text class="btn-label">Duration</text></view>
+          <view class="btn" (tap)="ask('getCurrentFrame')"><text class="btn-label">Frame</text></view>
+          <view class="btn" (tap)="ask('isAnimating')"><text class="btn-label">Playing?</text></view>
+        </view>
+        <text class="mono">{{ queryLog() }}</text>
+      </demo-case>
+
+      <demo-case title="A broken src fires error" note="A URL that doesn't exist should fire (error) with a code. It does on both platforms, with code 1 and the message in detail.msg (not data, as Lynx's example types it), while Explorer's red box shows code 700." status="ok">
+        <view class="ax-surface ax-surface-small">
+          <animax-view class="ax-view" src="https://example.invalid/missing.json" [autoplay]="true" (error)="log('broken', $event)" (ready)="log('broken', $event)"></animax-view>
         </view>
         <text class="mono">{{ brokenLog() }}</text>
       </demo-case>
@@ -212,23 +217,25 @@ export class LynxAnimaxDemo {
   protected readonly frame = signal(0);
   protected readonly total = signal(0);
   protected readonly events = signal('no events yet');
+  protected readonly queryLog = signal('not asked yet');
   private readonly player = viewChild.required<ElementRef>('player');
+  private readonly query = viewChild.required<ElementRef>('query');
 
-  protected log(which: 'inline' | 'remote' | 'broken', name: string, event: unknown): void {
-    const d = detailOf(event);
-    const text = name === 'error' ? `error ${d.code ?? '?'}: ${String(d.data ?? '').slice(0, 60)}` : `ready, ${Math.round(d.total ?? 0)} frames`;
+  protected log(which: 'inline' | 'remote' | 'broken', event: LynxAnimaxReadyEvent | LynxAnimaxErrorEvent): void {
+    const d = event.detail;
+    const text = 'code' in d ? `error ${d.code}: ${d.msg.slice(0, 60)}` : `ready, ${Math.round(d.total)} frames`;
     ({ inline: this.inlineLog, remote: this.remoteLog, broken: this.brokenLog })[which].set(text);
   }
 
-  protected onReady(event: unknown): void {
-    const total = Math.ceil(detailOf(event).total ?? 0);
+  protected onReady(event: LynxAnimaxReadyEvent): void {
+    const total = Math.ceil(event.detail.total);
     this.total.set(total);
     this.event('ready');
-    this.call('subscribeUpdateEvents', { frames: Array.from({ length: total + 1 }, (_, i) => i) });
+    this.call({ method: 'subscribeUpdateEvents', params: { frames: Array.from({ length: total + 1 }, (_, i) => i) } });
   }
 
-  protected onUpdate(event: unknown): void {
-    this.frame.set(Math.round(detailOf(event).current ?? 0));
+  protected onUpdate(event: LynxAnimaxEvent): void {
+    this.frame.set(Math.round(event.detail.current));
   }
 
   protected event(name: string): void {
@@ -236,16 +243,35 @@ export class LynxAnimaxDemo {
   }
 
   protected seekTo(frame: number): void {
-    this.call('pause');
-    this.call('seek', { frame }, () => this.frame.set(frame));
+    this.call({ method: 'pause' });
+    this.call({ method: 'seek', params: { frame }, success: () => this.frame.set(frame) });
   }
 
-  protected call(method: string, params?: Record<string, unknown>, done?: () => void): void {
-    asLynxElement(this.player().nativeElement).invoke({
-      method,
-      params,
-      success: () => done?.(),
-      fail: (err: unknown) => this.event(`${method}-failed:${JSON.stringify(err).slice(0, 40)}`),
+  protected call(options: LynxInvokeOptions<'animax-view'>): void {
+    asLynxElement<'animax-view'>(this.player().nativeElement).invoke({
+      fail: (err: unknown) => this.event(`${options.method}-failed:${JSON.stringify(err).slice(0, 40)}`),
+      ...options,
     });
+  }
+
+  protected segment(): void {
+    asLynxElement<'animax-view'>(this.query().nativeElement).invoke({
+      method: 'playSegment',
+      params: { startFrame: 15, endFrame: 45 },
+      success: () => this.queryLog.set('playSegment ok'),
+      fail: (err) => this.queryLog.set(`playSegment failed: ${JSON.stringify(err)}`),
+    });
+  }
+
+  protected ask(method: 'getDuration' | 'getCurrentFrame' | 'isAnimating'): void {
+    const player = asLynxElement<'animax-view'>(this.query().nativeElement);
+    const fail = (err: unknown) => this.queryLog.set(`${method} failed: ${JSON.stringify(err)}`);
+    if (method === 'getDuration') {
+      player.invoke({ method, fail, success: (res) => this.queryLog.set(`duration ${res.data} ms`) });
+    } else if (method === 'getCurrentFrame') {
+      player.invoke({ method, fail, success: (frame) => this.queryLog.set(`frame ${frame}`) });
+    } else {
+      player.invoke({ method, fail, success: (res) => this.queryLog.set(res.data ? 'playing' : 'not playing') });
+    }
   }
 }

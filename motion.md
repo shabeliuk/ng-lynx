@@ -228,7 +228,7 @@ Android emulator (Pixel, API 35, Lynx Explorer 4.2, PrimJS), 2026-12-16. Every d
 case carries its verdict on screen (**works**, **partly**, **not on Lynx**); the
 per-screen list is in [`examples/motion/README.md`](examples/motion/README.md).
 
-**128 cases: 99 work, 8 work partly, 21 don't.** The 21 are mostly the parts of
+**129 cases: 100 work, 8 work partly, 21 don't.** The 21 are mostly the parts of
 Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
 `animate.*` forms), each shown next to the ng-lynx way that does work.
 
@@ -303,8 +303,13 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
     in the plugin's `nativeElements`; without that, ng-lynx renders a plain
     `<view>` with nothing drawn. A dev build now warns, naming the option.
   - Verified: inline `json`, a `src` URL, `speed`, `auto-reverse`, and
-    play/pause/resume/stop/seek through `invoke()`. Events `ready`, `start`,
-    `cancel`, `completion`, `update` and `error` fire.
+    play/pause/resume/stop/seek/playSegment through `invoke()`. Events `ready`,
+    `start`, `cancel`, `completion`, `update` and `error` fire.
+  - `getDuration` answers `{ data }` in milliseconds, `getCurrentFrame` the frame
+    itself, `isAnimating` `{ data: boolean }`. `error` carries `{ code, msg }`.
+    `objectfit` changed nothing. Same on both platforms.
+  - ng-lynx types all of it: `LynxAnimaxView` for the template, and
+    `asLynxElement<'animax-view'>` for `invoke()`.
   - `loop` overrides `loop-count`.
   - On iOS, `loop-count="2"` fires no `repeat` event, and a seek after
     `completion` reports success but doesn't redraw.
@@ -370,7 +375,7 @@ All three run on both platforms:
 
 ### 6. Gaps in ng-lynx this turned up
 
-Items 1–5 are fixed in ng-lynx on this branch; 6 and 7 are not.
+Items 1–5 and 7 are fixed in ng-lynx on this branch; 6 is not.
 
 1. **Fixed.** `LynxAnimationEvent` declared `animation_name` / `animation_type` at
    the top level, but they arrive in `event.detail`. `LynxAnimationEvent` and
@@ -395,10 +400,14 @@ Items 1–5 are fixed in ng-lynx on this branch; 6 and 7 are not.
 6. **Not fixed.** The project's `tsc` doesn't type-check templates; only the
    rspeedy build does, so template errors show up only there. That is how the
    example is set up, not something in the library.
-7. **Not fixed.** On an element Angular doesn't know (`CUSTOM_ELEMENTS_SCHEMA`),
-   `$event` is typed as a DOM `Event`, so reading `detail` needs a cast. Angular's
-   compiler types it, and ng-lynx has no hook into that short of declaring each
-   native element as a directive.
+7. **Fixed.** On an element Angular doesn't know (`CUSTOM_ELEMENTS_SCHEMA`),
+   `$event` was typed as a DOM `Event`, so reading `detail` needed a cast. Angular
+   types it from a directive whose selector is the tag, so ng-lynx now has one for
+   `<animax-view>` (`LynxAnimaxView`, outside `LYNX_ELEMENTS`), and AnimaX's
+   methods are in the typed `invoke()`. For other native elements, docs/18 shows
+   how an app declares its own directive by extending `LynxStandardElement`.
+   Checking the payloads on both platforms found that `error` carries `msg`, not
+   the `data` Lynx's own AnimaX example types.
 
 ### 7. How it was tested
 

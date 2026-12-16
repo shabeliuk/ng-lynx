@@ -65,7 +65,7 @@ seen.
 | `l-enter-leave` | lynxEnter / lynxLeave | 4 | 0 | 0 | [enter-leave.component.ts](src/lynx/enter-leave.component.ts) |
 | `l-mt-tween` | Main-thread tweens | 4 | 0 | 0 | [mt-tween.component.ts](src/lynx/mt-tween.component.ts) |
 | `l-motion` | @lynx-js/motion | 4 | 0 | 0 | [motion-lib.component.ts](src/lynx/motion-lib.component.ts) |
-| `l-animax` | &lt;animax-view&gt; | 3 | 1 | 0 | [animax.component.ts](src/lynx/animax.component.ts) |
+| `l-animax` | &lt;animax-view&gt; | 4 | 1 | 0 | [animax.component.ts](src/lynx/animax.component.ts) |
 
 ### Angular
 
@@ -103,4 +103,4 @@ seen.
 | `s-onboarding` | Onboarding | 1 | 0 | 0 | [onboarding.component.ts](src/showcase/onboarding.component.ts) |
 | `s-product` | Product card | 1 | 0 | 0 | [product.component.ts](src/showcase/product.component.ts) |
 
-**Total: 128 cases, 99 work, 8 partly, 21 not on Lynx.**
+**Total: 129 cases, 100 work, 8 partly, 21 not on Lynx.**
