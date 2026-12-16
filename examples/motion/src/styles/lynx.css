@@ -849,3 +849,8 @@
 .lm-ball-2 { background-color: #4cc9f0; }
 .lm-ball-3 { background-color: #ffd166; }
 .lm-ball-4 { background-color: #06d6a0; }
+
+/* AnimaX */
+.ax-surface { height: 200px; margin-top: 6px; border-radius: 14px; background-color: #f1f3f8; align-items: center; justify-content: center; }
+.ax-surface-small { height: 80px; }
+.ax-view { width: 200px; height: 200px; }

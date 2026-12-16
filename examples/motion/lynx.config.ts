@@ -26,6 +26,9 @@ export default defineConfig({
       enableNewGesture: true,
       // Plain helpers that 'main thread' functions import: loaded on the Main Thread.
       mainThreadModules: ['./src/shared/easing.ts', './src/shared/page-scroll.ts', './src/other/svg-shapes.ts', './src/showcase/timeline.ts'],
+      // AnimaX's Lottie player, registered natively by Lynx Explorer. Without this
+      // ng-lynx turns the unknown tag into a plain <view>.
+      nativeElements: ['animax-view'],
     }),
   ],
 });
