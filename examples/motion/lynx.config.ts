@@ -25,7 +25,7 @@ export default defineConfig({
       // `[lynxGesture]` needs the engine's new gesture handlers.
       enableNewGesture: true,
       // Plain helpers that 'main thread' functions import: loaded on the Main Thread.
-      mainThreadModules: ['./src/shared/easing.ts', './src/shared/page-scroll.ts', './src/other/svg-shapes.ts'],
+      mainThreadModules: ['./src/shared/easing.ts', './src/shared/page-scroll.ts', './src/other/svg-shapes.ts', './src/showcase/timeline.ts'],
     }),
   ],
 });
