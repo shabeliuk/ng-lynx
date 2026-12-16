@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { backgroundFunction, LynxEnter, LynxLeave, LynxMainThread, mainThreadRef, runOnMainThread } from 'ng-lynx';
+import { backgroundFunction, LynxEnter, LynxMainThread, mainThreadRef, runOnMainThread } from 'ng-lynx';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { mainThreadLynx, runOnBackground, type MainThreadElement, type MainThreadTouchEvent, type WorkletContext } from 'ng-lynx/worklet';
 
@@ -35,7 +35,7 @@ interface Page {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'fill' },
-  imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxEnter, LynxLeave],
+  imports: [LYNX_ELEMENTS, DemoPage, DemoCase, LynxMainThread, LynxEnter],
   template: `
     <demo-page title="Onboarding" family="Showcase">
       <demo-case

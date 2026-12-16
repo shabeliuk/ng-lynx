@@ -30,6 +30,7 @@ import { LynxEnterLeaveDemo } from './lynx/enter-leave.component.js';
 import { LynxEventsDemo } from './lynx/events.component.js';
 import { LynxKeyframesDemo } from './lynx/keyframes.component.js';
 import { LynxMtTweenDemo } from './lynx/mt-tween.component.js';
+import { LynxMotionLibDemo } from './lynx/motion-lib.component.js';
 import { LynxRotateBorderDemo } from './lynx/rotate-border.component.js';
 import { LynxSpringKeyframesDemo } from './lynx/spring-kf.component.js';
 import { LynxTimingDemo } from './lynx/timing.component.js';
@@ -52,6 +53,7 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
     LynxAnimateDemo,
     LynxEnterLeaveDemo,
     LynxMtTweenDemo,
+    LynxMotionLibDemo,
     AngularOpenCloseDemo,
     AngularAutoHeightDemo,
     AngularEnterLeaveDemo,
@@ -86,6 +88,7 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
       @case ('l-animate') { <l-animate /> }
       @case ('l-enter-leave') { <l-enter-leave /> }
       @case ('l-mt-tween') { <l-mt-tween /> }
+      @case ('l-motion') { <l-motion /> }
       @case ('a-open-close') { <a-open-close /> }
       @case ('a-auto-height') { <a-auto-height /> }
       @case ('a-enter-leave') { <a-enter-leave /> }
