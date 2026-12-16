@@ -41,7 +41,7 @@ interface Page {
       <demo-case
         title="Swipe through three pages"
         note="Drag sideways or flick. Pages follow the finger on the Main Thread; three layers per page move at different depths; the dots stretch with the offset; release springs to a page. The Background Thread hears the settled page only."
-        status="test"
+        status="ok"
       >
         <view class="ob-stage" [lynxMainThread]="{ touchstart: grab, touchmove: drag, touchend: release, touchcancel: release }">
           <view id="ob-row" class="ob-row">

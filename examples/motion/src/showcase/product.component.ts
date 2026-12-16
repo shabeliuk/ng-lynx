@@ -30,7 +30,7 @@ interface Swatch {
       <demo-case
         title="Like, pick, add to cart"
         note="Like: animate() pop plus an 8-dot burst. Colour: a background-color transition and a lynxEnter / lynxLeave swap. Quantity and badge: odometer columns. Add to cart: a copy flies along an arc of animate() keyframes into the cart, which bounces."
-        status="test"
+        status="ok"
       >
         <view class="pc-card">
           <view class="pc-top">

@@ -35,7 +35,7 @@ const IDS = ['day', 'sunset', 'sun', 'moon', 'stars', 'dim', 'hero', 'arm', 'bir
       <demo-case
         title="A walk home"
         note="One Main-Thread clock drives the story (sky, sun, moon, the walk, the lights) through setStyleProperty; CSS keyframes run the loops (blink, twinkle, wings, smoke); the caption crossfades from the Background Thread. Tap the bar to scrub."
-        status="test"
+        status="ok"
       >
         <view class="cc-stage">
           <view class="cc-layer cc-night"></view>
