@@ -1,0 +1,5 @@
+# Xcode writes the signing team you pick into project.pbxproj. The signing-team filter takes
+# those lines out of what git stores (the file on disk keeps them), so a team never reaches a
+# commit; the team lives in Signing.local.xcconfig, which is gitignored (see Signing.xcconfig).
+# `npm run ios:device` turns the filter on for this clone. Without it, git stores the file as is.
+SparklingGo.xcodeproj/project.pbxproj filter=signing-team
