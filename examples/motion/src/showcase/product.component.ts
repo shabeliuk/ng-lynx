@@ -121,7 +121,7 @@ export class ShowcaseProductDemo {
   private stamp = 0;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearTimeout));
+    inject(DestroyRef).onDestroy(() => this.timers.forEach((timer) => clearTimeout(timer)));
   }
 
   protected like(): void {

@@ -8,7 +8,7 @@ import { BALLOON, CLOUD, SUN_CORE, SUN_RAYS, WINDMILL_BLADES, WINDMILL_TOWER } f
 /**
  * Layered SVG: each moving part is its own `<svg>`, positioned and animated as a
  * view with CSS — the "cut-out animation" way, and what makes SVG move on Lynx
- * whatever its renderer does with SMIL.
+ * where SMIL inside an SVG doesn't (see motion.md).
  */
 @Component({
   selector: 'o-svg-layers',

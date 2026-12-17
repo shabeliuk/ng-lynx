@@ -12,7 +12,7 @@ Four families:
   `<animax-view>` Lottie player.
 - **Angular**: Angular's CSS animation guide as written, next to the ng-lynx way
   where the original doesn't run on Lynx.
-- **Other**: SVG (SMIL, layered, procedural), springs, FLIP, particles, sprites,
+- **Other**: SVG (layered, procedural), springs, FLIP, particles, sprites,
   parallax, swipe cards, loaders.
 - **Showcase**: a cartoon clip with a scrubbable timeline, a parallax onboarding,
   and a product card full of micro-interactions.
@@ -38,7 +38,8 @@ In [`lynx.config.ts`](lynx.config.ts):
   import (easing, page-scroll lock, SVG shapes, the showcase timeline). A helper
   left out of this list reaches the Main Thread as a stub and throws.
 - `nativeElements: ['animax-view']`: without it ng-lynx renders the AnimaX tag as
-  a plain `<view>`.
+  a plain `<view>`. The host app also has to ship AnimaX: Lynx Explorer does, and
+  so does the `genui` example's iOS app (see its README, "Engine version").
 - `enableCSSSelector`, `enableCSSInheritance`, `enableNewGesture`.
 
 `public/animax/spin.json` is a hand-written Lottie served next to the bundle for
@@ -84,7 +85,6 @@ seen.
 
 | Screen | Title | works | partly | no | Source |
 | --- | --- | --- | --- | --- | --- |
-| `o-svg-smil` | SVG SMIL | 0 | 0 | 8 | [svg-smil.component.ts](src/other/svg-smil.component.ts) |
 | `o-svg-layers` | Layered SVG | 4 | 0 | 0 | [svg-layers.component.ts](src/other/svg-layers.component.ts) |
 | `o-svg-procedural` | Procedural SVG | 4 | 0 | 0 | [svg-procedural.component.ts](src/other/svg-procedural.component.ts) |
 | `o-spring` | Spring physics | 3 | 0 | 0 | [spring.component.ts](src/other/spring.component.ts) |
@@ -103,4 +103,6 @@ seen.
 | `s-onboarding` | Onboarding | 1 | 0 | 0 | [onboarding.component.ts](src/showcase/onboarding.component.ts) |
 | `s-product` | Product card | 1 | 0 | 0 | [product.component.ts](src/showcase/product.component.ts) |
 
-**Total: 129 cases, 100 work, 8 partly, 21 not on Lynx.**
+**Total: 121 cases, 100 work, 8 partly, 13 not on Lynx.** SVG SMIL had its own screen
+until its 8 samples were measured: none moves on Lynx, so the screen was removed and
+the result is kept in [motion.md](../../motion.md#3-other-techniques-results).

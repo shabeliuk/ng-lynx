@@ -122,7 +122,7 @@ export class OtherSpriteDemo {
   private readonly sentence = 'Lynx draws it, Angular decides it, the threads keep it smooth.';
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.timers.forEach(clearInterval));
+    inject(DestroyRef).onDestroy(() => this.timers.forEach((timer) => clearInterval(timer)));
     this.type();
     this.countTo();
     this.timers.push(setInterval(() => this.seconds.update((s) => s + 1), 1000));

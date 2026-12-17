@@ -198,11 +198,8 @@ const BOUNCE = JSON.stringify({
         <text class="mono">{{ queryLog() }}</text>
       </demo-case>
 
-      <demo-case title="A broken src fires error" note="A URL that doesn't exist should fire (error) with a code. It does on both platforms, with code 1 and the message in detail.msg (not data, as Lynx's example types it), while Explorer's red box shows code 700." status="ok">
-        <view class="ax-surface ax-surface-small">
-          <animax-view class="ax-view" src="https://example.invalid/missing.json" [autoplay]="true" (error)="log('broken', $event)" (ready)="log('broken', $event)"></animax-view>
-        </view>
-        <text class="mono">{{ brokenLog() }}</text>
+      <demo-case title="When a file fails to load" note="Described rather than run, so the demo raises no real error. When a src can't be loaded (a wrong URL, no network), the view stays empty and fires (error) with the code in detail.code and the text in detail.msg (not detail.data, as Lynx's example types it). Measured on iOS and Android with a URL that doesn't exist: code 1. Lynx Explorer's developer tools also show it in a red box, as code 700 with the NSError text on iOS. The two players above log (error) this way." status="ok">
+        <text class="mono">(error) → error 1: Error Domain=… (the loader's message)</text>
       </demo-case>
     </demo-page>
   `,
@@ -213,7 +210,6 @@ export class LynxAnimaxDemo {
   protected readonly remote = lynxAssetUrl('animax/spin.json');
   protected readonly inlineLog = signal('waiting for ready');
   protected readonly remoteLog = signal('waiting for ready');
-  protected readonly brokenLog = signal('waiting for error');
   protected readonly frame = signal(0);
   protected readonly total = signal(0);
   protected readonly events = signal('no events yet');
@@ -221,10 +217,10 @@ export class LynxAnimaxDemo {
   private readonly player = viewChild.required<ElementRef>('player');
   private readonly query = viewChild.required<ElementRef>('query');
 
-  protected log(which: 'inline' | 'remote' | 'broken', event: LynxAnimaxReadyEvent | LynxAnimaxErrorEvent): void {
+  protected log(which: 'inline' | 'remote', event: LynxAnimaxReadyEvent | LynxAnimaxErrorEvent): void {
     const d = event.detail;
     const text = 'code' in d ? `error ${d.code}: ${d.msg.slice(0, 60)}` : `ready, ${Math.round(d.total)} frames`;
-    ({ inline: this.inlineLog, remote: this.remoteLog, broken: this.brokenLog })[which].set(text);
+    ({ inline: this.inlineLog, remote: this.remoteLog })[which].set(text);
   }
 
   protected onReady(event: LynxAnimaxReadyEvent): void {

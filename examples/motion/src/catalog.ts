@@ -43,7 +43,6 @@ export const DEMOS: Demo[] = [
   { id: 'a-route', family: 'angular', title: 'Route transitions', blurb: 'View Transitions vs enter/leave pages' },
 
   // Other — SVG and modern motion design.
-  { id: 'o-svg-smil', family: 'other', title: 'SVG SMIL', blurb: '<animate>, <animateTransform>, <animateMotion>, <set>' },
   { id: 'o-svg-layers', family: 'other', title: 'Layered SVG', blurb: 'SVG parts as views, animated with CSS' },
   { id: 'o-svg-procedural', family: 'other', title: 'Procedural SVG', blurb: 'line drawing, morphing, progress ring' },
   { id: 'o-spring', family: 'other', title: 'Spring physics', blurb: 'drag and release into a spring' },

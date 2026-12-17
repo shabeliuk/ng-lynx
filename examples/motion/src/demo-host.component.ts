@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 import { demoById } from './catalog.js';
-import { OtherSvgSmilDemo } from './other/svg-smil.component.js';
 import { OtherSvgLayersDemo } from './other/svg-layers.component.js';
 import { OtherSvgProceduralDemo } from './other/svg-procedural.component.js';
 import { OtherSpringDemo } from './other/spring.component.js';
@@ -64,7 +63,6 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
     AngularReorderDemo,
     AngularProgrammaticDemo,
     AngularRouteDemo,
-    OtherSvgSmilDemo,
     OtherSvgLayersDemo,
     OtherSvgProceduralDemo,
     OtherSpringDemo,
@@ -100,7 +98,6 @@ import { LynxTransitionDemo } from './lynx/transition.component.js';
       @case ('a-reorder') { <a-reorder /> }
       @case ('a-programmatic') { <a-programmatic /> }
       @case ('a-route') { <a-route /> }
-      @case ('o-svg-smil') { <o-svg-smil /> }
       @case ('o-svg-layers') { <o-svg-layers /> }
       @case ('o-svg-procedural') { <o-svg-procedural /> }
       @case ('o-spring') { <o-spring /> }

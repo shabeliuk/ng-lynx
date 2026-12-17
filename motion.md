@@ -176,7 +176,7 @@ per shape, no CSS cascade into it, iOS ignores `<style>` blocks). So:
 
 | SVG technique | On Lynx |
 | --- | --- |
-| SMIL | depends on the native SVG renderer — tested (expected: static first frame) |
+| SMIL | not supported: each sample draws its first frame and stays there (measured, see Results) |
 | CSS keyframes on inner shapes | impossible (shapes aren't elements) |
 | Animate the whole `<svg>` view (transform, opacity) | works — it's a view |
 | **Layered SVG**: one `<svg>` per part, parts positioned and animated as views | works — the cut-out-animation method for cartoons |
@@ -213,7 +213,7 @@ screen (screens switch with a `lynxEnter`/`lynxLeave` slide, itself a technique)
 - **Angular** (`A*`): every example from section 2 replicated as written where
   possible, each with a "works on Lynx?" note and the ng-lynx alternative next to
   it.
-- **Other** (`O*`): SVG SMIL probe, layered SVG, line drawing, morphing, progress
+- **Other** (`O*`): layered SVG, line drawing, morphing, progress
   ring, springs, FLIP, particles, sprite `steps()`, parallax, swipe cards.
 - **Showcase** (`S*`): complex pieces combining techniques — a short cartoon clip
   with a scene timeline, an interactive onboarding/parallax scene, and an
@@ -228,9 +228,10 @@ Android emulator (Pixel, API 35, Lynx Explorer 4.2, PrimJS), 2026-12-16. Every d
 case carries its verdict on screen (**works**, **partly**, **not on Lynx**); the
 per-screen list is in [`examples/motion/README.md`](examples/motion/README.md).
 
-**129 cases: 100 work, 8 work partly, 21 don't.** The 21 are mostly the parts of
-Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
-`animate.*` forms), each shown next to the ng-lynx way that does work.
+**121 cases: 100 work, 8 work partly, 13 don't.** The 13 are mostly the parts of
+Angular's guide that need the browser (5 of them Angular `animate.*` forms), each
+shown next to the ng-lynx way that does work. SVG SMIL is not counted: its screen
+was removed once it was measured (below).
 
 ### What to reach for
 
@@ -302,6 +303,11 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
   - Lynx Explorer ships AnimaX on both platforms. It works once the tag is listed
     in the plugin's `nativeElements`; without that, ng-lynx renders a plain
     `<view>` with nothing drawn. A dev build now warns, naming the option.
+  - An app of your own has to ship AnimaX itself. The `genui` example's iOS app
+    does, since 2026-12-17: Lynx 4.0.3 pods, the `AnimaX` pod, and Lynx's
+    bridge vendored from its 4.1.0 tag (XElement ships it only from 4.2). The
+    whole AnimaX screen works there on a real iPhone, as in Explorer. A 3.9
+    engine can't take the `AnimaX` pod at all.
   - Verified: inline `json`, a `src` URL, `speed`, `auto-reverse`, and
     play/pause/resume/stop/seek/playSegment through `invoke()`. Events `ready`,
     `start`, `cancel`, `completion`, `update` and `error` fire.
@@ -335,8 +341,14 @@ Angular's guide that need the browser (8 of them SMIL samples and 5 Angular
 
 ### 3. Other techniques: results
 
-- **SVG SMIL**: none of the 8 samples move on either platform. Each draws its
-  first frame and stays there.
+- **SVG SMIL is not supported.** Lynx draws an `<svg>` as one native picture from
+  its `content`, and its renderer ignores SMIL. Eight samples were measured on iOS
+  and Android, and none moved: `<set>`, `<animate>` (`repeatCount`, `fill="freeze"`,
+  `values` + `keyTimes` + `keySplines`), `<animateTransform type="rotate">`,
+  `<animateMotion>` along a path, and `stroke-dashoffset` and fill colour driven
+  by SMIL. Each draws its first frame and stays there. The motion lab had a screen
+  for them; it was removed so the demo doesn't show pictures that never move. Use layered SVG or rewrite `content` per
+  frame (procedural SVG) instead.
 - **SVG fills**: an `hsl()` fill inside `<svg content>` draws grey; convert to hex.
   CSS `hsl()` on elements is fine.
 - **Layered SVG** (one `<svg>` per part, animated as views): windmill, sun with
