@@ -30,6 +30,16 @@ Open the printed `main.lynx.bundle` URL in Lynx Explorer. Add `?screen=<id>` (fo
 example `?screen=s-cartoon`) to open one screen directly; Explorer passes the
 query to the app.
 
+**Device test.** `packages/device-tests/flows/example-motion.yaml` opens every
+screen from the home list, taps Back, and checks the animation events, the
+`@lynx-js/motion` spring and AnimaX's `ready`. Measured 2026-12-17: Lynx Explorer
+4.2 on the iOS simulator 7 min 19 s, on the Android emulator (CI's 320x640
+screen) 18 min 28 s; the genui app (Lynx 4.0.3) on the iOS simulator, through
+`test:iphone`'s XCUITest, 91 s. Most of the Maestro time goes on waiting for the
+home screen to keep still before each tap, which it never does (the logo
+orbits): on Android about 20 s a tap. Back returns to the card it left, so no
+step scrolls far.
+
 ## Build options it relies on
 
 In [`lynx.config.ts`](lynx.config.ts):

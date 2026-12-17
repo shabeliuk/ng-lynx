@@ -23,7 +23,12 @@ import { Nav } from './shared/nav.js';
           <text class="home-subtitle">Animation on Lynx with Angular</text>
         </view>
       </view>
-      <scroll-view class="page-scroll" scroll-orientation="vertical">
+      <scroll-view
+        class="page-scroll"
+        scroll-orientation="vertical"
+        [initial-scroll-offset]="nav.homeScrollTop"
+        (scroll)="nav.homeScrollTop = $event.detail.scrollTop"
+      >
         <view class="page-content">
           @for (family of families; track family.id; let f = $index) {
             <view class="family family-{{ family.id }}">

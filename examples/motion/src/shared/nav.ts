@@ -6,6 +6,8 @@ export class Nav {
   readonly screen = signal('home');
   /** Which way the last move went, so the slide runs the right way. */
   readonly forward = signal(true);
+  /** How far the home list was scrolled, so Back returns to the same card. */
+  homeScrollTop = 0;
 
   open(id: string): void {
     this.forward.set(true);
