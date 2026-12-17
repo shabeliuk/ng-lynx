@@ -8,7 +8,13 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
-Gaps the motion lab (`examples/motion`, `motion.md`) turned up.
+## [1.3.0] - 2026-12-17
+
+Closes the gaps the motion lab (`examples/motion`, `motion.md`) turned up: `@lynx-js/motion`
+takes an ng-lynx element, animation events are typed where the engine puts their fields, dev
+builds warn about a tag that falls back to a plain `<view>`, and `<animax-view>` is typed.
+Nothing is removed. Two event fields are deprecated (`animation_name` and `animation_type` at
+the top level of `LynxAnimationEvent` and `LynxTransitionEvent`).
 
 ### Added
 
@@ -552,7 +558,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.0.1...v1.1.0
