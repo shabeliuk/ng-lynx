@@ -10,7 +10,7 @@ which parts are experimental and may change in a minor release, is in
 
 ## [1.3.0] - 2026-12-17
 
-Closes the gaps the motion lab (`examples/motion`, `motion.md`) turned up: `@lynx-js/motion`
+Closes the gaps the motion lab (`examples/motion`, its `RESEARCH.md`) turned up: `@lynx-js/motion`
 takes an ng-lynx element, animation events are typed where the engine puts their fields, dev
 builds warn about a tag that falls back to a plain `<view>`, and `<animax-view>` is typed.
 Nothing is removed. Two event fields are deprecated (`animation_name` and `animation_type` at

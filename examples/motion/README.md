@@ -3,7 +3,7 @@
 An ng-lynx app that tries every animation technique we could find for Lynx and
 Angular, one screen per topic, each case labelled with what it did on iOS and
 Android: **works**, **partly**, or **not on Lynx**. The research behind it, and
-what to use for what, is in [`motion.md`](../../motion.md) at the repo root.
+what to use for what, is in [`RESEARCH.md`](RESEARCH.md), next to this README.
 
 Four families:
 
@@ -115,4 +115,4 @@ seen.
 
 **Total: 121 cases, 100 work, 8 partly, 13 not on Lynx.** SVG SMIL had its own screen
 until its 8 samples were measured: none moves on Lynx, so the screen was removed and
-the result is kept in [motion.md](../../motion.md#3-other-techniques-results).
+the result is kept in [RESEARCH.md](RESEARCH.md#3-other-techniques-results).

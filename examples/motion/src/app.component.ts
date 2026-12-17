@@ -14,7 +14,7 @@ let startScreenOpened = false;
  * The shell. One screen at a time, keyed by id: when it changes, the old screen
  * leaves (`lynxLeave`) while the new one enters (`lynxEnter`), both absolutely
  * positioned so they overlap for the slide. That is the "route transition" of
- * angular.dev, rebuilt without the View Transitions API (see motion.md §2).
+ * angular.dev, rebuilt without the View Transitions API (see RESEARCH.md §2).
  *
  * `?screen=<demo id>` in the bundle URL opens that demo first (Explorer passes the
  * URL's query as global props), which is how the simulator runs reach a screen.

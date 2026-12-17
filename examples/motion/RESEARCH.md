@@ -3,7 +3,7 @@
 Research started 2026-12-16. This file is the report: what the three families of
 techniques are, what each one needs from the engine, what we expect to work on
 ng-lynx, and (filled in as the demos ran) what actually did on the iOS simulator and
-the Android emulator. The runnable demos live in [`examples/motion`](examples/motion).
+the Android emulator. The runnable demos live in this folder, [`examples/motion`](.).
 
 Families, as asked:
 
@@ -226,7 +226,7 @@ screen (screens switch with a `lynxEnter`/`lynxLeave` slide, itself a technique)
 Run on the iOS simulator (iPhone 17 Pro, Lynx Explorer 4.2, JavaScriptCore) and the
 Android emulator (Pixel, API 35, Lynx Explorer 4.2, PrimJS), 2026-12-16. Every demo
 case carries its verdict on screen (**works**, **partly**, **not on Lynx**); the
-per-screen list is in [`examples/motion/README.md`](examples/motion/README.md).
+per-screen list is in [`examples/motion/README.md`](README.md).
 
 **121 cases: 100 work, 8 work partly, 13 don't.** The 13 are mostly the parts of
 Angular's guide that need the browser (5 of them Angular `animate.*` forms), each

@@ -1,4 +1,4 @@
-/** Where a technique comes from: the families motion.md is organised by. */
+/** Where a technique comes from: the families RESEARCH.md is organised by. */
 export type Family = 'lynx' | 'angular' | 'other' | 'showcase';
 
 export interface Demo {
