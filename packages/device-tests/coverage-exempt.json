@@ -32,6 +32,12 @@
     ]
   },
   {
+    "reason": "Needs the host to ship AnimaX, so it lives in examples/motion (nativeElements: ['animax-view']) and its flow example-motion, run on Lynx Explorer and on the genui host's Lynx 4.0.3 pods",
+    "items": [
+      "element#animax-view"
+    ]
+  },
+  {
     "reason": "Lynx Explorer 4.2 has no <list-row>: creating one raises \"list-row ui not found\" (LynxError 990100), found 2026-12-09",
     "items": [
       "element#list-row"

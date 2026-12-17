@@ -41,6 +41,18 @@ Gaps the motion lab (`examples/motion`, `motion.md`) turned up.
 
 - `LynxAnimationOptions.fill` accepts `'both'`, as the engine and the Main-Thread options do.
 
+### Tests
+
+- `test:iphone` opens each flow's own screen: the host app passes `SPARKLING_TEST_SCREEN` on as the
+  `screen` global prop, as Explorer does with `?screen=`. Since the flows started choosing their
+  screen that way, every phone flow had been opening the home screen. It also runs the motion lab's
+  flow (`example-motion`), inlines shared `runFlow` files, converts `retry`, and gains `--no-skips`.
+  docs/41.
+- The `genui` example's iOS app, the phone tests' host, moves from Lynx 3.9 to the 4.0.3 pods, with
+  AnimaX, so `<animax-view>` plays there. 40 of 47 phone flows pass with nothing excused. With the
+  host's exclusions (three flows left out, steps left out of four) the rest pass; 4.0.3 fixed two
+  that 3.9 needed. docs/41, examples/genui/README.md.
+
 ### Deprecated
 
 - The top-level `animation_name` and `animation_type` on `LynxAnimationEvent` /
