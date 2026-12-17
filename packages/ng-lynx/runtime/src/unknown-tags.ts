@@ -61,10 +61,3 @@ export function reportUnknownTags(): void {
   }
   pending.clear();
 }
-
-/** Forget everything: for a harness that boots more than one app. */
-export function resetUnknownTags(): void {
-  known = undefined;
-  pending.clear();
-  warned.clear();
-}
