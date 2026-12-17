@@ -306,7 +306,9 @@ and `fetch-bundle` always differs from a default host, since it needs 3.9 and th
 Measured in our host app (Lynx 3.9), 2026-12-08: with a default host the `fetch-bundle` card was
 unstyled and the `query-component` one styled; with only the host on `'3.9'` it was the other way
 round; with all three on `'3.9'` both are styled. Explorer 4.2 styles both with a default host. An app
-built with `'3.9'` no longer loads on older engines.
+built with `'3.9'` no longer loads on older engines. Since 2026-12-17 that host runs the Lynx 4.0.3 pods,
+with the test app and its bundles still built for `'3.9'`: both bundle flows pass on a real iPhone. Whether
+4.0.3 still drops a mismatched bundle's stylesheet hasn't been measured.
 
 ## Producing a loadable bundle
 

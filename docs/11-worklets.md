@@ -117,6 +117,12 @@ None found, nothing changes, and no worklet runtime is added.
 
 Ids are `__ngInline:<file>:<line>:<column>`.
 
+**A helper that other `'main thread'` functions import belongs in `mainThreadModules`.**
+The Main-Thread copy of an ordinary file has only the Background-Thread stand-ins,
+which throw when called, so a function in it that another file's `'main thread'`
+code imports never runs. The build warns about such a file by name. If one still gets
+called on the Main Thread, its error says to list the file in `mainThreadModules`.
+
 **Limits.** Restart the dev server after adding the first one to an app: the worklet
 runtime goes in when the build starts. Not in dynamic-component bundles.
 
@@ -489,6 +495,11 @@ plus `setStyle` and `getComputedStyleProperty`.
 | `animate(keyframes, msOrOptions)` | A native animation, returning `cancel()`, `pause()`, `play()`. |
 
 Writes flush in a microtask, so several in one worklet become one commit.
+
+`element` is the engine's own element, as on ReactLynx's `MainThread.Element`, so a
+library written for that, such as `@lynx-js/motion`, takes a `MainThreadElement` as it
+is: `animate(this.box.current, { x: 200 }, { type: 'spring' })`. It's a getter, so it
+stays out of `JSON.stringify` and `console.log`.
 
 > **A `[style.x]` binding wins.** The Background Thread writes an element's whole inline
 > style when a `[style.x]` binding on it changes, which replaces what a worklet set.

@@ -27,54 +27,68 @@ import { parseArgs } from 'node:util';
 import { parseAllDocuments } from 'yaml';
 
 import { serve } from './server.mjs';
-import { EXAMPLES } from './examples.mjs';
+import { buildExample, EXAMPLES } from './examples.mjs';
 import { VARIANTS } from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const genuiIos = path.join(here, '../../examples/genui/ios');
 const { values: args } = parseArgs({
-  options: { flow: { type: 'string', multiple: true }, device: { type: 'string' }, simulator: { type: 'string' }, plan: { type: 'boolean' } },
+  options: {
+    flow: { type: 'string', multiple: true },
+    device: { type: 'string' },
+    simulator: { type: 'string' },
+    plan: { type: 'boolean' },
+    // Run what the host was skipping (HOST_SKIPS and the HOST_FLOWS), to see what a new engine fixed.
+    'no-skips': { type: 'boolean' },
+  },
 });
 
 const PORT = 8791;
 const ASSETS_PORT = 8792;
 /** A simulator run that reports nothing for this long has hung. */
 const STALL_MS = Number(process.env.IPHONE_STALL_SECONDS ?? 240) * 1000;
-/** Flows that need Lynx Explorer itself. */
-const SKIPPED = {
-  'page-exit': "leaves the page through Explorer's back button; the host app has none",
-  lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
-  // Stops reporting after 'Add to cart' while it scrolls (XCUITest waits on an app that never goes idle);
-  // the watchdog (STALL_MS) ends it, but it costs minutes and leaves the simulator busy, so skip it.
-  'variant-genui-a2ui': 'hangs XCUITest in the host after "Add to cart"; cause not found',
+/** Examples this runner builds for the host's engine: the rest are skipped (see SKIPPED). */
+const PHONE_EXAMPLES = ['motion'];
+/** Flows the host app can't run, though nothing in them needs Explorer itself. `--no-skips` runs them. */
+const HOST_FLOWS = {
+  // On the 3.9 pods it stopped reporting after 'Add to cart' while it scrolled (XCUITest waited on an app
+  // that never went idle). On 4.0.3 (2026-12-17) it no longer hangs, but scrolling never reaches the agent's
+  // reply to the tap.
+  'variant-genui-a2ui': 'never shows the agent\'s reply to "Add to cart" in the host (on 3.9 it hung XCUITest); cause not found',
   // Nothing in them can be checked on the phone: the page never draws, or the control draws nothing.
   // Explorer on the simulator and emulator still runs both (docs/41-device-testing.md, "On a real iPhone").
   defer: 'shows a blank page in the host, back button included; cause not found (the host logs nothing we can read)',
   video: 'draws nothing for <video> in the host (a blank area), so play and pause raise no events',
+};
+/** Flows that need Lynx Explorer itself, or that this runner doesn't build. */
+const SKIPPED = {
+  'page-exit': "leaves the page through Explorer's back button; the host app has none",
+  lifecycle: "covers the page with Explorer's deep link and back button; the host app has neither",
+  ...(args['no-skips'] ? {} : HOST_FLOWS),
   // The first-screen variant is captured by a tool that has no phone build yet.
   'variant-first-screen': 'needs ng-lynx-capture with the host engine, which has not been tried',
-  // The examples are built for the simulators (examples.mjs); this runner doesn't build them for the host's engine.
-  ...Object.fromEntries(EXAMPLES.map((name) => [`example-${name}`, 'is an example app this runner does not build'])),
+  // The examples are built for the simulators (examples.mjs); this runner builds only PHONE_EXAMPLES.
+  ...Object.fromEntries(
+    EXAMPLES.filter((name) => !PHONE_EXAMPLES.includes(name)).map((name) => [`example-${name}`, 'is an example app this runner does not build']),
+  ),
 };
 /**
- * Single steps the host can't pass (2026-11-22), each with why. They are taken out of the plan
+ * Single steps the host (Lynx 4.0.3 pods, checked 2026-12-17) can't pass, each with why. They are taken out of the plan
  * (or swapped for what the host does show) and every other step of the flow still runs, so a
  * failure anywhere else still fails the run. Matched on a top-level step's type and text.
  */
 const HOST_SKIPS = {
-  // The pods are Lynx 3.9, and <input default-value> is newer: no text of it is in them.
-  attributes: [{ type: 'assertVisible', text: 'Preset', reason: "the host's engine (3.9 pods) has no default-value on <input>" }],
   // The host's image loader doesn't load data: URLs.
   assets: [{ type: 'wait', visible: 'Inlined image loaded', reason: "the host's image loader doesn't load data: URLs" }],
   // The host draws on the canvas but doesn't load the image from a file into it.
+  // That is half its READY text, so the open step waits for the drawing alone. (The <webview> loads since 4.0.3.)
   drawing: [
     {
-      type: 'wait',
-      visible: 'Drawn yes, from a file yes',
-      with: [{ type: 'wait', visible: 'Drawn yes, .*', timeout: 10000 }],
+      type: 'open',
+      ready: 'Drawn yes, from a file yes',
+      with: [{ type: 'open', bundle: 'main', screen: 'drawing', ready: 'Drawn yes, .*' }],
       reason: "the host draws on the canvas but doesn't load the image from a file into it",
     },
-    { type: 'wait', visible: 'Web page loaded', reason: "the host's <webview> never loads the inline HTML (it stays at 'Web page waiting')" },
   ],
   // XCUITest can't type into the host's <textarea>: a tap draws its caret, but it reports no keyboard focus.
   form: [
@@ -82,7 +96,7 @@ const HOST_SKIPS = {
     { type: 'input', text: 'Hi', reason: "XCUITest can't type into the host's <textarea>" },
     { type: 'wait', visible: 'Bio is Hi', reason: "XCUITest can't type into the host's <textarea>" },
   ],
-  // The 3.9 engine fails exactly two checks. Name them: a third failure, or either fixed, fails the flow.
+  // The host's engine fails exactly two checks (the same on 3.9 and 4.0.3). Name them: a third failure, or either fixed, fails the flow.
   selfcheck: [
     {
       type: 'assertVisible',
@@ -92,7 +106,7 @@ const HOST_SKIPS = {
         { type: 'assertVisible', text: 'observer: @defer .*the block stayed on its placeholder' },
         { type: 'assertVisible', text: 'WebSocket echo: no answer' },
       ],
-      reason: '@defer (on viewport) never leaves its placeholder and the WebSocket echo gets no answer on the 3.9 engine',
+      reason: "@defer (on viewport) never leaves its placeholder and the WebSocket echo gets no answer on the host's engine",
     },
   ],
 };
@@ -101,17 +115,17 @@ const hostSkipped = [];
 
 /** Takes a flow's HOST_SKIPS out of its steps. */
 function applyHostSkips(name, steps) {
-  const skips = HOST_SKIPS[name] ?? [];
+  const skips = args['no-skips'] ? [] : (HOST_SKIPS[name] ?? []);
   const unused = new Set(skips);
   const kept = steps.flatMap((step) => {
-    const skip = skips.find((one) => one.type === step.type && (one.text ?? one.visible) === (step.text ?? step.visible));
+    const skip = skips.find((one) => one.type === step.type && (one.text ?? one.visible ?? one.ready) === (step.text ?? step.visible ?? step.ready));
     if (!skip) return [step];
     unused.delete(skip);
-    hostSkipped.push(`${name}: ${skip.type} "${skip.text ?? skip.visible}", ${skip.reason}`);
+    hostSkipped.push(`${name}: ${skip.type} "${skip.text ?? skip.visible ?? skip.ready}", ${skip.reason}`);
     return skip.with ?? [];
   });
   // A skip that matches nothing is stale: the flow changed under it.
-  for (const skip of unused) fail(`HOST_SKIPS for ${name} matches no step: ${skip.type} "${skip.text ?? skip.visible}"`);
+  for (const skip of unused) fail(`HOST_SKIPS for ${name} matches no step: ${skip.type} "${skip.text ?? skip.visible ?? skip.ready}"`);
   return kept;
 }
 
@@ -162,10 +176,15 @@ function convert(commands) {
     const [key, value] = typeof command === 'string' ? [command, null] : Object.entries(command)[0];
     switch (key) {
       case 'runFlow':
-        if (value.file === 'shared/open.yaml') {
+        if (typeof value === 'string') {
+          // `- runFlow: shared/x.yaml`: a shared flow by name, inlined.
+          const docs = parseAllDocuments(readFileSync(path.join(here, 'flows', value), 'utf8'));
+          steps.push(...convert(docs.at(-1).toJS()));
+        } else if (value.file === 'shared/open.yaml') {
           // `readable` only differs from `main` on Android, and the host always opens main.
           const bundle = value.env.BUNDLE === 'readable' ? 'main' : value.env.BUNDLE;
-          steps.push({ type: 'open', bundle, ready: String(value.env.READY) });
+          const screen = value.env.SCREEN === undefined ? undefined : String(value.env.SCREEN);
+          steps.push({ type: 'open', bundle, screen, ready: String(value.env.READY) });
         } else if (value.when?.platform && value.when.platform !== 'iOS') {
           // Android only.
         } else if (value.commands) {
@@ -175,7 +194,13 @@ function convert(commands) {
         }
         break;
       case 'extendedWaitUntil':
-        steps.push({ type: 'wait', visible: text(value.visible), notVisible: text(value.notVisible), timeout: value.timeout });
+        steps.push({
+          type: 'wait',
+          visible: text(value.visible),
+          notVisible: text(value.notVisible),
+          timeout: value.timeout,
+          optional: value.optional,
+        });
         break;
       case 'assertVisible':
       case 'assertNotVisible':
@@ -301,6 +326,11 @@ for (const variant of VARIANTS.filter((name) => bundles.some((bundle) => bundle.
     stdio: 'pipe',
     env: { ...buildEnv, DEVICE_TESTS_VARIANT: variant },
   });
+}
+
+// The example apps the flows open, after the app too (its build empties dist/).
+for (const name of PHONE_EXAMPLES.filter((one) => bundles.includes(`examples/${one}/main`))) {
+  buildExample(name, buildEnv);
 }
 
 const main = await serve(dist, PORT, { host: '0.0.0.0' });

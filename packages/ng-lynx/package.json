@@ -1,6 +1,6 @@
 {
   "name": "ng-lynx",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": false,
   "description": "Build native iOS and Android apps with Angular. An Angular renderer for the Lynx cross-platform engine: native UI, no WebView, signals, router, forms, and generative UI for AI agents (A2UI, OpenUI).",
   "keywords": [
@@ -169,9 +169,11 @@
     "verify:coalesce": "ENABLE_SELECTOR_QUERIES=true node verify/build.mjs harness-coalesce.ts",
     "verify:data-processors": "node verify/build.mjs harness-data-processors.ts",
     "verify:event-collision": "VERIFY_DEV=true node verify/build.mjs harness-event-collision.ts",
+    "verify:unknown-tags": "VERIFY_DEV=true node verify/build.mjs harness-unknown-tags.ts",
     "verify:event-source": "node verify/build.mjs harness-event-source.ts",
     "check:rspeedy-options": "node verify/rspeedy-options.mjs",
     "verify:thread-macros-build": "node verify/thread-macros-build.mjs",
+    "verify:thread-macros-loader": "node verify/thread-macros-loader.mjs",
     "verify:worklet-ids": "node verify/worklet-ids.mjs",
     "verify:worklet-runtime-option-build": "node verify/worklet-runtime-option-build.mjs",
     "verify:inline-main-thread-build": "node verify/inline-main-thread-build.mjs",

@@ -12,7 +12,71 @@ const q = (text) => `'${String(text).replaceAll("'", "''")}'`;
 const wait = (text, ms = 8000) => `- extendedWaitUntil:\n    visible: ${q(text)}\n    timeout: ${ms}\n`;
 const see = (text) => `- assertVisible: ${q(text)}\n`;
 const tap = (text) => `- tapOn: ${q(text)}\n`;
-const scroll = (text) => `- scrollUntilVisible:\n    element: ${q(text)}\n    direction: DOWN\n    timeout: 15000\n`;
+const scroll = (text, ms = 15000) => `- scrollUntilVisible:\n    element: ${q(text)}\n    direction: DOWN\n    timeout: ${ms}\n`;
+
+/** A literal for Maestro's full-string, case-insensitive regex match. */
+const rx = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * The motion lab: every screen of its catalog, opened from the home list and left by its Back
+ * button, with the checks whose result shows as text. `[catalog title, page title, …steps]`.
+ */
+const MOTION_SCREENS = [
+  ['CSS transitions'],
+  ['Accordion'],
+  ['@keyframes'],
+  ['Rotating border'],
+  ['Keyframe spring'],
+  ['Timing matrix'],
+  ['Animation events', null, tap('Start'), `- scrollUntilVisible:\n    element: ${q('.*animationend le-bounce keyframe-animation')}\n    direction: DOWN\n    timeout: 15000\n`],
+  ['animate() API'],
+  ['lynxEnter / lynxLeave'],
+  ['Main-thread tweens'],
+  ['@lynx-js/motion', null, tap('Spring'), wait('done after .* frames')],
+  ['<animax-view>', 'AnimaX (Lottie)', wait('ready, 60 frames', 15000)],
+  ['Open / close'],
+  ['Auto height'],
+  ['animate.enter / leave'],
+  ['Increment / decrement'],
+  ['Stagger & parallel'],
+  ['Reorder list'],
+  ['Programmatic control'],
+  ['Route transitions'],
+  ['Layered SVG'],
+  ['Procedural SVG'],
+  ['Spring physics'],
+  ['FLIP'],
+  ['Particles'],
+  ['Sprites & text'],
+  ['Parallax'],
+  ['Swipe cards'],
+  ['Loaders'],
+  ['Cartoon clip'],
+  ['Onboarding'],
+  ['Product card'],
+];
+/**
+ * Do a tap and its wait once more if the wait fails: on a real phone a notification banner can
+ * land on the tap (the Back button sits under where banners drop in).
+ */
+const again = (...commands) =>
+  `- retry:\n    maxRetries: 1\n    commands:\n${commands.join('').replace(/^(?=.)/gm, '      ')}`;
+/**
+ * The motion screens never stop moving (the home's logo orbits), and Maestro on iOS waits for a
+ * still screen before each tap and scroll, up to seconds each: a whole tour ran past 12 minutes and
+ * a 45 s scroll ran out (Explorer 4.2, iOS simulator, 2026-12-17). Wait half a second at most.
+ */
+const SETTLE = '    waitToSettleTimeoutMs: 500\n';
+const quickScroll = (text, ms) => scroll(text, ms) + SETTLE;
+const quickTap = (text) => `- tapOn:\n    text: ${q(text)}\n` + SETTLE;
+const motionTour = MOTION_SCREENS.flatMap(([title, page, ...steps]) => [
+  // Back returns to the card it left (the home keeps its scroll offset), so each scroll is short.
+  quickScroll(rx(title), 45000),
+  again(quickTap(rx(title)), wait('Back')),
+  see(rx(page ?? title)),
+  ...steps,
+  again(quickTap('Back'), wait('Motion Lab')),
+]);
 
 /**
  * name → what shows first and one interaction with a visible result. `todo` marks an example whose
@@ -30,6 +94,8 @@ const SMOKE = {
   i18n: { ready: 'Welcome', steps: [tap('Say hello'), see('Hello, .*!')] },
   list: { ready: 'Contacts \\(3\\)', steps: [tap('Remove first'), wait('Contacts \\(2\\)')] },
   'lynx-forms': { ready: 'Sign up', steps: [tap('Your name'), '- inputText: Ada\n', see('.*Ada.*')] },
+  // Every screen, not one interaction: the lab has no other device test.
+  motion: { ready: 'Motion Lab', steps: motionTour },
   media: { ready: 'Video & audio', steps: [scroll('Autoplay: off'), tap('Autoplay: off'), wait('Autoplay: on')] },
   'ng-forms': { ready: 'Sign up', steps: [scroll('Fill example'), tap('Fill example'), wait('Filled from code')] },
   primitives: { ready: 'Built-in Primitives', steps: [tap('Bigger circle'), see('Reset')] },

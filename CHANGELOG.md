@@ -8,6 +8,62 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-17
+
+Closes the gaps the motion lab (`examples/motion`, its `RESEARCH.md`) turned up: `@lynx-js/motion`
+takes an ng-lynx element, animation events are typed where the engine puts their fields, dev
+builds warn about a tag that falls back to a plain `<view>`, and `<animax-view>` is typed.
+Nothing is removed. Two event fields are deprecated (`animation_name` and `animation_type` at
+the top level of `LynxAnimationEvent` and `LynxTransitionEvent`).
+
+### Added
+
+- `MainThreadElement.element`: the engine's own element, as on ReactLynx's `MainThread.Element`.
+  `@lynx-js/motion`'s full `animate()` now takes an ng-lynx element or a selector. A getter, so
+  it stays out of `JSON.stringify`. docs/11.
+- `LynxAnimationEventDetail`, the type of `detail` on `LynxAnimationEvent` and
+  `LynxTransitionEvent`: `animation_name`, `animation_type`, `new_animator`, where the engine
+  puts them.
+- A dev-build warning, once per tag, when an element that is neither a Lynx element, an Angular
+  component nor in `nativeElements` turns into a plain `<view>`. It names `nativeElements`.
+  docs/18.
+- A build warning for a file whose `'main thread'` functions Main-Thread code imports but that
+  isn't in `mainThreadModules`. docs/11.
+- `LynxAnimaxView` in `ng-lynx/elements`: typed attributes and events for `<animax-view>`, Lynx's
+  Lottie player, so `$event` is `LynxAnimaxReadyEvent`, `LynxAnimaxErrorEvent` and so on instead
+  of a DOM `Event`. Not in `LYNX_ELEMENTS`, since the host app has to ship AnimaX; it still needs
+  `nativeElements: ['animax-view']`. docs/18.
+- `asLynxElement<'animax-view'>(el).invoke(…)` types AnimaX's methods, with the results measured
+  on Explorer 4.2. docs/10.
+- docs/18 shows how an app types a native element of its own: a directive that extends
+  `LynxStandardElement`.
+
+### Changed
+
+- Calling such a function on the Main Thread now throws an error that names
+  `mainThreadModules`, instead of the Background-Thread one about binding it.
+
+### Fixed
+
+- `LynxAnimationOptions.fill` accepts `'both'`, as the engine and the Main-Thread options do.
+
+### Tests
+
+- `test:iphone` opens each flow's own screen: the host app passes `SPARKLING_TEST_SCREEN` on as the
+  `screen` global prop, as Explorer does with `?screen=`. Since the flows started choosing their
+  screen that way, every phone flow had been opening the home screen. It also runs the motion lab's
+  flow (`example-motion`), inlines shared `runFlow` files, converts `retry`, and gains `--no-skips`.
+  docs/41.
+- The `genui` example's iOS app, the phone tests' host, moves from Lynx 3.9 to the 4.0.3 pods, with
+  AnimaX, so `<animax-view>` plays there. 40 of 47 phone flows pass with nothing excused. With the
+  host's exclusions (three flows left out, steps left out of four) the rest pass; 4.0.3 fixed two
+  that 3.9 needed. docs/41, examples/genui/README.md.
+
+### Deprecated
+
+- The top-level `animation_name` and `animation_type` on `LynxAnimationEvent` /
+  `LynxTransitionEvent`. The engine never sets them there; read `event.detail`.
+
 ## [1.2.0] - 2026-12-15
 
 Closes gaps with Lynx's own API (thread macros, the testing queries, performance entries), makes
@@ -502,7 +558,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.0.1...v1.1.0

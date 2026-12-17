@@ -255,14 +255,39 @@ export interface LynxLayoutChangeEvent
 export interface LynxUIAppearanceEvent
   extends LynxEvent<{ 'exposure-id'?: string; 'exposure-scene'?: string; unique_id?: number }> {}
 
-/** CSS animation lifecycle payload. @public */
-export interface LynxAnimationEvent extends LynxEvent<Record<string, never>> {
+/**
+ * What the engine puts in `detail` for animation and transition events. Measured
+ * on iOS and Android (Explorer 4.2): for a keyframe animation `animation_name` is
+ * the `@keyframes` name (or `animate()`'s `name`) and `animation_type` is
+ * `'keyframe-animation'`; for a transition `animation_name` is the CSS property
+ * (`'transform'`) and `animation_type` is `'transition-animation'`.
+ * @public
+ */
+export interface LynxAnimationEventDetail {
+  animation_name?: string;
   animation_type?: string;
+  new_animator?: boolean;
+}
+
+/**
+ * CSS animation lifecycle payload (`animationstart`, `animationiteration`,
+ * `animationend`, `animationcancel`). Read the name from `event.detail.animation_name`.
+ * @public
+ */
+export interface LynxAnimationEvent extends LynxEvent<LynxAnimationEventDetail> {
+  /** @deprecated Not set by the engine: read `event.detail.animation_type`. */
+  animation_type?: string;
+  /** @deprecated Not set by the engine: read `event.detail.animation_name`. */
   animation_name?: string;
 }
 
-/** CSS transition lifecycle payload. @public */
-export interface LynxTransitionEvent extends LynxEvent<Record<string, never>> {
+/**
+ * CSS transition lifecycle payload (`transitionstart`, `transitionend`,
+ * `transitioncancel`). `event.detail.animation_name` is the property that moved.
+ * @public
+ */
+export interface LynxTransitionEvent extends LynxEvent<LynxAnimationEventDetail> {
+  /** @deprecated Not set by the engine: read `event.detail.animation_type`. */
   animation_type?: string;
 }
 
@@ -1304,6 +1329,103 @@ export class LynxInlineTruncation extends LynxStandardElement {}
 /** Typed `<list-row>`. @public */
 @Directive({ selector: 'list-row', standalone: true })
 export class LynxListRow extends LynxStandardElement {}
+
+// ---------------------------------------------------------------------------
+// Native elements a host app ships: typed here, but not in LYNX_ELEMENTS.
+// ---------------------------------------------------------------------------
+
+/**
+ * What every `<animax-view>` playback event carries in `detail`, per the typings in
+ * Lynx's AnimaX example (`lynx-examples/examples/animax/src/intrinsic-element.d.ts`).
+ * @public
+ */
+export interface LynxAnimaxDetail {
+  /** The animation's id. */
+  animationID: string;
+  /** The frame it is on. Not always a whole number. */
+  current: number;
+  /** How many frames the animation has. */
+  total: number;
+  /** Which pass of a looping animation this is, from 0. */
+  loopIndex: number;
+}
+
+/** `<animax-view>`'s `start`, `update`, `repeat`, `completion`, `cancel` and `firstframe` events. @public */
+export type LynxAnimaxEvent = LynxEvent<LynxAnimaxDetail>;
+/** `<animax-view>`'s `ready` event: the animation is loaded, and `detail.total` is known. @public */
+export type LynxAnimaxReadyEvent = LynxEvent<LynxAnimaxDetail & { elementID: string }>;
+/**
+ * `<animax-view>`'s `error` event: the animation couldn't load or play. Lynx's AnimaX
+ * example types the message as `data`; Explorer 4.2 sends it as `msg`, on iOS and Android.
+ * @public
+ */
+export type LynxAnimaxErrorEvent = LynxEvent<{ code: number; msg: string }>;
+/** `<animax-view>`'s `fps` event, every `fps-event-interval` ms. @public */
+export type LynxAnimaxFpsEvent = LynxEvent<LynxAnimaxDetail & { fps: number; max_drop_rate: number }>;
+/** `<animax-view>`'s `taplayers` event: the names of the layers under a tap. @public */
+export type LynxAnimaxTapLayersEvent = LynxEvent<LynxAnimaxDetail & { layerList: string[] }>;
+
+/**
+ * Typed `<animax-view>`, Lynx's Lottie player (AnimaX).
+ *
+ * A native component the host app has to ship (Lynx Explorer does, on iOS and Android),
+ * so it isn't in `LYNX_ELEMENTS`: import it on its own, and add `'animax-view'` to
+ * `nativeElements` in the plugin options, without which ng-lynx renders a plain `<view>`.
+ * Its methods (`play`, `pause`, `seek`, …) are typed through
+ * `asLynxElement<'animax-view'>(el).invoke(…)`.
+ *
+ * Attributes and events are from the typings in Lynx's AnimaX example, with the
+ * payloads checked on Explorer 4.2. Measured there: `loop` overrides `loop-count`,
+ * iOS fires no `repeat` event, and `objectfit` changed nothing on either platform.
+ *
+ * @public
+ */
+@Directive({
+  selector: 'animax-view',
+  standalone: true,
+  outputs: ['ready', 'firstframe', 'start', 'update', 'repeat', 'completion', 'cancel', 'error', 'fps', 'taplayers'],
+})
+export class LynxAnimaxView extends LynxStandardElement {
+  get ready(): EventEmitter<LynxAnimaxReadyEvent> { return this.event('ready'); }
+  get firstframe(): EventEmitter<LynxAnimaxEvent> { return this.event('firstframe'); }
+  get start(): EventEmitter<LynxAnimaxEvent> { return this.event('start'); }
+  /** Fires on the frames subscribed with the `subscribeUpdateEvent(s)` methods. */
+  get update(): EventEmitter<LynxAnimaxEvent> { return this.event('update'); }
+  get repeat(): EventEmitter<LynxAnimaxEvent> { return this.event('repeat'); }
+  get completion(): EventEmitter<LynxAnimaxEvent> { return this.event('completion'); }
+  get cancel(): EventEmitter<LynxAnimaxEvent> { return this.event('cancel'); }
+  get error(): EventEmitter<LynxAnimaxErrorEvent> { return this.event('error'); }
+  get fps(): EventEmitter<LynxAnimaxFpsEvent> { return this.event('fps'); }
+  get taplayers(): EventEmitter<LynxAnimaxTapLayersEvent> { return this.event('taplayers'); }
+
+  /** A Lottie JSON file's URL. */
+  @Input() set src(v: string | undefined) { this.setAttr('src', v); }
+  @Input('src-format') set srcFormat(v: string | undefined) { this.setAttr('src-format', v); }
+  @Input('src-polyfill') set srcPolyfill(v: Record<string, string> | string | undefined) { this.setAttr('src-polyfill', v); }
+  /** The Lottie JSON itself, as a string. */
+  @Input() set json(v: string | undefined) { this.setAttr('json', v); }
+  /** Playback rate: 1 is normal, 0.5 half speed. */
+  @Input() set speed(v: number | undefined) { this.setAttr('speed', v); }
+  @Input() set autoplay(v: boolean | undefined) { this.setAttr('autoplay', v); }
+  @Input('start-frame') set startFrame(v: number | undefined) { this.setAttr('start-frame', v); }
+  @Input('end-frame') set endFrame(v: number | undefined) { this.setAttr('end-frame', v); }
+  /** Play forwards, then backwards. */
+  @Input('auto-reverse') set autoReverse(v: boolean | undefined) { this.setAttr('auto-reverse', v); }
+  @Input() set progress(v: number | undefined) { this.setAttr('progress', v); }
+  /** Loop for ever. Overrides `loop-count`. */
+  @Input() set loop(v: boolean | undefined) { this.setAttr('loop', v); }
+  @Input('loop-count') set loopCount(v: number | undefined) { this.setAttr('loop-count', v); }
+  @Input() set objectfit(v: 'contain' | 'cover' | 'center' | 'fill' | undefined) { this.setAttr('objectfit', v); }
+  /** How often `fps` fires, in ms. */
+  @Input('fps-event-interval') set fpsEventInterval(v: number | undefined) { this.setAttr('fps-event-interval', v); }
+  @Input('max-frame-rate') set maxFrameRate(v: number | undefined) { this.setAttr('max-frame-rate', v); }
+  /** Keep the last frame on screen when playback ends. */
+  @Input() set keeplastframe(v: boolean | undefined) { this.setAttr('keeplastframe', v); }
+  @Input('ignore-attach-status') set ignoreAttachStatus(v: boolean | undefined) { this.setAttr('ignore-attach-status', v); }
+  @Input('ignore-lynx-lifecycle') set ignoreLynxLifecycle(v: boolean | undefined) { this.setAttr('ignore-lynx-lifecycle', v); }
+  @Input('dynamic-resource') set dynamicResource(v: boolean | undefined) { this.setAttr('dynamic-resource', v); }
+  @Input('android-enable-screenshot') set androidEnableScreenshot(v: boolean | undefined) { this.setAttr('android-enable-screenshot', v); }
+}
 
 /**
  * All typed element directives — add to a component's `imports` and drop

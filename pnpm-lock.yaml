@@ -466,6 +466,31 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  examples/motion:
+    dependencies:
+      '@angular/compiler':
+        specifier: 21.2.26
+        version: 21.2.26
+      '@angular/core':
+        specifier: 21.2.26
+        version: 21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2)
+      '@lynx-js/motion':
+        specifier: 0.0.9
+        version: 0.0.9(@lynx-js/react@0.129.6(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/types@4.4.2)
+      ng-lynx:
+        specifier: workspace:*
+        version: link:../../packages/ng-lynx
+    devDependencies:
+      '@lynx-js/qrcode-rsbuild-plugin':
+        specifier: ^0.7.5
+        version: 0.7.5(@lynx-js/rspeedy@0.19.2(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.47.0))
+      '@lynx-js/rspeedy':
+        specifier: ^0.19.2
+        version: 0.19.2(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0))
+      typescript:
+        specifier: ~5.9.3
+        version: 5.9.3
+
   examples/ng-forms:
     dependencies:
       '@angular/compiler':
@@ -1508,6 +1533,15 @@ packages:
 
   '@lynx-js/lynx-xml@0.1.0':
     resolution: {integrity: sha512-KhqDDESMetR3JjssOBf1oVXG5IcyyGRtwjXuxyRSmkps7VQSenGISIl5vl+Rb9k+p9wSK58zeAzh0g9pWYioPA==}
+
+  '@lynx-js/motion@0.0.9':
+    resolution: {integrity: sha512-iCqKyrSb4UbEu3RM71U4bdRLnT7LAlR9cgxVwnCryLasvt//VX0dApskpeoZFsu+6VcHTC8YhTvn7hxTe93ClQ==}
+    peerDependencies:
+      '@lynx-js/react': '*'
+      '@lynx-js/types': '*'
+    peerDependenciesMeta:
+      '@lynx-js/types':
+        optional: true
 
   '@lynx-js/qrcode-rsbuild-plugin@0.7.5':
     resolution: {integrity: sha512-cVcjcHPJCxIFHMt5y3wWVsv3ubrpLCu/dMtvS9scMgDROnLJbyX8tYI5A4kBg8rqYEqtzU5Y/rVYS/Wah2lTCg==}
@@ -5036,6 +5070,12 @@ snapshots:
   '@lynx-js/internal-preact@11.0.0-rc.1-20261117064723-40db422': {}
 
   '@lynx-js/lynx-xml@0.1.0': {}
+
+  '@lynx-js/motion@0.0.9(@lynx-js/react@0.129.6(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/types@4.4.2)':
+    dependencies:
+      '@lynx-js/react': 0.129.6(@lynx-js/types@4.4.2)(@types/react@19.3.0)
+    optionalDependencies:
+      '@lynx-js/types': 4.4.2
 
   '@lynx-js/qrcode-rsbuild-plugin@0.7.5(@lynx-js/rspeedy@0.19.2(@rspack/core@2.3.4(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.47.0)(csso@5.0.5)(esbuild@0.28.2)(tslib@2.9.1)(typescript@5.9.3)(webpack@5.112.2(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(esbuild@0.28.2)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@1.7.3)':
     optionalDependencies:

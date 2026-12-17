@@ -52,7 +52,9 @@ def sparkling_methods_dep
 end
 
 def sparkling_devtool
-  pod 'Sparkling-DebugTool', '2.1.0-rc.36'
+  # Sparkling-DebugTool (floating console, dev-URL dialog) pins Lynx ~> 3.9.0, and
+  # the host is on 4.0 for AnimaX; the app's uses of it are all behind
+  # canImport(Sparkling_DebugTool). Add it back once a release takes Lynx 4.
   # BEGIN SPARKLING AUTOLINK
   # No extra devtool modules
   # END SPARKLING AUTOLINK
@@ -68,7 +70,7 @@ def sparkling_kit
   sparkling_methods
   sparkling_methods_dep
 
-  pod 'Lynx', '3.9.0', :subspecs => [
+  pod 'Lynx', '4.0.3', :subspecs => [
     'Framework',
     'ReleaseResource'
   ]
@@ -78,10 +80,13 @@ def sparkling_kit
   # rendered as nothing — the planner's number inputs and its message box
   # included. Lynx Explorer ships it, which is why the web preview and
   # Explorer never showed the gap. Keep the version in step with 'Lynx'.
-  pod 'XElement', '3.9.0'
-  pod 'PrimJS', '3.8.0-alpha.6', :subspecs => ['quickjs', 'napi']
+  pod 'XElement', '4.0.3'
+  # <animax-view> (Lynx's Lottie player): AnimaX, which needs Lynx 4.0+, and the
+  # bridge no stable XElement ships yet (LocalPods/LynxAnimaXBridge says why).
+  pod 'LynxAnimaXBridge', :path => 'LocalPods/LynxAnimaXBridge'
+  pod 'PrimJS', '4.0.0', :subspecs => ['quickjs', 'napi']
 
-  pod 'LynxService', '3.9.0', :subspecs => [
+  pod 'LynxService', '4.0.3', :subspecs => [
     'Image',
     'Log',
     'Http',

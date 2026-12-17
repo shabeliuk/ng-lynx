@@ -33,6 +33,7 @@ import { addElementListener, dropElementListeners, type LynxEventRegType } from 
 import { flushOps, scheduleFlush, setRenderRequester, whenFlushed } from './flush.js';
 import { writeInputValue } from './input-value.js';
 import { pushMappedCreate, pushOp, setPendingNodeIndex } from './ops.js';
+import { noteComponentHost, noteCreatedTag, reportUnknownTags } from './unknown-tags.js';
 import {
   clearPendingStyleClass,
   markClassDirty,
@@ -189,6 +190,7 @@ class LynxRenderer2 extends Renderer2 {
 
   override createElement(name: string, _namespace?: string | null): ShadowElement {
     const el = new ShadowElement(name, 'element');
+    if (__DEV__) noteCreatedTag(el, name);
     if (TEMPLATE_SOURCE_MAP) pushMappedCreate(el, el.id, name);
     else pushOp(OP.CREATE, el.id, name);
     scheduleFlush();
@@ -478,9 +480,10 @@ export class LynxRendererFactory2 extends RendererFactory2 {
   }
 
   override createRenderer(
-    _hostElement: unknown,
+    hostElement: unknown,
     type: RendererType2 | null,
   ): Renderer2 {
+    if (__DEV__) noteComponentHost(hostElement);
     if (__DEV__ && type && type.styles && type.styles.length > 0) {
       // Component `styles` / `styleUrls` can't reach Lynx's CSS engine: Lynx
       // compiles CSS at build time (no runtime rule injection) and the AOT
@@ -502,6 +505,7 @@ export class LynxRendererFactory2 extends RendererFactory2 {
 
   /** Called by Angular after each change-detection pass — flush ops now. */
   override end(): void {
+    if (__DEV__) reportUnknownTags();
     flushOps(true);
   }
 

@@ -133,6 +133,14 @@ if (!team) {
 console.log(`Signing team: ${team}`);
 
 const xcodeTeamLine = /\n\t+DEVELOPMENT_TEAM = [A-Z0-9]{10};/g;
+// And so a team Xcode writes later never reaches a commit either: ios/.gitattributes runs
+// project.pbxproj through this filter, which drops those lines from what git stores. Git config
+// isn't committed, so each clone turns it on here.
+const SIGNING_FILTER = "sed -E '/^[[:space:]]*DEVELOPMENT_TEAM = [A-Z0-9]{10};$/d'";
+if (spawnSync('git', ['config', '--get', 'filter.signing-team.clean'], { cwd: root, encoding: 'utf8' }).stdout.trim() !== SIGNING_FILTER) {
+  spawnSync('git', ['config', 'filter.signing-team.clean', SIGNING_FILTER], { cwd: root });
+  console.log('Turned on the git filter that keeps a signing team out of project.pbxproj commits (ios/.gitattributes).');
+}
 if (xcodeTeamLine.test(pbxproj)) {
   pbxproj = pbxproj.replace(xcodeTeamLine, '');
   writeFileSync(PBXPROJ, pbxproj);

@@ -100,12 +100,13 @@ enum DebugDevURLSupport {
             // Explorer always passes `mockData`: the device-test app reads it with lynxInitData().
             context.initialData = ["mockData": text]
         }
-        if environment["SPARKLING_TEST_ELEMENTS"] == "1" {
-            // The <markdown> tag of Lynx Explorer: this host's XElement pod registers it as x-markdown only.
-            // It needs its shadow node as well as its UI, or it measures zero and never draws.
-            LynxComponentRegistry.registerShadowNode(LynxMarkdownShadowNode.self, withName: "markdown")
-            LynxComponentRegistry.registerUI(LynxMarkdownUI.self, withName: "markdown")
+        if let screen = environment["SPARKLING_TEST_SCREEN"], !screen.isEmpty {
+            // Explorer passes the bundle URL's query (`?screen=…`) as global props, and the
+            // device-test app opens that route instead of its home page.
+            context.globalProps = ["screen": screen]
         }
+        // A third variable, SPARKLING_TEST_ELEMENTS, used to register <markdown> here: XElement 3.9 had it as x-markdown
+        // only. From 4.0 XElement registers <markdown> itself (LynxUIMarkdownAutoRegistry).
     }
     #endif
 

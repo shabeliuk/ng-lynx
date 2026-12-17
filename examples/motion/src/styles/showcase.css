@@ -1,0 +1,202 @@
+/* Showcases: several techniques combined into a clip or an interaction. */
+
+/* ---------- Cartoon clip ---------- */
+/* A fixed 300 x 240 stage, so the timeline's pixel tracks line up on every phone. */
+.cc-stage { position: relative; width: 300px; height: 240px; overflow: hidden; border-radius: 14px; align-self: center; margin-top: 4px; }
+.cc-layer { position: absolute; left: 0px; top: 0px; width: 300px; height: 240px; }
+.cc-night { background-color: #0b1d3a; }
+.cc-sunset { background-image: linear-gradient(180deg, #f4845f, #f7b267); }
+.cc-day { background-image: linear-gradient(180deg, #8ecae6, #d8f3fc); }
+.cc-dim { background-color: #0b1d3a; opacity: 0; }
+.cc-stars { opacity: 0; }
+.cc-star { position: absolute; width: 3px; height: 3px; border-radius: 1.5px; background-color: #ffffff; animation: cc-twinkle 1.8s ease-in-out infinite; }
+@keyframes cc-twinkle {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+.cc-sun { position: absolute; left: 30px; top: 28px; width: 46px; height: 46px; border-radius: 23px; background-color: rgba(255, 209, 102, 0.35); }
+.cc-sun-core { position: absolute; left: 8px; top: 8px; width: 30px; height: 30px; border-radius: 15px; background-color: #ffd166; }
+.cc-moon { position: absolute; left: 236px; top: 24px; width: 30px; height: 30px; border-radius: 15px; background-color: #f1faee; opacity: 0; overflow: hidden; }
+.cc-moon-bite { position: absolute; left: 10px; top: -5px; width: 28px; height: 28px; border-radius: 14px; background-color: #0b1d3a; }
+
+.cc-hills { position: absolute; left: 0px; width: 300px; }
+.cc-hills-far { top: 130px; height: 110px; }
+.cc-hills-near { top: 160px; height: 80px; }
+
+/* The house: chimney and roof behind the wall; the roof is a turned square. */
+.cc-house { position: absolute; left: 200px; top: 126px; width: 70px; height: 64px; }
+.cc-chimney { position: absolute; left: 46px; top: 2px; width: 8px; height: 18px; background-color: #8d5524; }
+.cc-roof { position: absolute; left: 15px; top: 0px; width: 40px; height: 40px; background-color: #e76f51; transform: rotate(45deg); }
+.cc-wall { position: absolute; left: 6px; top: 24px; width: 58px; height: 40px; background-color: #e9c46a; }
+.cc-window { position: absolute; left: 8px; top: 10px; width: 14px; height: 14px; border-radius: 2px; background-color: #1b2a4a; }
+.cc-door { position: absolute; left: 34px; top: 14px; width: 14px; height: 26px; border-radius: 3px; background-color: #6d4c41; }
+.cc-smoke { position: absolute; left: 44px; top: -30px; width: 20px; height: 34px; opacity: 0; }
+.cc-puff { position: absolute; left: 2px; top: 24px; width: 10px; height: 10px; border-radius: 5px; background-color: rgba(255, 255, 255, 0.55); animation: cc-puff 2.4s ease-out infinite; }
+.cc-puff-2 { animation-delay: 800ms; }
+.cc-puff-3 { animation-delay: 1600ms; }
+@keyframes cc-puff {
+  0% { transform: translate(0px, 0px) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(8px, -28px) scale(1.6); opacity: 0; }
+}
+.cc-glow { position: absolute; left: 207px; top: 153px; width: 28px; height: 28px; border-radius: 14px; background-color: #ffd166; opacity: 0; }
+
+/* The hero: a round body, blinking eyes, one arm that waves. */
+.cc-hero { position: absolute; left: 0px; top: 150px; width: 30px; height: 40px; transform-origin: 50% 100%; }
+.cc-body { position: absolute; left: 1px; top: 4px; width: 28px; height: 28px; border-radius: 14px; background-color: #ef476f; }
+.cc-eye { position: absolute; left: 6px; top: 8px; width: 8px; height: 9px; border-radius: 4px; background-color: #ffffff; animation: cc-blink 3.2s linear infinite; }
+.cc-eye-2 { left: 15px; }
+.cc-pupil { position: absolute; left: 3px; top: 3px; width: 4px; height: 4px; border-radius: 2px; background-color: #1d1d1d; }
+/* Hold-stop keyframes: open, a quick close, open (steps() would run linear on Lynx). */
+@keyframes cc-blink {
+  0% { transform: scaleY(1); }
+  92% { transform: scaleY(1); }
+  94% { transform: scaleY(0.1); }
+  96% { transform: scaleY(1); }
+  100% { transform: scaleY(1); }
+}
+.cc-arm { position: absolute; left: 25px; top: 15px; width: 4px; height: 12px; border-radius: 2px; background-color: #d64161; transform-origin: 50% 0%; }
+.cc-feet { position: absolute; left: 5px; top: 31px; width: 20px; height: 6px; display: flex; flex-direction: row; justify-content: space-between; }
+.cc-foot { width: 8px; height: 5px; border-radius: 3px; background-color: #6d2e46; }
+
+/* Birds: two wings each, flapping in CSS; the flock's path is on the timeline. */
+.cc-birds { position: absolute; left: 0px; top: 40px; width: 60px; height: 20px; }
+.cc-bird { position: absolute; left: 0px; top: 4px; width: 18px; height: 8px; }
+.cc-bird-2 { left: 20px; top: 12px; }
+.cc-bird-3 { left: 38px; top: 0px; }
+.cc-wing { position: absolute; top: 3px; width: 9px; height: 2px; border-radius: 1px; background-color: #1d3557; }
+.cc-wing-l { left: 0px; transform-origin: 100% 50%; animation: cc-flap-l 420ms ease-in-out infinite alternate; }
+.cc-wing-r { left: 8px; transform-origin: 0% 50%; animation: cc-flap-r 420ms ease-in-out infinite alternate; }
+@keyframes cc-flap-l {
+  from { transform: rotate(30deg); }
+  to { transform: rotate(-25deg); }
+}
+@keyframes cc-flap-r {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(25deg); }
+}
+
+.cc-caption { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 10px; background-color: rgba(0, 0, 0, 0.35); }
+.cc-caption-text { font-size: 12px; font-weight: bold; color: #ffffff; }
+.cc-cap-in { animation: cc-cap-in 450ms ease-out; }
+.cc-cap-out { animation: cc-cap-out 300ms ease-in forwards; }
+@keyframes cc-cap-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@keyframes cc-cap-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.cc-controls { display: flex; flex-direction: row; align-items: center; margin-top: 10px; align-self: center; }
+.cc-play { width: 80px; align-items: center; }
+.cc-track { width: 206px; height: 24px; margin-left: 10px; border-radius: 12px; background-color: #1d2544; overflow: hidden; }
+.cc-fill { width: 0%; height: 24px; border-radius: 12px; background-color: #ef476f; }
+
+/* ---------- Onboarding ---------- */
+.ob-stage { width: 300px; height: 300px; overflow: hidden; border-radius: 16px; align-self: center; margin-top: 4px; }
+.ob-row { display: flex; flex-direction: row; width: 900px; height: 300px; }
+.ob-page { position: relative; width: 300px; height: 300px; overflow: hidden; }
+.ob-blob { position: absolute; left: 70px; top: 22px; width: 160px; height: 160px; border-radius: 80px; opacity: 0.55; }
+.ob-hero { position: absolute; left: 100px; top: 44px; width: 100px; height: 100px; align-items: center; justify-content: center; }
+.ob-hero-text { font-size: 64px; }
+.ob-bits { position: absolute; left: 0px; top: 0px; width: 300px; height: 210px; }
+.ob-bit { position: absolute; font-size: 26px; }
+.ob-bit-0 { left: 44px; top: 34px; }
+.ob-bit-1 { left: 232px; top: 66px; }
+.ob-bit-2 { left: 62px; top: 150px; }
+.ob-chart { position: absolute; left: 95px; top: 142px; width: 110px; height: 76px; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; }
+.ob-bar { width: 12px; height: 4px; border-radius: 3px; background-color: #06d6a0; transition: height 600ms cubic-bezier(0.2, 1.3, 0.4, 1); }
+.ob-badge { position: absolute; left: 190px; top: 36px; padding: 4px 9px; border-radius: 12px; background-color: #ffd166; }
+.ob-badge-text { font-size: 13px; font-weight: bold; color: #3d1d57; }
+.ob-badge-in { animation: ob-badge-in 500ms ease-out; }
+@keyframes ob-badge-in {
+  0% { transform: scale(0) rotate(-30deg); }
+  60% { transform: scale(1.25) rotate(8deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.ob-title { position: absolute; left: 20px; top: 226px; width: 260px; font-size: 20px; font-weight: bold; color: #ffffff; }
+.ob-text { position: absolute; left: 20px; top: 256px; width: 260px; font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+.ob-footer { width: 300px; height: 40px; margin-top: 12px; align-self: center; display: flex; flex-direction: row; align-items: center; justify-content: space-between; position: relative; }
+.ob-dots { display: flex; flex-direction: row; align-items: center; }
+.ob-dot { width: 8px; height: 8px; border-radius: 4px; margin-left: 6px; background-color: #ffffff; opacity: 0.35; }
+.ob-dot-first { margin-left: 0px; }
+.ob-next { position: absolute; right: 0px; top: 2px; height: 36px; padding: 0px 18px; border-radius: 18px; background-color: #ef476f; justify-content: center; }
+.ob-next-text { font-size: 14px; font-weight: bold; color: #ffffff; }
+.ob-next-in { animation: ob-next-in 280ms ease-out; }
+@keyframes ob-next-in {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Product card ---------- */
+.pc-card { position: relative; width: 300px; padding: 14px; border-radius: 18px; background-color: #fdfcfb; align-self: center; margin-top: 4px; }
+.pc-top { height: 32px; display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.pc-brand { font-size: 13px; font-weight: bold; color: #6c757d; letter-spacing: 2px; }
+.pc-cart { position: relative; width: 36px; height: 32px; align-items: center; justify-content: center; }
+.pc-cart-icon { font-size: 22px; }
+.pc-badge { position: absolute; right: -4px; top: -4px; width: 16px; height: 16px; border-radius: 8px; background-color: #ef476f; overflow: hidden; }
+.pc-badge-col { width: 16px; height: 16px; overflow: hidden; }
+.pc-badge-strip { display: flex; flex-direction: column; transition: transform 300ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+.pc-badge-digit { height: 16px; line-height: 16px; font-size: 10px; font-weight: bold; color: #ffffff; text-align: center; }
+.pc-badge-in { animation: pc-pop 360ms ease-out; }
+@keyframes pc-pop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Not overflow: hidden, so the flying copy can leave the image on its way to the cart. */
+.pc-image { position: relative; width: 272px; height: 170px; margin-top: 8px; border-radius: 14px; transition: background-color 450ms ease; }
+.pc-item { position: absolute; left: 86px; top: 25px; width: 100px; height: 120px; align-items: center; justify-content: center; }
+.pc-item-text { font-size: 84px; }
+.pc-item-in { animation: pc-item-in 380ms ease-out; }
+.pc-item-out { animation: pc-item-out 280ms ease-in forwards; }
+@keyframes pc-item-in {
+  from { opacity: 0; transform: translateX(46px) scale(0.8) rotate(12deg); }
+  to { opacity: 1; transform: translateX(0px) scale(1) rotate(0deg); }
+}
+@keyframes pc-item-out {
+  from { opacity: 1; transform: translateX(0px) scale(1); }
+  to { opacity: 0; transform: translateX(-46px) scale(0.8); }
+}
+.pc-ghost { position: absolute; left: 106px; top: 45px; width: 60px; height: 80px; align-items: center; justify-content: center; opacity: 0; }
+.pc-ghost-text { font-size: 56px; }
+
+.pc-like { position: absolute; right: 10px; top: 10px; width: 40px; height: 40px; border-radius: 20px; background-color: rgba(255, 255, 255, 0.75); align-items: center; justify-content: center; }
+.pc-heart { font-size: 24px; color: #6c757d; transition: color 250ms ease; }
+.pc-heart-on { color: #ef476f; }
+.pc-dot { position: absolute; left: 16px; top: 16px; width: 8px; height: 8px; border-radius: 4px; opacity: 0; }
+
+.pc-name { margin-top: 12px; font-size: 16px; font-weight: bold; color: #1d1d1d; }
+.pc-price { margin-top: 2px; font-size: 18px; font-weight: bold; color: #ef476f; }
+.pc-swatches { display: flex; flex-direction: row; margin-top: 10px; }
+.pc-swatch { width: 26px; height: 26px; margin-right: 12px; border-radius: 13px; border-width: 2px; border-style: solid; border-color: #fdfcfb; transition: transform 200ms ease-out; }
+.pc-swatch-on { border-color: #1d1d1d; transform: scale(1.15); }
+
+.pc-buy { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 14px; }
+.pc-stepper { display: flex; flex-direction: row; align-items: center; height: 36px; padding: 0px 4px; border-radius: 18px; background-color: #eef0f3; }
+.pc-step { width: 28px; height: 28px; align-items: center; justify-content: center; }
+.pc-step-text { font-size: 18px; color: #1d1d1d; }
+.pc-qty { width: 22px; height: 24px; overflow: hidden; }
+.pc-qty-strip { display: flex; flex-direction: column; transition: transform 350ms cubic-bezier(0.2, 1.4, 0.4, 1); }
+.pc-qty-digit { height: 24px; line-height: 24px; font-size: 18px; font-weight: bold; color: #1d1d1d; text-align: center; }
+.pc-add { width: 140px; height: 40px; border-radius: 20px; background-color: #1d1d1d; align-items: center; justify-content: center; transition: background-color 300ms ease, width 300ms ease; }
+.pc-add-done { width: 118px; background-color: #06d6a0; }
+.pc-add-text { font-size: 14px; font-weight: bold; color: #ffffff; }
+
+.pc-toast { position: absolute; left: 40px; top: 176px; width: 220px; padding: 8px 12px; border-radius: 10px; background-color: #1d1d1d; align-items: center; }
+.pc-toast-text { font-size: 12px; color: #ffffff; }
+.pc-toast-in { animation: pc-toast-in 320ms ease-out; }
+.pc-toast-out { animation: pc-toast-out 260ms ease-in forwards; }
+@keyframes pc-toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0px) scale(1); }
+}
+@keyframes pc-toast-out {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(8px); }
+}

@@ -78,15 +78,17 @@ final class DeviceFlows: XCTestCase {
         let type = step["type"] as? String ?? ""
         switch type {
         case "open":
-            try open(bundle: step["bundle"] as? String ?? "main", ready: step["ready"] as? String ?? "")
+            try open(bundle: step["bundle"] as? String ?? "main", screen: step["screen"] as? String, ready: step["ready"] as? String ?? "")
         case "wait":
             let timeout = seconds(step["timeout"], default: 5)
+            // An optional wait is a pause that ends early if the text shows (Maestro's `optional`).
+            let optional = step["optional"] as? Bool ?? false
             if let text = step["visible"] as? String {
-                guard waitVisible(text, timeout: timeout) != nil else {
+                guard waitVisible(text, timeout: timeout) != nil || optional else {
                     throw FlowError(description: "\"\(text)\" never became visible in \(timeout)s")
                 }
             } else if let text = step["notVisible"] as? String {
-                guard waitGone(text, timeout: timeout) else {
+                guard waitGone(text, timeout: timeout) || optional else {
                     throw FlowError(description: "\"\(text)\" was still visible after \(timeout)s")
                 }
             }
@@ -155,7 +157,7 @@ final class DeviceFlows: XCTestCase {
     }
 
     /// Launches the host app on the server's bundle: Maestro's launchApp and openLink in one.
-    private func open(bundle: String, ready: String) throws {
+    private func open(bundle: String, screen: String?, ready: String) throws {
         guard let host = environment["FLOW_HOST"], let port = environment["FLOW_PORT"] else {
             throw FlowError(description: "no FLOW_HOST/FLOW_PORT")
         }
@@ -168,13 +170,15 @@ final class DeviceFlows: XCTestCase {
             bundlePort = String(own)
         }
         app.terminate()
-        app.launchEnvironment = [
+        var launch = [
             "SPARKLING_DEV_SERVER_HOST": host,
             "SPARKLING_DEV_SERVER_PORT": bundlePort,
             // What Lynx Explorer gives a page and the host doesn't (DebugDevURLSupport.applyDeviceTestHooks).
             "SPARKLING_TEST_INIT_DATA": "Hello Lynx Explorer",
-            "SPARKLING_TEST_ELEMENTS": "1",
         ]
+        // Explorer's `?screen=` on the bundle URL: the host passes it as the `screen` global prop.
+        if let screen { launch["SPARKLING_TEST_SCREEN"] = screen }
+        app.launchEnvironment = launch
         app.launch()
         allowLocalNetworkOnce()
         guard waitVisible(ready, timeout: 30) != nil else {
@@ -297,7 +301,11 @@ final class DeviceFlows: XCTestCase {
             drag(from: coordinate(percent: from), to: coordinate(percent: to), duration: 0.6)
             Thread.sleep(forTimeInterval: 0.5)
         }
-        throw FlowError(description: "scrolled \(timeout)s without reaching \"\(text)\"")
+        // Say what was there, if anything: an element that is on screen but not inside the app's frame
+        // means its accessibility frame isn't where it's drawn.
+        let seen = candidates(text).filter(isOnScreen).map { "\($0.frame)" }.joined(separator: ", ")
+        let within = seen.isEmpty ? "" : " (found at \(seen), not inside the app's \(app.frame))"
+        throw FlowError(description: "scrolled \(timeout)s without reaching \"\(text)\"\(within)")
     }
 
     /// typeText with nothing focused records a test failure that ends the whole run, so check first.

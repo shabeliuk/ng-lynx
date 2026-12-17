@@ -137,6 +137,15 @@ A misspelt method or a wrong param type is a compile error. The map comes from
 `viewpager`, `scroll-coordinator`, `webview` and `markdown`. Without a tag,
 `asLynxElement(el).invoke(...)` takes any method, as before.
 
+`'animax-view'` is typed by ng-lynx itself, since `@lynx-js/types` doesn't cover
+it: `play`, `pause`, `resume`, `stop`, `seek` (`{ frame }`), `playSegment`
+(`{ startFrame, endFrame }`), `subscribeUpdateEvent(s)` and their `unsubscribe`
+pair, `getDuration`, `getCurrentFrame` and `isAnimating`. The three queries
+answer in different shapes, measured on Explorer 4.2: `getDuration` gives
+`{ data }` in milliseconds, `getCurrentFrame` the frame itself, and
+`isAnimating` `{ data: boolean }`. See
+[18](18-typed-templates.md#animax-view-and-native-elements-of-your-own).
+
 One correction to the upstream types: `<list>`'s `scrollToPosition` accepts
 `position` as well as `index`. The types only list `index`, but iOS's light
 list reads `position` and ignores `index`; `position` works on every list.

@@ -16,7 +16,6 @@
   {
     "reason": "Checked by a real build or on a device instead (verify:thread-macros-build; the device flows platform and selfcheck)",
     "items": [
-      "runtime/src/thread.ts#isMainThread",
       "runtime/src/thread.ts#isBackgroundThread",
       "runtime/src/lynx-object.ts#LynxObject.reload",
       "main-thread/src/ops-apply.ts#clearPageForReload",

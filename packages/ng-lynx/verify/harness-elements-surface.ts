@@ -1,7 +1,8 @@
 /**
  * Every input and output of every typed element, against a committed snapshot.
  *
- * One template binds all of them, on all of `LYNX_ELEMENTS`. For each it records what
+ * One template binds all of them, on all of `LYNX_ELEMENTS` and the native elements a
+ * host app ships (`LynxAnimaxView`). For each it records what
  * reached the native element (attribute name, or event type and name) and compares that
  * with `elements-surface.json`. So an upgrade that renames, drops or reroutes one fails
  * here, with the line that changed.
@@ -21,7 +22,7 @@ import { Component, signal } from '@angular/core';
 
 import { bootstrapLynxApplication } from 'ng-lynx';
 import { publishEvent } from 'ng-lynx/internal/runtime';
-import { LYNX_ELEMENTS } from 'ng-lynx/elements';
+import { LYNX_ELEMENTS, LynxAnimaxView } from 'ng-lynx/elements';
 import 'ng-lynx/main-thread';
 
 import { assert, findByClass, getPage, installMockPapi, tick, type MockEl } from './mock-papi.js';
@@ -32,7 +33,11 @@ interface Element {
   outputs: string[];
 }
 
-const elements: Element[] = LYNX_ELEMENTS.map((directive) => {
+/** Typed, but not in `LYNX_ELEMENTS`: the host app has to ship them. */
+const NATIVE_ELEMENTS = [LynxAnimaxView] as const;
+const DIRECTIVES = [...LYNX_ELEMENTS, ...NATIVE_ELEMENTS];
+
+const elements: Element[] = DIRECTIVES.map((directive) => {
   const definition = (directive as unknown as { ɵdir: { selectors: string[][]; inputs: object; outputs: object } }).ɵdir;
   return {
     tag: definition.selectors[0][0],
@@ -61,7 +66,7 @@ const template = elements
 const Root = Component({
   selector: 'app-root',
   standalone: true,
-  imports: [LYNX_ELEMENTS],
+  imports: [LYNX_ELEMENTS, NATIVE_ELEMENTS],
   template: `<view>${template}</view>`,
 })(
   class {

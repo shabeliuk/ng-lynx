@@ -88,6 +88,7 @@ export const OTHER_FLOWS = {
     'example-list',
     'example-lynx-forms',
     'example-media',
+    'example-motion',
     'example-ng-forms',
     'example-primitives',
     'example-product-detail',

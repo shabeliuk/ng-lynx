@@ -100,6 +100,21 @@ async function main(): Promise<void> {
   }
   assert(thrown.includes('runs on the Main Thread'), `calling it directly throws (got "${thrown}")`);
 
+  console.log('\n=== on the Main Thread the stand-in names mainThreadModules ===');
+  // What the Main-Thread copy of a file outside `mainThreadModules` sees: the
+  // thread-macros loader writes `true` there; here a global stands in for it.
+  const macros = globalThis as unknown as { __MAIN_THREAD__?: boolean };
+  macros.__MAIN_THREAD__ = true;
+  thrown = '';
+  try {
+    app.triple(1);
+  } catch (err) {
+    thrown = (err as Error).message;
+  } finally {
+    delete macros.__MAIN_THREAD__;
+  }
+  assert(thrown.includes('`mainThreadModules`') && thrown.includes('Background-Thread stand-in'), `it says the file isn't in mainThreadModules (got "${thrown}")`);
+
   console.log('\n=== a dev build names a captured value that can\'t cross ===');
   console.error = consoleError;
   assert(

@@ -129,7 +129,14 @@ Signing & Capabilities tab, the one already in the local file, and finally
 the first account in Xcode → Settings → Accounts. If you pick a team in
 Xcode's tab, which writes it into `project.pbxproj`, the next run moves it
 into the local file. After one run, Xcode's own Run button signs with your
-team too.
+team too. That run also turns on a git filter (`ios/.gitattributes`) that drops
+any `DEVELOPMENT_TEAM` line Xcode writes from what git stores, so a team picked
+in Xcode later never shows in `git status` or a commit. To turn it on without a
+device build:
+
+```bash
+git config filter.signing-team.clean "sed -E '/^[[:space:]]*DEVELOPMENT_TEAM = [A-Z0-9]{10};\$/d'"
+```
 
 A free Apple ID can register only a few devices. If Apple answers "Your
 development team has reached the maximum number of registered iPhone
@@ -187,11 +194,20 @@ with `SIMCTL_CHILD_SPARKLING_DEBUG_TAG=1 xcrun simctl launch booted dev.angularl
   `PLANNER_EMBED_KEY=true` (then `npm run ios:device` again) that copy
   calls Gemini itself; without it, it's the offline agent.
 
-**Engine version.** Sparkling 2.1.0-rc pins the iOS app to **Lynx 3.9.0**.
-The stable 2.0.1 pins 3.6.0, where `<svg>` (the projection chart) and
-streaming `fetch` don't exist yet — both need 3.7. Lynx 4.1 has no iOS pod
-yet; the newest is 4.0.3. The bundle's `targetSdkVersion` (3.2) loads on all
-of them.
+**Engine version.** The iOS app runs **Lynx 4.0.3**, the newest iOS pod
+(Lynx 4.1 and later have none yet), pinned in `ios/Podfile`. Sparkling 2.1.0-rc
+itself pins 3.9.0; `sparkling-app-cli` only rewrites the Podfile's autolink
+sections, so the pins survive it. Three things changed with 4.0.3 (2026-12-17):
+
+- **`<animax-view>` (Lottie) works.** The `AnimaX` pod needs a 4.0 engine, and
+  its Lynx bridge ships in XElement only from 4.2, so the bridge is vendored
+  from Lynx's 4.1.0 tag as a local pod, `ios/LocalPods/LynxAnimaXBridge`.
+- **No `Sparkling-DebugTool`:** 2.1.0-rc.36 pins Lynx 3.9, so the Debug app has
+  no Lynx DevTool panel. DebugRouter stays.
+- **`<markdown>`** is registered by XElement itself; the app's own
+  registration is gone.
+
+The bundle's `targetSdkVersion` (3.2) loads on all of these.
 
 **Also the device tests' host.** `test:iphone` in `packages/device-tests` loads its own bundles into this app
 on a phone, with two launch variables that only Debug builds read

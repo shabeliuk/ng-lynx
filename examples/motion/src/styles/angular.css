@@ -1,0 +1,301 @@
+/* Angular-based demos: the CSS from angular.dev/guide/animations, class names kept.
+ * Changes from the guide, each because Lynx needs it: no :host, no CSS nesting
+ * (@starting-style blocks are left out), quoted lengths/colours unquoted, and a
+ * <text> carries the text styles (a <view> doesn't inherit font into text). */
+
+.toggle-btn {
+  align-self: flex-start;
+  border-width: 1px;
+  border-style: solid;
+  border-color: #ffffff;
+  padding: 10px 24px;
+  border-radius: 8px;
+  margin: 4px 8px 4px 0;
+}
+.toggle-btn-text { color: #ffffff; font-size: 13px; }
+.tab-on { background-color: #4361ee; }
+
+/* open-close.css */
+.open-close-container {
+  border-width: 1px;
+  border-style: solid;
+  border-color: #dddddd;
+  margin-top: 1em;
+  padding: 20px 20px 0px 20px;
+  height: 100px;
+  opacity: 0.8;
+  background: #3b82f6;
+  transition-property: height, opacity, background-color, color;
+  transition-duration: 1s;
+}
+.open-close-text { font-weight: bold; font-size: 20px; color: #ebebeb; transition: color 1s; }
+.open {
+  transition-duration: 0.5s;
+  height: 200px;
+  opacity: 1;
+  background: #475569;
+}
+.open-text { color: #f9fafb; }
+
+/* Reusable animations */
+.shared-box { height: 80px; width: 160px; margin-top: 8px; opacity: 0.4; background-color: #4361ee; border-radius: 8px; }
+@keyframes sharedAnimation {
+  to {
+    height: 0;
+    opacity: 1;
+    background-color: red;
+  }
+}
+.animated-class { animation: sharedAnimation 1s; }
+
+/* Timing longhands / shorthand */
+@keyframes exampleAnimation {
+  from { transform: translateX(0px); }
+  to { transform: translateX(200px); }
+}
+.example-element, .example-shorthand { width: 40px; height: 20px; border-radius: 6px; margin-top: 6px; background-color: #f9c74f; }
+.example-shorthand { background-color: #90be6d; }
+.example-element.example-run {
+  animation-name: exampleAnimation;
+  animation-duration: 1s;
+  animation-delay: 500ms;
+  animation-timing-function: ease-in-out;
+}
+.example-shorthand.example-run { animation: exampleAnimation 1s ease-in-out 500ms; }
+.example-transition-row { display: flex; flex-direction: row; margin-top: 6px; }
+.example-transition {
+  width: 40px;
+  height: 20px;
+  border-radius: 6px;
+  background-color: #f94144;
+  margin-right: 250px;
+  transition: margin-right 1s ease-in-out 500ms;
+}
+.example-transition-on { margin-right: 0px; margin-left: 0px; width: 290px; transition: margin-right 1s ease-in-out 500ms, width 1s ease-in-out 500ms; }
+
+/* Migrated legacy pulse */
+.legacy-pulse { width: 160px; height: 60px; margin-top: 8px; border-radius: 8px; background-color: yellow; }
+.legacy-pulse-run { animation: legacy-pulse 1s; }
+@keyframes legacy-pulse {
+  10% { opacity: 0.1; }
+  20% { opacity: 0.6; }
+  50% { opacity: 1; }
+  70% { opacity: 0.2; }
+}
+.legacy-color { width: 160px; height: 60px; margin-top: 8px; border-radius: 8px; background-color: blue; }
+.legacy-active { animation: legacy-active 2s forwards; }
+.legacy-inactive { animation: legacy-inactive 2s forwards; }
+@keyframes legacy-active {
+  0% { background-color: blue; }
+  80% { background-color: red; }
+  100% { background-color: #754600; }
+}
+@keyframes legacy-inactive {
+  0% { background-color: #754600; }
+  20% { background-color: red; }
+  100% { background-color: blue; }
+}
+
+/* auto-height.css */
+.ah-container {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 1s;
+}
+.ah-container.open { grid-template-rows: 1fr; }
+.ah-content {
+  min-height: 0;
+  transition: visibility 1s;
+  padding: 0 20px;
+  visibility: hidden;
+  margin-top: 1em;
+  background-color: #3b82f6;
+  overflow: hidden;
+}
+.ah-container.open .ah-content { visibility: visible; }
+.ah-text { font-weight: bold; font-size: 16px; color: #ebebeb; }
+.ah-max { max-height: 0px; overflow: hidden; transition: max-height 1s ease-in-out; }
+.ah-max-open { max-height: 400px; }
+.ah-content-plain { flex-shrink: 0; padding: 10px 20px; margin-top: 8px; background-color: #3b82f6; }
+.ah-measured { overflow: hidden; transition: height 600ms ease-in-out; }
+
+/* enter.css / leave.css / insert / remove */
+.ael-slot { height: 90px; }
+.ael-slot-tall { height: 190px; }
+.ael-text { font-weight: bold; font-size: 18px; color: #ffffff; }
+.enter-container, .leave-container {
+  border-width: 1px;
+  border-style: solid;
+  border-color: #dddddd;
+  margin-top: 1em;
+  padding: 20px;
+}
+.enter-animation { animation: slide-fade 1s; }
+@keyframes slide-fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+.leave-container { opacity: 1; transition: opacity 200ms ease-in; }
+.leaving {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+.leave-parent { padding: 2px; }
+.fade { animation: fade-out 500ms; }
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* increment-decrement.css */
+.incdec-section {
+  border-width: 1px;
+  border-style: solid;
+  border-color: lightgray;
+  border-radius: 50px;
+  align-items: center;
+  padding: 20px 0;
+}
+.incdec-number { font-size: 32px; color: #ffffff; margin: 2rem 0; }
+.increment { animation: increment 300ms; }
+.decrement { animation: decrement 300ms; }
+.incdec-controls { display: flex; flex-direction: row; }
+.incdec-button { width: 50px; height: 40px; border-radius: 10px; background-color: lightgray; margin: 0 5px; align-items: center; justify-content: center; }
+.incdec-button-text { font-size: 28px; color: #000000; }
+@keyframes increment {
+  33% { color: green; transform: scale(1.3, 1.2); }
+  66% { color: green; transform: scale(1.2, 1.2); }
+  100% { transform: scale(1, 1); }
+}
+@keyframes decrement {
+  33% { color: red; transform: scale(0.8, 0.9); }
+  66% { color: red; transform: scale(0.9, 0.9); }
+  100% { transform: scale(1, 1); }
+}
+
+/* stagger.css */
+.items { display: flex; flex-direction: column; min-height: 4.5rem; }
+.item { font-size: 18px; color: #ffffff; padding: 4px 0; }
+.idx-0 { --index: 0; }
+.idx-1 { --index: 1; }
+.idx-2 { --index: 2; }
+.idx-3 { --index: 3; }
+.idx-4 { --index: 4; }
+.idx-5 { --index: 5; }
+@keyframes stagger-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0px); }
+}
+.stagger-var {
+  animation: stagger-in 500ms backwards;
+  animation-delay: calc(200ms * var(--index));
+}
+.stagger-plain { animation: stagger-in 500ms backwards; }
+
+/* Parallel */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.target-element {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  background-color: #ff4d6d;
+  animation: rotate 3s, fade-in 2s;
+}
+
+/* Disabling */
+.no-animation {
+  animation: none !important;
+  transition: none !important;
+}
+.dis-spinner {
+  width: 50px;
+  height: 50px;
+  border-radius: 25px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #4cc9f0;
+  border-top-color: transparent;
+  margin-right: 20px;
+  animation: rotate 1s linear infinite;
+}
+.dis-box {
+  width: 60px;
+  height: 50px;
+  border-radius: 10px;
+  background-color: #7209b7;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(0px);
+  transition: transform 800ms ease-in-out;
+}
+.dis-box-on { transform: translateX(160px); }
+.no-animation-late { animation: none; transition: none; }
+
+/* Reorder */
+.reorder-item { transition-property: opacity, transform; transition-duration: 500ms; }
+.flip-row {
+  height: 34px;
+  margin-bottom: 6px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background-color: #2b3566;
+  justify-content: center;
+}
+.flip-out { animation: flip-out 350ms ease-in forwards; }
+@keyframes flip-out {
+  from { opacity: 1; transform: scale(1); height: 34px; margin-bottom: 6px; }
+  to { opacity: 0; transform: scale(0.8); height: 0px; margin-bottom: 0px; }
+}
+
+/* Programmatic */
+.prog-track { height: 16px; border-radius: 8px; background-color: #0e1430; overflow: hidden; margin: 10px 0; }
+.prog-bar { height: 16px; width: 0%; border-radius: 8px; background-color: #4cc9f0; }
+
+/* Route transitions */
+.route-stage { height: 120px; position: relative; overflow: hidden; border-radius: 10px; background-color: #0e1430; margin-top: 8px; }
+.route-page { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 16px; }
+.route-title { font-size: 22px; font-weight: bold; color: #ffffff; }
+.axis-in-right { animation: axis-in-right 300ms ease-out; }
+.axis-in-left { animation: axis-in-left 300ms ease-out; }
+.axis-out-left { animation: axis-out-left 300ms ease-in forwards; }
+.axis-out-right { animation: axis-out-right 300ms ease-in forwards; }
+@keyframes axis-in-right {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes axis-in-left {
+  from { transform: translateX(-60px); opacity: 0; }
+  to { transform: translateX(0px); opacity: 1; }
+}
+@keyframes axis-out-left {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(-60px); opacity: 0; }
+}
+@keyframes axis-out-right {
+  from { transform: translateX(0px); opacity: 1; }
+  to { transform: translateX(60px); opacity: 0; }
+}
+
+.hero-stage { position: relative; height: 270px; }
+.hero-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.hero-tile { width: 30%; height: 80px; margin: 1.5%; border-radius: 10px; justify-content: flex-end; padding: 8px; }
+.hero-tile-text { color: #ffffff; font-size: 13px; font-weight: bold; }
+.hero-detail {
+  position: absolute;
+  border-radius: 10px;
+  padding: 16px;
+  transition: left 400ms ease-in-out, top 400ms ease-in-out, width 400ms ease-in-out, height 400ms ease-in-out;
+}
+.hero-out { animation: fade-out 200ms forwards; }
+.hero-detail-title { font-size: 28px; font-weight: bold; color: #ffffff; opacity: 0; transition: opacity 300ms ease 250ms; }
+.hero-detail-text { font-size: 14px; color: #ffffff; opacity: 0; margin-top: 8px; transition: opacity 300ms ease 350ms; }
+.hero-text-on { opacity: 1; }

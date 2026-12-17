@@ -17,6 +17,7 @@ import {
   APPEND_ANCHOR,
   LAZY_ROWS_ATTR,
   type LazyRows,
+  LYNX_BUILT_IN_TAGS,
   OP,
   PAGE_ROOT_ID,
   resolveInterned,
@@ -58,21 +59,14 @@ declare const __ENABLE_SELECTOR_QUERIES__: boolean | 'lazy';
 declare const __NATIVE_ELEMENTS__: readonly string[] | undefined;
 
 /**
- * Lynx's built-in element vocabulary
- * (https://lynxjs.org/api/elements/built-in/ and the `@lynx-js/types` element
- * map), plus whatever the host registered through `nativeElements`. A tag
- * outside this set reaching `createTypedElement` is an Angular component
- * selector or `<router-outlet>`, which the native engine doesn't know.
+ * The tags the native engine can create: Lynx's built-ins plus whatever the host
+ * registered through `nativeElements`. A tag outside this set reaching
+ * `createTypedElement` is an Angular component selector or `<router-outlet>`,
+ * which the native engine doesn't know (the Background Thread warns in dev builds
+ * when it is neither).
  */
 const KNOWN_LYNX_TAGS = new Set([
-  'view', 'text', 'image', 'scroll-view', 'list', 'list-item', 'frame',
-  'input', 'textarea', 'overlay', 'svg', 'refresh', 'refresh-header',
-  'title-bar-view', 'viewpager', 'viewpager-item', 'scroll-coordinator',
-  'scroll-coordinator-header', 'scroll-coordinator-slot',
-  'scroll-coordinator-slot-drag', 'scroll-coordinator-toolbar', 'blur-view',
-  'webview',
-  'video', 'markdown', 'filter-image', 'inline-text', 'inline-image', 'inline-truncation',
-  'list-row',
+  ...LYNX_BUILT_IN_TAGS,
   ...(typeof __NATIVE_ELEMENTS__ !== 'undefined' ? __NATIVE_ELEMENTS__ : []),
 ]);
 

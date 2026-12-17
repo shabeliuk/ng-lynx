@@ -16,6 +16,8 @@
  *   function with its captures.
  */
 
+import { isMainThread } from './thread.js';
+
 declare const __DEV__: boolean;
 
 const CAPTURE = Symbol('ngLynxInlineMainThread');
@@ -82,6 +84,16 @@ function checkCaptures(id: string, captured: Record<string, unknown>): void {
 export function ɵinlineMainThread<F>(id: string, capture: () => Record<string, unknown>, fn: F): F {
   void fn;
   const stub = function (): never {
+    // The Main-Thread copy of a file that isn't in `mainThreadModules`, imported
+    // by Main-Thread code: the file's real Main-Thread half is registered, but
+    // this module never sees it. (The build warns about such a file too.)
+    if (isMainThread()) {
+      throw new Error(
+        `[ng-lynx] ${id} was called on the Main Thread through an import of a file that isn't in \`mainThreadModules\`, `
+          + "so what arrived is its Background-Thread stand-in. List the file in `mainThreadModules`, or move the "
+          + "'main thread' helpers that other 'main thread' functions import into a file that is.",
+      );
+    }
     throw new Error(
       `[ng-lynx] ${id} is a 'main thread' function: it runs on the Main Thread. Bind it with [lynxMainThread] or `
         + '[lynxGesture], call it with runOnMainThread, or pass it to another \'main thread\' function.',

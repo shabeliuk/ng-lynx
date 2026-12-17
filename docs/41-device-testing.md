@@ -304,12 +304,14 @@ pnpm --filter ng-lynx-device-tests test:iphone
 It builds the test app with this Mac's Wi-Fi address in place of `127.0.0.1`, into `dist-iphone/`,
 serves it there, turns `flows/*.yaml` into a plan of the same steps (`node iphone.mjs --plan` prints
 it), copies the test into the host's UI-test target for the run, and runs it with `xcodebuild test`.
-`--flow <name>` (repeatable) runs those flows. The xcodebuild log lands in `artifacts-iphone.log`, and each
+`--flow <name>` (repeatable) runs those flows, and `--no-skips` runs everything the host is excused from
+(the host flows and steps below), to see what a new engine fixed. The xcodebuild log lands in `artifacts-iphone.log`, and each
 flow's screenshots in the run's `.xcresult`. `--simulator <udid>` runs the same host app and test on a
 simulator, to try the runner without a phone. A flow that opens a variant build gets a port of its own that
 answers `/main.lynx.bundle` with that build (the host always asks for that path), and the variants are built
 for the host's engine like the app. `variant-first-screen` is skipped, as its snapshot is captured for the
-simulators' engine, and so are the `example-*` flows, which this runner doesn't build.
+simulators' engine, and so are the `example-*` flows except `example-motion`: the runner builds the
+examples in its `PHONE_EXAMPLES` the same way, each on a port of its own.
 
 Once per phone and Mac:
 
@@ -325,11 +327,13 @@ Explorer's back button and deep link and the host app has neither; the host's en
 Lynx pods, not the pinned Explorer; and the engine log isn't checked, only what the phone fetched from
 the server.
 
-The host app's debug builds read two launch variables from the runner (`DebugDevURLSupport.applyDeviceTestHooks`):
+The host app's debug builds read three launch variables from the runner (`DebugDevURLSupport.applyDeviceTestHooks`):
 `SPARKLING_TEST_INIT_DATA` becomes `mockData` in the page's init data, as Explorer passes it, and
-`SPARKLING_TEST_ELEMENTS=1` registers `markdown` (the XElement pod registers it only as `x-markdown`), as both a
-UI and a shadow node: with the UI alone the element measures zero and never draws. Both work on a simulator
-(2026-12-09): `host-data` passes, and `attributes` gets past `Markdown drawn: yes`.
+`SPARKLING_TEST_SCREEN` becomes the `screen` global prop, as Explorer passes a deep link's `?screen=`.
+Without the last one every flow opened the home screen; from 2026-12-10, when the flows started choosing
+their screen that way, until 2026-12-17 only 11 of 47 flows passed on the phone. (A third,
+`SPARKLING_TEST_ELEMENTS`, registered `<markdown>` while XElement 3.9 had it only as `x-markdown`; XElement
+4.0 registers it itself.) The runner inlines `runFlow` of a shared flow file and converts `retry`.
 The runner converts `waitForAnimationToEnd` (a pause), `hideKeyboard`, `below:` and `above:`
 (`assertVisible`, `tapOn`) and a bare `tapOn: {below: <label>}` (the nearest text field under the label),
 and `node iphone.mjs --plan` converts all of `flows/`. It matches text against an element's label,
@@ -345,27 +349,35 @@ hung. After that, or after a killed run, the simulator can refuse the next one (
 What the host can't do is written down in `iphone.mjs`, as exclusions and not as a soft "gap" status (the runner
 once reported "7 stopping at known host gaps and none failing", which hid how little of those flows ran):
 
-- **Left out of the phone run** (`SKIPPED`, with a reason, still run on Lynx Explorer on the simulator and the
-  emulator): `defer` (the page stays blank in the host, back button included; the host app logs nothing readable,
-  so the cause is not found) and `video` (the host draws a blank area for `<video>`, so play and pause raise no
-  events), besides the flows that need Explorer's own back button or deep link.
-- **One step left out, the rest of the flow runs** (`HOST_SKIPS`, listed in the run's summary): `attributes`
-  (`Preset`: the 3.9 pods have no `default-value` on `<input>`), `assets` (`Inlined image loaded`: the host's image
-  loader doesn't load `data:` URLs), `drawing` (`from a file yes`: the canvas draws, but not from a file; and
-  `Web page loaded`: the `<webview>` never loads the inline HTML) and `form` (typing into the `<textarea>`: a tap
-  draws a caret, but XCUITest reports no keyboard focus and typing through it ends the test run). A skip that
-  matches no step fails the run, so a changed flow can't leave a stale one behind.
+As of the Lynx 4.0.3 pods (2026-12-17):
+
+- **Left out of the phone run** (`HOST_FLOWS`, with a reason, still run on Lynx Explorer on the simulator and
+  the emulator): `defer` (the page stays blank in the host, back button included; the host app logs nothing
+  readable, so the cause is not found), `video` (the host draws a blank area for `<video>`, so play and pause
+  raise no events) and `variant-genui-a2ui` (the agent's reply to "Add to cart" never shows; on 3.9 it hung
+  the test runner there), besides the flows that need Explorer's own back button or deep link.
+- **One step left out, the rest of the flow runs** (`HOST_SKIPS`, listed in the run's summary): `assets`
+  (`Inlined image loaded`: the host's image loader doesn't load `data:` URLs), `drawing` (its screen opens on
+  `Drawn yes, .*` instead of `Drawn yes, from a file yes`: the canvas draws, but not from a file) and `form`
+  (typing into the `<textarea>`: a tap draws a caret, but XCUITest reports no keyboard focus and typing through
+  it ends the test run). A skip that matches no step fails the run, so a changed flow can't leave a stale one
+  behind.
 - **A known failure asserted exactly:** `selfcheck` expects `Failures: 2`, the `@defer (on viewport)` placeholder
-  and `WebSocket echo: no answer`, because the 3.9 engine fails those two checks. A third failure, or either one
-  fixed, fails the flow.
+  and `WebSocket echo: no answer`, which the host's engine fails, on 3.9 and on 4.0.3. A third failure, or either
+  one fixed, fails the flow.
+
+4.0.3 fixed two of the 3.9 exclusions: `<input default-value>` (`attributes`) and the `<webview>` loading
+inline HTML (`drawing`).
 
 Any other failure fails the run.
 
+**Real iPhone 14 Pro, 2026-12-17 (genui host, Lynx 4.0.3 pods):** with `--no-skips`, 40 of 47 flows
+passed, `example-motion` among them (378 s, its AnimaX screen included). The other 7 are what the exclusions
+above were written from: `assets`, `defer`, `drawing`, `form`, `selfcheck`, `variant-genui-a2ui`, `video`.
+With the exclusions, the flows that have them pass.
+
 **Real iPhone 14 Pro, 2026-12-09 (Sparkling host, engine 3.9 pods):** 38 of 45 flows passed, the other 7 stopped
-partway at what the host can't do, and none failed otherwise. Those 7 are what the exclusions above were written
-from. **The phone hasn't run since:** not with the exclusions, and not the six checks `selfcheck` has gained
-(2026-12-10), so its expected count of 2 failures may need changing. `variant-genui-a2ui` hangs the test runner
-and is skipped. The simulator gave the same results, so a simulator run is a fair check of the runner. Five runner fixes came from reading failure
+partway at what the host couldn't do, and none failed otherwise. `variant-genui-a2ui` hung the test runner. The simulator gave the same results, so a simulator run is a fair check of the runner. Five runner fixes came from reading failure
 screenshots: a tap `point:` is a share of the element, not of the screen (`events`); a native input's text is its
 value, matched as a pattern (`form`); text matches without regard to case, as in Maestro (`variant-genui-openui`
 wants "Inside the badge" for the text "inside the badge"); `scroll` starts mid-screen, so a list shorter than the
@@ -439,7 +451,7 @@ A phone's app can be newer, and has differed:
 | Engine | Where | Automated flows |
 |---|---|---|
 | 3.7, 4.1 | iOS simulator and Android emulator | checked by hand, in the table below |
-| 3.9 | the `genui` example's own iOS app (CocoaPods) | by hand, through [`test:iphone`](#on-a-real-iphone) |
+| 4.0.3 | the `genui` example's own iOS app (CocoaPods; 3.9 until 2026-12-17) | by hand, through [`test:iphone`](#on-a-real-iphone) |
 | **4.2** | Lynx Explorer, iOS simulator and Android emulator | **yes** |
 | 4.3.0-rc.1 | Lynx Explorer, released 2026-11-13 | not run |
 | 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-08) |
@@ -480,7 +492,7 @@ every engine here.
 | `threejs-rpg-skeleton` | ✅ |  | ✅ |  | ✅ | ✅ |  |
 | `genui` | ◐ | | ✅ | ✅ | ✅ | ✅ | |
 
-`genui` also runs as a native iOS app through Sparkling (Lynx 3.9, iOS simulator): see
+`genui` also runs as a native iOS app through Sparkling (Lynx 4.0.3 pods, iOS simulator and a real iPhone): see
 [its README](../examples/genui/README.md).
 
 **Every example has run on Angular 22** on Explorer 4.2, on both the iOS simulator
