@@ -256,9 +256,9 @@
   },
   "dependencies": {
     "@babel/core": "^7.29.19",
-    "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.6",
-    "@lynx-js/template-webpack-plugin": "^0.16.11",
-    "@lynx-js/types": "^4.4.2",
+    "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.7",
+    "@lynx-js/template-webpack-plugin": "^0.17.0",
+    "@lynx-js/types": "^4.5.0",
     "@lynx-js/websocket": "^0.0.4",
     "babel-loader": "^9.2.1"
   },
@@ -329,8 +329,8 @@
     "@angular/forms": "^21.2.27",
     "@angular/localize": "21.2.27",
     "@angular/router": "^21.2.27",
-    "@lynx-js/genui": "^0.9.1",
-    "@lynx-js/rspeedy": "^0.19.2",
+    "@lynx-js/genui": "^0.9.3",
+    "@lynx-js/rspeedy": "^0.19.5",
     "@ngtools/webpack": "21.2.33",
     "@openuidev/lang-core": "^0.4.1",
     "@types/node": "^20.19.43",
