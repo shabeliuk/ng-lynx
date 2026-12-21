@@ -255,7 +255,7 @@
     "coverage": "node verify/coverage-report.mjs"
   },
   "dependencies": {
-    "@babel/core": "^7.29.19",
+    "@babel/core": "^7.29.21",
     "@lynx-js/runtime-wrapper-webpack-plugin": "^0.2.6",
     "@lynx-js/template-webpack-plugin": "^0.16.11",
     "@lynx-js/types": "^4.4.2",
