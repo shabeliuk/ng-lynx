@@ -894,6 +894,9 @@ importers:
       ng-lynx:
         specifier: workspace:*
         version: link:../ng-lynx
+      ng-lynx-biometrics:
+        specifier: workspace:*
+        version: link:../ng-lynx-biometrics
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2

@@ -35,7 +35,7 @@ blocks already in use, such as `NODE_AUTH_TOKEN` in `release.yml`.
 
 ## `ci.yml` — on every push to `main` and every PR
 
-Four jobs:
+Five jobs:
 
 ### `verify` — build + typecheck + the full harness suite, with coverage
 
@@ -76,6 +76,13 @@ is the **AOT** half.
 with `WebAssembly.Module(): … Unknown heap type -14`: Rspack's toolchain needs
 WasmGC, which Node 20's V8 doesn't have, on any patch and with any flag. So
 `engines.node` is `>=22.12.0` everywhere, the floor rspeedy declares above 20.
+
+### `android-host` — the native packages' Android code
+
+Builds [`packages/device-tests/android-host`](../../packages/device-tests/android-host), with
+`ng-lynx-biometrics` linked by Autolink, on Lynx 4.0.3 (the oldest the native packages take that we run)
+and 4.2.0. It compiles only: running it takes an emulator
+([Device testing](device-testing.md#native-packages-on-android)). The iOS code isn't compiled on CI.
 
 ### `examples` — real AOT builds (compile + package smoke test)
 

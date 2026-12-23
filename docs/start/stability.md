@@ -54,7 +54,7 @@ declarations carry `@experimental` in the types, so editors show it when you hov
 | Calls with a render | `runOnMainThreadWithRender` | new; run on the iOS simulator, the Android emulator and a real iPhone (engine 3.9), not on a real Android phone ([Worklets](../main-thread/worklets.md#in-the-same-frame-as-a-render-runonmainthreadwithrender)) |
 | Lazy lists | `LynxLazyFor`, `LynxLazyForContext` | new; run on the iOS simulator, the Android emulator and a real iPhone (engine 3.9), not on a real Android phone ([Virtual lists](../guide/virtual-lists.md)) |
 | Enter and leave animations | `LynxEnter`, `LynxLeave`, `DEFAULT_TRANSITION_TIMEOUT` | new; run on the iOS simulator, the Android emulator, a real iPhone (engine 3.9) and the web preview, not on a real Android phone ([Animations](../main-thread/animations.md#enter-and-leave-lynxenter--lynxleave)) |
-| Biometrics | all of the `ng-lynx-biometrics` package | new; run on the iOS simulator only, its Android half not compiled yet ([Biometrics](../native/biometrics.md)) |
+| Biometrics | all of the `ng-lynx-biometrics` package | new; run on the iOS simulator and the Android emulator, not on a real phone ([Biometrics](../native/biometrics.md)) |
 | Desktop-only elements | `LynxTitleBarView` (`<title-bar-view>`) | never run: Clay desktop only |
 | HarmonyOS | — | should work by design, never tested (see [Engines](#engines)) |
 

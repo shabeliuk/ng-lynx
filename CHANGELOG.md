@@ -16,8 +16,10 @@ which parts are experimental and may change in a minor release, is in
   can do, `authenticate()` shows the prompt and rejects with a `BiometricsError` whose `code` says
   why. Its native code is linked into the host app by Lynx Autolink (Lynx 4.0 or later); in Lynx
   Explorer and on the web it answers `unavailable`. `ng-lynx-biometrics/testing` has a fake phone.
-  Run on the iOS simulator; the Android half has not been compiled yet. docs/native/biometrics.md.
+  Run on the iOS simulator and the Android emulator, not on a real phone. docs/native/biometrics.md.
 - `examples/biometrics`, and the genui example's iOS host links the package.
+- `packages/device-tests/android-host`: a small Android app with Lynx Autolink, which runs the native
+  packages on an emulator (`test:android-host`). CI builds it on Lynx 4.0.3 and 4.2.0.
 
 ### Changed
 

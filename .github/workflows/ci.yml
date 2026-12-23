@@ -75,11 +75,44 @@ jobs:
         run: pnpm --filter ng-lynx coverage --check
 
       # Its JavaScript, and that the iOS and Android halves use the names and codes it knows.
-      # The native code itself is compiled by the host app, not here (docs/native/biometrics.md).
+      # The Android code is compiled in the android-host job; the iOS code isn't on CI.
       - name: ng-lynx-biometrics (build + tests)
         run: |
           pnpm --filter ng-lynx-biometrics build
           pnpm --filter ng-lynx-biometrics test
+
+  # The native packages' Android code, compiled into a small host app by Lynx Autolink, on the
+  # oldest and the newest engine we run it on. See docs/contributing/device-testing.md.
+  android-host:
+    name: Android host build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      # Autolink finds the packages in node_modules.
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build on Lynx 4.0.3
+        run: node packages/device-tests/android-host.mjs --build-only --lynx 4.0.3
+
+      - name: Build on Lynx 4.2.0
+        run: node packages/device-tests/android-host.mjs --build-only --lynx 4.2.0
 
   # Real AOT builds of representative examples — a compile + package smoke test
   # (catches template/AOT/config regressions the mock harnesses can't). Covers

@@ -68,3 +68,6 @@ project.
 `examples/threejs-water` reimplements the physics of
 [threejs-water](https://github.com/jeantimex/threejs-water) (MIT; Evan Wallace, Yong Su) on
 the CPU. It contains none of that project's code.
+
+`packages/device-tests/android-host` carries the Gradle wrapper (`gradlew`, `gradlew.bat`,
+`gradle/wrapper/gradle-wrapper.jar`; Apache-2.0), as Gradle 8.11.1 generates it. Only the tests use it.

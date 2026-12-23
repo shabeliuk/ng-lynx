@@ -9,6 +9,7 @@
     "check:coverage": "node coverage.mjs",
     "test:ios": "node run.mjs --platform ios",
     "test:android": "node run.mjs --platform android",
+    "test:android-host": "node android-host.mjs",
     "test:iphone": "node iphone.mjs"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "@lynx-js/genui": "^0.9.1",
     "@openuidev/lang-core": "^0.4.1",
     "ng-lynx": "workspace:*",
+    "ng-lynx-biometrics": "workspace:*",
     "rxjs": "^7.8.2",
     "zod": "^4.6.7"
   },

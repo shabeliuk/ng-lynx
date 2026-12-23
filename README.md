@@ -120,7 +120,7 @@ What has been run where is in [Device testing](docs/contributing/device-testing.
 | Router & HTTP | `provideLynxRouter` (deep links, back button, lazy routes), `provideLynxHttpClient` | [Routing](docs/guide/routing.md), [HTTP](docs/guide/http.md) |
 | Main thread | Worklets, inline `'main thread'` functions (experimental), `runOnMainThread`, `runOnBackground`, per-instance refs, `MainThread.Element`, gestures, `lynxAnimate` | [Worklets](docs/main-thread/worklets.md), [Gestures](docs/main-thread/gestures.md), [Animations](docs/main-thread/animations.md) |
 | Host integration | `lynxInitData()`, `lynxGlobalProps()`, `LynxGlobalEvents`, `lynxForeground()`, native modules | [Host data](docs/native/host-data.md), [App events](docs/native/app-events.md), [Native modules](docs/native/native-modules.md) |
-| Biometrics | `ng-lynx-biometrics`, a package of its own: Face ID and Touch ID (iOS simulator so far); its Android half is written but not compiled yet | [Biometrics](docs/native/biometrics.md) |
+| Biometrics | `ng-lynx-biometrics`, a package of its own: Face ID, Touch ID and fingerprint. Run on the iOS simulator and the Android emulator, not on a real phone yet | [Biometrics](docs/native/biometrics.md) |
 | Platform APIs | Selector queries, exposure, `@defer` triggers, performance, session storage, `lynx.*` | [Element queries](docs/guide/element-queries.md), [Visibility](docs/guide/visibility.md), [Performance](docs/guide/performance.md), [Platform APIs](docs/native/platform-apis.md) |
 | Styling | CSS files, Sass, Tailwind, `@media`, parent-state rules | [Styling](docs/guide/styling.md) |
 | First screen | Build-time snapshot, painted before Angular boots | [First screen](docs/main-thread/first-screen.md) |
@@ -173,6 +173,7 @@ packages/device-tests/
   src/           # a test app with a screen per feature (private, not published)
   flows/         # Maestro flows it runs on a real engine; docs/contributing/device-testing.md explains them
   baselines/     # the screenshots some flows are compared with
+  android-host/  # a small Android app the native packages are tested in
 examples/        # runnable apps, one per feature; docs/contributing/device-testing.md lists them
 docs/            # the guides; docs/README.md is the index
 scripts/         # CI helpers

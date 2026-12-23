@@ -22,8 +22,7 @@ async unlock(): Promise<void> {
 **It needs ng-lynx 1.4 or later and a host app of your own** on Lynx 4.0 or later. Lynx Explorer and the web preview have
 no biometrics module; there the service answers `unavailable` and nothing breaks.
 
-**Status:** iOS is tested on the simulator, not yet on a real iPhone. **The Android code has not
-been compiled or run yet.**
+**Status:** tested on the iOS simulator and the Android emulator, not yet on a real phone.
 
 ## Install
 

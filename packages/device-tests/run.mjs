@@ -23,8 +23,7 @@
 // On Android the run uses CI's screen size (--screen ci, the default) and puts the
 // device's own size back afterwards; --screen device keeps the device's.
 import { execFileSync, spawn } from 'node:child_process';
-import { createWriteStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { createWriteStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -33,7 +32,7 @@ import { checkScreenshots } from './screenshots.mjs';
 import { serve } from './server.mjs';
 import { EXAMPLES, buildExample } from './examples.mjs';
 import { FIRST_SCREEN_SNAPSHOT, VARIANTS } from './variants.mjs';
-import { ensureExplorer, ensureMaestro, tools } from './tools.mjs';
+import { adbPath, ensureExplorer, ensureMaestro, javaHome, tools } from './tools.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { values: args } = parseArgs({
@@ -93,12 +92,6 @@ const SIMULATOR = 'Angular Lynx Device Tests';
 const appId = tools.explorer[platform].appId;
 const artifacts = path.join(here, 'artifacts', platform);
 const run = (command, argv, options) => execFileSync(command, argv, { encoding: 'utf8', stdio: 'pipe', ...options });
-
-const adbPath = () => {
-  const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ?? path.join(homedir(), 'Library/Android/sdk');
-  const adb = path.join(sdk, 'platform-tools/adb');
-  return existsSync(adb) ? adb : 'adb';
-};
 
 /** Puts the Android device's own screen size back. Set once the size is changed. */
 let restoreScreen = () => {};
@@ -184,11 +177,6 @@ function answers(id) {
   } catch {
     return false;
   }
-}
-
-function javaHome() {
-  if (process.env.JAVA_HOME) return process.env.JAVA_HOME;
-  return ['/opt/homebrew/opt/openjdk@17', '/Applications/Android Studio.app/Contents/jbr/Contents/Home'].find(existsSync);
 }
 
 /**

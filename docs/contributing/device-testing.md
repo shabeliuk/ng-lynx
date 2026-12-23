@@ -289,6 +289,40 @@ ever created. With DevTool off, the same 2,000 mounts left the map alone and the
 89 MB; of the heap's 2.7 MB change, 2.3 MB is JavaScriptCore's own collected heap). An app without
 DevTool doesn't have it. Measure memory with DevTool off.
 
+### Native packages on Android
+
+Lynx Explorer can't link a package's native code, so those packages run in an app of our own,
+[`android-host`](../../packages/device-tests/android-host): one activity that shows the bundle a
+`nglynx://open?url=<bundle>` link names, with the packages from `packages/device-tests`' own
+`node_modules` linked by Autolink. To add one, list it in `packages/device-tests/package.json`. (On iOS
+the genui example's host does this.) The host has the log service but no image or HTTP service, and no
+XElement, so an `<image>`, `fetch` or an `<input>` needs its dependency added first.
+
+```bash
+pnpm --filter ng-lynx --filter ng-lynx-biometrics build
+```
+
+```bash
+pnpm --filter ng-lynx-device-tests test:android-host
+```
+
+It needs Java 17, the Android SDK (platform 35, build tools 35.0.0) and a booted emulator with **no
+screen lock**: `android-host.mjs` sets a PIN and enrols a finger through Settings, in English, and
+removes both at the end. About two minutes. `--lynx 4.0.3` builds the host on another engine (the
+default is Explorer's 4.2.0), and `--build-only` stops after the build, which is what CI does on every
+pull request. The run itself isn't on CI yet.
+
+An emulator for it, so that yours keeps its own settings:
+
+```bash
+avdmanager create avd -n ng_lynx_host -k 'system-images;android-35;google_apis;arm64-v8a' -d pixel_6
+```
+
+- **The prompt can't be in a screenshot.** Android draws it as a secure window, so the picture is black.
+  `uiautomator dump` reads it, except for the PIN page.
+- **The emulator's sensor locks after two to five wrong fingers, for a few seconds.** A phone allows five
+  and locks for 30 seconds.
+
 ### On a real iPhone
 
 Maestro drives simulators only (2.11 says "Physical iOS devices are not yet supported"), and Lynx
@@ -492,7 +526,7 @@ every engine here.
 | `threejs-rpg-skeleton` | ✅ |  | ✅ |  | ✅ | ✅ |  |
 | `genui` | ◐ | | ✅ | ✅ | ✅ | ✅ | |
 | `motion` | | | ✅ | | ✅ | ✅ | |
-| `biometrics`: says "unavailable" in Explorer, which has no such module; Face ID itself runs in the genui host app ([Biometrics](../native/biometrics.md#what-has-been-run)) | | | ✅ | | | | |
+| `biometrics`: says "unavailable" in Explorer, which has no such module; Face ID and fingerprints run in host apps of our own ([Biometrics](../native/biometrics.md#what-has-been-run)) | | | ✅ | | | | |
 
 `genui` also runs as a native iOS app through Sparkling (Lynx 4.0.3 pods, iOS simulator and a real iPhone): see
 [its README](../../examples/genui/README.md).

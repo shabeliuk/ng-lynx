@@ -8,7 +8,7 @@ by the App Store why it does.
 | --- | --- | --- |
 | Built on | `LAContext` (LocalAuthentication) | AndroidX `BiometricPrompt` 1.1, strong (Class 3) biometrics only |
 | From | iOS 12 in the podspec; built for 15 | Android 6 (API 23) in the Gradle file |
-| Tested | simulator, Lynx 4.0.3 ([below](#what-has-been-run)) | **not compiled or run yet** |
+| Tested | simulator, Lynx 4.0.3 ([below](#what-has-been-run)) | emulator, Android 15, Lynx 4.0.3 and 4.2.0 ([below](#what-has-been-run)) |
 
 **It needs ng-lynx 1.4 or later** (up to 1.3.0 the build plugin didn't link it, and the app stopped
 at startup) **and a host app of your own**, on Lynx 4.0 or later (Autolink came with it). Lynx Explorer and
@@ -51,14 +51,32 @@ Run `pod install`. The log says `Installing NgLynxBiometrics`, and the generated
 iOS shows that text once, when it asks whether the app may use Face ID. Without it `availability()`
 says `unavailable`, and `authenticate()` names the missing key.
 
-**Android.** The host uses Autolink's two Gradle plugins, `org.lynxsdk.lynx.library-settings` in
-the settings file and `org.lynxsdk.lynx.library-build` in the root project. The package brings the
-`USE_BIOMETRIC` permission, which is granted without asking. Two things about the host:
+**Android.** The host uses Autolink's two Gradle plugins, in the version of its Lynx:
+
+```kotlin
+// settings.gradle.kts
+plugins { id("org.lynxsdk.lynx.library-settings") version "4.2.0" }
+
+// build.gradle.kts, the root one
+plugins {
+  id("com.android.application") version "8.9.2" apply false
+  id("com.android.library") version "8.9.2" apply false // the linked packages are libraries
+  id("org.lynxsdk.lynx.library-build") version "4.2.0"
+}
+```
+
+`LynxEnv.init()` then registers what was linked; the app's code names nothing. The package brings the
+`USE_BIOMETRIC` permission, which is granted without asking.
+[`packages/device-tests/android-host`](../../packages/device-tests/android-host) is a whole host this
+small. Three things about yours:
 
 - The activity that shows the page has to be a `FragmentActivity`, such as `AppCompatActivity`.
   `BiometricPrompt` can't show in another kind, and `authenticate()` says so.
 - The package compiles against Lynx 4.0.3. For another version set `lynxVersion` in the host's
   `gradle.properties`.
+- "Duplicate class kotlin…" in the build isn't this package: Lynx's log, image and HTTP services ask
+  for an older Kotlin than AppCompat does. `implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))`
+  in the app settles on one.
 
 ## Ask
 
@@ -153,9 +171,16 @@ xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit.enrollmentChanged
 xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.pearl.match    # or .nomatch
 ```
 
+An Android emulator has a fingerprint sensor too. Set a PIN, enrol a finger in Settings, and send it
+touches; a number you didn't enrol is a wrong finger:
+
+```bash
+adb emu finger touch 1
+```
+
 ## What has been run
 
-[`examples/biometrics`](../../examples/biometrics) in the genui example's host app
+**iOS.** [`examples/biometrics`](../../examples/biometrics) in the genui example's host app
 ([`examples/genui/ios`](../../examples/genui/ios)), Lynx 4.0.3, iPhone 17 Pro simulator on iOS 26.5,
 2026-12-23:
 
@@ -172,10 +197,24 @@ xcrun simctl spawn booted notifyutil -p com.apple.BiometricKit_Sim.pearl.match  
 In Lynx Explorer 4.2, which has no such module, the same example answers `unavailable` to both
 (`flows/example-biometrics.yaml`).
 
-Not run: a real iPhone, Touch ID, `lockout` and `denied` (the simulator gives no way to them), and
-**all of Android**: the repository has no Android host app, and its Java has only been checked against
-Lynx 4.0.3's sources by reading. The package's tests check that both native halves use the module
-name, methods and codes the JavaScript knows.
+**Android.** The same example in [`packages/device-tests/android-host`](../../packages/device-tests/android-host),
+on an Android 15 emulator with a fingerprint sensor, Lynx 4.2.0 and 4.0.3, 2026-12-23. A script does it
+([Native packages on Android](../contributing/device-testing.md#native-packages-on-android)):
+
+| | Result |
+| --- | --- |
+| No finger, no PIN | `notEnrolled`, from both methods |
+| A PIN, no finger | `notEnrolled`; with `allowDeviceCredential` the PIN resolves it |
+| The enrolled finger | resolves |
+| A wrong finger, then Cancel | the prompt stays open for another try; then `canceled` |
+| Back, or leaving the app, with the prompt open | `canceled`, and the next prompt works |
+| A second prompt while one is open | `busy`; the first still resolves |
+| Another page opened over it | the prompt closes, and the new page's prompt works |
+| Too many wrong fingers | `lockout`; then `allowDeviceCredential` and the PIN resolve |
+
+Not run: a real iPhone or Android phone, Touch ID, face unlock on Android, Android below 15, and on iOS
+`lockout` and `denied` (the simulator gives no way to them). The package's tests check that both native
+halves use the module name, methods and codes the JavaScript knows.
 
 ## Writing a package like this one
 
