@@ -4,7 +4,7 @@ import { strings } from '@angular-devkit/core';
 /**
  * `ng generate ng-lynx:lynx-component <name>` — a standalone, OnPush
  * component using the typed Lynx elements (`ng-lynx/elements`), styled
- * via a companion CSS file (docs/13-styling.md's convention: Lynx CSS lives
+ * via a companion CSS file (docs/guide/styling.md's convention: Lynx CSS lives
  * in files imported from the entry point, not component `styles: [...]`).
  */
 export interface LynxComponentOptions {

@@ -50,7 +50,7 @@ enum DebugConsoleSupport {
 ///
 ///   xcrun simctl spawn booted notifyutil -p dev.angularlynx.hostdata.named
 ///
-/// See docs/17-host-data.md. The page is packages/device-tests.
+/// See docs/native/host-data.md. The page is packages/device-tests.
 enum HostDataTestHooks {
     private static let prefix = "dev.angularlynx.hostdata."
 

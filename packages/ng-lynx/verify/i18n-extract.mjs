@@ -1,4 +1,4 @@
-// Verify the i18n message extractor (bin/extract-i18n.mjs, docs/35-i18n.md) —
+// Verify the i18n message extractor (bin/extract-i18n.mjs, docs/guide/i18n.md) —
 // the `ng extract-i18n` equivalent for ng-lynx.
 //
 // Unlike the mock-PAPI harnesses this exercises the real extraction path
@@ -76,7 +76,7 @@ assert(
 );
 
 // The `i18n="..."` template attribute is the *other* supported message form
-// (docs/35-i18n.md). It never becomes a `$localize` call without a full
+// (docs/guide/i18n.md). It never becomes a `$localize` call without a full
 // template compile, so it needs its own extraction path — these assertions are
 // what keeps that path honest. Driven from a temp fixture rather than
 // examples/i18n so the assertions above (which pin that example's exact

@@ -41,7 +41,7 @@ import { swiperEnd, swiperGoTo, swiperMove, swiperStart, type SwiperState } from
  * Only turning the finger's pixels into pages needs the viewport's width, which
  * `(layoutchange)` gives; until it comes, the screen's width less the margins.
  * (`fields()` can't measure it: the web preview has no `getFields`, see
- * docs/10-element-queries.md.) The threshold for turning a page is a fixed
+ * docs/guide/element-queries.md.) The threshold for turning a page is a fixed
  * distance, as in most carousels.
  */
 const DRAG_THRESHOLD_PX = 60;
@@ -129,7 +129,7 @@ export class SwiperDemoComponent {
    *
    * `image` goes through {@link lynxAssetUrl} for the same reason every other
    * asset in this repo does: a relative `src` has nothing to resolve against
-   * on a real engine and is rejected outright (docs/22-http.md). The files are
+   * on a real engine and is rejected outright (docs/guide/http.md). The files are
    * served from this example's own `public/` directory.
    */
   protected readonly slides = [

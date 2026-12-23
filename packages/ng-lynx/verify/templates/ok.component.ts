@@ -16,7 +16,7 @@ import {
 } from 'ng-lynx/elements';
 
 /**
- * The pattern docs/18 gives for a native element of the app's own: a directive that
+ * The pattern docs/guide/typed-templates.md gives for a native element of the app's own: a directive that
  * extends `LynxStandardElement`, so its attributes and events are typed too.
  */
 @Directive({ selector: 'map-view', standalone: true, outputs: ['regionchange'] })

@@ -246,7 +246,7 @@
  * doesn't: on device the body grew to fit all its rows instead of scrolling
  * inside a fixed box, so the newest rows pushed the older ones out of reach —
  * "I can't scroll down to the oldest one". A scroll-view with no bound has
- * nothing to scroll. See docs/08-lists.md for the same class of gotcha.
+ * nothing to scroll. See docs/guide/lists.md for the same class of gotcha.
  */
 .refresh-body {
   width: 100%;

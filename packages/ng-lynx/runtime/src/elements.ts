@@ -5,7 +5,7 @@
  * normally needs `schemas: [NO_ERRORS_SCHEMA]` — which turns *all* checking
  * off: tag typos compile, attribute typos compile, and `$event` is untyped
  * (or wrongly typed, when a Lynx event name collides with a DOM one — the
- * `(scroll)` gotcha in docs/12-events.md).
+ * `(scroll)` gotcha in docs/guide/events.md).
  *
  * Importing `LYNX_ELEMENTS` (or individual directives) into a component fixes
  * all three, because of how the compiler treats a matched directive:
@@ -30,7 +30,7 @@
  *    development). So the outputs here are lazily-created **inert** emitters:
  *    they give the compiler the payload type for `$event` and make the event
  *    name a "claimed" output (which is also what suppresses the DOM-collision
- *    mis-typing of names like `scroll` — see docs/12-events.md), but never
+ *    mis-typing of names like `scroll` — see docs/guide/events.md), but never
  *    fire; delivery stays 100% on the renderer's native path. An unbound
  *    event costs nothing at all (Angular only reads output properties that
  *    are bound). Consequence: subscribe to these events in the template, not
@@ -514,7 +514,7 @@ export abstract class LynxStandardElement extends LynxElementBase {
    * These getters exist purely so `(catchtouchmove)="…"` in a template gets
    * typed as `LynxTouchEvent` (with `.detail`) instead of Angular's strict
    * template checker falling back to the DOM's generic `Event` type for an
-   * unclaimed event name (see docs/12-events.md's "a typing gotcha" section)
+   * unclaimed event name (see docs/guide/events.md's "a typing gotcha" section)
    * — found because that fallback typing broke a real `(catchtouchmove)`
    * usage (ui-gallery's gesture demos, added to stop a drag from also
    * scrolling an ancestor `<scroll-view>` — `catch` is the only mechanism in
@@ -564,7 +564,7 @@ export abstract class LynxStandardElement extends LynxElementBase {
   @Input() set id(v: string | undefined) { this.setAttr('id', v); }
 
   // --- accessibility (curated from @lynx-js/types@3.7.0's `StandardProps` —
-  // see docs/34-accessibility.md) ---
+  // see docs/guide/accessibility.md) ---
   @Input('accessibility-label') set accessibilityLabel(v: string | undefined) { this.setAttr('accessibility-label', v); }
   @Input('accessibility-element') set accessibilityElement(v: boolean | undefined) { this.setAttr('accessibility-element', v); }
   @Input('accessibility-traits') set accessibilityTraits(v: LynxAccessibilityTrait | undefined) { this.setAttr('accessibility-traits', v); }
@@ -619,7 +619,7 @@ export abstract class LynxStandardElement extends LynxElementBase {
    * starts here: `0` horizontal, `1` vertical, `2` none (default). Needs
    * `pan-intercept-scope`. The declarative answer to a drag inside a
    * `<scroll-view>` scrolling the page too, which `catch` events can't stop
-   * (docs/32-gestures.md). iOS 3.4+, Android 3.6+ (on Android only `view`,
+   * (docs/main-thread/gestures.md). iOS 3.4+, Android 3.6+ (on Android only `view`,
    * `scroll-view` and `list`, and possibly with `flatten` off).
    */
   @Input('pan-intercept-direction') set panInterceptDirection(v: 0 | 1 | 2 | undefined) { this.setAttr('pan-intercept-direction', v); }

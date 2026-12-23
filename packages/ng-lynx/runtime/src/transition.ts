@@ -10,7 +10,7 @@
  * runs, has none of those. Lynx runs the animation itself from the CSS, and tells
  * the element when it's over: `animationend` and `transitionend` are element
  * events, as on the web. So the classes are what these directives set, and those
- * events are what they wait for. See docs/33-animations.md.
+ * events are what they wait for. See docs/main-thread/animations.md.
  *
  * A leave keeps the element on screen after Angular removes it: Angular has
  * detached it from its view, and the renderer holds back the element's REMOVE and

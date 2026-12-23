@@ -1,7 +1,7 @@
 /**
  * Calls between the threads, from the Background Thread's side: `runOnMainThread`,
  * `backgroundFunction` and `mainThreadRef`. The Main Thread's side is in
- * `main-thread/src/worklet-apply.ts`. See docs/11-worklets.md.
+ * `main-thread/src/worklet-apply.ts`. See docs/main-thread/worklets.md.
  */
 import { DestroyRef, inject } from '@angular/core';
 
@@ -83,7 +83,7 @@ export function runOnMainThread<A extends unknown[], R>(
 ): (...args: ToMainThread<A>) => Promise<Awaited<R>>;
 /**
  * Call a function marked `'main thread'` on the Main Thread and get its result.
- * What it captured is read now and sent along. See docs/11-worklets.md.
+ * What it captured is read now and sent along. See docs/main-thread/worklets.md.
  */
 export function runOnMainThread<A extends unknown[], R>(
   fn: (...args: A) => R,
@@ -137,7 +137,7 @@ function mainThreadCall(
   if (typeof fn === 'function' && !isInlineMainThread(fn)) {
     throw new Error(
       `[ng-lynx] ${name} takes a function from defineMainThreadFunction, or one marked 'main thread' `
-        + 'and compiled by pluginAngularLynx. See docs/11-worklets.md.',
+        + 'and compiled by pluginAngularLynx. See docs/main-thread/worklets.md.',
     );
   }
   const id = (fn as MainThreadFunctionHandle<unknown[], unknown>)._mtFnId;

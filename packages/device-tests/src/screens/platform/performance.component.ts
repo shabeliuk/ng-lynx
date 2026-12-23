@@ -8,7 +8,7 @@ import { perfSeen, perfStatus } from '../../perf-probe.js';
 /**
  * What `lynx.performance` delivered since the app started, as one line per entry:
  * `entryType.name: the fields it carries`. The flow checks the entry types a real
- * engine sends; the field lists are what docs/25 writes down.
+ * engine sends; the field lists are what docs/guide/performance.md writes down.
  */
 @Component({
   selector: 'app-performance',

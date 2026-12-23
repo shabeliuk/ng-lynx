@@ -18,7 +18,7 @@
  * ack asynchronously (a real `setTimeout`, like the actual cross-thread
  * round-trip), then deliberately sends a second batch while the first is
  * still in flight, and asserts `whenFlushed()` still resolves instead of
- * hanging. See docs/10-element-queries.md and examples/ui-gallery's
+ * hanging. See docs/guide/element-queries.md and examples/ui-gallery's
  * swiper-demo/draggable-demo doc comments for the full live-preview story.
  *
  * Run with: `npm run verify:flush-race`.

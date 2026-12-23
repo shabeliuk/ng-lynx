@@ -3,7 +3,7 @@
  *
  *  - **No `NO_ERRORS_SCHEMA`**: the component below imports `LYNX_ELEMENTS`
  *    and declares no schemas (compile-time NG8001/NG8002 behavior is verified
- *    separately against real ngc — see docs/18-typed-templates.md).
+ *    separately against real ngc — see docs/guide/typed-templates.md).
  *  - **Lazy outputs**: an element whose events are *not* bound must register
  *    no native listener (no SET_EVENT op, nothing in the mock's event table).
  *  - **Typed outputs forward the payload**: firing the native event through
@@ -177,7 +177,7 @@ async function main(): Promise<void> {
   assert(field?.attrs['maxlength'] === 10, 'number attr kept its raw type on the wire');
   assert(field?.attrs['placeholder'] === 'type here', 'static placeholder landed');
 
-  console.log('\n=== Accessibility attributes forward as attribute ops (docs/34-accessibility.md) ===');
+  console.log('\n=== Accessibility attributes forward as attribute ops (docs/guide/accessibility.md) ===');
   const a11y = findByClass(page, 'a11y');
   assert(a11y?.attrs['accessibility-label'] === 'Volume slider', 'accessibility-label landed');
   assert(a11y?.attrs['accessibility-element'] === true, 'accessibility-element kept its raw boolean type');

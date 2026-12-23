@@ -2,7 +2,7 @@
  * `loadDynamicComponent` — load a component bundle the *native host* points
  * to at runtime, not one the app's own build graph knows about (unlike
  * `loadComponent()` / `asyncChunks`, which resolve against webpack's own
- * async-chunk manifest — see docs/15-routing.md). This is the
+ * async-chunk manifest — see docs/guide/routing.md). This is the
  * Background-Thread half of Lynx's "dynamic component" mechanism (ReactLynx's
  * `loadLazyBundle` + `<DynamicComponent>`), used for cross-app embedding: a
  * card built and shipped independently of the host app that's loading it.
@@ -79,7 +79,7 @@
  * host happens to have loaded — there's no meaningful "compatible major
  * version" story independent of that, since sharing one instance forces
  * exact identity, not just compatibility. `pluginAngularLynx` doesn't yet
- * have a build mode that produces this shape (see docs/38-dynamic-component.md);
+ * have a build mode that produces this shape (see docs/advanced/dynamic-components.md);
  * this function assumes whatever's loaded already satisfies it.
  *
  * This is also, like gestures and `@defer (on viewport)`, verified only

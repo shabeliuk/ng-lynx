@@ -18,7 +18,7 @@ import { lockPageScroll } from '../shared/page-scroll.js';
 
 /**
  * Motion computed in JavaScript on the Main Thread: ng-lynx's `lynxAnimate` and
- * `lynxTween` (docs/33), a drag that springs back, and a per-frame loop. Nothing
+ * `lynxTween` (docs/main-thread/animations.md), a drag that springs back, and a per-frame loop. Nothing
  * here crosses to the Background Thread while it moves.
  */
 @Component({

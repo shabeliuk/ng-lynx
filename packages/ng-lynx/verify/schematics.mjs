@@ -1,5 +1,5 @@
 // Verify the `ng-add` and `lynx-component` schematics (roadmap item 6,
-// docs/21-scaffolding.md).
+// docs/start/scaffolding.md).
 //
 // Two layers, matching the codebase's verification conventions:
 //

@@ -1,7 +1,7 @@
 /**
  * Unit tests for ng-lynx's Main-Thread worklet runtime
  * (main-thread/src/worklet-runtime), on its own: no Angular, no renderer. The
- * contract it implements is in docs/42-worklet-runtime.md; each section below is
+ * contract it implements is in docs/contributing/worklet-runtime.md; each section below is
  * one part of it.
  *
  * Run with: `npm run verify:worklet-runtime`.

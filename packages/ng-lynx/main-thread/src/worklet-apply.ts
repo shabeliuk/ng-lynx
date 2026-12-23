@@ -10,7 +10,7 @@
  *
  * @remarks
  * The engine runs a worklet through ng-lynx's worklet runtime
- * (`worklet-runtime/`, docs/42-worklet-runtime.md):
+ * (`worklet-runtime/`, docs/contributing/worklet-runtime.md):
  *   1. `__AddEvent(el, type, name, { type: 'worklet', value: ctx })`, where
  *      `ctx` carries `_wkltId` (and `_workletType: 'main-thread'`). A function
  *      as the 4th argument is silently a no-op on both engines: `__AddEvent`
@@ -443,7 +443,7 @@ export function defineWorklet(idOrFn: string | Worklet<never, never>, maybeFn?: 
 // lynxAnimate — a tiny declarative tween over the existing worklet machinery.
 //
 // `@angular/animations` is DOM/WAAPI-bound and doesn't apply here (see
-// docs/33-animations.md). This drives `ctx.setStyle`/`ref.current.setStyle`
+// docs/main-thread/animations.md). This drives `ctx.setStyle`/`ref.current.setStyle`
 // from a fixed-interval `setTimeout` loop — no new PAPI, no CSS-engine
 // involvement.
 //
@@ -653,7 +653,7 @@ export const mainThreadLynx = {
   /**
    * Normalise what the host passes before the app sees it, as `lynx.registerDataProcessors`
    * does in Lynx's guide. Call it from a module in `mainThreadModules`, at its top level, so
-   * it's in place before the engine processes init data. See docs/17-host-data.md.
+   * it's in place before the engine processes init data. See docs/native/host-data.md.
    */
   registerDataProcessors(definition: LynxDataProcessorDefinition): void {
     registerDataProcessors(definition);

@@ -16,7 +16,7 @@ interface User {
  *
  * There's no `<a>`/`click` on Lynx, so `RouterLink` (which binds a `click`
  * listener) doesn't apply here — navigate imperatively from `(tap)` instead.
- * See docs/15-routing.md.
+ * See docs/guide/routing.md.
  */
 @Component({
   selector: 'app-users',

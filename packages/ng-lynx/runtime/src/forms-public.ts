@@ -15,7 +15,7 @@
  * ({@link LynxRadioGroup}), a toggle switch ({@link LynxToggle}), a slider
  * ({@link LynxSlider}), a stepper ({@link LynxStepper}), and a segmented
  * control ({@link LynxSegmentedControl}) — each a `ControlValueAccessor` in
- * its own right. See docs/09-forms.md.
+ * its own right. See docs/guide/forms.md.
  *
  * @packageDocumentation
  */

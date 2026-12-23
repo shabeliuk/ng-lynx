@@ -18,7 +18,7 @@
  * `pluginAngularLynx({ dynamicComponentHost: true })` generates a module to
  * do in a real build). If the sharing didn't work, the loaded component would
  * carry its own Angular and fail with `NG0203` — the exact failure documented
- * in docs/38-dynamic-component.md.
+ * in docs/advanced/dynamic-components.md.
  *
  * Env: `DYNAMIC_BUNDLE_JS` — path to the built background chunk.
  */

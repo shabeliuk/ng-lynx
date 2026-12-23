@@ -52,7 +52,7 @@ export {
 
 /**
  * What `pluginAngularLynx` rewrites a `'main thread'` function into. Not for
- * hand-written code. See docs/11-worklets.md#inline-main-thread-functions.
+ * hand-written code. See docs/main-thread/worklets.md#inline-main-thread-functions.
  *
  * @internal
  */
@@ -62,7 +62,7 @@ export { ɵinlineMainThread } from './inline-main-thread.js';
  * Calls between the threads: `runOnMainThread` calls a function from
  * `defineMainThreadFunction`, `backgroundFunction` exposes one to the Main Thread's
  * `runOnBackground`, and `mainThreadRef` gives each component instance its own ref.
- * `bindWorklet` hands them to a worklet as `ctx.params`. See docs/11-worklets.md.
+ * `bindWorklet` hands them to a worklet as `ctx.params`. See docs/main-thread/worklets.md.
  *
  * @public
  */
@@ -81,7 +81,7 @@ export {
  * `[lynxGesture]="{ pan: { type: 'pan', callbacks: { onStart, onUpdate, onEnd } } }"`.
  * Callbacks are worklets, exactly like `[lynxMainThread]`. On-device only —
  * `@lynx-js/web-core` doesn't implement the underlying native PAPI. See
- * docs/32-gestures.md.
+ * docs/main-thread/gestures.md.
  *
  * @experimental
  */
@@ -151,7 +151,7 @@ export { LynxExposure, type LynxObserverFrameRateOptions } from './visibility.js
  * Dev op-stream logging: `enableLynxOpLogging()` prints each flush's decoded
  * ops (the renderer's "Elements panel" on a platform with no DOM inspector);
  * `disableLynxOpLogging()` stops it. Pass a `sink` to capture lines instead of
- * printing. See docs/26-debugging.md.
+ * printing. See docs/guide/debugging.md.
  *
  * @public
  */
@@ -166,7 +166,7 @@ export {
  * Typed, mockable access to host-registered native modules:
  * `injectNativeModule<T>(name)` / `injectNativeBridge()`, with
  * `provideLynxNativeModules(...)` to substitute fakes (tests) or a custom
- * registry. See docs/27-native-modules.md.
+ * registry. See docs/native/native-modules.md.
  *
  * @public
  */
@@ -183,7 +183,7 @@ export {
  * Performance API: `LynxPerformance` (a DI wrapper over `lynx.performance`) —
  * observe pipeline/metric entries (FCP, TTI, per-update render pipelines) and
  * drive Lynx DevTool tracing. Name a pipeline with a `__lynx_timing_flag`
- * attribute. See docs/25-performance.md.
+ * attribute. See docs/guide/performance.md.
  *
  * @public
  */
@@ -235,7 +235,7 @@ export { ShadowElement } from './shadow-element.js';
  * matching a CSS selector in one round-trip, e.g.
  * `lynxSelectAll('.item').fields({ size: true }, rects => …)`. The
  * multi-element counterpart to `ShadowElement`'s single-element queries. See
- * docs/10-element-queries.md.
+ * docs/guide/element-queries.md.
  *
  * @public
  */
@@ -252,7 +252,7 @@ export {
  * scheduler: the native `requestAnimationFrame` when present, else a ~60fps
  * `setTimeout` fallback (the web-preview's Background Worker has no rAF).
  * Most apps won't need this — signals/zoneless CD and `lynxAnimate` cover the
- * common cases. See docs/33-animations.md.
+ * common cases. See docs/main-thread/animations.md.
  *
  * @public
  */
@@ -261,7 +261,7 @@ export { lynxRequestAnimationFrame, lynxCancelAnimationFrame } from './animation
 /**
  * Typed access to the host's `SystemInfo` (platform, screen metrics, pixel
  * ratio) — `injectSystemInfo()`, backed by `LYNX_SYSTEM_INFO` (override in
- * tests with a plain provider). See docs/29-platform-apis.md.
+ * tests with a plain provider). See docs/native/platform-apis.md.
  *
  * @public
  */
@@ -270,7 +270,7 @@ export { injectSystemInfo, LYNX_SYSTEM_INFO, type LynxSystemInfo } from './syste
 /**
  * `LynxErrorHandler` forwards uncaught Angular errors to `lynx.reportError()`
  * (native crash reporting / DevTool) in addition to the default
- * `console.error` — installed by `provideLynx()`. See docs/29-platform-apis.md.
+ * `console.error` — installed by `provideLynx()`. See docs/native/platform-apis.md.
  *
  * @public
  */
@@ -279,7 +279,7 @@ export { LynxErrorHandler } from './error-handler.js';
 /**
  * `LynxSessionStorage` — cross-LynxView shared storage (`get`/`set`/
  * `subscribe`), distinct from `initData`/`globalProps` (per-card load-time
- * data). See docs/29-platform-apis.md.
+ * data). See docs/native/platform-apis.md.
  *
  * @public
  */
@@ -290,7 +290,7 @@ export { LynxSessionStorage } from './session-storage.js';
  * `<list>`: only materializes embedded views (and their Main-Thread
  * elements) for a `[start, end)` window, shifted via
  * `updateVisibleRange(start, end)` fed from the list's own `(scroll)` event.
- * See docs/30-virtual-list.md for why this is windowed rather than truly
+ * See docs/guide/virtual-lists.md for why this is windowed rather than truly
  * lazy (the trick ReactLynx's own list virtualization uses needs Main-Thread
  * Script, which Angular can't run).
  *
@@ -303,7 +303,7 @@ export { LynxVirtualFor, LynxVirtualForContext } from './virtual-for.js';
  * them. The list knows every row's key and estimated size, so it scrolls the
  * whole extent, and the Main Thread tells the Background Thread which rows it
  * needs. No `(scroll)` wiring, and no edge to fling into. See
- * docs/30-virtual-list.md.
+ * docs/guide/virtual-lists.md.
  *
  * @experimental
  */
@@ -314,7 +314,7 @@ export { LynxLazyFor, LynxLazyForContext } from './lazy-for.js';
  * adds and removes, from CSS classes: what Angular's `animate.enter` /
  * `animate.leave` do on the web, which can't run on Lynx. A leaving element
  * stays on screen until its `animationend` or `transitionend`. See
- * docs/33-animations.md.
+ * docs/main-thread/animations.md.
  *
  * @experimental
  */
@@ -326,7 +326,7 @@ export { DEFAULT_TRANSITION_TIMEOUT, LynxEnter, LynxLeave } from './transition.j
  * keeping component instances (signals, fields, injected services). The
  * runtime half of full HMR, built on Angular's own `ɵɵreplaceMetadata`
  * primitive (the same one Angular CLI's dev-server HMR uses). Template-level
- * changes only — see docs/31-hot-swap.md.
+ * changes only — see docs/contributing/hot-swap.md.
  *
  * @public
  */
@@ -337,7 +337,7 @@ export { hotSwapComponent } from './hot-swap.js';
  * (+ the returned handle's `animate()`), `getTextInfo`, `addFont`,
  * `requestResourcePrefetch`/`cancelResourcePrefetch`, `registerModule`/
  * `getJSModule`, `accessibilityAnnounce`, and `beforePublishEvent`. See
- * docs/29-platform-apis.md.
+ * docs/native/platform-apis.md.
  *
  * @public
  */
@@ -400,7 +400,7 @@ export function asLynxElement(nativeElement: unknown): unknown {
 
 /**
  * `loadDynamicComponent(url)` loads a separately built component bundle at runtime.
- * See docs/38-dynamic-component.md.
+ * See docs/advanced/dynamic-components.md.
  *
  * @experimental
  */
@@ -423,7 +423,7 @@ export {
  * an identical version). Wired automatically by
  * `pluginAngularLynx({ dynamicComponentHost: true })` /
  * `({ dynamicComponent: true })`; exported for hosts that wire it by hand
- * and for tests. See docs/38-dynamic-component.md.
+ * and for tests. See docs/advanced/dynamic-components.md.
  *
  * @experimental
  */
@@ -439,6 +439,6 @@ export {
 /**
  * Resolve an app-relative asset path to an absolute URL. Lynx has no document
  * and no base URL, so a relative `fetch`/`src` that works in the web preview
- * is rejected outright by a real engine — see docs/22-http.md.
+ * is rejected outright by a real engine — see docs/guide/http.md.
  */
 export { bundlePublicPath, lynxAssetUrl } from './asset-url.js';

@@ -1,5 +1,5 @@
 /**
- * Headless verification of `templateSourceMap` (docs/26-debugging.md): each
+ * Headless verification of `templateSourceMap` (docs/guide/debugging.md): each
  * element of a template is created with the `nodeIndex` Lynx DevTool maps back to
  * its template, and the build records the same indexes for `debug-metadata.json`.
  *

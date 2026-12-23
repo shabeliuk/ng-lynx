@@ -5,7 +5,7 @@
  * can't be hot-applied (a DevTool-driven reload on device, a console notice
  * on web, where no reload is reachable).
  *
- * History (see docs/05-build-integration.md for the complete writeup):
+ * History (see docs/contributing/build-integration.md for the complete writeup):
  * rsbuild's own dev client crashes inside the Background Worker (its reload
  * path needs `location`, its HMR apply path needs `lynx.requireModuleAsync`,
  * which `@lynx-js/web-core` doesn't implement), so `web`'s `dev.hmr`/
@@ -72,7 +72,7 @@
  *      the live `__webpack_require__` (so `@angular/core` etc. resolve to
  *      the loaded instances) and calls {@link hotSwapComponent} for each
  *      matching component export — live views rebuild in place, instances
- *      and signal state preserved (docs/31-hot-swap.md);
+ *      and signal state preserved (docs/contributing/hot-swap.md);
  *   4. runs the update's runtime patch (advances `__webpack_require__.h()`
  *      so the *next* save's manifest name resolves), and prints what was
  *      swapped — or the manual-reload notice for anything unswappable
@@ -501,13 +501,13 @@ export function installDevReloadClient(wsUrl: string): void {
         '[ng-lynx] This change couldn’t be hot-swapped, and the page can’t reload itself: '
           + 'the Lynx DevTool didn’t answer. Reopen the page, or turn on Settings → Lynx DevTool '
           + 'Switches → Lynx DevTool in Lynx Explorer and restart it, and later edits will reload '
-          + 'by themselves (no DevTool app needed). See docs/31-hot-swap.md.',
+          + 'by themselves (no DevTool app needed). See docs/contributing/hot-swap.md.',
       );
     });
     if (asked) return;
     console.warn(
       '[ng-lynx] A new build is ready — reload the web preview to see it '
-        + '(this change couldn’t be hot-swapped; see docs/31-hot-swap.md).',
+        + '(this change couldn’t be hot-swapped; see docs/contributing/hot-swap.md).',
     );
   };
 

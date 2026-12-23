@@ -9,12 +9,12 @@
  * Main-Thread dispatch mechanism is needed: the native engine calls
  * `runWorklet(callback, [event, gestureManager], { source: 2 })` for each phase,
  * which resolves it exactly as it does a tapped `[lynxMainThread]` binding — see
- * `worklet-apply.ts`'s module doc and docs/42-worklet-runtime.md.
+ * `worklet-apply.ts`'s module doc and docs/contributing/worklet-runtime.md.
  *
  * @remarks
  * The web preview has only no-op detectors (web-core 0.26), so gestures fire on
  * a device only. Guarded the same way `registerWorklet` guards a missing
- * worklet-runtime, for engines without the PAPI. See docs/32-gestures.md.
+ * worklet-runtime, for engines without the PAPI. See docs/main-thread/gestures.md.
  */
 import { elements } from './element-registry.js';
 
@@ -35,7 +35,7 @@ export function applySetGestureDetector(
       console.warn(
         '[ng-lynx] [lynxGesture] used, but __SetGestureDetector is unavailable in this '
           + 'environment — this engine (e.g. the web preview) has no native gesture-detector '
-          + 'support; the gesture will never fire. See docs/32-gestures.md.',
+          + 'support; the gesture will never fire. See docs/main-thread/gestures.md.',
       );
     }
     return;

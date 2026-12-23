@@ -5,7 +5,7 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 /**
  * Live demo of `hotSwapComponent` — state-preserving component hot-swap
- * (docs/31-hot-swap.md) — in the real dual-thread engine (AOT, ngDevMode
+ * (docs/contributing/hot-swap.md) — in the real dual-thread engine (AOT, ngDevMode
  * false, Background Thread in a worker / on PrimJS).
  *
  * `CounterCard` is the "live" component. `CounterCardV2` plays the role of

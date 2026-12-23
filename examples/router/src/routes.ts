@@ -10,7 +10,7 @@ export const routes: Routes = [
   { path: 'users/:id', component: UserDetailComponent },
   {
     // Lazily-loaded route: Angular's standard code-splitting seam, exercised
-    // on the Lynx pipeline. See docs/15-routing.md for how import() behaves
+    // on the Lynx pipeline. See docs/guide/routing.md for how import() behaves
     // in the Lynx bundle.
     //
     // The `webpackChunkName` comment is REQUIRED, not cosmetic. Since
@@ -24,7 +24,7 @@ export const routes: Routes = [
     // group with a name), keeping the chunk on rsbuild's default
     // `static/js/async/[name].js` template — which is what ng-lynx's
     // lazy routes load through `lynx.requireModuleAsync`. See
-    // docs/15-routing.md.
+    // docs/guide/routing.md.
     path: 'lazy',
     loadComponent: () =>
       import(/* webpackChunkName: "lazy-route" */ './lazy.component.js').then(

@@ -7,7 +7,7 @@
  * ng-lynx runs**: `@lynx-js/web-core` runs the Background Thread in a Web
  * **Worker**, which has no `requestAnimationFrame` at all (rAF is a `window`
  * API) — the same reason `lynxAnimate`'s Main-Thread tween loop uses
- * `setTimeout` (see docs/33-animations.md). So this wrapper uses the real rAF
+ * `setTimeout` (see docs/main-thread/animations.md). So this wrapper uses the real rAF
  * when it exists and otherwise **degrades to a ~60fps `setTimeout` timer**,
  * so a frame callback fires everywhere — the web preview included — rather
  * than silently never running.

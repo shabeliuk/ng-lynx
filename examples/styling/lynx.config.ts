@@ -5,7 +5,7 @@ import { pluginSass } from '@rsbuild/plugin-sass';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
 /**
- * Sass under ng-lynx — see docs/13-styling.md#sass.
+ * Sass under ng-lynx — see docs/guide/styling.md#sass.
  *
  * `pluginSass()` is a standard Rsbuild plugin; rspeedy's `plugins` array
  * accepts Rsbuild plugins directly (`RsbuildPlugins`). It registers a

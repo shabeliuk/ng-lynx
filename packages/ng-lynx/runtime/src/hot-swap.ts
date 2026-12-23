@@ -1,6 +1,6 @@
 /**
  * State-preserving component hot-swap — the runtime half of full HMR
- * (docs/31-hot-swap.md).
+ * (docs/contributing/hot-swap.md).
  *
  * Since Angular 19, `@angular/core` ships
  * `ɵɵreplaceMetadata` — the exact runtime primitive Angular CLI's own
@@ -32,7 +32,7 @@
  * the full save-to-swap dev loop on the `web` preview. (Angular CLI's own
  * flow is Vite-coupled — an `import.meta.hot` listener that
  * dynamic-`import()`s `/@ng/component?c=…` — and unusable in the BG worker;
- * docs/31-hot-swap.md has the full story.)
+ * docs/contributing/hot-swap.md has the full story.)
  */
 import { Type, ɵgetComponentDef, ɵNG_COMP_DEF, ɵɵreplaceMetadata } from '@angular/core';
 

@@ -24,7 +24,7 @@ export default defineConfig({
       enableCSSInheritance: true,
       // Real code splitting: the /lazy route's dynamic import() emits an
       // async chunk fetched on first navigation (lynx.requireModuleAsync)
-      // instead of being bundled eagerly. See docs/15-routing.md.
+      // instead of being bundled eagerly. See docs/guide/routing.md.
       asyncChunks: true,
     }),
   ],

@@ -18,7 +18,7 @@ page, .page {
 
 /* The loaded component's base styles live in the HOST's CSS, which every way of loading
    it applies, in the web preview too. What the card adds is in its own remote-card.css,
-   which travels in its bundle: see that file and docs/38. */
+   which travels in its bundle: see that file and docs/advanced/dynamic-components.md. */
 .remote-card {
   background-color: #1b2233;
   border-radius: 12px;

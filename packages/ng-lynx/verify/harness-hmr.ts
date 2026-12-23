@@ -1,6 +1,6 @@
 /**
  * Headless verification of `hotSwapComponent` — state-preserving component
- * hot-swap on the Lynx renderer (docs/31-hot-swap.md, the part
+ * hot-swap on the Lynx renderer (docs/contributing/hot-swap.md, the part
  * previously believed impossible: "no Angular HMR runtime to build on").
  *
  * Proves, against the mock PAPI:

@@ -98,7 +98,7 @@ async function main(): Promise<void> {
   // `Node` — only its numeric constants, read by Angular's i18n op-code
   // runtime. Without it `ɵɵi18nStart` throws `ReferenceError: Node is not
   // defined` and the render stops at the first `i18n`-attributed element
-  // (docs/35-i18n.md); `verify:i18n-attr` covers the rendering itself.
+  // (docs/guide/i18n.md); `verify:i18n-attr` covers the rendering itself.
   const NodePoly = g['Node'] as (Function & Record<string, number>) | undefined;
   assert(typeof NodePoly === 'function', 'Node was installed');
   assert(NodePoly!['ELEMENT_NODE'] === 1, 'Node.ELEMENT_NODE === 1');

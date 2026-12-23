@@ -98,7 +98,7 @@ export class DeferHoverComponent {}
 export class ServiceComponent {
   @ViewChild('scroller', { read: ElementRef }) scroller!: ElementRef;
   // `@ViewChild` (decorator) rather than `viewChild()` (initializer): the JIT
-  // verify build doesn't wire up initializer queries — see docs/19-testing.md.
+  // verify build doesn't wire up initializer queries — see docs/guide/testing.md.
   @ViewChild('target', { read: ElementRef }) target!: ElementRef;
   private readonly visibility = inject(LynxIntersectionObserver);
   readonly state = signal('hidden');
@@ -214,7 +214,7 @@ async function testDeferOnHover(): Promise<void> {
   // Lynx equivalent (no mouse, no generic keyboard-focus model), so
   // `addEventListener` silently no-ops for all three and nothing is
   // registered. This is the documented, intentional behavior — see
-  // docs/24-visibility.md — not a bug: without a device mouse, the block
+  // docs/guide/visibility.md — not a bug: without a device mouse, the block
   // has no way to fire and correctly stays on its placeholder forever.
   assert(
     Object.keys(trigger?.events ?? {}).length === 0,

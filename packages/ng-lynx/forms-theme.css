@@ -5,7 +5,7 @@
  * stable class names, and you bring the CSS. This file is an OPTIONAL default
  * skin for those classes, driven entirely by CSS custom properties — import it
  * and re-theme by overriding a handful of tokens, or don't import it and style
- * the classes yourself. See docs/09-forms.md#theming.
+ * the classes yourself. See docs/guide/forms.md#theming.
  *
  *   // index.ts
  *   import 'ng-lynx/forms/theme.css';
@@ -15,7 +15,7 @@
  *
  * Requires `pluginAngularLynx({ enableCSSInheritance: true })` so the CSS
  * variables cascade (Lynx gates variable inheritance behind that flag — see
- * docs/13-styling.md). Written to Lynx's CSS constraints: explicit
+ * docs/guide/styling.md). Written to Lynx's CSS constraints: explicit
  * `display: flex` + `flex-direction` on every container, explicit px units, no
  * `inset` shorthand, class selectors only.
  *

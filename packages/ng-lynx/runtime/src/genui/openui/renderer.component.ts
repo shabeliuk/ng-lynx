@@ -31,7 +31,7 @@
  * />
  * ```
  *
- * See docs/28-genui.md.
+ * See docs/advanced/genui.md.
  */
 import {
   ChangeDetectionStrategy,

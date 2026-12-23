@@ -1,6 +1,6 @@
 /**
  * Headless verification of `lynxAnimate` — the tiny `setTimeout`-driven tween
- * helper built over the existing worklet machinery (see docs/33-animations.md).
+ * helper built over the existing worklet machinery (see docs/main-thread/animations.md).
  *
  * A worklet starts a `lynxAnimate` tween on tap. Node has real `setTimeout`, so
  * this drives the loop with real (short) timers rather than a fake clock —

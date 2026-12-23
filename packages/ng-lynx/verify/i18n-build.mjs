@@ -1,4 +1,4 @@
-// Verify build-time i18n (docs/35-i18n.md, roadmap-next item 20).
+// Verify build-time i18n (docs/guide/i18n.md, roadmap-next item 20).
 //
 // Unlike the harness-*.ts suite (esbuild + mock PAPI), inlining translations
 // into `$localize` calls is a real build-pipeline concern (a babel-loader
@@ -17,7 +17,7 @@
 //
 // Bundles are read as 'utf8' (not 'latin1', unlike lazy-chunks.mjs's binary
 // asset checks): Node's UTF-8 decoder is lenient about the binary/wide-char
-// header preceding the JS payload (docs/35-i18n.md) — it doesn't throw, it
+// header preceding the JS payload (docs/guide/i18n.md) — it doesn't throw, it
 // just produces replacement characters for the header's non-UTF-8 bytes —
 // and 'utf8' is required here to compare against real Cyrillic string
 // literals (a 'latin1' read reinterprets each UTF-8 byte as its own

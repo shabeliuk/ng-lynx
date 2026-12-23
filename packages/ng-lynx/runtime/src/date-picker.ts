@@ -12,7 +12,7 @@
  * date pickers.
  *
  * The value is an ISO date string (`'YYYY-MM-DD'`) or `null`. Ships unstyled —
- * see docs/09-forms.md.
+ * see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

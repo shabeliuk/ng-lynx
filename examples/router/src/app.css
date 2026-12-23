@@ -6,7 +6,7 @@
 }
 
 .nav {
-  /* Both, always: Lynx doesn't default to flex (docs/13-styling.md). */
+  /* Both, always: Lynx doesn't default to flex (docs/guide/styling.md). */
   display: flex;
   flex-direction: row;
   background-color: #1f2a44;

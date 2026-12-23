@@ -1,5 +1,5 @@
 /**
- * Inline `'main thread'` functions (docs/11-worklets.md#inline-main-thread-functions).
+ * Inline `'main thread'` functions (docs/main-thread/worklets.md#inline-main-thread-functions).
  *
  * A function whose body starts with the `'main thread'` directive runs on the Main
  * Thread, though it's written in a component. One analysis of the file's source

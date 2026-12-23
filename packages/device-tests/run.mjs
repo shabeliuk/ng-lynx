@@ -1,6 +1,6 @@
 // Runs the Maestro flows in flows/ on a real Lynx engine, in the pinned Lynx Explorer,
 // then checks what only shows outside the screen: what the device fetched from the
-// server, and what the engine logged. See docs/41-device-testing.md.
+// server, and what the engine logged. See docs/contributing/device-testing.md.
 //
 // Usage:  node run.mjs --platform <ios|android> [--flow <name>]... [--shard <i>/<n>]
 //                     [--timeout <minutes>] [--screen <ci|device>] [--update-baselines] [--keep-going]
@@ -318,7 +318,7 @@ function checkRequests(requests) {
   return failures;
 }
 
-// Lines that mean a failure on either engine. Noise is listed in docs/41-device-testing.md.
+// Lines that mean a failure on either engine. Noise is listed in docs/contributing/device-testing.md.
 const ENGINE_ERRORS = [
   /\b(Uncaught|TypeError|ReferenceError|RangeError|SyntaxError)\b/,
   /is not a function/,

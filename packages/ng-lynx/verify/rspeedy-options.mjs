@@ -5,7 +5,7 @@
 // known to work until a build shows it. This builds packages/device-tests once as a
 // baseline, then once per case in rspeedy-options-cases.mjs with that one option added,
 // into a scratch folder, and checks the effect each option should have. Prints a table;
-// docs/05-build-integration.md has the result.
+// docs/contributing/build-integration.md has the result.
 //
 // Usage: node verify/rspeedy-options.mjs [name-substring]
 import { execFileSync } from 'node:child_process';

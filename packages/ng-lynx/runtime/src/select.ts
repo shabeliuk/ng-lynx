@@ -22,7 +22,7 @@
  *
  * Ships unstyled (the same headless model `lynx-ui` uses) — style the
  * `lynx-select-*` classes in your own CSS. See `examples/ng-forms` for a
- * worked stylesheet and docs/09-forms.md.
+ * worked stylesheet and docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

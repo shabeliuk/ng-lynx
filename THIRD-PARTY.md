@@ -19,7 +19,7 @@ These install from npm with their own licences. None of them is copied into the
 | `@angular/*` (`core`, `compiler`, `common`, `forms`, `router`, `localize`, `compiler-cli`), `@ngtools/webpack`, `@angular-devkit/*` | MIT | The framework, and the AOT compile. Peer dependencies |
 | `@lynx-js/rspeedy`, `@lynx-js/template-webpack-plugin`, `@lynx-js/runtime-wrapper-webpack-plugin`, other `@lynx-js/*` build tools | Apache-2.0 | The build |
 | `@lynx-js/genui` | Apache-2.0 | `ng-lynx/genui`. Optional peer, which needs `@lynx-js/react` as a peer of its own |
-| `@openuidev/lang-core` | MIT | `ng-lynx/openui`. Optional peer |
+| `@openuidev/lang-core` | MIT | The OpenUI half of `ng-lynx/genui`. Optional peer |
 | `typescript` | Apache-2.0 | Peer dependency |
 | `tslib` | 0BSD | Helpers used by compiled code |
 | `@babel/core`, `babel-loader`, `esbuild` | MIT | The build |
@@ -36,6 +36,7 @@ The examples aren't published to npm.
 
 | Package | Licence | Example |
 |---|---|---|
+| `@lynx-js/motion` | Apache-2.0 | `motion` |
 | `three` | MIT | `threejs-water`, `threejs-rpg-skeleton` |
 | `zod` | MIT | `genui` |
 | `@rsbuild/plugin-sass` | MIT | `styling` |

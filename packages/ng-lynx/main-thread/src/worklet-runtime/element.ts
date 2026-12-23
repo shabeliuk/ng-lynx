@@ -5,7 +5,7 @@
  * main-thread ref's `current`, `event.target` and `event.currentTarget`,
  * `mainThreadLynx.querySelector` and the main-thread `lynx.querySelector`. It
  * makes the same element-PAPI calls as `MainThread.Element` in `@lynx-js/react`'s
- * worklet runtime, plus `setStyle`. See docs/42-worklet-runtime.md#element-handles.
+ * worklet runtime, plus `setStyle`. See docs/contributing/worklet-runtime.md#element-handles.
  */
 import { PAGE_ROOT_ID } from 'ng-lynx/internal/ops';
 

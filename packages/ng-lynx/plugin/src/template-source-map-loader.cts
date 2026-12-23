@@ -1,5 +1,5 @@
 /**
- * The rspack loader behind `templateSourceMap` (docs/26-debugging.md): records
+ * The rspack loader behind `templateSourceMap` (docs/guide/debugging.md): records
  * where each element of a compiled template is, for `debug-metadata.json`. See
  * template-source-map.cts. It runs after `@ngtools/webpack`'s loader and returns
  * the source unchanged.

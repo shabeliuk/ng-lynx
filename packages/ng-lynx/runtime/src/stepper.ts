@@ -10,9 +10,9 @@
  * ```
  *
  * The `−`/`+` buttons carry `accessibility-traits="button"` and a descriptive
- * `accessibility-label` — see docs/34-accessibility.md.
+ * `accessibility-label` — see docs/guide/accessibility.md.
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

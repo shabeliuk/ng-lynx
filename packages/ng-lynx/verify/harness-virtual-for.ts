@@ -1,6 +1,6 @@
 /**
  * Headless verification of `LynxVirtualFor` — windowed materialization for
- * huge lists (`docs/30-virtual-list.md`).
+ * huge lists (`docs/guide/virtual-lists.md`).
  *
  * Renders 1000 rows inside a `<list>` via `*lynxVirtualFor` and proves:
  *  - only `lynxVirtualForInitialCount` rows get real ops/elements at first —
@@ -9,7 +9,7 @@
  *    ops, rows leaving it get DESTROY ops, in exactly the expected counts;
  *  - rows that stay in the window across a shift are **not** destroyed and
  *    recreated (trackBy identity preserved — the same guarantee `<list>`'s
- *    own item-key handling already depends on, see `docs/08-lists.md`);
+ *    own item-key handling already depends on, see `docs/guide/lists.md`);
  *  - `<list>`'s own `update-list-info`/`componentAtIndex` machinery only
  *    ever gets asked about windowed rows (via `driveList`), proving the
  *    native side never sees more than the window at once.

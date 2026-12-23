@@ -1,4 +1,4 @@
-// ES2019 parse gate (docs/07-verifying.md#level-3) — a **local dev-time**
+// ES2019 parse gate (docs/contributing/verifying.md, level 3) — a **local dev-time**
 // helper. Lynx's Background-Thread engine (PrimJS) is ~ES2019, so a bundle
 // carrying ES2020+ syntax fails at load on-device. This parses the dual-thread
 // JS with acorn at `ecmaVersion: 2019` and fails on the first newer construct.
@@ -14,7 +14,7 @@
 // It is deliberately **NOT** wired into CI, because CI runs `build`, not
 // `dev`. The build-time ES2019 gate that DOES run in CI is
 // `npm run verify:lazy-chunks`, which acorn-parses (at ES2019) the async chunk
-// a real `rspeedy build` emits as plain JS — see docs/36-ci.md.
+// a real `rspeedy build` emits as plain JS — see docs/contributing/ci.md.
 //
 // Usage:  node verify/es2019-gate.mjs <example-dir>   (after `rspeedy dev`)
 //   e.g.  node verify/es2019-gate.mjs ../../examples/hello-world
@@ -38,7 +38,7 @@ if (!existsSync(rspeedyDir)) {
     `✗ ${rspeedyDir} not found. These intermediates are only written by the dev\n`
       + `  server — run \`rspeedy dev\` in the example once, then re-run this. (A\n`
       + `  production \`rspeedy build\` packages them away; CI's ES2019 gate is\n`
-      + `  \`npm run verify:lazy-chunks\` instead — see docs/36-ci.md.)`,
+      + `  \`npm run verify:lazy-chunks\` instead — see docs/contributing/ci.md.)`,
   );
   process.exit(1);
 }

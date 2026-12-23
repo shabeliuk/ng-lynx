@@ -471,7 +471,7 @@ async function main(): Promise<void> {
   // `[class.x]` after creation, so a `.lynx-toggle-on .lynx-toggle-track` rule
   // never fired on-device and the toggle had no visible on-state at all.
   // pluginAngularLynx turns the flag on now, but an app can turn it off, so the
-  // controls don't rely on it. See docs/13-styling.md.
+  // controls don't rely on it. See docs/guide/styling.md.
   assert(
     !!findByClass(newsletterHost, 'lynx-toggle-track-on'),
     'the track itself carries lynx-toggle-track-on (no parent-state descendant rule needed)',

@@ -1,6 +1,6 @@
 # Mounts and destroys a screen of rows, a slider and a checkbox 1,000 times. This
 # flow checks that the churn completes; native memory between rounds is read from
-# outside the app. See docs/41-device-testing.md, "Memory".
+# outside the app. See docs/contributing/device-testing.md, "Memory".
 appId: ${APP_ID}
 ---
 - runFlow:

@@ -5,7 +5,7 @@ import { pluginQRCode } from '@lynx-js/qrcode-rsbuild-plugin';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
 /**
- * CSS `@media` queries on Lynx 4.0+ — see docs/13-styling.md#media-queries.
+ * CSS `@media` queries on Lynx 4.0+ — see docs/guide/styling.md#media-queries.
  *
  * Two settings, and both matter:
  *

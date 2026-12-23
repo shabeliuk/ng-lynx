@@ -226,7 +226,7 @@
   overflow: hidden;
 }
 
-/* Component hosts are plain views with no size (docs/14): screens and pages fill. */
+/* Component hosts are plain views with no size (docs/guide/content-projection.md): screens and pages fill. */
 .fill {
   width: 100%;
   height: 100%;

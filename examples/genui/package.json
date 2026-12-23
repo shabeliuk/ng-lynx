@@ -20,6 +20,7 @@
     "@lynx-js/genui": "^0.9.1",
     "@openuidev/lang-core": "^0.4.1",
     "ng-lynx": "workspace:*",
+    "ng-lynx-biometrics": "workspace:*",
     "sparkling-method": "~2.1.0-rc.36",
     "sparkling-navigation": "~2.1.0-rc.36",
     "zod": "^4.6.7"

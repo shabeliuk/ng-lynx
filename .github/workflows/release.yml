@@ -1,7 +1,7 @@
 name: Release
 
-# Publish ng-lynx and create-ng-lynx to npm when a GitHub Release is
-# published. The release's tag must match the version in both package.json files.
+# Publish ng-lynx, create-ng-lynx and ng-lynx-biometrics to npm when a GitHub Release
+# is published. The release's tag must match the version in every package.json.
 on:
   release:
     types: [published]
@@ -24,7 +24,7 @@ permissions:
 
 # Opt out of the install-time telemetry `@openuidev/lang-core` reports from its
 # `postinstall` (a transitive dependency of `@lynx-js/genui`). Same setting as
-# ci.yml — see its comment and docs/39-lynx-4-1.md.
+# ci.yml — see its comment and docs/contributing/upgrades/lynx-4.1.md.
 env:
   DO_NOT_TRACK: '1'
 
@@ -51,13 +51,16 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build ng-lynx
-        run: pnpm --filter ng-lynx build
+      - name: Build ng-lynx and the native packages
+        run: |
+          pnpm --filter ng-lynx build
+          pnpm --filter ng-lynx-biometrics build
 
       - name: Typecheck and verify
         run: |
           pnpm --filter ng-lynx typecheck
           pnpm --filter ng-lynx verify:all
+          pnpm --filter ng-lynx-biometrics test
 
       # Guard: the published versions must match the release tag (e.g. tag
       # `v0.1.0` ⇒ package version `0.1.0`). Skipped for manual dispatch.
@@ -66,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME#v}"
-          for pkg in ng-lynx create-ng-lynx; do
+          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics; do
             PKG_VERSION="$(node -p "require('./packages/$pkg/package.json').version")"
             if [ "$PKG_VERSION" != "$TAG" ]; then
               echo "::error::$pkg version ($PKG_VERSION) != release tag ($TAG)"
@@ -92,6 +95,7 @@ jobs:
         run: |
           (cd packages/ng-lynx && npm publish --provenance --access public --tag "$TAG")
           (cd packages/create-ng-lynx && npm publish --provenance --access public --tag "$TAG")
+          (cd packages/ng-lynx-biometrics && npm publish --provenance --access public --tag "$TAG")
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}
           # Only used if trusted publishing isn't set up for a package yet.
@@ -102,5 +106,6 @@ jobs:
         run: |
           (cd packages/ng-lynx && npm publish --dry-run --access public --tag "$TAG")
           (cd packages/create-ng-lynx && npm publish --dry-run --access public --tag "$TAG")
+          (cd packages/ng-lynx-biometrics && npm publish --dry-run --access public --tag "$TAG")
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}

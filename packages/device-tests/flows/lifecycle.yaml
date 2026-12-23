@@ -1,7 +1,7 @@
 # lynxForeground(): what a real host reports. Going to the home screen calls nothing on the
 # view in Lynx Explorer 4.2 (screenshot only: it's the host's choice). Covering this page with
 # another one does, on iOS, and the signal must follow. On Android a deep link replaces the
-# page instead, so that half runs on iOS only. See docs/23-app-events.md.
+# page instead, so that half runs on iOS only. See docs/native/app-events.md.
 appId: ${APP_ID}
 ---
 - runFlow:

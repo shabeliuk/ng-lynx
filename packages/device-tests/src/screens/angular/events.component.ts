@@ -4,7 +4,7 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
- * The event name forms of docs/12: `.self`, `catch`, `capture-bind` and `global-bind`. Each
+ * The event name forms of docs/guide/events.md: `.self`, `catch`, `capture-bind` and `global-bind`. Each
  * box counts what reaches it; a handler on a box says which of the three nested ones fired.
  */
 @Component({

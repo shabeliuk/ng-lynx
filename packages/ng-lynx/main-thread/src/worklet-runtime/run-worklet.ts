@@ -1,6 +1,6 @@
 /**
  * `runWorklet(ctx, params, options)`: what the engine calls when a worklet-bound
- * event or gesture fires. The steps are in docs/42-worklet-runtime.md#how-runworklet-runs-a-worklet.
+ * event or gesture fires. The steps are in docs/contributing/worklet-runtime.md#how-runworklet-runs-a-worklet.
  */
 import { hydrateEventTargets } from './event-targets.js';
 import { getWorkletFunction } from './registry.js';

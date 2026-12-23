@@ -181,6 +181,7 @@
     "verify:inline-main-thread": "VERIFY_DEV=true node verify/build.mjs harness-inline-main-thread.ts",
     "verify:invoke-types": "tsc -p verify/types/tsconfig.json",
     "verify:element-templates": "node verify/element-templates.mjs",
+    "verify:linker-loader": "node verify/linker-loader.mjs",
     "verify:ngtools-missing": "node verify/ngtools-missing.mjs",
     "verify:controls": "node verify/build.mjs harness-controls.ts",
     "verify:controls-background": "WORKLET_RUNTIME=false node verify/build.mjs harness-controls.ts",

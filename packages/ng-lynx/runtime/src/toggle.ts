@@ -10,7 +10,7 @@
  * `flex-end`. Deliberate: this session already hit two CSS gotchas where a
  * seemingly-ordinary property silently failed on Lynx's CSS engine (the
  * `inset` shorthand, and relying on an assumed default `flex-direction` —
- * see docs/13-styling.md) — flexbox alignment is the one positioning
+ * see docs/guide/styling.md) — flexbox alignment is the one positioning
  * mechanism verified repeatedly throughout this package, so it's the lowest-
  * risk way to move the thumb without re-verifying a new property from
  * scratch. No slide *animation* for the same reason — `transition` hasn't
@@ -22,7 +22,7 @@
  * </lynx-toggle>
  * ```
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

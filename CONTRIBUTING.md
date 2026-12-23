@@ -13,7 +13,7 @@ pnpm --filter ng-lynx build
 cd examples/hello-world && npm run dev
 ```
 
-[docs/02](docs/02-getting-started.md) explains how to open an app in Lynx Explorer.
+[Getting started](docs/start/getting-started.md) explains how to open an app in Lynx Explorer.
 
 ## Before you open a pull request
 
@@ -28,12 +28,12 @@ node scripts/verify-consumer.mjs 22
 ```
 
 `coverage --check` runs every headless harness against a mock engine
-([docs/07](docs/07-verifying.md)), and fails if a library function ran in none of them and
+([Verifying](docs/contributing/verifying.md)), and fails if a library function ran in none of them and
 `verify/coverage-exempt.json` doesn't say why. `verify:all` runs the same harnesses without
 that. `verify-consumer.mjs` packs the package and builds
 fresh apps from it, the way a user would. If your change is visible on screen, also
 run it on a simulator or emulator, and say in the pull request what you tried
-([docs/41](docs/41-device-testing.md)).
+([Device testing](docs/contributing/device-testing.md)).
 
 ## Pull requests
 

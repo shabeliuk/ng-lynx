@@ -137,7 +137,7 @@ export function createSseParser(onEvent: (event: LynxServerEvent) => void): (tex
  *   reconnect on its own: add RxJS `retry()` or `repeat()` for that.
  * - Unsubscribing aborts the request.
  * - On a device it needs fetch's standard streaming mode (see this module's
- *   doc, and docs/29-platform-apis.md).
+ *   doc, and docs/guide/http.md).
  *
  * @public
  */
@@ -173,7 +173,7 @@ export function lynxEventSource(
           throw new Error(
             '[ng-lynx] lynxEventSource: the response has no stream to read. On a device, turn on '
               + "fetch's standard streaming: pluginLynxConfig({ enableFetchAPIStandardStreaming: true }) "
-              + 'in lynx.config.ts. See docs/29-platform-apis.md.',
+              + 'in lynx.config.ts. See docs/guide/http.md.',
           );
         }
         reader = body.getReader();

@@ -5,7 +5,7 @@ import { pluginTailwindCSS } from 'rsbuild-plugin-tailwindcss';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
 /**
- * Tailwind under ng-lynx — see docs/13-styling.md#tailwind.
+ * Tailwind under ng-lynx — see docs/guide/styling.md#tailwind.
  *
  * `pluginTailwindCSS` (the Lynx-recommended integration) wires Tailwind into
  * rsbuild's PostCSS step: it reads `tailwind.config.ts`, scans the `content`

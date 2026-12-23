@@ -12,7 +12,7 @@ import type { MainThreadElement } from 'ng-lynx/worklet';
  *
  * Why it's needed at all: `pan-intercept-*` and `catch` events don't stop the
  * page reliably. A native `<scroll-view>` recognizes its own pan, and on a real
- * iPhone a drag in a demo sometimes scrolled the page too (docs/37-ui-gallery.md).
+ * iPhone a drag in a demo sometimes scrolled the page too (docs/advanced/ui-gallery.md).
  *
  * A ref made outside a component lives as long as the page, which this one does.
  */

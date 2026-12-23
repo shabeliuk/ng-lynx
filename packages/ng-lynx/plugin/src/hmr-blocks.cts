@@ -1,6 +1,6 @@
 /**
  * Stamps each compiled component with a hash of what hot swap can't see from
- * the class (docs/31-hot-swap.md).
+ * the class (docs/contributing/hot-swap.md).
  *
  * AOT turns every `@if`, `@for`, `@switch`, `@defer` and `<ng-template>` body
  * into a module-level function (`AppComponent_For_3_Template`), and some

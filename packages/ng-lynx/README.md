@@ -97,7 +97,7 @@ The repository's
 [`examples/genui`](https://github.com/shabeliuk/ng-lynx/tree/main/examples/genui) is a
 retirement planner where a real LLM (Gemini, or any OpenAI-compatible model) holds the
 conversation and generates the forms and charts on the phone. GenUI is experimental.
-Guide: [docs/28](https://github.com/shabeliuk/ng-lynx/blob/main/docs/28-genui.md).
+Guide: [GenUI](https://github.com/shabeliuk/ng-lynx/blob/main/docs/advanced/genui.md).
 
 ## Entry points
 
@@ -117,7 +117,7 @@ Gestures, dynamic components, GenUI and the desktop-only elements are experiment
 their API may still change in a minor release. Their declarations carry
 `@experimental`, so your editor shows it. HarmonyOS is untested: it should work by
 design, but nobody has run it. See
-[docs/43](https://github.com/shabeliuk/ng-lynx/blob/main/docs/43-stability.md).
+[Stability](https://github.com/shabeliuk/ng-lynx/blob/main/docs/start/stability.md).
 
 ## Tested on
 
@@ -129,7 +129,7 @@ real phone.**
 
 Full documentation lives in the [repository `docs/`
 tree](https://github.com/shabeliuk/ng-lynx/tree/main/docs) — start with
-`docs/01-architecture.md` and `docs/02-getting-started.md`.
+`docs/start/architecture.md` and `docs/start/getting-started.md`.
 
 ## Requirements
 

@@ -20,7 +20,7 @@
  * render data that already lives there. That's only possible because
  * ReactLynx can run part of its rendering on the Main Thread (Lepus /
  * "Main Thread Script"). Angular cannot run on Lepus at all (see
- * [20 — First-screen snapshot](20-first-screen.md)) — there is no Angular
+ * docs/main-thread/first-screen.md) — there is no Angular
  * data resident on the Main Thread that a synchronous callback could
  * materialize from. `componentAtIndex` must already have a real element
  * to hand back the instant it's called; there is no cross-thread round-trip
@@ -37,7 +37,7 @@
  * (already-supported, pre-existing behavior — see `list-apply.ts`) and
  * renders as a temporary gap; keeping the buffer ahead of normal scroll
  * speed is what keeps that rare in practice. See
- * [30 — Virtual lists](30-virtual-list.md) for usage.
+ * docs/guide/virtual-lists.md for usage.
  */
 import {
   Directive,

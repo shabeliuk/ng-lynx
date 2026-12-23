@@ -1,5 +1,5 @@
 /**
- * Verifies the wire-protocol string table (docs/04-wire-protocol.md#string-table) against a large flat tree, and
+ * Verifies the wire-protocol string table (docs/contributing/wire-protocol.md#string-table) against a large flat tree, and
  * measures its real payload-size effect.
  *
  * This harness used to be pure measurement (no assertions) — the "measure

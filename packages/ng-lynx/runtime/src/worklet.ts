@@ -12,7 +12,7 @@
  * reference, or `registerWorklet` for a string id), or inline in a component as a
  * function marked `'main thread'`, which `pluginAngularLynx` moves to the
  * Main-Thread bundle (inline-main-thread.ts). Bind either via `[lynxMainThread]`.
- * See docs/11-worklets.md.
+ * See docs/main-thread/worklets.md.
  */
 import {
   Directive,
@@ -38,7 +38,7 @@ export type { WorkletHandle };
 
 /**
  * A function marked `'main thread'`, written in a component: `pluginAngularLynx`
- * moves its body to the Main Thread. See docs/11-worklets.md.
+ * moves its body to the Main Thread. See docs/main-thread/worklets.md.
  */
 export type MainThreadInlineFunction = (ctx: never) => unknown;
 
@@ -70,7 +70,7 @@ export function toWorkletRef(
     if (!isInlineMainThread(worklet)) {
       throw new Error(
         '[ng-lynx] A function bound as a worklet must start with the \'main thread\' directive, '
-          + 'and be compiled by pluginAngularLynx. See docs/11-worklets.md.',
+          + 'and be compiled by pluginAngularLynx. See docs/main-thread/worklets.md.',
       );
     }
     // What it captured is its `ctx.params`: the Main Thread builds the function from them.

@@ -6,7 +6,7 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/c
  * Demonstrates `<ng-content>` on Lynx: Ivy's projection instructions
  * (`ɵɵprojectionDef` / `ɵɵprojection`) resolve matching nodes and insert them via
  * the same `Renderer2.appendChild` / `insertBefore` calls as any other node, so
- * this needs no Lynx-specific code at all. See docs/14-content-projection.md.
+ * this needs no Lynx-specific code at all. See docs/guide/content-projection.md.
  *
  * Note: Angular always creates a real host element for a component's selector
  * (`<app-card>`, here) — unlike Vue, where a component's template root replaces

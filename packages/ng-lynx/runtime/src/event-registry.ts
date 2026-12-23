@@ -14,7 +14,7 @@
  *
  * ---
  *
- * **Pre-boot event queueing** (docs/20-first-screen.md). A first-screen
+ * **Pre-boot event queueing** (docs/main-thread/first-screen.md). A first-screen
  * snapshot paints real, tappable elements before the Background Thread has
  * even started executing — so a tap in that window calls `publishEvent(sign,
  * …)` for a sign no handler has registered yet (the app hasn't booted). Today

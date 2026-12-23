@@ -24,7 +24,7 @@ import './app.css';
  * know it at build time.
  *
  * Absolute, because the native engine has no document to resolve a relative
- * path against (docs/22-http.md). And per platform: the web preview decodes
+ * path against (docs/guide/http.md). And per platform: the web preview decodes
  * only the web packaging, and rejects `remote.lynx.bundle` with "Invalid
  * Magic Header".
  */

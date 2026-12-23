@@ -15,7 +15,7 @@
  *
  * That only works if both sides share one Angular. Tested directly — two
  * isolated bundles, one dynamically importing the other, a real
- * `createComponent()` call (see docs/38-dynamic-component.md):
+ * `createComponent()` call (see docs/advanced/dynamic-components.md):
  *
  * - A dynamic bundle carrying its **own** bundled `@angular/core` fails,
  *   **even at the byte-identical same version** as the host: `NG0203`, from
@@ -144,7 +144,7 @@ export function readSharedModule(moduleId: string): unknown {
       `[ng-lynx] The dynamic component needs "${moduleId}" from its host, but the host `
         + 'never published it. Build the host with pluginAngularLynx({ dynamicComponentHost: '
         + `true }) — and make sure "${moduleId}" is in the shared module list of BOTH the host `
-        + 'and this bundle. See docs/38-dynamic-component.md.',
+        + 'and this bundle. See docs/advanced/dynamic-components.md.',
     );
   }
   return namespace;

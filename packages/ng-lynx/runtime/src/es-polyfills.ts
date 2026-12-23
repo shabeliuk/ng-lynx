@@ -236,7 +236,7 @@ if (typeof objectCtor['hasOwn'] === 'undefined') {
 // is a Web Worker, which has no DOM interfaces either — so that read throws
 // `ReferenceError: Node is not defined` and the render stops dead at the
 // first `i18n`-attributed element, **with no error surfacing anywhere**
-// (docs/35-i18n.md documented exactly that symptom live, root cause unknown
+// (docs/guide/i18n.md documented exactly that symptom live, root cause unknown
 // at the time; this is it, reproduced headlessly by `verify:i18n-attr`).
 //
 // Only the constants are needed, so this is deliberately minimal — but it is

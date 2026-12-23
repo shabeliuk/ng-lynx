@@ -83,7 +83,7 @@
   /* Stacked, not side-by-side: Drop / Rain / Calm each on their own row, with
    * a visible vertical gap between them (margin-top on .btn, below). Lynx's
    * CSS engine doesn't support the `+` adjacent-sibling selector (only class /
-   * compound-class / descendant are — see docs/13-styling.md), so every .btn
+   * compound-class / descendant are — see docs/guide/styling.md), so every .btn
    * gets the same margin-top, including the first; this just makes the gap
    * above the whole stack slightly larger, which reads fine. */
   display: flex;

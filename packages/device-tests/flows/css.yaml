@@ -1,7 +1,7 @@
 # The CSS sweep screen: one swatch per group of properties the engine draws itself, on five
 # fixed pages. The flow photographs each page, and run.mjs compares the pictures with the
 # ones in baselines/, since a property the engine stops drawing raises no error. See
-# docs/41-device-testing.md.
+# docs/contributing/device-testing.md.
 appId: ${APP_ID}
 ---
 - runFlow:

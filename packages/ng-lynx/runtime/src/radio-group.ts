@@ -14,7 +14,7 @@
  * <lynx-radio-group [options]="contactMethods" [(ngModel)]="contactMethod" />
  * ```
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

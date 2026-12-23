@@ -30,7 +30,7 @@
  * > The order-diff logic is what ng-lynx owns; both are covered by
  * > `npm run verify:list`, whose mock mirrors that handler exactly.
  *
- * **Lazy lists** (`LynxLazyFor`, docs/30-virtual-list.md). The Background Thread
+ * **Lazy lists** (`LynxLazyFor`, docs/guide/virtual-lists.md). The Background Thread
  * announces every row's item-key with {@link LAZY_ROWS_ATTR}, built or not, and the
  * list is told about all of them, so it scrolls the whole extent. The rows built so
  * far are matched to their slot by item-key. When the list asks for a row that

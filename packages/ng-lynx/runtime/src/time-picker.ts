@@ -7,7 +7,7 @@
  * The value is a 24-hour `'HH:mm'` string or `null`. Minutes step by
  * `minuteStep` (default 5) rather than listing all 60 — override via
  * `[minuteStep]="1"` if you need every minute. Ships unstyled — see
- * docs/09-forms.md.
+ * docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

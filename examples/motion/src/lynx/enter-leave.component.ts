@@ -6,7 +6,7 @@ import { DemoCase } from '../shared/demo-case.component.js';
 import { DemoPage } from '../shared/demo-page.component.js';
 
 /**
- * ng-lynx's `lynxEnter` / `lynxLeave` (docs/33): enter classes on creation, leave
+ * ng-lynx's `lynxEnter` / `lynxLeave` (docs/main-thread/animations.md): enter classes on creation, leave
  * classes on removal, the element kept until its own `animationend`/`transitionend`.
  */
 @Component({
