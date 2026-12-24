@@ -23,6 +23,11 @@ overrides:
   # GHSA-4x64-245j-54h4 and two more. css-select 6 and svgo 4 ask for css-what ^7, and no 7.x
   # is fixed. Drop when svgo moves to css-select 7.
   'css-what@<8.1.0': ^8.1.0
+  # GHSA-qx47-vpjg-465w. css-select 6 and htmlparser2 10 ask for domutils ^3, and no 3.x is fixed.
+  # css-select 6 breaks on domutils 4 (no isTag there), so it moves to 7, which is made for it.
+  # Drop when svgo moves to css-select 7 and sparkling-app-cli's rspeedy to htmlparser2 12.
+  'css-select@<7.0.0': ^7.0.0
+  'domutils@>=3.1.0 <4.1.0': ^4.1.0
 
 # Install scripts that may run. esbuild's checks its native binary; the others only
 # print a donation message (core-js) or send install telemetry (@openuidev/lang-core).
