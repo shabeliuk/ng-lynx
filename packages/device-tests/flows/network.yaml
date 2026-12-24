@@ -17,7 +17,7 @@ appId: ${APP_ID}
 - tapOn: Drop network
 - extendedWaitUntil:
     visible: 'Network: dropped'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Open lazy page
 - extendedWaitUntil:
     visible: 'Navigation: failed after .+'
@@ -26,29 +26,29 @@ appId: ${APP_ID}
 - tapOn: Slow network
 - extendedWaitUntil:
     visible: 'Network: slow'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Open lazy page
 - extendedWaitUntil:
     visible: Lazy page loaded
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: network-retried
 - tapOn: Go back
 - extendedWaitUntil:
     visible: 'Navigation: none'
-    timeout: 30000
+    timeout: 60000
 # It waited for the slow chunk (3 s at the server) and then loaded it. Read afterwards:
 # the "loading" moment in between is too short to catch on a slow runner.
 - extendedWaitUntil:
     visible: 'Last lazy load: loaded after ([3-9]\d{3}|\d{5,}) ms'
-    timeout: 30000
+    timeout: 60000
 # The headers lines sit below the fold on CI's 320x640 emulator.
 - scrollUntilVisible:
     element: 'POST lower-case sends: .+'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'POST lower-case sends: application/json'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'GET sends: none'
 - assertVisible: 'DELETE sends: none'
 - assertVisible: 'POST sends: application/json'

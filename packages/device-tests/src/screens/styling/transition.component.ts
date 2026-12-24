@@ -8,8 +8,8 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
  * `lynxEnter` / `lynxLeave` on a real engine: a panel that animates in with a
  * keyframe animation and out with a slower one, kept on screen until the engine
  * says the leave animation is over. Its leave timeout is far longer than the
- * animation, so a panel gone within a few seconds was removed by `animationend`,
- * not the timeout. A second box shows a CSS transition and its `transitionend`.
+ * animation, so a panel gone well before it was removed by `animationend`, not the
+ * timeout. A second box shows a CSS transition and its `transitionend`.
  */
 @Component({
   selector: 'app-transition',
@@ -35,7 +35,7 @@ import { BackButtonComponent } from '../../shared/back-button.component.js';
           [flatten]="false"
           lynxEnter="panel-in"
           lynxLeave="panel-out"
-          [lynxLeaveTimeout]="60000"
+          [lynxLeaveTimeout]="120000"
           (animationend)="enterEnded.set(enterEnded() + 1)"
         >
           <text class="line" [flatten]="false">Animated panel</text>

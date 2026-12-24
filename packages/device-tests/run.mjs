@@ -17,13 +17,15 @@
 // DEVICE_TESTS_DIST=<folder> builds and serves there instead of dist/, which
 // `npm run dev` writes to.
 //
+// DEVICE_TESTS_SIMULATOR=<name> uses another iOS simulator than the tests' own.
+//
 // The app's build is run first, so build ng-lynx before this. Android needs a
 // booted emulator or device; iOS boots its own simulator and leaves yours alone.
 //
 // On Android the run uses CI's screen size (--screen ci, the default) and puts the
 // device's own size back afterwards; --screen device keeps the device's.
 import { execFileSync, spawn } from 'node:child_process';
-import { createWriteStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, createWriteStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -33,6 +35,7 @@ import { serve } from './server.mjs';
 import { EXAMPLES, buildExample } from './examples.mjs';
 import { FIRST_SCREEN_SNAPSHOT, VARIANTS } from './variants.mjs';
 import { adbPath, ensureExplorer, ensureMaestro, javaHome, tools } from './tools.mjs';
+import { nearMisses } from './waits.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const { values: args } = parseArgs({
@@ -88,7 +91,7 @@ const PORT = 8791; // lynx.config.ts's assetPrefix
  * uses this size, and passing here means passing on CI.
  */
 const CI_SCREEN = { size: '320x640', density: '160' };
-const SIMULATOR = 'Angular Lynx Device Tests';
+const SIMULATOR = process.env.DEVICE_TESTS_SIMULATOR ?? 'Angular Lynx Device Tests';
 const appId = tools.explorer[platform].appId;
 const artifacts = path.join(here, 'artifacts', platform);
 const run = (command, argv, options) => execFileSync(command, argv, { encoding: 'utf8', stdio: 'pipe', ...options });
@@ -129,6 +132,10 @@ async function prepareDevice() {
   if (platform === 'ios') {
     const udid = bootSimulator();
     run('xcrun', ['simctl', 'install', udid, explorer]);
+    // Answers iOS's "Open in LynxExplorer?" once and for all. It shows for the first link on a new
+    // simulator only, and a flow that looked for it cost each one seven seconds.
+    run('xcrun', ['simctl', 'spawn', udid, 'defaults', 'write', 'com.apple.launchservices.schemeapproval',
+      'com.apple.CoreSimulator.CoreSimulatorBridge-->lynx', appId]);
     const log = spawn('xcrun', ['simctl', 'spawn', udid, 'log', 'stream', '--level', 'debug', '--style', 'compact',
       '--predicate', 'process == "LynxExplorer"']);
     return { id: udid, log };
@@ -167,6 +174,39 @@ async function prepareDevice() {
   run(adb, ['-s', id, 'logcat', '-c']);
   const abi = run(adb, ['-s', id, 'shell', 'getprop', 'ro.product.cpu.abi']).trim();
   return { id, statusBar, abi, log: spawn(adb, ['-s', id, 'logcat', '-v', 'time']) };
+}
+
+/**
+ * Opens the test app once before the flows, on iOS, so that no flow pays for a cold start. On a
+ * GitHub Mac the first link after Explorer's first launch was dropped, and WebKit took 42 s to start,
+ * so this opens the screen with a web view. It also shows that the simulator reaches the server.
+ */
+async function warmUp(udid, requests, logFile) {
+  const until = async (done, seconds) => {
+    for (const end = Date.now() + seconds * 1000; Date.now() < end; await new Promise((resolve) => setTimeout(resolve, 500))) {
+      if (done()) return true;
+    }
+    return false;
+  };
+  const started = Date.now();
+  const logged = (pattern) => pattern.test(readFileSync(logFile, 'utf8'));
+  // `log stream` prints its header once it's listening. Earlier, it would miss what comes next.
+  await until(() => logged(/^Timestamp/m), 30);
+  const fetched = () => requests.some(({ pathname }) => pathname === '/main.lynx.bundle');
+  for (let tries = 0; tries < 4 && !fetched(); tries++) {
+    try {
+      run('xcrun', ['simctl', 'openurl', udid, `lynx://open?url=http://127.0.0.1:${PORT}/main.lynx.bundle?screen=drawing`]);
+    } catch (err) {
+      console.warn(`  opening Explorer failed, trying again: ${err.stderr || err.message}`);
+    }
+    await until(fetched, 45);
+  }
+  if (!fetched()) throw new Error('Lynx Explorer never asked for the test app, so no flow could pass. This is the simulator or Explorer, not a flow.');
+  // Not finding this isn't a failure: the drawing flow waits for the page itself.
+  const webKit = await until(() => logged(/WebProcessProxy::didFinishLaunching/), 90);
+  console.log(`  warmed up in ${Math.round((Date.now() - started) / 1000)} s${webKit ? '' : ', without seeing WebKit start'}`);
+  // What the flows leave on the server is checked: this visit doesn't count.
+  requests.length = 0;
 }
 
 /** Whether the device still answers. An emulator that drops out fails every flow after it. */
@@ -386,6 +426,15 @@ const logFile = path.join(artifacts, 'engine.log');
 const logStream = createWriteStream(logFile);
 device.log.stdout.pipe(logStream);
 const server = await serve(dist, PORT);
+if (platform === 'ios') {
+  try {
+    await warmUp(device.id, server.requests, logFile);
+  } catch (err) {
+    console.error(`\n✗ ${err.message}`);
+    device.log.kill();
+    process.exit(1);
+  }
+}
 
 console.log(`Running the flows on ${platform} (${device.id})`);
 const result = await runMaestro(maestro, device.id);
@@ -401,6 +450,16 @@ server.close();
 restoreScreen();
 await new Promise((resolve) => logStream.end(resolve));
 writeFileSync(path.join(artifacts, 'requests.json'), JSON.stringify(server.requests, null, 2));
+
+// Reported, not failed: these passed, and are what will fail on a slower day.
+const near = nearMisses(artifacts);
+if (near.length) {
+  console.warn(`\n! ${near.length} step(s) only just made it:`);
+  for (const line of near) console.warn(`  ${line}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Only just made it, on ${platform}\n\n${near.map((line) => `- ${line}`).join('\n')}\n`);
+  }
+}
 
 const failures = [
   ...(deviceLost ? ['The device stopped answering during the run: flows after that point failed for that reason.'] : []),

@@ -17,10 +17,10 @@ appId: ${APP_ID}
       - scroll
 - extendedWaitUntil:
     visible: 'Last row'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'End reached yes'
-    timeout: 30000
+    timeout: 60000
 # Scrolled to the end, and the head is still there.
 - assertVisible: Sticky head
 - takeScreenshot: waterfall-end

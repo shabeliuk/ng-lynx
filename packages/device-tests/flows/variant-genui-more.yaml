@@ -9,84 +9,84 @@ appId: ${APP_ID}
 - tapOn: 'A2UI more'
 - extendedWaitUntil:
     visible: 'Surface: created'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'First tab'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Second tab'
 - assertVisible: 'Tab one content'
 - tapOn: 'Second tab'
 - extendedWaitUntil:
     visible: 'Tab two content'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Open modal'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Open modal'
 - extendedWaitUntil:
     visible: 'Modal body text'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: genui-more-modal
 # Tapping outside closes it: the backdrop is above the card.
 - tapOn:
     point: 50%,15%
 - extendedWaitUntil:
     notVisible: 'Modal body text'
-    timeout: 5000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Size: Medium'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Large'
 - extendedWaitUntil:
     visible: 'Size: Large'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Colors:.*'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Red'
 - extendedWaitUntil:
     visible: 'Colors: \["red"\]'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Delivery'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - assertVisible: '2026-03-01'
 - scrollUntilVisible:
     element: '1 series.*3 points'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: genui-more-charts
 - scrollUntilVisible:
     element: 'A: 3 .*'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Share'
 # An unknown component draws a notice instead of failing the surface.
 - scrollUntilVisible:
     element: 'Unsupported component in ghost'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 # An agent deletes the surface and creates it again.
 - scrollUntilVisible:
     element: 'Delete surface'
     direction: UP
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Delete surface'
 - extendedWaitUntil:
     visible: 'Surface: deleted'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     notVisible: 'Tab two content'
-    timeout: 5000
+    timeout: 60000
 - tapOn: 'Create surface'
 - extendedWaitUntil:
     visible: 'Surface: created again'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'First tab'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Tab one content'

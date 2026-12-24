@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'A2UI demo'
 - extendedWaitUntil:
     notVisible: 'What does your retirement look like?'
-    timeout: 8000
+    timeout: 60000

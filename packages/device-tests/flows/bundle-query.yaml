@@ -12,10 +12,10 @@ appId: ${APP_ID}
 - tapOn: Query card
 - extendedWaitUntil:
     visible: 'Query: loaded'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Card CSS applied'
 - assertNotVisible: 'Card CSS not applied'
 - tapOn: 'Card taps: 0'
 - extendedWaitUntil:
     visible: 'Card taps: 1'
-    timeout: 30000
+    timeout: 60000

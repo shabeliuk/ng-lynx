@@ -2,7 +2,8 @@
 //
 // Every public value export, typed element and pluginAngularLynx() option must be used by
 // the app, or be listed in coverage-exempt.json with the reason it isn't. It also checks
-// that every flow in flows/ belongs to a screen in src/catalog.ts.
+// that every flow in flows/ belongs to a screen in src/catalog.ts, and that no flow's wait is
+// too short for a slow CI machine (waits.mjs).
 //
 // "Used" means the app imports it, puts the tag in a template, or passes the option. It
 // doesn't mean a flow asserts what it does: that's for whoever writes the screen.
@@ -14,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import ts from 'typescript';
+
+import { checkWaits } from './waits.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const library = path.join(here, '../ng-lynx');
@@ -226,6 +229,8 @@ for (const flow of flows) {
 for (const flow of claimed) {
   if (!flows.includes(flow)) failures.push(`src/catalog.ts names the flow "${flow}", and flows/${flow}.yaml doesn't exist.`);
 }
+
+failures.push(...checkWaits(path.join(here, 'flows')));
 
 // --- The verdict ----------------------------------------------------------------------
 

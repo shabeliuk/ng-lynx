@@ -12,7 +12,7 @@ appId: ${APP_ID}
 - longPressOn: Long press me
 - extendedWaitUntil:
     visible: 'Long presses: 1'
-    timeout: 30000
+    timeout: 60000
 # Explorer 4.2.0's Android APK crashes on <markdown> and has no <filter-image>, so the
 # screen leaves both out there.
 - runFlow:
@@ -21,10 +21,10 @@ appId: ${APP_ID}
     commands:
       - extendedWaitUntil:
           visible: 'Markdown drawn: yes'
-          timeout: 30000
+          timeout: 60000
       - extendedWaitUntil:
           visible: 'Filter image loaded: yes'
-          timeout: 30000
+          timeout: 60000
 - runFlow:
     when:
       platform: Android
@@ -38,4 +38,4 @@ appId: ${APP_ID}
 - tapOn: Go back
 - extendedWaitUntil:
     visible: 'Count: 0'
-    timeout: 30000
+    timeout: 60000

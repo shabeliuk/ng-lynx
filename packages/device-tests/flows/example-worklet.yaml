@@ -10,8 +10,8 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Check MainThread.Element \(runOnMainThread\)'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Check MainThread.Element \(runOnMainThread\)'
 - extendedWaitUntil:
     notVisible: 'Not checked yet'
-    timeout: 8000
+    timeout: 60000

@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Bigger circle'
 - extendedWaitUntil:
     visible: 'Reset'
-    timeout: 30000
+    timeout: 60000

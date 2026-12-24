@@ -10,21 +10,24 @@ appId: ${APP_ID}
 - tapOn: Play video
 - extendedWaitUntil:
     visible: 'Video playing'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: video
 # The clip loops every 8 s, and on iOS a pause that arrives as it wraps is lost: the
 # player has already stopped at the end, so pausing raises no `paused`, and Explorer's
-# loop then starts it again (docs/contributing/device-testing.md, Known engine limits). How long
-# a tap takes varies, so one landed there on CI. Tap again: the next tap can't land on
-# the same wrap, and a pause that never works still fails all three.
+# loop then starts it again (docs/contributing/device-testing.md, Known engine limits). A tap
+# waits for the screen to be still, which a playing video never is: that took up to 25 s on CI,
+# and one landed on the wrap. So wait half a second at most, and pause early in the clip. If one
+# still lands there, tap again: a pause that never works fails all three.
 - retry:
     maxRetries: 2
     commands:
-      - tapOn: Pause video
+      - tapOn:
+          text: Pause video
+          waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Video paused'
-          timeout: 30000
+          timeout: 60000
 - tapOn: Play video
 - extendedWaitUntil:
     visible: 'Video playing'
-    timeout: 30000
+    timeout: 60000

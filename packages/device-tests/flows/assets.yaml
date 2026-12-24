@@ -11,11 +11,11 @@ appId: ${APP_ID}
       READY: Assets page
 - extendedWaitUntil:
     visible: Image loaded
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: Imported file loaded
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: Inlined image loaded
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: assets

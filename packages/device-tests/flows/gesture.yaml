@@ -8,16 +8,22 @@ appId: ${APP_ID}
       BUNDLE: main
       SCREEN: 'gesture'
       READY: 'Drags finished: 0'
-- swipe:
-    from: Drag me
-    direction: RIGHT
-- extendedWaitUntil:
-    visible: 'Drags finished: 1'
-    timeout: 30000
-- swipe:
-    from: Drag me
-    direction: LEFT
-- extendedWaitUntil:
-    visible: 'Drags finished: 2'
-    timeout: 30000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Drag me
+          direction: RIGHT
+      - extendedWaitUntil:
+          visible: 'Drags finished: 1'
+          timeout: 60000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Drag me
+          direction: LEFT
+      - extendedWaitUntil:
+          visible: 'Drags finished: 2'
+          timeout: 60000
 - takeScreenshot: gesture

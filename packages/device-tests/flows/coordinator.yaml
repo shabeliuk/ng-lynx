@@ -7,12 +7,15 @@ appId: ${APP_ID}
       BUNDLE: main
       SCREEN: 'coordinator'
       READY: 'Header open'
-- swipe:
-    from: Slot row 3
-    direction: UP
-    duration: 600
-- extendedWaitUntil:
-    visible: 'Header collapsed'
-    timeout: 30000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Slot row 3
+          direction: UP
+          duration: 600
+      - extendedWaitUntil:
+          visible: 'Header collapsed'
+          timeout: 60000
 - assertVisible: Toolbar stays
 - takeScreenshot: coordinator

@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Say hello'
 - extendedWaitUntil:
     visible: 'Hello, .*!'
-    timeout: 30000
+    timeout: 60000

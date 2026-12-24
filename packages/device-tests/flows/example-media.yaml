@@ -10,8 +10,8 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Autoplay: off'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Autoplay: off'
 - extendedWaitUntil:
     visible: 'Autoplay: on'
-    timeout: 30000
+    timeout: 60000

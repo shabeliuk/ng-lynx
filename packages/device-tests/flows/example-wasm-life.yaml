@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Randomize'
 - extendedWaitUntil:
     visible: '.*generation.*'
-    timeout: 30000
+    timeout: 60000

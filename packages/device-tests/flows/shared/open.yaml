@@ -22,7 +22,7 @@ appId: ${APP_ID}
       - extendedWaitUntil:
           visible:
             id: 'Home screen icons'
-          timeout: 30000
+          timeout: 60000
 - launchApp:
     permissions:
       camera: allow
@@ -33,16 +33,8 @@ appId: ${APP_ID}
     commands:
       # Quoted: the expression's ": " would end a plain YAML value.
       - openLink: "lynx://open?url=${ORIGIN}${BUNDLE}.lynx.bundle${typeof SCREEN === 'undefined' ? '' : '?screen=' + SCREEN}"
-      # iOS may ask before an app opens its own URL scheme. Text is matched as a
-      # full-string regex, so this can't tap "Open list". Android never asks, and
-      # looking for it there cost every flow seven seconds.
-      - runFlow:
-          when:
-            platform: iOS
-          commands:
-            - tapOn:
-                text: Open
-                optional: true
+      # iOS would ask before an app opens its own URL scheme: run.mjs answers that before the
+      # flows. Don't tap "Open" here, as Explorer's home screen has an Open button of its own.
       - extendedWaitUntil:
           visible: ${READY}
-          timeout: 30000
+          timeout: 60000

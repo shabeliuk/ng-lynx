@@ -15,7 +15,7 @@ appId: ${APP_ID}
     timeout: 90000
 - extendedWaitUntil:
     visible: Row 3
-    timeout: 30000
+    timeout: 60000
 - assertVisible: Row 1
 - assertVisible: Row 2
 - takeScreenshot: churn

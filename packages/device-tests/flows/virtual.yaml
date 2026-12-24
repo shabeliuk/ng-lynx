@@ -15,8 +15,8 @@ appId: ${APP_ID}
       - scroll
 - extendedWaitUntil:
     visible: 'Virtual row 60'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Window moved yes, small yes'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: virtual

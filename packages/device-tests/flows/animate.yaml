@@ -10,20 +10,18 @@ appId: ${APP_ID}
 - tapOn: Fade box
 - extendedWaitUntil:
     visible: 'Fade: faded to 0.25'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Run tween
 - extendedWaitUntil:
     visible: 'Tween: tween ended on 100 after several updates'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Cancel tween
 - extendedWaitUntil:
     visible: 'Cancel: tween cancelled early'
-    timeout: 30000
-- extendedWaitUntil:
-    notVisible: 'cancelled tween finished'
-    timeout: 2000
+    timeout: 60000
+- assertNotVisible: 'cancelled tween finished'
 - tapOn: Tap by name
 - extendedWaitUntil:
     visible: 'Named: registered by name'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: animate

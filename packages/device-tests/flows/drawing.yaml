@@ -8,9 +8,10 @@ appId: ${APP_ID}
       BUNDLE: main
       SCREEN: 'drawing'
       READY: 'Drawn yes, from a file yes'
+# The first web view starts iOS's WebKit processes, which took 42 s on one GitHub Mac.
 - extendedWaitUntil:
     visible: 'Web page loaded'
-    timeout: 30000
+    timeout: 90000
 # The web page paints after its load event.
 - waitForAnimationToEnd:
     timeout: 5000

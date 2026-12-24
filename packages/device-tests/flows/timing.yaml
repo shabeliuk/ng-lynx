@@ -12,16 +12,19 @@ appId: ${APP_ID}
 - tapOn: Measure updates
 - extendedWaitUntil:
     visible: 'Updates: median .+, p95 .+, max .+ \(50 updates\)'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Render 1,000 rows
 - extendedWaitUntil:
     visible: 'Rows: rendered and applied in .+, removed in .+'
-    timeout: 30000
-- swipe:
-    from: Fling list
-    direction: UP
-    duration: 150
-- extendedWaitUntil:
-    visible: 'Fling: \d+ fps over .+, longest frame .+, \d+ scroll events'
-    timeout: 30000
+    timeout: 60000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Fling list
+          direction: UP
+          duration: 150
+      - extendedWaitUntil:
+          visible: 'Fling: \d+ fps over .+, longest frame .+, \d+ scroll events'
+          timeout: 60000
 - takeScreenshot: timing

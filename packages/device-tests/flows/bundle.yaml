@@ -13,19 +13,19 @@ appId: ${APP_ID}
 - tapOn: Fetch card
 - extendedWaitUntil:
     visible: 'Card: loaded'
-    timeout: 30000
+    timeout: 60000
 # The card's own stylesheet travels in the bundle's CSS section and hides the first text.
 - assertVisible: 'Card CSS applied'
 - assertNotVisible: 'Card CSS not applied'
 - tapOn: 'Card taps: 0'
 - extendedWaitUntil:
     visible: 'Card taps: 1'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Fetch sync
 - extendedWaitUntil:
     visible: 'Sync: ok RemoteCardComponent,default'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Fetch missing
 - extendedWaitUntil:
     visible: 'Missing: failed, code .*'
-    timeout: 30000
+    timeout: 60000
