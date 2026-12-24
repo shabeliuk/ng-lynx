@@ -1,6 +1,6 @@
 {
   "name": "ng-lynx-secure-storage",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": false,
   "description": "Encrypted storage for tokens and other secrets in ng-lynx apps, optionally behind Face ID or a fingerprint: an Angular service with its iOS (Keychain) and Android (Keystore) code, linked into the host app by Lynx Autolink.",
   "keywords": [

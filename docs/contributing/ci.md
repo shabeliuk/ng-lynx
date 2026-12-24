@@ -221,4 +221,4 @@ harnesses. `prepack` builds first, so a manual `npm pack` can't ship a stale `di
 
 ## Status
 
-All three run on GitHub's runners. Releases up to 1.3.0 are on npm.
+All three run on GitHub's runners. Releases up to 1.4.0 are on npm.
