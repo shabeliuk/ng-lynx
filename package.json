@@ -14,7 +14,7 @@
   },
   "packageManager": "pnpm@12.18.0",
   "devDependencies": {
-    "@lynx-js/genui": "0.9.1",
-    "@lynx-js/react": "^0.129.6"
+    "@lynx-js/genui": "0.9.3",
+    "@lynx-js/react": "^0.130.1"
   }
 }
