@@ -28,9 +28,9 @@
   },
   "devDependencies": {
     "@lynx-js/config-rsbuild-plugin": "^0.3.1",
-    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.5",
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
     "@lynx-js/react": "^0.129.6",
-    "@lynx-js/rspeedy": "^0.19.2",
+    "@lynx-js/rspeedy": "^0.19.5",
     "sparkling-app-cli": "~2.1.0-rc.36",
     "typescript": "~5.9.3"
   },

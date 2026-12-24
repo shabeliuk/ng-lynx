@@ -28,16 +28,26 @@ which parts are experimental and may change in a minor release, is in
 - `examples/biometrics` and `examples/secure-storage`, and the genui example's iOS host links both
   packages.
 - `packages/device-tests/android-host`: a small Android app with Lynx Autolink, which runs the native
-  packages on an emulator (`test:android-host`). CI builds it on Lynx 4.0.3 and 4.2.0.
+  packages on an emulator (`test:android-host`). CI builds it on Lynx 4.0.3 and 4.3.0.
+- Lynx 4.3: `<transfer-view>` is typed (`LynxTransferView`, in `LYNX_ELEMENTS`), for content the host
+  app shows in a native view of its own, and `(input)`'s `detail.inputType` says whether the text was
+  pasted. docs/contributing/upgrades/lynx-4.3.md.
 
 ### Changed
 
 - The docs are in folders by reader (`start`, `guide`, `main-thread`, `native`, `advanced`,
   `contributing`) instead of numbered pages, with an index in docs/README.md that also says where
   each old number went. Error messages and type comments name the new paths.
+- The Lynx toolchain is rspeedy 0.19.5, `@lynx-js/template-webpack-plugin` 0.17 and `@lynx-js/types`
+  4.5. Its encoder takes an `engineVersion` up to `'4.5'`, where it used to stop at `'3.9'`. So an app
+  with `@media` can declare `'4.0'`, the engine it needs, and the build now warns below that.
 
 ### Fixed
 
+- A new app no longer gets a warning about two copies of `@lynx-js/template-webpack-plugin`. Two
+  copies work together since 0.16.11 (builds with one and with two are byte for byte the same), so
+  the warning now only comes when the other copy is too old for that.
+- `ng add ng-lynx` installs the same rspeedy as `create-ng-lynx`: it was still adding 0.18.
 - An app that uses any Angular library besides `@angular/*` and `ng-lynx` no longer stops at startup
   with "JIT compiler unavailable". The plugin ran the Angular linker only on those two, by path; now
   it links every file with partial declarations. docs/contributing/build-integration.md.

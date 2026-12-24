@@ -121,7 +121,7 @@ design, but nobody has run it. See
 
 ## Tested on
 
-Lynx Explorer 4.1 and 4.2 on the iOS simulator and the Android emulator, and on a real
+Lynx Explorer 4.1, 4.2 and 4.3 on the iOS simulator and the Android emulator, and on a real
 iPhone for several features. **Android has only been tested on the emulator, not on a
 real phone.**
 
@@ -137,7 +137,7 @@ tree](https://github.com/shabeliuk/ng-lynx/tree/main/docs) — start with
   `@angular/compiler-cli`, and `@ngtools/webpack` for the default AOT build.
 - `@lynx-js/rspeedy` 0.18 or 0.19, and TypeScript 5.9 (Angular 21) or 6.0 (Angular 22).
 - Node 22.12 or later.
-- To run: a Lynx engine. Lynx Explorer 4.1 or 4.2 for development.
+- To run: a Lynx engine. Lynx Explorer 4.1 to 4.3 for development.
 
 ## License
 

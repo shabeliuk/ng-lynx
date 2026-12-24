@@ -218,8 +218,8 @@ fetch for the older `useStreaming` mode, and the stock iOS HTTP service
 framing, which `NSURLSession` has already removed. No chunk is ever found; only the
 end of the stream arrives. Upstream fixed this on `develop` on 2026-09-22
 ([`2cf3d045f7`](https://github.com/lynx-family/lynx/commit/2cf3d045f7), "SSE-aware
-streaming": a `text/event-stream` response is split on blank lines), but 4.2.0 doesn't
-include it, so it should arrive in the next release cut from `develop`. Until then
+streaming": a `text/event-stream` response is split on blank lines), but neither 4.2.0 nor
+4.3.0 includes it. Until a release does,
 `lynx.EventSource` delivers nothing on iOS; `lynxEventSource` works either way.
 `lynxEventSource` reads the stream through standard streaming instead, which passes
 the bytes through, and parses the events itself. Measured on the iOS simulator

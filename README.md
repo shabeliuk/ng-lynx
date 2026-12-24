@@ -101,7 +101,7 @@ The same model drives `[lynxGesture]`, `runOnMainThread()`, `MainThread.Element`
 semver, with a starter: `npm create ng-lynx@latest my-app`. What changed in each version is in
 the [CHANGELOG](CHANGELOG.md).
 
-It builds and runs on Lynx Explorer 4.1 and 4.2 on the iOS simulator and the Android
+It builds and runs on Lynx Explorer 4.1, 4.2 and 4.3 on the iOS simulator and the Android
 emulator, in the web preview, and as a native iOS app through Sparkling (Lynx 4.0.3), on the
 simulator and on a real iPhone.
 

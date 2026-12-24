@@ -26,8 +26,8 @@ interface PackageJson {
   scripts?: Record<string, string>;
 }
 
-const RSPEEDY_VERSION = '^0.18.4';
-const QRCODE_PLUGIN_VERSION = '^0.7.3';
+const RSPEEDY_VERSION = '^0.19.5';
+const QRCODE_PLUGIN_VERSION = '^0.7.6';
 const FALLBACK_ANGULAR_VERSION = '^22.0.0';
 
 export function ngAdd(options: NgAddOptions): Rule {

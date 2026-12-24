@@ -78,7 +78,7 @@ let partial = Boolean(args.flow || args.shard);
  * ships no x86_64 build of libserval_svg.so (nor of libserval_markdown, liblynxtextra, libanimax_textra
  * or libharfbuzz), so an <svg> fails with an UnsatisfiedLinkError. They run on arm64 devices.
  */
-const NEEDS_ARM64 = { drawing: 'its <svg> elements need libserval_svg.so, which Explorer 4.2 has no x86_64 build of' };
+const NEEDS_ARM64 = { drawing: 'its <svg> elements need libserval_svg.so, which Explorer 4.3 has no x86_64 build of' };
 
 const PORT = 8791; // lynx.config.ts's assetPrefix
 /**

@@ -94,7 +94,8 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 - [Device testing](contributing/device-testing.md): what has been run where
 - [CI and publishing](contributing/ci.md)
 - [The Lynx 4.1 upgrade](contributing/upgrades/lynx-4.1.md),
-  [the Lynx 4.2 upgrade](contributing/upgrades/lynx-4.2.md)
+  [the Lynx 4.2 upgrade](contributing/upgrades/lynx-4.2.md),
+  [the Lynx 4.3 upgrade](contributing/upgrades/lynx-4.3.md)
 
 ## Old page numbers
 

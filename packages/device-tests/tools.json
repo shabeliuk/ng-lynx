@@ -5,15 +5,15 @@
     "sha256": "5384593cb4e7a106489e75a821d157dd43f4e438df6bc308b72e82c685e1283a"
   },
   "explorer": {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "ios": {
       "asset": "LynxExplorer-arm64.app.tar.gz",
-      "sha256": "02c8e4fabc77ff80827f52fb0637e194ad516dd0a1c10786cadb5bdecc7073f2",
+      "sha256": "2790669220043354dc2602437c1d7283443e57682fb6d15a9c7dd4d13997049d",
       "appId": "com.lynx.LynxExplorer"
     },
     "android": {
       "asset": "LynxExplorer-noasan-release.apk",
-      "sha256": "5525a2c64316145bc597f263e67d446751be60396f2395b9c375185ac9d3fa93",
+      "sha256": "67ee3d704ecadb244c3e619b6512853ebd2f7fd01cf458eb998c8bdfae041c62",
       "appId": "com.lynx.explorer"
     }
   }

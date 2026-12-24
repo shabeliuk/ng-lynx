@@ -7,7 +7,7 @@
  * chunked` framing, which `NSURLSession` has already removed: no chunk is ever
  * found, and only the end of the stream gets through (measured on Explorer 4.2,
  * iOS simulator, 2026-11-09). Upstream fixed it on `develop` on 2026-09-22
- * (2cf3d045f7, "SSE-aware streaming"); 4.2.0 doesn't include it.
+ * (2cf3d045f7, "SSE-aware streaming"); neither 4.2.0 nor 4.3.0 includes it.
  *
  * So this reads the stream itself, through fetch's standard streaming mode,
  * which passes the bytes through, and parses the events here. That mode is a

@@ -350,7 +350,7 @@ export const LYNX_BUILT_IN_TAGS: readonly string[] = [
   'scroll-coordinator-slot-drag', 'scroll-coordinator-toolbar', 'blur-view',
   'webview',
   'video', 'markdown', 'filter-image', 'inline-text', 'inline-image', 'inline-truncation',
-  'list-row',
+  'list-row', 'transfer-view',
 ];
 
 /** anchorId sentinel meaning "append at the end" (no reference sibling). */

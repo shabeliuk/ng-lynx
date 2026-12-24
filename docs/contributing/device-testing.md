@@ -86,7 +86,8 @@ pnpm --filter ng-lynx-device-tests test:ios
 
 Android needs a booted emulator. `run.mjs` switches it to the CI emulator's screen, 320x640 at
 160 dpi, for the run and puts its own size back afterwards; add `--screen device` to keep the
-device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", and leaves yours alone. Both need Java 17. `run.mjs` downloads Maestro and Lynx Explorer into
+device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", and leaves yours alone.
+Close any other app open on it first: each flow waits for the home screen, and fails if another app is in front. Both need Java 17. `run.mjs` downloads Maestro and Lynx Explorer into
 `~/.cache/ng-lynx-e2e` on first use (about 520 MB) and checks each against the SHA-256 in
 [`tools.json`](../../packages/device-tests/tools.json). Bump Explorer there together with the Lynx
 toolchain. Add `--flow <name>` to run one flow, or several with several `--flow`s; `--shard 1/3` runs every
@@ -159,7 +160,7 @@ before the pixels do.
 
 ### The Android emulator on CI is x86_64
 
-Explorer 4.2's Android APK ships `libserval_svg.so`, `libserval_markdown.so`, `liblynxtextra.so`,
+The Android APK of Explorer 4.2 and 4.3 ships `libserval_svg.so`, `libserval_markdown.so`, `liblynxtextra.so`,
 `libanimax_textra.so` and `libharfbuzz.so` for arm64 and armeabi-v7a only. On the x86_64 emulator CI
 uses, loading one fails (`libserval_svg.so not found`, then an `UnsatisfiedLinkError` that stops the SVG
 thread), so `<svg>` never draws and never fires `load`. `run.mjs` skips the `drawing` flow when the
@@ -310,7 +311,7 @@ It needs Java 17, the Android SDK (platform 35, build tools 35.0.0) and a booted
 screen lock**: `android-host.mjs` sets a PIN and enrols fingers through Settings, in English, and
 removes them at the end. About six minutes; `--only biometrics` or `--only secure-storage` runs one
 package. `--lynx 4.0.3` builds the host on another engine (the
-default is Explorer's 4.2.0), and `--build-only` stops after the build, which is what CI does on every
+default is Explorer's 4.3.0), and `--build-only` stops after the build, which is what CI does on every
 pull request. The run itself isn't on CI yet.
 
 An emulator for it, so that yours keeps its own settings:
@@ -489,9 +490,11 @@ A phone's app can be newer, and has differed:
 |---|---|---|
 | 3.7, 4.1 | iOS simulator and Android emulator | checked by hand, in the table below |
 | 4.0.3 | the `genui` example's own iOS app (CocoaPods; 3.9 until 2026-12-17) | by hand, through [`test:iphone`](#on-a-real-iphone) |
-| **4.2** | Lynx Explorer, iOS simulator and Android emulator | **yes** |
-| 4.3.0-rc.1 | Lynx Explorer, released 2026-11-13 | not run |
-| 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-08) |
+| 4.2 | Lynx Explorer, iOS simulator and Android emulator | yes, until 2026-12-24 |
+| **4.3** | Lynx Explorer, iOS simulator and Android emulator, pinned since 2026-12-24 | **yes**: all 77 on both ([The Lynx 4.3 upgrade](upgrades/lynx-4.3.md)) |
+| 4.4 | Lynx Go on a real iPhone | no: no 4.4 Explorer has been released (checked 2026-12-24) |
+
+The table of examples below was filled in by hand up to 4.2; on 4.3 each example ran in its own flow.
 
 So a pass here says nothing about 4.4. One case: a drag-to-reorder row that behaved on 4.2
 jumped to the top of the screen on 4.4 when a worklet set its `z-index`.
@@ -710,9 +713,9 @@ and OpenUI tabs.
 
 ## Known engine limits
 
-- **`prefers-color-scheme`** stays `light` on Explorer 4.1 and 4.2: the host has to report it. Use
+- **`prefers-color-scheme`** stays `light` on Explorer 4.1 to 4.3: the host has to report it. Use
   the host's `theme` global prop meanwhile.
-- **`display: none` on text still paints it** on engines 4.1 and 4.2. Remove it with `@if`, or collapse a
+- **`display: none` on text still paints it** on engines 4.1 to 4.3. Remove it with `@if`, or collapse a
   wrapping `<view>`.
 - **SVG fills from a `<style>` class render black**, on iOS and Android. Use `fill="…"` attributes.
 - **`<frame>` never fetches its own `src`** on a native engine: the host hands it a `TemplateBundle`.

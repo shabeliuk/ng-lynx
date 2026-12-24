@@ -152,7 +152,7 @@ Other Lynx CSS facts worth knowing:
   <!-- not `.parent-on .track`, but a class on the track itself -->
   <view class="lynx-toggle-track" [class.lynx-toggle-track-on]="checked()">
   ```
-- **⚠️ `display: none` on text still paints the text (engines 4.1 and 4.2).** On Lynx
+- **⚠️ `display: none` on text still paints the text (engines 4.1 to 4.3).** On Lynx
   Explorer 4.1 and 4.2 (iOS simulator, last checked 2026-11-10), a `<text>` with
   `display: none` leaves the layout, but its text is still drawn at the parent's
   top-left corner, over whatever is there. Hiding the `<view>` around it does the same. Seen with
@@ -232,7 +232,7 @@ import { pluginLynxConfig } from '@lynx-js/config-rsbuild-plugin';
 
 plugins: [
   pluginLynxConfig({ enableCSSRule: true }),
-  pluginAngularLynx({ engineVersion: '3.9' }),
+  pluginAngularLynx({ engineVersion: '4.0' }),
 ],
 ```
 
@@ -240,21 +240,18 @@ plugins: [
   block out of the bundle; no warning, the rules just aren't there. Measured
   by building the same stylesheet both ways: only the flagged build carries
   the queries.
-- **`engineVersion: '3.9'`** (formerly `targetSdkVersion`, still accepted).
+- **`engineVersion: '4.0'`** (formerly `targetSdkVersion`, still accepted).
   `enableCSSRule` changes how the whole
   stylesheet is encoded, and an engine older than 4.0 can't read it. It
   doesn't degrade, it **crashes**: on Lynx Explorer with engine 3.7 the
   template reader logs `unknown Decode Error` over and over and the app
-  aborts (SIGABRT). At the default floor (3.2) every old engine tries. 4.0
-  would be the right floor, but the encoder in this toolchain
-  (`@lynx-js/tasm` 0.0.49, still pinned by `@lynx-js/template-webpack-plugin`
-  0.16.6) fails the build above 3.9, so 3.9 is as high as it goes. tasm
-  0.0.51 accepts up to 4.2; the floor can move to 4.0 once the template
-  plugin adopts it. With it, engine 3.7 refuses the bundle with a readable error
-  instead (`version check miss … engine version: 3.9, lynx sdk version: 3.7`,
-  LynxError 10204) and the app keeps running. A 3.9 engine still passes the
-  check; how it handles the stylesheet is unmeasured. The build warns when
-  `enableCSSRule` is on with a lower floor.
+  aborts (SIGABRT). At the default floor (3.2) every old engine tries. An
+  engine below the declared version refuses the bundle with a readable error
+  instead (measured with a 3.9 floor on engine 3.7: `version check miss … engine
+  version: 3.9, lynx sdk version: 3.7`, LynxError 10204) and the app keeps
+  running. The build warns when `enableCSSRule` is on with a lower floor.
+  `'4.0'` needs rspeedy 0.19.5 or later: an older one can carry an encoder that
+  stops the build above `'3.9'`.
 
 Because of that floor, `@media` belongs in an app that targets 4.0, not in a
 stylesheet shared with apps that must load on 3.x. That's why
@@ -264,10 +261,10 @@ What Lynx evaluates (a subset of Media Queries Level 4, per
 [Lynx's reference](https://lynxjs.org/api/css/media-query)): `width`,
 `height`, `aspect-ratio` and `resolution`, with `min-`/`max-` and the range
 syntax; `orientation`; and `prefers-color-scheme`. That last one is `light`
-until the host app reports the system scheme. Lynx Explorer 4.1 doesn't, on
+until the host app reports the system scheme. Lynx Explorer 4.1 to 4.3 don't, on
 iOS or Android, so there it stays `light` even with the device in dark mode,
-on a cold start as well. (Explorer's `develop` branch, after 4.2.0, now
-reports it, so a later release should.) What Explorer 4.1 does send, on both
+on a cold start as well. (Explorer's `develop` branch
+reports it, but 4.3.0 doesn't yet.) What Explorer 4.1 does send, on both
 platforms, is the system scheme as a global prop, `theme: 'Light' | 'Dark'`.
 Lynx's [theming guide](https://lynxjs.org/guide/styling/custom-theming) has
 the host pass the theme that way, so a page can read it with

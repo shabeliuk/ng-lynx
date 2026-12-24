@@ -79,8 +79,8 @@ Dropping one is a major release.
 
 | Where | Status |
 | --- | --- |
-| iOS: Lynx Explorer 4.1 and 4.2 | simulator and a real iPhone |
-| Android: Lynx Explorer 4.1 and 4.2 | **emulator only, not yet a real phone** |
+| iOS: Lynx Explorer 4.1, 4.2 and 4.3 | simulator, and a real iPhone up to 4.2 |
+| Android: Lynx Explorer 4.1, 4.2 and 4.3 | **emulator only, not yet a real phone** |
 | Web preview: `@lynx-js/web-core` 0.26 | runs; gestures and `getTextInfo` are missing ([Device testing](../contributing/device-testing.md)) |
 | Native iOS app through Sparkling | `genui`, Lynx 4.0.3 pods: simulator and a real iPhone. No Android app yet |
 | HarmonyOS | should work by design: ng-lynx builds a standard Lynx bundle and ships no native code of its own. **Never tested** |

@@ -15,8 +15,8 @@
     "ng-lynx-secure-storage": "workspace:*"
   },
   "devDependencies": {
-    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.5",
-    "@lynx-js/rspeedy": "^0.19.2",
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
     "typescript": "~5.9.3"
   },
   "engines": {

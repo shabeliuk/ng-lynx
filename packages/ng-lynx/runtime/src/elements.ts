@@ -227,6 +227,8 @@ export interface LynxInputEvent
     selectionStart: number;
     selectionEnd: number;
     isComposing?: boolean;
+    /** Engine 4.3+: `'paste'` when the text was pasted, else `'normal'`. `undefined` on older engines. */
+    inputType?: 'paste' | 'normal';
   }> {}
 
 /** `<input>` / `<textarea>` `confirm` (submit-on-enter) payload. @public */
@@ -982,6 +984,23 @@ export class LynxFrame extends LynxStandardElement {
 }
 
 /**
+ * Typed `<transfer-view>`: a container whose children the host app can show in a native view of its
+ * own, outside the page, while they stay where they are in the template. Engine 4.3+, iOS and
+ * Android; an older engine has no such element.
+ *
+ * It needs native code. The host registers a `LynxTransferListener` on its `LynxView`, and shows
+ * the content of each `transfer-id` it accepts; until a listener accepts one, that content isn't on
+ * screen, which is what happens in Lynx Explorer. Lynx marks the listener API experimental.
+ *
+ * @public
+ */
+@Directive({ selector: 'transfer-view', standalone: true })
+export class LynxTransferView extends LynxStandardElement {
+  /** Names the content for the host's listener. A new value removes the old transfer and asks for another; an empty one asks for none. */
+  @Input('transfer-id') set transferId(v: string | undefined) { this.setAttr('transfer-id', v); }
+}
+
+/**
  * The following directives (`<overlay>`, `<refresh>`/`<refresh-header>`,
  * `<title-bar-view>`, `<viewpager>`/`<viewpager-item>`,
  * `<scroll-coordinator>` and its 4 children, `<blur-view>`, `<webview>`) are
@@ -1454,6 +1473,7 @@ export const LYNX_ELEMENTS = [
   LynxVideo,
   LynxSvg,
   LynxFrame,
+  LynxTransferView,
   LynxOverlay,
   LynxRefresh,
   LynxRefreshHeader,

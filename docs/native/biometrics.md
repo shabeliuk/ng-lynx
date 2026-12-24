@@ -56,13 +56,13 @@ says `unavailable`, and `authenticate()` names the missing key.
 
 ```kotlin
 // settings.gradle.kts
-plugins { id("org.lynxsdk.lynx.library-settings") version "4.2.0" }
+plugins { id("org.lynxsdk.lynx.library-settings") version "4.3.0" }
 
 // build.gradle.kts, the root one
 plugins {
   id("com.android.application") version "8.9.2" apply false
   id("com.android.library") version "8.9.2" apply false // the linked packages are libraries
-  id("org.lynxsdk.lynx.library-build") version "4.2.0"
+  id("org.lynxsdk.lynx.library-build") version "4.3.0"
 }
 ```
 

@@ -60,10 +60,11 @@ short version for an iOS simulator:
 3. Paste the bundle URL into "Enter Card URL" (see [§5 Run](#5-run)).
 
 > **Which release?** Lynx's quick start may still link older downloads.
-> Explorer **4.2.0** is the newest tagged release (assets on the GitHub
-> release), and this repo is validated on it and on 4.1. The version matters:
+> Explorer **4.3.0** is the newest tagged release (assets on the GitHub
+> release), and this repo is validated on it, on 4.2 and on 4.1. The version matters:
 > `<video>` is `version_added: 4.1`, and several elements this repo exercises
 > behave differently between releases. See
+> [The Lynx 4.3 upgrade](../contributing/upgrades/lynx-4.3.md),
 > [The Lynx 4.2 upgrade](../contributing/upgrades/lynx-4.2.md),
 > [The Lynx 4.1 upgrade](../contributing/upgrades/lynx-4.1.md) and
 > [Device testing](../contributing/device-testing.md).

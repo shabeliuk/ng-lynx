@@ -81,7 +81,7 @@ WasmGC, which Node 20's V8 doesn't have, on any patch and with any flag. So
 
 Builds [`packages/device-tests/android-host`](../../packages/device-tests/android-host), with
 `ng-lynx-biometrics` and `ng-lynx-secure-storage` linked by Autolink, on Lynx 4.0.3 (the oldest the native packages take that we run)
-and 4.2.0. It compiles only: running it takes an emulator
+and 4.3.0. It compiles only: running it takes an emulator
 ([Device testing](device-testing.md#native-packages-on-android)). The iOS code isn't compiled on CI.
 
 ### `examples` — real AOT builds (compile + package smoke test)
@@ -160,7 +160,7 @@ simulator on the `xcode-27` image with Xcode 27.2. Maestro's iOS driver never st
   android-emulator-runner creates without a `profile`. `run.mjs` sets the same size on a local
   emulator, but not the rest of it: [screenshots](device-testing.md#automated-flows) are compared only
   where the status bar is as tall as this one's, and a clean checkout has none of your `.env.local` files.
-- **It's x86_64, and Explorer 4.2's Android build is thinner there:** no SVG, markdown or advanced-text
+- **It's x86_64, and Explorer's Android build (4.2 and 4.3) is thinner there:** no SVG, markdown or advanced-text
   libraries. `run.mjs` skips the `drawing` flow on it ([Device testing](device-testing.md#the-android-emulator-on-ci-is-x86_64)).
 - **The emulator renders in the guest (`-gpu guest`).** With the default host-side rendering
   (`swiftshader_indirect`) the emulator process itself crashed about a second after `example-gallery`'s list

@@ -240,8 +240,8 @@ with no console errors.
 ## Not done
 
 - **Canvas drawing** in the Angular port (deliberately not ported, see above).
-- **Engine floor 4.0 for `@media` apps**, which waits for the template plugin
-  to move to tasm 0.0.51+.
+- **Engine floor 4.0 for `@media` apps**, which waited for the template plugin
+  to move to tasm 0.0.51+. Done in [the 4.3 upgrade](lynx-4.3.md).
 - **`prefers-color-scheme`**, which waits for an Explorer release that reports
   the scheme.
 

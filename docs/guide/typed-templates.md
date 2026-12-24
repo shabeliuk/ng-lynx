@@ -355,13 +355,36 @@ the event in the template, not through `viewChild(MapView).regionchange.subscrib
 `verify:element-templates` compiles this directive and `LynxAnimaxView` with
 `strictTemplates`; no host app with an element of its own has been run.
 
+## `<transfer-view>`: content the host app shows
+
+From engine 4.3 (iOS and Android), the children of a `<transfer-view>` can be shown by the host app
+in a native view of its own, outside the page: a floating player, say. They stay where they are in
+the template, so bindings and events work as usual.
+
+```html
+<transfer-view transfer-id="player" [attr.data-title]="track().title">
+  <view (tap)="toggle()">…</view>
+</transfer-view>
+```
+
+It needs native code. The host registers a `LynxTransferListener` on its `LynxView`
+(`registerTransferListener`). The listener gets each `transfer-id` with its native view and `data-*`
+values, and returns true to take it; then it hears about new `data-*` values and the removal. Until a
+listener takes one, its content isn't on screen: that is what Lynx Explorer shows. Lynx marks the
+listener API experimental.
+
+Run on Lynx 4.3.0 on the Android emulator, 2026-12-24, in a copy of our
+[Android host](../contributing/device-testing.md#native-packages-on-android) with such a listener: the
+content showed outside the page, a tap in it reached Angular, a `data-*` change reached the listener,
+and `@if` removed it and brought it back. Not run on iOS.
+
 ## Accessibility attributes
 
 All ten `accessibility-*` / `ios-platform-accessibility-id` attributes on
 `StandardProps` are typed on `LynxStandardElement` (so every element gets
 them) — see [Accessibility](accessibility.md) for the full reference.
 
-> ⚠️ **Lynx Explorer 4.2 has no `<list-row>`**: creating one raises `list-row ui not found`
+> ⚠️ **Lynx Explorer 4.2 and 4.3 have no `<list-row>`**: creating one raises `list-row ui not found`
 > (LynxError 990100) on iOS. It is typed because `@lynx-js/types` declares it.
 
 > **`<scroll-coordinator-slot-drag>` goes inside the slot.** The engine takes only the header, the
@@ -382,7 +405,7 @@ through `asLynxElement<'markdown'>` ([Element queries](element-queries.md#typed-
 render on the iOS simulator in the device-tests `attributes` flow, where
 `(drawEnd)` and `<filter-image>`'s `(load)` fire.
 
-> ⚠️ **Not on Lynx Explorer 4.2.0 for Android.** Its release APK aborts the whole app as
+> ⚠️ **Not on Lynx Explorer for Android** (4.2.0; on 4.3.0 `<markdown>` still crashes, `<filter-image>` wasn't retried). Its release APK aborts the whole app as
 > soon as a `<markdown>` is drawn (a JNI error in `com.lynx.markdown.Markdown`), and it has
 > no `<filter-image>` at all ("No BehaviorController defined for class filter-image"), after
 > which the engine also fails to place that element's siblings. Both come from Explorer's

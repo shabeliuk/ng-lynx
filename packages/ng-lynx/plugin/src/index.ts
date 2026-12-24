@@ -125,12 +125,12 @@ export interface PluginAngularLynxOptions {
    * one case this plugin knows about: `pluginLynxConfig({ enableCSSRule: true })`
    * (needed for `@media`) changes how the stylesheet is encoded, and Lynx
    * documents it as needing engine 4.0. An older engine doesn't degrade: on
-   * engine 3.7 it logs "unknown Decode Error" and aborts the app. The encoder
-   * that ships with this toolchain (`@lynx-js/tasm` 0.0.49, pinned by
-   * `@lynx-js/template-webpack-plugin` 0.16.6) accepts at most `'3.9'`, so
-   * set that: engines up to 3.8 then reject the bundle cleanly, and only a
-   * 3.9 engine is left to try. The build warns when `enableCSSRule` is on
-   * with a lower value.
+   * engine 3.7 it logs "unknown Decode Error" and aborts the app. Set `'4.0'`
+   * for it: older engines then reject the bundle cleanly. The build warns when
+   * `enableCSSRule` is on with a lower value.
+   *
+   * The newest value the encoder takes is `'4.5'` (rspeedy 0.19.5). With an
+   * older rspeedy it can be `'3.9'`, and the build stops above that.
    *
    * Same option, same default, as ReactLynx's `pluginReactLynx`, where
    * `engineVersion` replaced the old name `targetSdkVersion`.
@@ -463,60 +463,57 @@ function isOlderVersion(version: string, than: string): boolean {
   return false;
 }
 
-/**
- * The highest `targetSdkVersion` the bundled encoder accepts: `@lynx-js/tasm`
- * 0.0.49 fails the build above it ("current compiler only support lynx
- * version [1.0, 3.9]"). tasm 0.0.51 accepts up to 4.2, but
- * `@lynx-js/template-webpack-plugin` 0.16.6 still pins 0.0.49.
- */
-const MAX_ENCODABLE_TARGET_SDK_VERSION = '3.9';
+/** The oldest engine that reads a stylesheet built with `enableCSSRule`, which `@media` needs. */
+const CSS_RULE_ENGINE_VERSION = '4.0';
+
+type TemplatePluginClass = { getLynxTemplatePluginHooks(compilation: object): unknown };
 
 /**
- * `pluginLynxConfig({ enableCSSRule: true })` switches the stylesheet to the
- * unified rule encoding `@media` needs, which Lynx documents as engine 4.0+.
- * An older engine doesn't degrade, it crashes: measured on Lynx Explorer with
- * engine 3.7, the template reader logs "unknown Decode Error" over and over,
- * then the app aborts (SIGABRT). A bundle at the default `targetSdkVersion`
- * (3.2) lets every one of those engines try. The encoder can't declare 4.0,
- * so the best available floor is 3.9; say so at build time.
+ * `pluginLynxConfig` taps the template hooks through the `LynxTemplatePlugin` class rspeedy's build
+ * engine exposes, while this plugin registers instances of its own import. Two installed copies of
+ * `@lynx-js/template-webpack-plugin` work together as long as both keep the hooks under the same key
+ * on the compilation, as 0.16.11 and later do. An older copy keeps its own, and then
+ * `pluginLynxConfig({ enableCSSRule: true })` silently stops reaching our bundles. Ask both for the
+ * hooks of one object, and say so if they differ.
  */
-/**
- * `pluginLynxConfig` taps the template hooks of the `LynxTemplatePlugin` class
- * rspeedy's build engine exposes, while this plugin registers instances of its
- * own import. Hooks are per class, so if the package manager installs two
- * copies of `@lynx-js/template-webpack-plugin`, `pluginLynxConfig({
- * enableCSSRule: true })` silently stops reaching our bundles: `@media` is
- * dropped with no error. One copy is what keeps it working; say so if not.
- */
-function warnIfTemplatePluginCopiesDiffer(api: RsbuildApiLike): void {
+function warnIfTemplatePluginHooksDiffer(api: RsbuildApiLike): void {
   let checked = false;
   api.modifyBundlerChain(() => {
     if (checked) return;
     checked = true;
-    const exposed = api.useExposed?.<{ LynxTemplatePlugin?: unknown }>(Symbol.for('LynxTemplatePlugin'))?.LynxTemplatePlugin;
-    if (!exposed || exposed === LynxTemplatePlugin) return;
+    const exposed = api.useExposed?.<{ LynxTemplatePlugin?: TemplatePluginClass }>(Symbol.for('LynxTemplatePlugin'))?.LynxTemplatePlugin;
+    if (!exposed || (exposed as unknown) === LynxTemplatePlugin) return;
+    const probe = {};
+    const ours = LynxTemplatePlugin as unknown as TemplatePluginClass;
+    if (exposed.getLynxTemplatePluginHooks(probe) === ours.getLynxTemplatePluginHooks(probe)) return;
     console.warn(
-      '[ng-lynx] Two copies of @lynx-js/template-webpack-plugin are installed: the Lynx build engine ' +
-        'exposes one and ng-lynx builds with the other. Plugins that tap the template hooks through the ' +
-        "build engine, such as pluginLynxConfig, won't reach ng-lynx's bundles. Align the versions so " +
-        'one copy is installed.',
+      '[ng-lynx] Two copies of @lynx-js/template-webpack-plugin are installed, and the one the Lynx build ' +
+        "engine exposes is too old to share its hooks with ng-lynx's. Plugins that tap them through the build " +
+        "engine, such as pluginLynxConfig, won't reach ng-lynx's bundles. Update @lynx-js/rspeedy.",
     );
   });
 }
 
+/**
+ * `pluginLynxConfig({ enableCSSRule: true })` switches the stylesheet to the unified rule encoding
+ * `@media` needs, which Lynx documents as engine 4.0+. An older engine doesn't degrade, it crashes:
+ * measured on Lynx Explorer with engine 3.7, the template reader logs "unknown Decode Error" over and
+ * over, then the app aborts (SIGABRT). A bundle at the default engine version (3.2) lets every one of
+ * those engines try, so say so at build time.
+ */
 function warnIfCSSRuleNeedsNewerEngine(api: RsbuildApiLike, targetSdkVersion: string): void {
   let warned = false;
   api.modifyBundlerChain(() => {
     if (warned) return;
     // Read here, not in setup: pluginLynxConfig may be listed after us.
     const lynxConfig = api.useExposed?.<{ config?: { enableCSSRule?: boolean } }>(Symbol.for('lynx.config'))?.config;
-    if (!lynxConfig?.enableCSSRule || !isOlderVersion(targetSdkVersion, MAX_ENCODABLE_TARGET_SDK_VERSION)) return;
+    if (!lynxConfig?.enableCSSRule || !isOlderVersion(targetSdkVersion, CSS_RULE_ENGINE_VERSION)) return;
     warned = true;
     console.warn(
       `[ng-lynx] pluginLynxConfig({ enableCSSRule: true }) needs a Lynx 4.0+ engine, but the bundle declares ` +
         `engine version '${targetSdkVersion}', so older engines will load it, fail to decode the stylesheet, and ` +
-        `abort the app. Set pluginAngularLynx({ engineVersion: '${MAX_ENCODABLE_TARGET_SDK_VERSION}' }), the ` +
-        `highest the encoder accepts: engines up to 3.8 then reject the bundle instead.`,
+        `abort the app. Set pluginAngularLynx({ engineVersion: '${CSS_RULE_ENGINE_VERSION}' }): older engines ` +
+        `then reject the bundle instead.`,
     );
   });
 }
@@ -946,7 +943,7 @@ export function pluginAngularLynx(
       }
 
       warnIfCSSRuleNeedsNewerEngine(api, targetSdkVersion);
-      warnIfTemplatePluginCopiesDiffer(api);
+      warnIfTemplatePluginHooksDiffer(api);
 
       // ③ Dual-thread entry splitting + Lynx packaging.
       applyEntry(api, {

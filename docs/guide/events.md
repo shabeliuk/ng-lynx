@@ -129,6 +129,15 @@ closes the keyboard.
 
 See `examples/lynx-forms`.
 
+### Pasted or typed
+
+From engine 4.3, `$event.detail.inputType` on `(input)` is `'paste'` when the text was pasted and
+`'normal'` otherwise, on `<input>` and `<textarea>`. On older engines it is `undefined`:
+
+```html
+<input (input)="pasted.set($event.detail.inputType === 'paste')" />
+```
+
 ### Multiple listeners per event
 
 The renderer **multiplexes** listeners: several directives can bind the same

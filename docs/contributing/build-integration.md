@@ -3,12 +3,12 @@
 `pluginAngularLynx` builds an Angular app into a Lynx dual-thread bundle with
 rspeedy/rspack. **It works today** — the hello-world example builds and runs as a
 real Angular app on the **iOS simulator** (via Lynx Explorer) and the **web
-preview**. Validated against `@lynx-js/rspeedy@0.18`, `rspack@2.2`, Angular 21.2
-— the toolchain that pairs with **Lynx engine 4.2**. Bundles still declare
+preview**. Validated against `@lynx-js/rspeedy@0.19.5`, `rspack@2.3`, Angular 21.2
+— the toolchain that pairs with **Lynx engine 4.3**. Bundles still declare
 engine version 3.2 (`engineVersion`, formerly `targetSdkVersion`; the template
 plugin's default, which ng-lynx does not override), so they load on any
-engine from 3.2 up, 4.1 and 4.2 included; see
-[Lynx 4.2 upgrade](upgrades/lynx-4.2.md) and [Lynx 4.1 upgrade](upgrades/lynx-4.1.md).
+engine from 3.2 up, 4.1 to 4.3 included; see the
+[Lynx 4.3](upgrades/lynx-4.3.md), [4.2](upgrades/lynx-4.2.md) and [4.1](upgrades/lynx-4.1.md) upgrades.
 
 Two compilation modes, **both validated on-device**:
 
