@@ -96,6 +96,7 @@ export const OTHER_FLOWS = {
     'example-projection',
     'example-responsive',
     'example-router',
+    'example-secure-storage',
     'example-styling',
     'example-tailwind',
     'example-threejs-rpg-skeleton',

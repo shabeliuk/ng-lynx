@@ -36,7 +36,8 @@ export class SettingsService {
 supply the `T` interface — ng-lynx can't know your host's module shapes.
 
 For Face ID and fingerprints there is a ready package with the native code in it:
-[Biometrics](biometrics.md). It also shows how to write one.
+[Biometrics](biometrics.md). It also shows how to write one. For tokens and other secrets there is
+[Secure storage](secure-storage.md).
 
 ## The generic bridge
 

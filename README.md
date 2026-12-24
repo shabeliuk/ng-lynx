@@ -120,7 +120,8 @@ What has been run where is in [Device testing](docs/contributing/device-testing.
 | Router & HTTP | `provideLynxRouter` (deep links, back button, lazy routes), `provideLynxHttpClient` | [Routing](docs/guide/routing.md), [HTTP](docs/guide/http.md) |
 | Main thread | Worklets, inline `'main thread'` functions (experimental), `runOnMainThread`, `runOnBackground`, per-instance refs, `MainThread.Element`, gestures, `lynxAnimate` | [Worklets](docs/main-thread/worklets.md), [Gestures](docs/main-thread/gestures.md), [Animations](docs/main-thread/animations.md) |
 | Host integration | `lynxInitData()`, `lynxGlobalProps()`, `LynxGlobalEvents`, `lynxForeground()`, native modules | [Host data](docs/native/host-data.md), [App events](docs/native/app-events.md), [Native modules](docs/native/native-modules.md) |
-| Biometrics | `ng-lynx-biometrics`, a package of its own: Face ID, Touch ID and fingerprint. Run on the iOS simulator and the Android emulator, not on a real phone yet | [Biometrics](docs/native/biometrics.md) |
+| Biometrics | `ng-lynx-biometrics`, a package of its own: Face ID, Touch ID and fingerprint. Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone yet | [Biometrics](docs/native/biometrics.md) |
+| Secure storage | `ng-lynx-secure-storage`, a package of its own: tokens in the iOS Keychain or under an Android Keystore key, optionally behind Face ID or a fingerprint. Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone yet | [Secure storage](docs/native/secure-storage.md) |
 | Platform APIs | Selector queries, exposure, `@defer` triggers, performance, session storage, `lynx.*` | [Element queries](docs/guide/element-queries.md), [Visibility](docs/guide/visibility.md), [Performance](docs/guide/performance.md), [Platform APIs](docs/native/platform-apis.md) |
 | Styling | CSS files, Sass, Tailwind, `@media`, parent-state rules | [Styling](docs/guide/styling.md) |
 | First screen | Build-time snapshot, painted before Angular boots | [First screen](docs/main-thread/first-screen.md) |
@@ -188,7 +189,7 @@ page that answers it.
   architecture, supported versions
 - [guide/](docs/guide): writing an app, from templates and lists to forms, routing and testing
 - [main-thread/](docs/main-thread): worklets, gestures, animations, the first-screen snapshot
-- [native/](docs/native): native modules, biometrics, host data, platform APIs
+- [native/](docs/native): native modules, biometrics, secure storage, host data, platform APIs
 - [advanced/](docs/advanced): GenUI, dynamic components, the UI gallery
 - [contributing/](docs/contributing): how ng-lynx works inside, its build, tests and releases
 - [The motion lab](examples/motion/README.md): every way to animate, side by side, and the

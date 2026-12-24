@@ -1,0 +1,12 @@
+{
+  "platforms": {
+    "ios": {
+      "sourceDir": "ios",
+      "podspecPath": "ios/NgLynxSecureStorage.podspec"
+    },
+    "android": {
+      "packageName": "io.github.shabeliuk.nglynx.securestorage",
+      "sourceDir": "android"
+    }
+  }
+}

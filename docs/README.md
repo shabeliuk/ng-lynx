@@ -23,6 +23,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 | get data from the host app, or know when the app goes to the background | [Host data](native/host-data.md), [App events](native/app-events.md) |
 | call native code | [Native modules](native/native-modules.md) |
 | confirm the person with Face ID or a fingerprint | [Biometrics](native/biometrics.md) |
+| keep a token or another secret on the phone | [Secure storage](native/secure-storage.md) |
 | translate the app, or make it work with a screen reader | [i18n](guide/i18n.md), [Accessibility](guide/accessibility.md) |
 | test components | [Testing](guide/testing.md) |
 | find out why something doesn't work | [Debugging](guide/debugging.md) |
@@ -70,6 +71,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 
 - [Native modules](native/native-modules.md)
 - [Biometrics](native/biometrics.md)
+- [Secure storage](native/secure-storage.md)
 - [Host data](native/host-data.md)
 - [App events and lifecycle](native/app-events.md)
 - [Platform APIs](native/platform-apis.md): system info, error reporting, session storage, `reload()`

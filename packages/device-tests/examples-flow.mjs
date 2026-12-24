@@ -88,6 +88,7 @@ const SMOKE = {
   accessibility: { ready: 'Profile', steps: [tap('Follow Ada Lovelace'), wait('(Following|Unfollow Ada Lovelace)')] },
   // No native module in Lynx Explorer: the package has to say so, on screen and as an error.
   biometrics: { ready: 'Biometrics', steps: [wait('Status: unavailable'), tap("Confirm it's you"), wait('Result: unavailable')] },
+  'secure-storage': { ready: 'Secure storage', steps: [wait('Stored: unavailable'), tap('Save the note'), wait('Result: unavailable')] },
   'control-theme': { ready: 'Themed control kit', steps: [tap('Imperial'), wait('Metric')] },
   'dynamic-component': { ready: 'Dynamic component host', steps: [tap('Load the remote card'), wait('Loaded from a separate bundle')] },
   // The gallery scrolls itself, so no one picture is on screen for long.

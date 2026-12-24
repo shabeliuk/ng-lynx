@@ -74,12 +74,14 @@ jobs:
       - name: Verify (all harnesses, with coverage)
         run: pnpm --filter ng-lynx coverage --check
 
-      # Its JavaScript, and that the iOS and Android halves use the names and codes it knows.
+      # Their JavaScript, and that the iOS and Android halves use the names and codes it knows.
       # The Android code is compiled in the android-host job; the iOS code isn't on CI.
-      - name: ng-lynx-biometrics (build + tests)
+      - name: The native packages (build + tests)
         run: |
-          pnpm --filter ng-lynx-biometrics build
-          pnpm --filter ng-lynx-biometrics test
+          for pkg in ng-lynx-biometrics ng-lynx-secure-storage; do
+            pnpm --filter "$pkg" build
+            pnpm --filter "$pkg" test
+          done
 
   # The native packages' Android code, compiled into a small host app by Lynx Autolink, on the
   # oldest and the newest engine we run it on. See docs/contributing/device-testing.md.
@@ -140,13 +142,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - name: Build ng-lynx and ng-lynx-biometrics (examples link to their dist)
-        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics build
+      - name: Build ng-lynx and the native packages (examples link to their dist)
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 
       - name: Build examples
         run: |
           set -euo pipefail
-          for ex in hello-world ng-forms worklet product-detail gallery ui-gallery styling tailwind control-theme responsive biometrics-example; do
+          for ex in hello-world ng-forms worklet product-detail gallery ui-gallery styling tailwind control-theme responsive biometrics-example secure-storage-example; do
             echo "::group::build $ex"
             pnpm --filter "ng-lynx-$ex" build
             echo "::endgroup::"
@@ -198,10 +200,12 @@ jobs:
       - name: Verify (all harnesses)
         run: pnpm --filter ng-lynx verify:all
 
-      - name: ng-lynx-biometrics (build + tests)
+      - name: The native packages (build + tests)
         run: |
-          pnpm --filter ng-lynx-biometrics build
-          pnpm --filter ng-lynx-biometrics test
+          for pkg in ng-lynx-biometrics ng-lynx-secure-storage; do
+            pnpm --filter "$pkg" build
+            pnpm --filter "$pkg" test
+          done
 
   # What a user gets: pack the tarball, scaffold every create-ng-lynx
   # template outside the workspace, npm install, build, and run the documented

@@ -21,7 +21,7 @@ are from the emulator.**
 
 ```bash
 pnpm install
-pnpm --filter ng-lynx --filter ng-lynx-biometrics build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 cd examples/<app> && npm run dev
 ```
 
@@ -73,7 +73,7 @@ runs it every Monday. Nothing here replaces the per-example checks below: it cat
 contract, not a slider that feels wrong.
 
 ```bash
-pnpm --filter ng-lynx --filter ng-lynx-biometrics build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 ```
 
 ```bash
@@ -299,7 +299,7 @@ the genui example's host does this.) The host has the log service but no image o
 XElement, so an `<image>`, `fetch` or an `<input>` needs its dependency added first.
 
 ```bash
-pnpm --filter ng-lynx --filter ng-lynx-biometrics build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 ```
 
 ```bash
@@ -307,8 +307,9 @@ pnpm --filter ng-lynx-device-tests test:android-host
 ```
 
 It needs Java 17, the Android SDK (platform 35, build tools 35.0.0) and a booted emulator with **no
-screen lock**: `android-host.mjs` sets a PIN and enrols a finger through Settings, in English, and
-removes both at the end. About two minutes. `--lynx 4.0.3` builds the host on another engine (the
+screen lock**: `android-host.mjs` sets a PIN and enrols fingers through Settings, in English, and
+removes them at the end. About six minutes; `--only biometrics` or `--only secure-storage` runs one
+package. `--lynx 4.0.3` builds the host on another engine (the
 default is Explorer's 4.2.0), and `--build-only` stops after the build, which is what CI does on every
 pull request. The run itself isn't on CI yet.
 
@@ -353,7 +354,9 @@ Once per phone and Mac:
 2. On the phone: Settings → General → VPN & Device Management → your developer certificate → Trust.
 3. On the Mac, the first build asks whether `codesign` may use your signing key: Always Allow.
 
-The phone must be unlocked, and on the same Wi-Fi as the Mac. Xcode 27 rejects the pods' own
+The phone must be unlocked, and on the same Wi-Fi as the Mac. A free Apple developer account allows three
+apps per phone, and the run needs two of them (the host app and the test runner): with more than one other
+you'll get "This device has reached the maximum number of installed apps". Xcode 27 rejects the pods' own
 deployment targets, so the run raises them to iOS 15.
 
 Differences from the simulator run: `page-exit` and `lifecycle` are skipped, since they need
@@ -527,6 +530,7 @@ every engine here.
 | `genui` | ◐ | | ✅ | ✅ | ✅ | ✅ | |
 | `motion` | | | ✅ | | ✅ | ✅ | |
 | `biometrics`: says "unavailable" in Explorer, which has no such module; Face ID and fingerprints run in host apps of our own ([Biometrics](../native/biometrics.md#what-has-been-run)) | | | ✅ | | | | |
+| `secure-storage`: the same, for the Keychain and the Android Keystore ([Secure storage](../native/secure-storage.md#what-has-been-run)) | | | ✅ | | | | |
 
 `genui` also runs as a native iOS app through Sparkling (Lynx 4.0.3 pods, iOS simulator and a real iPhone): see
 [its README](../../examples/genui/README.md).

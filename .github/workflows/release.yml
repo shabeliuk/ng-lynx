@@ -1,7 +1,7 @@
 name: Release
 
-# Publish ng-lynx, create-ng-lynx and ng-lynx-biometrics to npm when a GitHub Release
-# is published. The release's tag must match the version in every package.json.
+# Publish ng-lynx, create-ng-lynx, ng-lynx-biometrics and ng-lynx-secure-storage to npm when
+# a GitHub Release is published. The release's tag must match the version in every package.json.
 on:
   release:
     types: [published]
@@ -55,12 +55,14 @@ jobs:
         run: |
           pnpm --filter ng-lynx build
           pnpm --filter ng-lynx-biometrics build
+          pnpm --filter ng-lynx-secure-storage build
 
       - name: Typecheck and verify
         run: |
           pnpm --filter ng-lynx typecheck
           pnpm --filter ng-lynx verify:all
           pnpm --filter ng-lynx-biometrics test
+          pnpm --filter ng-lynx-secure-storage test
 
       # Guard: the published versions must match the release tag (e.g. tag
       # `v0.1.0` ⇒ package version `0.1.0`). Skipped for manual dispatch.
@@ -69,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME#v}"
-          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics; do
+          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics ng-lynx-secure-storage; do
             PKG_VERSION="$(node -p "require('./packages/$pkg/package.json').version")"
             if [ "$PKG_VERSION" != "$TAG" ]; then
               echo "::error::$pkg version ($PKG_VERSION) != release tag ($TAG)"
@@ -96,6 +98,7 @@ jobs:
           (cd packages/ng-lynx && npm publish --provenance --access public --tag "$TAG")
           (cd packages/create-ng-lynx && npm publish --provenance --access public --tag "$TAG")
           (cd packages/ng-lynx-biometrics && npm publish --provenance --access public --tag "$TAG")
+          (cd packages/ng-lynx-secure-storage && npm publish --provenance --access public --tag "$TAG")
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}
           # Only used if trusted publishing isn't set up for a package yet.
@@ -107,5 +110,6 @@ jobs:
           (cd packages/ng-lynx && npm publish --dry-run --access public --tag "$TAG")
           (cd packages/create-ng-lynx && npm publish --dry-run --access public --tag "$TAG")
           (cd packages/ng-lynx-biometrics && npm publish --dry-run --access public --tag "$TAG")
+          (cd packages/ng-lynx-secure-storage && npm publish --dry-run --access public --tag "$TAG")
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}

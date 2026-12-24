@@ -199,8 +199,10 @@ with `SIMCTL_CHILD_SPARKLING_DEBUG_TAG=1 xcrun simctl launch booted dev.angularl
 itself pins 3.9.0; `sparkling-app-cli` only rewrites the Podfile's autolink
 sections, so the pins survive it. What came with Lynx 4 (4.0.3 since 2026-12-17):
 
-- **It links [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics)** through Lynx Autolink. The
-  planner doesn't use it; [`examples/biometrics`](../biometrics) is tested in this host.
+- **It links [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics) and
+  [`ng-lynx-secure-storage`](../../packages/ng-lynx-secure-storage)** through Lynx Autolink. The
+  planner doesn't use them; [`examples/biometrics`](../biometrics) and
+  [`examples/secure-storage`](../secure-storage) are tested in this host.
 - **`<animax-view>` (Lottie) works.** The `AnimaX` pod needs a 4.0 engine, and
   its Lynx bridge ships in XElement only from 4.2, so the bridge is vendored
   from Lynx's 4.1.0 tag as a local pod, `ios/LocalPods/LynxAnimaXBridge`.

@@ -8,7 +8,7 @@ by the App Store why it does.
 | --- | --- | --- |
 | Built on | `LAContext` (LocalAuthentication) | AndroidX `BiometricPrompt` 1.1, strong (Class 3) biometrics only |
 | From | iOS 12 in the podspec; built for 15 | Android 6 (API 23) in the Gradle file |
-| Tested | simulator, Lynx 4.0.3 ([below](#what-has-been-run)) | emulator, Android 15, Lynx 4.0.3 and 4.2.0 ([below](#what-has-been-run)) |
+| Tested | simulator and a real iPhone, Lynx 4.0.3 ([below](#what-has-been-run)) | emulator, Android 15, Lynx 4.0.3 and 4.2.0 ([below](#what-has-been-run)) |
 
 **It needs ng-lynx 1.4 or later** (up to 1.3.0 the build plugin didn't link it, and the app stopped
 at startup) **and a host app of your own**, on Lynx 4.0 or later (Autolink came with it). Lynx Explorer and
@@ -16,8 +16,9 @@ the web preview have no such module: there `availability()` says `unavailable`, 
 rejects with that code.
 
 > **A "yes" protects nothing by itself.** It tells your code that the phone's owner is there, and
-> your code decides what to show. Someone who can change the app can skip the question. A secret
-> needs a key the system only gives out after the check, which ng-lynx has no package for yet.
+> your code decides what to show. Someone who can change the app can skip the question. For a secret,
+> such as a token, use [Secure storage](secure-storage.md#behind-biometrics): there the system itself
+> holds the value back until the check.
 
 ## Set up
 
@@ -194,6 +195,11 @@ adb emu finger touch 1
 | `allowDeviceCredential`, no face enrolled | the passcode screen, with the `reason`. A passcode was not entered |
 | No `NSFaceIDUsageDescription` | `unavailable`, naming the key |
 
+On an iPhone 14 Pro (iOS 27.2.1, Lynx 4.0.3, 2026-12-24), with a page that calls the package in the same
+host app: `availability()` says `faceID` and `ready`, iOS asks once whether the app may use Face ID, the
+face resolves the prompt, with `allowDeviceCredential` too, a second prompt is `busy`, and Cancel after a
+face it couldn't see is `canceled`.
+
 In Lynx Explorer 4.2, which has no such module, the same example answers `unavailable` to both
 (`flows/example-biometrics.yaml`).
 
@@ -212,8 +218,8 @@ on an Android 15 emulator with a fingerprint sensor, Lynx 4.2.0 and 4.0.3, 2026-
 | Another page opened over it | the prompt closes, and the new page's prompt works |
 | Too many wrong fingers | `lockout`; then `allowDeviceCredential` and the PIN resolve |
 
-Not run: a real iPhone or Android phone, Touch ID, face unlock on Android, Android below 15, and on iOS
-`lockout` and `denied` (the simulator gives no way to them). The package's tests check that both native
+Not run: a real Android phone, Touch ID, face unlock on Android, Android below 15, and on iOS
+`lockout` and `denied`. The package's tests check that both native
 halves use the module name, methods and codes the JavaScript knows.
 
 ## Writing a package like this one

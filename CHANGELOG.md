@@ -1,7 +1,7 @@
 # Changelog
 
-The packages, `ng-lynx`, `create-ng-lynx` and `ng-lynx-biometrics`, share one version and one
-changelog.
+The packages, `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics` and `ng-lynx-secure-storage`, share
+one version and one changelog.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/). What a release promises, and
 which parts are experimental and may change in a minor release, is in
@@ -16,8 +16,17 @@ which parts are experimental and may change in a minor release, is in
   can do, `authenticate()` shows the prompt and rejects with a `BiometricsError` whose `code` says
   why. Its native code is linked into the host app by Lynx Autolink (Lynx 4.0 or later); in Lynx
   Explorer and on the web it answers `unavailable`. `ng-lynx-biometrics/testing` has a fake phone.
-  Run on the iOS simulator and the Android emulator, not on a real phone. docs/native/biometrics.md.
-- `examples/biometrics`, and the genui example's iOS host links the package.
+  Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone.
+  docs/native/biometrics.md.
+- `ng-lynx-secure-storage` (experimental), a new package: `LynxSecureStorage` keeps tokens and other
+  secrets encrypted on the phone, in the iOS Keychain or under an Android Keystore key. With
+  `requireBiometrics` the system hands a value over only after Face ID, Touch ID or a fingerprint, and
+  a newly enrolled one ends it. Without the native module every method rejects with `unavailable`,
+  rather than storing a secret unencrypted. `ng-lynx-secure-storage/testing` has a fake phone. Run on
+  the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone.
+  docs/native/secure-storage.md.
+- `examples/biometrics` and `examples/secure-storage`, and the genui example's iOS host links both
+  packages.
 - `packages/device-tests/android-host`: a small Android app with Lynx Autolink, which runs the native
   packages on an emulator (`test:android-host`). CI builds it on Lynx 4.0.3 and 4.2.0.
 
