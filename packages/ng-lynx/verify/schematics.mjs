@@ -1,5 +1,5 @@
 // Verify the `ng-add` and `lynx-component` schematics (roadmap item 6,
-// docs/21-scaffolding.md).
+// docs/start/scaffolding.md).
 //
 // Two layers, matching the codebase's verification conventions:
 //
@@ -23,7 +23,7 @@
 import { Tree } from '@angular-devkit/schematics';
 import { SchematicTestRunner } from '@angular-devkit/schematics/testing/index.js';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -124,6 +124,17 @@ const runner = new SchematicTestRunner('ng-lynx', collectionPath);
   const tree = await runner.runSchematic('ng-add', { directory: 'mobile' }, fixtureTree());
   assert(tree.exists('mobile/lynx.config.mts'), '--directory mobile scaffolds into mobile/ instead of lynx/');
   assert(!tree.exists('lynx/lynx.config.mts'), '--directory mobile does not also create lynx/');
+}
+
+// -- ng-add: installs what create-ng-lynx's templates do ----------------------
+{
+  const tree = await runner.runSchematic('ng-add', {}, fixtureTree());
+  const added = JSON.parse(tree.readContent('package.json')).devDependencies;
+  const template = JSON.parse(readFileSync(path.resolve(repoRoot, '../create-ng-lynx/templates/minimal/package.json'), 'utf8'));
+  for (const name of ['@lynx-js/rspeedy', '@lynx-js/qrcode-rsbuild-plugin']) {
+    const wanted = template.devDependencies?.[name] ?? template.dependencies?.[name];
+    assert(added[name] === wanted, `${name} is ${wanted}, as in the create-ng-lynx template (got ${added[name]})`);
+  }
 }
 
 // -- ng-add: preserves an existing devDependency pin -------------------------

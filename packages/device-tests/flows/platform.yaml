@@ -35,7 +35,7 @@ appId: ${APP_ID}
     visible: 'SSE: 3 events, last tick: tick 2 ✓'
     timeout: 30000
 - takeScreenshot: platform
-# Report only: what a real engine does with these three, written up in docs/29-platform-apis.md.
+# Report only: what a real engine does with these three, written up in docs/native/platform-apis.md.
 - tapOn: Hook taps
 - tapOn: Tap hooked
 - scrollUntilVisible:

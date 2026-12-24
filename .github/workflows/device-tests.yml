@@ -2,7 +2,7 @@ name: Device tests
 
 # Runs packages/device-tests' Maestro flows on a real Lynx engine, in the pinned Lynx
 # Explorer, on the Android emulator and the iOS simulator. Every bug the device runs
-# found had passed all the headless checks. See docs/36-ci.md.
+# found had passed all the headless checks. See docs/contributing/ci.md.
 #
 # Not on pull requests: a run takes minutes of emulator time and can fail for reasons
 # outside the change. A schedule only ever runs from the default branch.
@@ -12,7 +12,7 @@ on:
     - cron: '0 4 * * 1'
   workflow_dispatch:
 
-# Same telemetry opt-out as ci.yml. See docs/39-lynx-4-1.md.
+# Same telemetry opt-out as ci.yml. See docs/contributing/upgrades/lynx-4.1.md.
 env:
   DO_NOT_TRACK: '1'
 
@@ -26,7 +26,7 @@ jobs:
     name: Android, Angular ${{ matrix.angular }}, shard ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    # One failed flow fails the run (docs/36-ci.md): the other Android jobs are cancelled,
+    # One failed flow fails the run (docs/contributing/ci.md): the other Android jobs are cancelled,
     # and run.mjs stops the iOS job within a minute too.
     strategy:
       fail-fast: true
@@ -59,7 +59,7 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx
-        run: pnpm --filter ng-lynx build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 
       - name: Cache Maestro and Lynx Explorer
         uses: actions/cache@v6
@@ -75,7 +75,7 @@ jobs:
 
       # No `profile`: a generic 320x640 screen at 160 dpi. run.mjs uses the same size on
       # a local emulator. The screenshots are only compared where the status bar is this
-      # emulator's height too. See docs/41-device-testing.md.
+      # emulator's height too. See docs/contributing/device-testing.md.
       #
       # `-gpu guest`: with the default host-side rendering (swiftshader_indirect) the emulator
       # process crashed about a second after example-gallery's list first rendered (shard 2):
@@ -188,7 +188,7 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx (Angular 21)
-        run: pnpm --filter ng-lynx build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 
       - name: Run the flows (Angular 21)
         run: node packages/device-tests/run.mjs --platform ios --timeout 90
@@ -215,7 +215,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx (Angular 22)
-        run: pnpm --filter ng-lynx build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
 
       - name: Run the flows (Angular 22)
         run: node packages/device-tests/run.mjs --platform ios --timeout 90

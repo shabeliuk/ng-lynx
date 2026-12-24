@@ -4,12 +4,12 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { BackButtonComponent } from '../../shared/back-button.component.js';
 
 /**
- * One swatch per group of CSS properties the Lynx CSS reference lists and docs/13 hadn't
+ * One swatch per group of CSS properties the Lynx CSS reference lists and docs/guide/styling.md hadn't
  * run: grid, relative and linear layout, mask, clip-path, filter, text stroke, auto font
  * size, font variations, logical and per-corner properties, perspective, a bound vendor
  * property, a custom property, and a media query. The engine draws them, so the flow
  * photographs each page and run.mjs compares the pictures with the saved ones: what each
- * drew is written down in docs/13-styling.md, "Which properties draw".
+ * drew is written down in docs/guide/styling.md, "Which properties draw".
  *
  * Pages, not a scroller: a swipe stops somewhere else on each run, and the pictures have
  * to line up. Each page fits CI's 320x640 screen.

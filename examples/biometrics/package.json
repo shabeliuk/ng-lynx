@@ -1,0 +1,25 @@
+{
+  "name": "ng-lynx-biometrics-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspeedy dev",
+    "build": "rspeedy build",
+    "preview": "rspeedy preview"
+  },
+  "dependencies": {
+    "@angular/compiler": ">=21.2.28",
+    "@angular/core": ">=21.2.28",
+    "ng-lynx": "workspace:*",
+    "ng-lynx-biometrics": "workspace:*"
+  },
+  "devDependencies": {
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

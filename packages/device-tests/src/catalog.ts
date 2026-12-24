@@ -78,6 +78,7 @@ export const OTHER_FLOWS = {
   // The apps in examples/, each opened and tapped once: built by examples.mjs, flows from examples-flow.mjs.
   examples: [
     'example-accessibility',
+    'example-biometrics',
     'example-control-theme',
     'example-dynamic-component',
     'example-gallery',
@@ -95,6 +96,7 @@ export const OTHER_FLOWS = {
     'example-projection',
     'example-responsive',
     'example-router',
+    'example-secure-storage',
     'example-styling',
     'example-tailwind',
     'example-threejs-rpg-skeleton',
@@ -114,7 +116,7 @@ export const CATALOG: Area[] = [
         path: 'lazy',
         label: 'Open lazy page',
         // The chunk name keeps this on the path `lynx.requireModuleAsync` loads from.
-        // See docs/15-routing.md.
+        // See docs/guide/routing.md.
         loadComponent: () =>
           import(/* webpackChunkName: "lazy-route" */ './screens/routing/lazy.component.js').then(
             (m) => m.LazyComponent,

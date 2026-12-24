@@ -93,7 +93,7 @@ function rowRange(cells: readonly AttachedCell[] | undefined): [number, number] 
  *
  * `(scroll)`'s `$event.detail.attachedCells` is what native `<list>` reports
  * as currently on screen; `updateVisibleRange` re-centers the materialized
- * window around it. See docs/30-virtual-list.md for why this is windowed
+ * window around it. See docs/guide/virtual-lists.md for why this is windowed
  * rather than truly lazy (the trick ReactLynx's own list virtualization
  * uses needs Main-Thread Script, which Angular can't run).
  *
@@ -331,7 +331,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
    * harmless if both fire for the same settle (the second call is a no-op:
    * `updateVisibleRange` only touches the DOM when the computed window
    * actually differs from the current one). `state === 1` is "stationary"
-   * (docs/08-lists.md).
+   * (docs/guide/lists.md).
    */
   protected onScrollStateChange(event: LynxListScrollStateChangeEvent): void {
     if (event.detail.state === 1) this.correctWindow();

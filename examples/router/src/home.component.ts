@@ -7,7 +7,7 @@ import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA, signal } from '@a
  * interaction)`, backed by `ShadowElement.addEventListener` mapping the
  * trigger's `click` registration onto Lynx's real `tap` gesture — the one
  * DOM-ish defer trigger event that has a genuine Lynx equivalent (`on hover`
- * doesn't; see docs/24-visibility.md).
+ * doesn't; see docs/guide/visibility.md).
  *
  * Below the fold, `@defer (on viewport)`: the placeholder starts off-screen
  * and the block loads once it scrolls into view, through the runtime's

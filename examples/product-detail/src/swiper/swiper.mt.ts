@@ -4,7 +4,7 @@
  * Lynx Authors, Apache-2.0. Changed: ported from ReactLynx to Angular.
  *
  * The tutorial's worklets are closures, so each `<Swiper>` has its own refs and
- * callbacks. An Angular build can't extract a closure (docs/11-worklets.md), so the
+ * callbacks. An Angular build can't extract a closure (docs/main-thread/worklets.md), so the
  * same state arrives as `ctx.params`, from `bindWorklet` in `swiper.component.ts`.
  */
 import {

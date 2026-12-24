@@ -65,7 +65,7 @@ let scheduled = false;
 // it against the epoch of the first batch it accepted and drops a batch
 // carrying a different one — an explicit session-identity check replacing
 // what used to be inferred from whether the batch's first op was a colliding
-// CREATE (see docs/04-wire-protocol.md).
+// CREATE (see docs/contributing/wire-protocol.md).
 // ---------------------------------------------------------------------------
 function generateEpoch(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;

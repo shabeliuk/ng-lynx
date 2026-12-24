@@ -2,7 +2,7 @@
  * ng-lynx's Main-Thread worklet runtime: the functions the engine calls to run a
  * worklet, and the globals a Main-Thread script expects next to them. It replaces
  * `@lynx-js/react/worklet-runtime`, keeping the same engine contract.
- * See docs/42-worklet-runtime.md.
+ * See docs/contributing/worklet-runtime.md.
  *
  * Internal: `ng-lynx/internal/worklet-runtime`. `pluginAngularLynx` bundles
  * `init.ts`, which calls {@link installWorkletRuntime}.

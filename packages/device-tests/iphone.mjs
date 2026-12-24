@@ -12,7 +12,7 @@
 //
 // The phone must be unlocked, on the same Wi-Fi as this Mac, and set up once with
 // `npm run ios:device` in examples/genui (signing, and trusting your developer profile).
-// See docs/41-device-testing.md, "On a real iPhone".
+// See docs/contributing/device-testing.md, "On a real iPhone".
 //
 // Usage:  node iphone.mjs [--flow <name>]... [--device <udid> | --simulator <udid>] [--plan]
 //         (--simulator runs the same host app on a simulator: no phone needed to try the runner)
@@ -56,7 +56,7 @@ const HOST_FLOWS = {
   // reply to the tap.
   'variant-genui-a2ui': 'never shows the agent\'s reply to "Add to cart" in the host (on 3.9 it hung XCUITest); cause not found',
   // Nothing in them can be checked on the phone: the page never draws, or the control draws nothing.
-  // Explorer on the simulator and emulator still runs both (docs/41-device-testing.md, "On a real iPhone").
+  // Explorer on the simulator and emulator still runs both (docs/contributing/device-testing.md, "On a real iPhone").
   defer: 'shows a blank page in the host, back button included; cause not found (the host logs nothing we can read)',
   video: 'draws nothing for <video> in the host (a blank area), so play and pause raise no events',
 };

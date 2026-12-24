@@ -1,0 +1,2 @@
+# What Gradle leaves here when a host app links this package
+android/build/

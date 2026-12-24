@@ -4,7 +4,7 @@ import { pluginQRCode } from '@lynx-js/qrcode-rsbuild-plugin';
 import { pluginAngularLynx } from 'ng-lynx/plugin';
 
 /**
- * A per-locale build config — see docs/35-i18n.md. Run `rspeedy build
+ * A per-locale build config — see docs/guide/i18n.md. Run `rspeedy build
  * --config lynx.config.uk.ts` to produce a Ukrainian-translated build in
  * `dist-uk/`, alongside the default (source-locale) build in `dist/`.
  */

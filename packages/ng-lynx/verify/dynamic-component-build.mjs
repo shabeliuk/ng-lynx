@@ -1,5 +1,5 @@
 // Verify the dynamic-component PRODUCER build mode
-// (`pluginAngularLynx({ dynamicComponent: true })`, docs/38-dynamic-component.md).
+// (`pluginAngularLynx({ dynamicComponent: true })`, docs/advanced/dynamic-components.md).
 //
 // Unlike the harness-*.ts suite (esbuild + mock PAPI), this needs the real
 // rspack/rspeedy pipeline: externals, the runtime wrapper, the library export
@@ -15,7 +15,7 @@
 //      `lynx[Symbol.for('__ANGULAR_LYNX_EXPORTS__(…)')]` for the shared ids
 //      and contains none of Angular's own implementation. This is the whole
 //      point of the mode — a bundled second copy fails at runtime with
-//      NG0203 even at an identical version (docs/38).
+//      NG0203 even at an identical version (docs/advanced/dynamic-components.md).
 //   3. The Main-Thread part is the no-op stub: it must NOT re-register
 //      `renderPage`/`ngPatchUpdate`, which belong to the host.
 //   4. The packaged artifact exists and is far smaller than an app bundle.

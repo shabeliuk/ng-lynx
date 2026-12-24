@@ -1,5 +1,5 @@
 /**
- * Headless verification of the replay-guard epoch (`docs/04-wire-protocol.md`): `flush.ts` generates one `SESSION_EPOCH` per Background-Thread
+ * Headless verification of the replay-guard epoch (`docs/contributing/wire-protocol.md`): `flush.ts` generates one `SESSION_EPOCH` per Background-Thread
  * script evaluation and ships it as a sibling field alongside `data`;
  * `ops-apply.ts` commits to the first epoch it sees for a page and drops any
  * later batch carrying a *different* one — replacing the old heuristic that

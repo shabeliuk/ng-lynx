@@ -1,6 +1,6 @@
 # The timing screen runs each measurement and shows a number. This flow checks
 # that every one completes; the numbers themselves come from a phone, not from
-# the simulator or the emulator. See docs/41-device-testing.md.
+# the simulator or the emulator. See docs/contributing/device-testing.md.
 appId: ${APP_ID}
 ---
 - runFlow:

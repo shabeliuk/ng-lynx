@@ -2,20 +2,20 @@ import { ChangeDetectionStrategy, Component, computed, NO_ERRORS_SCHEMA, signal 
 
 /**
  * `$localize` under this package's AOT build (`@ngtools/webpack`, not
- * Angular CLI's own builder — see docs/35-i18n.md for why that distinction
+ * Angular CLI's own builder — see docs/guide/i18n.md for why that distinction
  * matters here). Every message is a `$localize` tagged template literal
  * directly in component TypeScript code, rather than the declarative
  * `i18n="..."` template attribute — both forms work (a past bug once made
  * the attribute form silently stop rendering everything past the first
- * `i18n`-attributed element; see docs/35-i18n.md for the root cause and fix).
+ * `i18n`-attributed element; see docs/guide/i18n.md for the root cause and fix).
  * This example sticks with `$localize` fields because the bundled extractor,
  * `ng-lynx-extract-i18n`, only scans `.ts` source for `$localize` calls
- * — see docs/35-i18n.md.
+ * — see docs/guide/i18n.md.
  *
  * Every message below has an explicit custom id (`@@id`) — hand-authored
  * translations in `src/locales/*.json` key off exactly these ids, matching
  * what a real project would do whether or not it also uses the extraction
- * tooling (not used here — see docs/35-i18n.md for why).
+ * tooling (not used here — see docs/guide/i18n.md for why).
  */
 @Component({
   selector: 'app-root',

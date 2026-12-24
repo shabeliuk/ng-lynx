@@ -1,6 +1,6 @@
 /**
  * What the `templateSourceMap` loader (template-source-map-loader.cts) reads from
- * a compiled module. Kept apart so the harness can call it. See docs/26-debugging.md.
+ * a compiled module. Kept apart so the harness can call it. See docs/guide/debugging.md.
  *
  * With source locations on, Angular's compiler adds one call to each compiled
  * template: `ɵɵattachSourceLocations(templatePath, [[slot, offset, line, column], …])`,

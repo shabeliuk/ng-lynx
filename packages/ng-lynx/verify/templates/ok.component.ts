@@ -16,7 +16,7 @@ import {
 } from 'ng-lynx/elements';
 
 /**
- * The pattern docs/18 gives for a native element of the app's own: a directive that
+ * The pattern docs/guide/typed-templates.md gives for a native element of the app's own: a directive that
  * extends `LynxStandardElement`, so its attributes and events are typed too.
  */
 @Directive({ selector: 'map-view', standalone: true, outputs: ['regionchange'] })
@@ -68,7 +68,8 @@ export class MapView extends LynxStandardElement {
       (listanimationupdate)="onUpdate($event)"
     ></list>
     <input [confirm-enter]="true" set-soft-input-mode="resize" [ios-auto-correct]="false" [ios-spell-check]="false" [android-fullscreen-mode]="false" />
-    <textarea type="email"></textarea>
+    <textarea type="email" (input)="played = $event.detail.inputType === 'paste' ? 'pasted' : 'typed'"></textarea>
+    <transfer-view transfer-id="player" [attr.data-title]="played"><text>shown by the host</text></transfer-view>
     <overlay [always-show]="false" android-overlay-scope="fragment" [ios-follow-mode-edge]="true" nest-scroll="#inner"></overlay>
     <scroll-coordinator ios-scroll-exclude="A,B" [ios-scroll-view-filter]="0.3" [android-consume-gesture]="true"></scroll-coordinator>
     <blur-view [experimental-update-blur-radius]="true"></blur-view>

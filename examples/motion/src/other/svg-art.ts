@@ -1,5 +1,5 @@
 /** Small SVG drawings for the layered and cartoon demos. Presentation attributes
- * only (iOS ignores <style> blocks inside <svg>, docs/18), and no XML comments. */
+ * only (iOS ignores <style> blocks inside <svg>, docs/guide/typed-templates.md), and no XML comments. */
 
 export const WINDMILL_TOWER = `<svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg"><path d="M50 30 L70 30 L84 160 L36 160 Z" fill="#e9c46a"/><rect x="52" y="120" width="16" height="40" fill="#8d5524"/><circle cx="60" cy="30" r="8" fill="#6d4c41"/></svg>`;
 

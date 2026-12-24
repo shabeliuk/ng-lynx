@@ -49,7 +49,7 @@ const TEMPLATE_PREFIXES: Partial<Record<LynxEventRegType, string>> = {
 /**
  * The engine keeps an element's events in a map keyed by name, so `(tap)` and
  * `(catchtap)` on one element overwrite each other and nothing reports it. See
- * docs/12-events.md.
+ * docs/guide/events.md.
  */
 function warnOnEventCollision(el: ShadowElement, type: LynxEventRegType, name: string): void {
   const prefix = TEMPLATE_PREFIXES[type];
@@ -59,7 +59,7 @@ function warnOnEventCollision(el: ShadowElement, type: LynxEventRegType, name: s
       console.warn(
         `[ng-lynx] <${el.type}> binds both (${otherPrefix}${name}) and (${prefix}${name}). `
           + 'The engine keeps one handler per event name on an element, so only the last one '
-          + 'will run. Move one to a parent element. See docs/12-events.md.',
+          + 'will run. Move one to a parent element. See docs/guide/events.md.',
       );
       return;
     }

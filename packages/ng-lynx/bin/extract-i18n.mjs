@@ -6,7 +6,7 @@
  * Scans your app's TypeScript source for translatable messages and writes a
  * translation-file **template** (every message id → its source text) in the
  * `SimpleJsonTranslationParser` format that `pluginAngularLynx({ i18n })`
- * consumes (see docs/35-i18n.md). Hand the template to a translator; the ids
+ * consumes (see docs/guide/i18n.md). Hand the template to a translator; the ids
  * stay yours.
  *
  * Usage:
@@ -16,7 +16,7 @@
  *   --out <file>   where to write the template (default: stdout)
  *   --locale <id>  the "locale" field of the output (default: "en")
  *
- * Both message forms ng-lynx supports are extracted (see docs/35-i18n.md):
+ * Both message forms ng-lynx supports are extracted (see docs/guide/i18n.md):
  *
  *  1. **`$localize` tagged templates in component TypeScript.** These survive a
  *     plain TS→JS transform untouched, so each file is esbuild-transformed to

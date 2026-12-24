@@ -109,7 +109,7 @@ export function consumeFirstScreenBatch(data: string): boolean {
   // Tell the Background Thread whether it's safe to replay any
   // `publishEvent` calls that arrived — via a real native tap on the
   // snapshot-painted UI — before the real app had registered its handlers
-  // (event-registry.ts buffers those; see docs/20-first-screen.md). Only
+  // (event-registry.ts buffers those; see docs/main-thread/first-screen.md). Only
   // reached when a snapshot was actually in play (the `!expecting` guard
   // above), so an app that never configures `firstScreen` never sends this.
   lynx?.getJSContext?.()?.dispatchEvent({

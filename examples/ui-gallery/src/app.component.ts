@@ -19,7 +19,7 @@ import { pageScroll } from './page-lock.js';
  * it differs from the real `@lynx-js/lynx-ui` primitive (they're React
  * components built on native gestures — this gallery reimplements the
  * *patterns* for Angular, portable to the web preview where possible — see
- * docs/37-ui-gallery.md).
+ * docs/advanced/ui-gallery.md).
  */
 @Component({
   selector: 'app-root',

@@ -6,7 +6,7 @@ import { Router, RouterOutlet } from '@angular/router';
  *
  * `<router-outlet>` renders as a real (empty, unstyled) host element with the
  * active route's component inserted as its sibling — same as on the DOM. See
- * docs/15-routing.md and docs/14-content-projection.md (the "nested components
+ * docs/guide/routing.md and docs/guide/content-projection.md (the "nested components
  * create a real host element" note applies to `<router-outlet>` too).
  */
 @Component({

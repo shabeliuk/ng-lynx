@@ -16,7 +16,7 @@
  *    (≈ `GenericComponentProps` + `useAction`/`useDataBinding`)
  *
  * `@lynx-js/genui` is an optional peer — only apps importing this entry
- * need it installed. See docs/28-genui.md for the full guide, including
+ * need it installed. See docs/advanced/genui.md for the full guide, including
  * which upstream pieces are ported, reused, or intentionally out of scope.
  */
 export {

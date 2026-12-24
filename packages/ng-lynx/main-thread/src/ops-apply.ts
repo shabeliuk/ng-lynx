@@ -120,7 +120,7 @@ let currentEpoch: string | null = null;
  * twice within one page lifetime, restarting element ids from 2) — dropped
  * whole, the same as the guard this replaced, but via an explicit identity
  * check instead of inferring it from whether the batch's first op happened to
- * be a colliding `CREATE` (see docs/04-wire-protocol.md).
+ * be a colliding `CREATE` (see docs/contributing/wire-protocol.md).
  *
  * `rawOps` may be a plain flat ops array, or a `[table, internedFlat]` tuple
  * if the sender's batch had repeated string values worth deduping (see

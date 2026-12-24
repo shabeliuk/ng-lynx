@@ -1,0 +1,80 @@
+{
+  "name": "ng-lynx-biometrics",
+  "version": "1.4.0",
+  "private": false,
+  "description": "Face ID, Touch ID and fingerprint for ng-lynx apps: an Angular service with its iOS and Android code, linked into the host app by Lynx Autolink.",
+  "keywords": [
+    "ng-lynx",
+    "angular",
+    "lynx",
+    "lynxjs",
+    "lynx-library",
+    "biometrics",
+    "face-id",
+    "touch-id",
+    "fingerprint",
+    "ios",
+    "android"
+  ],
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shabeliuk/ng-lynx.git",
+    "directory": "packages/ng-lynx-biometrics"
+  },
+  "homepage": "https://github.com/shabeliuk/ng-lynx/tree/main/packages/ng-lynx-biometrics#readme",
+  "bugs": {
+    "url": "https://github.com/shabeliuk/ng-lynx/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    },
+    "./lynx.lib.json": "./lynx.lib.json",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "ios",
+    "android/build.gradle.kts",
+    "android/src",
+    "lynx.lib.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "prepack": "npm run build",
+    "clean": "rm -rf dist",
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=21.0.0 <23.0.0",
+    "ng-lynx": ">=1.4.0-0 <2.0.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^21.2.28",
+    "@angular/compiler-cli": "21.2.28",
+    "@angular/core": "^21.2.28",
+    "ng-lynx": "workspace:*",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

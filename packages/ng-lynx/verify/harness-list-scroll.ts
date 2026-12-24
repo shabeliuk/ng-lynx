@@ -7,7 +7,7 @@
  * `LynxRenderer2.listen()` every other event uses, and imperative scroll
  * methods (`scrollToPosition`, `scrollBy`, `getVisibleCells`, `autoScroll`) go
  * through the same `invoke()` selector-query path as any other element method
- * (`docs/10-element-queries.md`) — `<list>` already gets an `ng-ref-{id}`
+ * (`docs/guide/element-queries.md`) — `<list>` already gets an `ng-ref-{id}`
  * selector attribute like any other element (`ops-apply.ts`). This harness
  * proves both against the real `examples/list` component.
  *

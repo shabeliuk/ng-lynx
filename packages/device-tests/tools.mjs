@@ -15,6 +15,29 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const tools = JSON.parse(readFileSync(path.join(here, 'tools.json'), 'utf8'));
 const cache = process.env.DEVICE_TESTS_CACHE ?? path.join(homedir(), '.cache/ng-lynx-e2e');
 
+const androidSdk = () => process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT ?? path.join(homedir(), 'Library/Android/sdk');
+
+export function adbPath() {
+  const adb = path.join(androidSdk(), 'platform-tools/adb');
+  return existsSync(adb) ? adb : 'adb';
+}
+
+export function javaHome() {
+  if (process.env.JAVA_HOME) return process.env.JAVA_HOME;
+  return ['/opt/homebrew/opt/openjdk@17', '/Applications/Android Studio.app/Contents/jbr/Contents/Home'].find(existsSync);
+}
+
+/** Builds android-host/, the app the native packages are linked into. Returns the `.apk`'s path. */
+export function buildAndroidHost({ lynxVersion } = {}) {
+  const cwd = path.join(here, 'android-host');
+  execFileSync('./gradlew', ['--quiet', '--console=plain', ...(lynxVersion ? [`-PlynxVersion=${lynxVersion}`] : []), ':app:assembleDebug'], {
+    cwd,
+    stdio: 'inherit',
+    env: { ...process.env, JAVA_HOME: javaHome(), ANDROID_HOME: androidSdk() },
+  });
+  return path.join(cwd, 'app/build/outputs/apk/debug/app-debug.apk');
+}
+
 async function sha256(file) {
   const hash = createHash('sha256');
   await pipeline(createReadStream(file), hash);

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <!-- Cleartext: bundles come from run.mjs's server on this computer. A test app, never published. -->
+  <application
+    android:name=".HostApplication"
+    android:label="ng-lynx host"
+    android:theme="@style/HostTheme"
+    android:usesCleartextTraffic="true">
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:launchMode="singleTop">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <!-- nglynx://open?url=<bundle>, as Lynx Explorer's lynx://open?url=<bundle>. -->
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data android:scheme="nglynx" android:host="open" />
+      </intent-filter>
+    </activity>
+  </application>
+</manifest>

@@ -185,7 +185,7 @@ export class SelfcheckComponent {
     const inContext = <T>(fn: () => T, injector: Injector = this.injector): T => runInInjectionContext(injector, fn);
     return [
       {
-        // fields({ size }) comes back without a size on iOS (docs/10): the rect is the way to measure.
+        // fields({ size }) comes back without a size on iOS (docs/guide/element-queries.md): the rect is the way to measure.
         name: 'query: fields and boundingClientRect',
         run: async () => {
           await new Promise<void>((resolve, reject) =>

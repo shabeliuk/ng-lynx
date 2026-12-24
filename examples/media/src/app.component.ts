@@ -26,7 +26,7 @@ import { LYNX_ELEMENTS, type LynxEvent, type LynxVideoFirstFrameEvent } from 'ng
  *     since it needs no host-app changes.
  *  2. **A native module** (`lynx.getJSModule(...)`) exposing the host's own
  *     audio player. That's the production answer, but it only exists if the
- *     host app implements it — see docs/27-native-modules.md.
+ *     host app implements it — see docs/native/native-modules.md.
  *
  * ## Where it runs
  *
@@ -83,7 +83,7 @@ import { LYNX_ELEMENTS, type LynxEvent, type LynxVideoFirstFrameEvent } from 'ng
  *    environment keeps the LAN-IP prefix the device needs. Verified: this page
  *    renders a real decoded frame at `localhost` with `error 0×`. The same fix
  *    un-broke `<image>`/`<svg src>` — see
- *    `docs/41-device-testing.md`.
+ *    `docs/contributing/device-testing.md`.
  *
  *    Caveat that survives: a `[muted]` binding does **not** mute it on web.
  *    Lynx applies attributes after the element exists, and HTML's `muted`
@@ -97,7 +97,7 @@ import { LYNX_ELEMENTS, type LynxEvent, type LynxVideoFirstFrameEvent } from 'ng
  *
  * The assets are served from this example's own `public/media/` and addressed
  * through `lynxAssetUrl()`, because a relative `src` has no document to
- * resolve against on a real engine (docs/22-http.md).
+ * resolve against on a real engine (docs/guide/http.md).
  */
 @Component({
   selector: 'app-root',

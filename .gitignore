@@ -25,7 +25,7 @@ package-lock.json
 .DS_Store
 
 # Source media originals (40 MB of 4K/full-res files). Right-sized copies are
-# committed under examples/*/public/media/ — see docs/13-styling.md.
+# committed under examples/*/public/media/ — see docs/guide/styling.md.
 /assets/
 
 # Local planning notes, never published

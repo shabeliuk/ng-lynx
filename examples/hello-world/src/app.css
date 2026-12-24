@@ -82,7 +82,7 @@
   margin-top: 6px;
 }
 
-/* lynxEnter / lynxLeave (docs/33-animations.md): the classes are on while the
+/* lynxEnter / lynxLeave (docs/main-thread/animations.md): the classes are on while the
    item animates, and a removed item stays until its animation ends. */
 .item-in {
   animation: item-in 300ms ease-out;

@@ -29,6 +29,8 @@ export class MapView extends LynxStandardElement {
     <image image-config="RGB_888"></image>
     <list [scroll-event-throttle]="'fast'"></list>
     <input set-soft-input-mode="adjust" />
+    <input (input)="takesString($event.detail.inputType)" />
+    <transfer-view [transfer-id]="7"></transfer-view>
     <list (listanimationupdate)="takesString($event.detail.progress)"></list>
     <view [consume-slide-event]="[30, 60]"></view>
     <list><list-item *lynxLazyFor="let row of rows"><text>{{ row.nmae }}</text></list-item></list>

@@ -35,7 +35,7 @@
  * pass over an already-built flat array: they dedupe repeated string values
  * (a `CREATE` type, a `SET_CLASS` class list, …) into a shared table, only
  * when a batch actually has repeats worth deduping. See
- * docs/04-wire-protocol.md#string-table.
+ * docs/contributing/wire-protocol.md#string-table.
  */
 /**
  * A `runOnMainThread` call as it crosses the threads: on its own, or in a batch's
@@ -129,7 +129,7 @@ export function coalesceOps(flat: unknown[]): unknown[] {
 
 // ---------------------------------------------------------------------------
 // String table — dedupe repeated string values in a batch
-// (docs/04-wire-protocol.md#string-table).
+// (docs/contributing/wire-protocol.md#string-table).
 //
 // A batch of many similar elements (e.g. a `@for` over N rows) repeats the
 // same `CREATE` type string, `SET_CLASS` class list, attribute key, or event
@@ -350,7 +350,7 @@ export const LYNX_BUILT_IN_TAGS: readonly string[] = [
   'scroll-coordinator-slot-drag', 'scroll-coordinator-toolbar', 'blur-view',
   'webview',
   'video', 'markdown', 'filter-image', 'inline-text', 'inline-image', 'inline-truncation',
-  'list-row',
+  'list-row', 'transfer-view',
 ];
 
 /** anchorId sentinel meaning "append at the end" (no reference sibling). */
@@ -388,13 +388,13 @@ export const RUN_ON_BACKGROUND_EVENT = '__ngRunOnBackground';
  * safe to replay (match) or must discard (mismatch) any `publishEvent` calls
  * that arrived for a not-yet-registered sign — i.e. a tap on the
  * snapshot-painted UI before the real app has booted. See
- * docs/20-first-screen.md.
+ * docs/main-thread/first-screen.md.
  */
 export const FIRST_SCREEN_RESOLVED_EVENT = '__ngFirstScreenResolved';
 
 // ---------------------------------------------------------------------------
 // Lazy `<list>` — `LynxLazyFor` (runtime/src/lazy-for.ts) and
-// main-thread/src/list-apply.ts. See docs/30-virtual-list.md.
+// main-thread/src/list-apply.ts. See docs/guide/virtual-lists.md.
 // ---------------------------------------------------------------------------
 
 /**
@@ -436,9 +436,9 @@ export interface LazyListRange {
 // Calls between the threads — `runOnMainThread` / `runOnBackground`.
 //
 // Lynx's own versions take any closure, because a compiler transform extracts
-// it. The AOT pipeline can't run that transform (docs/05-build-integration.md),
+// it. The AOT pipeline can't run that transform (docs/contributing/build-integration.md),
 // so functions and refs cross the threads as these handles instead, and arrive
-// on the Main Thread as live refs and callable functions. See docs/11-worklets.md.
+// on the Main Thread as live refs and callable functions. See docs/main-thread/worklets.md.
 // ---------------------------------------------------------------------------
 
 /**
@@ -629,7 +629,7 @@ export interface SliderParams {
 }
 
 // ---------------------------------------------------------------------------
-// Template source mapping (docs/26-debugging.md#from-an-element-to-its-template).
+// Template source mapping (docs/guide/debugging.md#from-an-element-to-its-template).
 // ---------------------------------------------------------------------------
 
 /**
@@ -659,7 +659,7 @@ export function sourceLocationNodeIndex(location: string): number {
  * A batch without its template source mapping: `CREATE_MAPPED` back to `CREATE`,
  * and the {@link SOURCE_LOCATION_ATTR} ops taken out into `locations`. A
  * first-screen snapshot is captured without mapping, so a development build's
- * first batch is compared with it in this form (docs/20-first-screen.md). On a
+ * first batch is compared with it in this form (docs/main-thread/first-screen.md). On a
  * match the snapshot's elements stay, and only `locations` still has to be applied.
  */
 export function splitSourceMap(flat: unknown[]): { plain: unknown[]; locations: unknown[] } {

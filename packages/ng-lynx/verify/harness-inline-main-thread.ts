@@ -1,6 +1,6 @@
 /**
  * Headless verification of inline `'main thread'` functions
- * (docs/11-worklets.md#inline-main-thread-functions).
+ * (docs/main-thread/worklets.md#inline-main-thread-functions).
  *
  * `fixtures/inline-main-thread/app.component.ts` goes through pluginAngularLynx's
  * two transforms (verify/build.mjs applies them): the component is compiled from

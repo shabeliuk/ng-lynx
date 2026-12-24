@@ -60,10 +60,10 @@ export default defineConfig({
     pluginQRCode(),
     pluginAngularLynx({
       // iphone.mjs sets '3.9', its host's engine, for the app and the bundles it loads: 3.9
-      // only takes a bundle's CSS when both declare the same (docs/38). The simulator runs
+      // only takes a bundle's CSS when both declare the same (docs/advanced/dynamic-components.md). The simulator runs
       // keep the default.
       ...(process.env.DEVICE_TESTS_ENGINE_VERSION ? { engineVersion: process.env.DEVICE_TESTS_ENGINE_VERSION } : {}),
-      // The CSS sweep checks the scope options reach the engine (docs/13-styling.md); a normal
+      // The CSS sweep checks the scope options reach the engine (docs/guide/styling.md); a normal
       // run leaves them unset.
       ...(process.env.DEVICE_TESTS_CSS_SCOPE
         ? {

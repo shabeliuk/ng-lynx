@@ -697,7 +697,7 @@ export function installMockPapi(): void {
     'scroll-coordinator-header', 'scroll-coordinator-slot',
     'scroll-coordinator-slot-drag', 'scroll-coordinator-toolbar', 'blur-view',
     'webview', 'video', 'markdown', 'filter-image', 'inline-text', 'inline-image',
-    'inline-truncation', 'list-row',
+    'inline-truncation', 'list-row', 'transfer-view',
   ]);
   g.__CreateElement = (type: string, _parent?: number, info?: { nodeIndex?: unknown }) => {
     if (!KNOWN_LYNX_TAGS.has(type)) {

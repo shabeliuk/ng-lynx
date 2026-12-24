@@ -1,4 +1,4 @@
-// Verify split-bundle lazy loading (docs/15-routing.md, roadmap-next item 4).
+// Verify split-bundle lazy loading (docs/guide/routing.md, roadmap-next item 4).
 //
 // Unlike the harness-*.ts suite (esbuild + mock PAPI), this check needs the
 // real rspack pipeline — chunk splitting, the Lynx chunk-loading runtime, the
@@ -14,7 +14,7 @@
 //      the split is real, not cosmetic.
 //   3. The lynx chunk is runtime-wrapped (`tt.define(...)`) — the format the
 //      device's `lynx.requireModuleAsync` executes — and parses as ES2019
-//      (the acorn gate, docs/07-verifying.md level 3: PrimJS is ~ES2019).
+//      (the acorn gate, docs/contributing/verifying.md level 3: PrimJS is ~ES2019).
 //   4. The web chunk is a plain CommonJS chunk. We execute it the same way
 //      `@lynx-js/web-core`'s Background worker does (function body with
 //      `module`/`exports` params) and assert it yields `{ids, modules}` with
@@ -26,7 +26,7 @@
 //
 // The live half of the proof (the web preview fetching the chunk at
 // navigation time and rendering the route) is a browser check — see
-// docs/15-routing.md's verification notes.
+// docs/guide/routing.md's verification notes.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';

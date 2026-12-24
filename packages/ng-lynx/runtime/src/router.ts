@@ -241,7 +241,7 @@ export interface LynxRouterOptions {
  * loading, …) works exactly as it does in `@angular/router`'s own docs.
  *
  * `<router-outlet>` renders as a real host element, same as any nested Angular
- * component — see docs/14-content-projection.md. There's no `<a>`/`click` event
+ * component — see docs/guide/content-projection.md. There's no `<a>`/`click` event
  * on Lynx, so `RouterLink`'s host-click binding won't fire; navigate
  * imperatively instead — inject `Router` and call `router.navigateByUrl(...)` /
  * `router.navigate([...])` from a `(tap)` handler.

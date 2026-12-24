@@ -1,0 +1,12 @@
+{
+  "platforms": {
+    "ios": {
+      "sourceDir": "ios",
+      "podspecPath": "ios/NgLynxBiometrics.podspec"
+    },
+    "android": {
+      "packageName": "io.github.shabeliuk.nglynx.biometrics",
+      "sourceDir": "android"
+    }
+  }
+}

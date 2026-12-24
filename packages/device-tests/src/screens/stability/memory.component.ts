@@ -37,7 +37,7 @@ export class ChurnedComponent {
 /**
  * Mounts and destroys {@link ChurnedComponent} 1,000 times per tap, waiting for
  * each batch to reach the Main Thread. Native memory is read from outside
- * between rounds (docs/41-device-testing.md, "Memory").
+ * between rounds (docs/contributing/device-testing.md, "Memory").
  */
 @Component({
   selector: 'app-memory',

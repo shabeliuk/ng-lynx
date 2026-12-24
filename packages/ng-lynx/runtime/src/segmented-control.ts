@@ -14,7 +14,7 @@
  * <lynx-segmented-control [options]="units" [(ngModel)]="unit" />
  * ```
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

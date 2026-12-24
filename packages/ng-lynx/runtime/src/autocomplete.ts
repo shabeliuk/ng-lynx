@@ -16,7 +16,7 @@
  *
  * The search `<input>` reuses {@link LynxModel} for its binding.
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

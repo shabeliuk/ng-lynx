@@ -3,7 +3,7 @@
  * (`runtime/src/dev-reload-client.ts`) — the piece that replaces rsbuild's own
  * (crashing) dev client on the `web` preview's Background bundle and now
  * drives **state-preserving component hot-swap** on rebuilds, with a console
- * notice as the fallback (docs/31-hot-swap.md).
+ * notice as the fallback (docs/contributing/hot-swap.md).
  *
  * Two layers are exercised:
  *

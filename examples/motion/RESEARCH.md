@@ -39,7 +39,9 @@ decides which technique is cheap:
 | BG signal ticking (`setInterval` + `[style.x]` binding) | Background Thread JS → ops → MT | a full cross-thread round trip per frame | only slow or coarse things (counters, typewriter) |
 | `<svg content>` regenerated per frame | BG or MT string → native SVG re-parse | re-parse + redraw of the whole SVG | small procedural vector art |
 
-Facts from this repo's own earlier work that matter for motion (docs/13, 29, 33):
+Facts from this repo's own earlier work that matter for motion
+([Styling](../../docs/guide/styling.md), [Platform APIs](../../docs/native/platform-apis.md),
+[Animations](../../docs/main-thread/animations.md)):
 
 - Styles must come from **stylesheet classes**; `@keyframes` are parsed by Lynx's
   CSS engine at build time. No runtime CSS injection, no component `styles`.
@@ -125,7 +127,9 @@ The guide has three sections, each backed by a runnable source in
 `lynxEnter` / `lynxLeave` (class-based enter/leave, waits for `animationend`),
 `lynxAnimate` and `lynxTween` (MT tweens), `MainThreadElement.animate()`,
 `LynxObject.getElementById(id).animate()`, `[lynxGesture]` and `'main thread'`
-inline functions (docs/11, 32, 33).
+inline functions ([Worklets](../../docs/main-thread/worklets.md),
+[Gestures](../../docs/main-thread/gestures.md),
+[Animations](../../docs/main-thread/animations.md)).
 
 ## 2. Angular-based techniques
 
@@ -416,7 +420,7 @@ Items 1–5 and 7 are fixed in ng-lynx on this branch; 6 is not.
    `$event` was typed as a DOM `Event`, so reading `detail` needed a cast. Angular
    types it from a directive whose selector is the tag, so ng-lynx now has one for
    `<animax-view>` (`LynxAnimaxView`, outside `LYNX_ELEMENTS`), and AnimaX's
-   methods are in the typed `invoke()`. For other native elements, docs/18 shows
+   methods are in the typed `invoke()`. For other native elements, docs/guide/typed-templates.md shows
    how an app declares its own directive by extending `LynxStandardElement`.
    Checking the payloads on both platforms found that `error` carries `msg`, not
    the `data` Lynx's own AnimaX example types.

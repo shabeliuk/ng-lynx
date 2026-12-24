@@ -1,7 +1,7 @@
 # The performance screen lists what `lynx.performance` delivered since the app started.
 # Which entry types a real engine sends, and which fields they carry, are written in
-# docs/25-performance.md from this screen. The flagged update below must come back as a
-# `pipeline` entry carrying its identifier. See docs/41-device-testing.md.
+# docs/guide/performance.md from this screen. The flagged update below must come back as a
+# `pipeline` entry carrying its identifier. See docs/contributing/device-testing.md.
 appId: ${APP_ID}
 ---
 - runFlow:

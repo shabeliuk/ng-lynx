@@ -13,7 +13,7 @@ export function clamp(value: number, min: number, max: number): number {
 /**
  * The same kind of worklets as worklets.ts, written in the component instead:
  * each function whose body starts with 'main thread' runs on the Main Thread,
- * and pluginAngularLynx moves it there. See docs/11-worklets.md#inline-main-thread-functions.
+ * and pluginAngularLynx moves it there. See docs/main-thread/worklets.md#inline-main-thread-functions.
  *
  * - Drag the box: `onStart`/`onMove` move it through an element ref, clamped by
  *   `clamp`, a module-level 'main thread' function they capture.

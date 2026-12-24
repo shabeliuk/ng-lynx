@@ -163,7 +163,7 @@
 /* A photo slide fills the viewport; the caption overlays its lower edge.
  * `position: absolute` + explicit top/left/width/height rather than the
  * `inset` shorthand — the minifier collapses inset and Lynx drops it
- * (see docs/13-styling.md). */
+ * (see docs/guide/styling.md). */
 .swiper-photo {
   position: absolute;
   top: 0;

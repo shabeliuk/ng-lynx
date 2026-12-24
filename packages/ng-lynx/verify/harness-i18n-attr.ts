@@ -2,7 +2,7 @@
  * Headless verification that Angular's **declarative `i18n="..."` template
  * attribute** renders on this custom renderer.
  *
- * It used not to. `docs/35-i18n.md` documented — from a live web-preview
+ * It used not to. `docs/guide/i18n.md` documented — from a live web-preview
  * session — that a template using `i18n="@@id"` rendered *only* the
  * i18n-attributed element (empty, no text) and **nothing after it**, with no
  * error logged anywhere, and the rule of thumb became "never use the `i18n`
@@ -25,7 +25,7 @@
  */
 import '@angular/compiler';
 // Installs `globalThis.$localize`, which the compiled `i18n` attribute calls.
-// A real app gets this from the i18n build pipeline (docs/35-i18n.md).
+// A real app gets this from the i18n build pipeline (docs/guide/i18n.md).
 import '@angular/localize/init';
 
 import { ChangeDetectionStrategy, Component, CUSTOM_ELEMENTS_SCHEMA, signal } from '@angular/core';

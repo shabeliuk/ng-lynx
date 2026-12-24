@@ -1,12 +1,62 @@
 # Changelog
 
-Both packages, `ng-lynx` and `create-ng-lynx`, share one version and one changelog.
+The packages, `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics` and `ng-lynx-secure-storage`, share
+one version and one changelog.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/). What a release promises, and
 which parts are experimental and may change in a minor release, is in
-[docs/43-stability.md](docs/43-stability.md).
+[docs/start/stability.md](docs/start/stability.md).
 
 ## [Unreleased]
+
+## [1.4.0] - 2026-12-24
+
+Support for Lynx 4.3, and two new packages for the phone's hardware: `ng-lynx-biometrics` and
+`ng-lynx-secure-storage`, both experimental. The device flows pass on Lynx Explorer 4.3.0, on the iOS
+simulator and the Android emulator; 4.3 hasn't run on a real phone yet.
+
+### Added
+
+- `ng-lynx-biometrics` (experimental), a new package: `LynxBiometrics` confirms the person with
+  Face ID, Touch ID or a fingerprint, or the phone's passcode. `availability()` says what the phone
+  can do, `authenticate()` shows the prompt and rejects with a `BiometricsError` whose `code` says
+  why. Its native code is linked into the host app by Lynx Autolink (Lynx 4.0 or later); in Lynx
+  Explorer and on the web it answers `unavailable`. `ng-lynx-biometrics/testing` has a fake phone.
+  Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone.
+  docs/native/biometrics.md.
+- `ng-lynx-secure-storage` (experimental), a new package: `LynxSecureStorage` keeps tokens and other
+  secrets encrypted on the phone, in the iOS Keychain or under an Android Keystore key. With
+  `requireBiometrics` the system hands a value over only after Face ID, Touch ID or a fingerprint, and
+  a newly enrolled one ends it. Without the native module every method rejects with `unavailable`,
+  rather than storing a secret unencrypted. `ng-lynx-secure-storage/testing` has a fake phone. Run on
+  the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone.
+  docs/native/secure-storage.md.
+- `examples/biometrics` and `examples/secure-storage`, and the genui example's iOS host links both
+  packages.
+- `packages/device-tests/android-host`: a small Android app with Lynx Autolink, which runs the native
+  packages on an emulator (`test:android-host`). CI builds it on Lynx 4.0.3 and 4.3.0.
+- Lynx 4.3: `<transfer-view>` is typed (`LynxTransferView`, in `LYNX_ELEMENTS`), for content the host
+  app shows in a native view of its own, and `(input)`'s `detail.inputType` says whether the text was
+  pasted. docs/contributing/upgrades/lynx-4.3.md.
+
+### Changed
+
+- The docs are in folders by reader (`start`, `guide`, `main-thread`, `native`, `advanced`,
+  `contributing`) instead of numbered pages, with an index in docs/README.md that also says where
+  each old number went. Error messages and type comments name the new paths.
+- The Lynx toolchain is rspeedy 0.19.5, `@lynx-js/template-webpack-plugin` 0.17 and `@lynx-js/types`
+  4.5. Its encoder takes an `engineVersion` up to `'4.5'`, where it used to stop at `'3.9'`. So an app
+  with `@media` can declare `'4.0'`, the engine it needs, and the build now warns below that.
+
+### Fixed
+
+- A new app no longer gets a warning about two copies of `@lynx-js/template-webpack-plugin`. Two
+  copies work together since 0.16.11 (builds with one and with two are byte for byte the same), so
+  the warning now only comes when the other copy is too old for that.
+- `ng add ng-lynx` installs the same rspeedy as `create-ng-lynx`: it was still adding 0.18.
+- An app that uses any Angular library besides `@angular/*` and `ng-lynx` no longer stops at startup
+  with "JIT compiler unavailable". The plugin ran the Angular linker only on those two, by path; now
+  it links every file with partial declarations. docs/contributing/build-integration.md.
 
 ## [1.3.0] - 2026-12-17
 
@@ -20,22 +70,22 @@ the top level of `LynxAnimationEvent` and `LynxTransitionEvent`).
 
 - `MainThreadElement.element`: the engine's own element, as on ReactLynx's `MainThread.Element`.
   `@lynx-js/motion`'s full `animate()` now takes an ng-lynx element or a selector. A getter, so
-  it stays out of `JSON.stringify`. docs/11.
+  it stays out of `JSON.stringify`. docs/main-thread/worklets.md.
 - `LynxAnimationEventDetail`, the type of `detail` on `LynxAnimationEvent` and
   `LynxTransitionEvent`: `animation_name`, `animation_type`, `new_animator`, where the engine
   puts them.
 - A dev-build warning, once per tag, when an element that is neither a Lynx element, an Angular
   component nor in `nativeElements` turns into a plain `<view>`. It names `nativeElements`.
-  docs/18.
+  docs/guide/typed-templates.md.
 - A build warning for a file whose `'main thread'` functions Main-Thread code imports but that
-  isn't in `mainThreadModules`. docs/11.
+  isn't in `mainThreadModules`. docs/main-thread/worklets.md.
 - `LynxAnimaxView` in `ng-lynx/elements`: typed attributes and events for `<animax-view>`, Lynx's
   Lottie player, so `$event` is `LynxAnimaxReadyEvent`, `LynxAnimaxErrorEvent` and so on instead
   of a DOM `Event`. Not in `LYNX_ELEMENTS`, since the host app has to ship AnimaX; it still needs
-  `nativeElements: ['animax-view']`. docs/18.
+  `nativeElements: ['animax-view']`. docs/guide/typed-templates.md.
 - `asLynxElement<'animax-view'>(el).invoke(…)` types AnimaX's methods, with the results measured
-  on Explorer 4.2. docs/10.
-- docs/18 shows how an app types a native element of its own: a directive that extends
+  on Explorer 4.2. docs/guide/element-queries.md.
+- docs/guide/typed-templates.md shows how an app types a native element of its own: a directive that extends
   `LynxStandardElement`.
 
 ### Changed
@@ -53,11 +103,11 @@ the top level of `LynxAnimationEvent` and `LynxTransitionEvent`).
   `screen` global prop, as Explorer does with `?screen=`. Since the flows started choosing their
   screen that way, every phone flow had been opening the home screen. It also runs the motion lab's
   flow (`example-motion`), inlines shared `runFlow` files, converts `retry`, and gains `--no-skips`.
-  docs/41.
+  docs/contributing/device-testing.md.
 - The `genui` example's iOS app, the phone tests' host, moves from Lynx 3.9 to the 4.0.3 pods, with
   AnimaX, so `<animax-view>` plays there. 40 of 47 phone flows pass with nothing excused. With the
   host's exclusions (three flows left out, steps left out of four) the rest pass; 4.0.3 fixed two
-  that 3.9 needed. docs/41, examples/genui/README.md.
+  that 3.9 needed. docs/contributing/device-testing.md, examples/genui/README.md.
 
 ### Deprecated
 
@@ -74,23 +124,23 @@ optional) and one call is deprecated (`lynxSelectAll().invoke()`).
 ### Added
 
 - `runOnMainThreadWithRender()` (experimental): a Main Thread function that runs in the same update as
-  the next render, after its changes are applied and before they're committed. docs/11.
+  the next render, after its changes are applied and before they're committed. docs/main-thread/worklets.md.
 - `@lynx-js/genui` 0.9 is supported, with `MessageStore.replace()`: `<a2ui-surface>` reconciles to the
-  new messages. 0.8.1 still works. docs/28.
+  new messages. 0.8.1 still works. docs/advanced/genui.md.
 - `onLynxLowMemory()` (experimental) and `fireLowMemory()` in `ng-lynx/testing`. The host app has to
   call `LynxEnv.trimMemory`; not yet seen on a device.
 - **`workletRuntime` option of `pluginAngularLynx`** (default `false`). `true` puts the worklet
   runtime in an app with no Main-Thread code of its own, so `<lynx-slider>` drags on the Main
-  Thread, for about 9 kB of bundle. docs/42.
+  Thread, for about 9 kB of bundle. docs/contributing/worklet-runtime.md.
 - **Which thread am I on:** ReactLynx's `__MAIN_THREAD__`, `__BACKGROUND__`, `__LEPUS__` and
-  `__JS__`, typed by `ng-lynx/macros`, and `isMainThread()` / `isBackgroundThread()`. docs/11.
+  `__JS__`, typed by `ng-lynx/macros`, and `isMainThread()` / `isBackgroundThread()`. docs/main-thread/worklets.md.
 - `ng-lynx/testing`: `getByRole`, `getByLabelText`, `getByPlaceholderText`, `getByDisplayValue`,
-  `getByTestId`, the `findBy*` forms, `waitFor`, `screen` and `renderLynxHook`. docs/19.
+  `getByTestId`, the `findBy*` forms, `waitFor`, `screen` and `renderLynxHook`. docs/guide/testing.md.
 - `pluginAngularLynx` options `enableRemoveCSSScope` and `removeDescendantSelectorScope`, passed to the
-  template plugin. docs/05 says why ReactLynx's other options don't apply.
+  template plugin. docs/contributing/build-integration.md says why ReactLynx's other options don't apply.
 - Typed performance entries (pipeline, load-bundle, lazy-bundle and the rest) with `isPipelineEntry`,
   `isLoadBundleEntry` and `isLazyBundleEntry`. Shapes Explorer 4.2 didn't send are marked untested.
-  docs/25.
+  docs/guide/performance.md.
 
 ### Changed
 
@@ -101,35 +151,35 @@ optional) and one call is deprecated (`lynxSelectAll().invoke()`).
 
 ### Documentation
 
-- docs/05: which rspeedy options work with ng-lynx. docs/13: which CSS properties draw on iOS and
-  Android. docs/29: `beforePublishEvent`, `addFont` and `requestResourcePrefetch` on a device, and why
+- docs/contributing/build-integration.md: which rspeedy options work with ng-lynx. docs/guide/styling.md: which CSS properties draw on iOS and
+  Android. docs/native/platform-apis.md: `beforePublishEvent`, `addFont` and `requestResourcePrefetch` on a device, and why
   shared data isn't wrapped.
-- docs/38: on a Lynx 3.9 engine, the host and each dynamic bundle must declare the same
+- docs/advanced/dynamic-components.md: on a Lynx 3.9 engine, the host and each dynamic bundle must declare the same
   `engineVersion`, or the bundle's CSS is silently ignored.
-- docs/32 and docs/42: a bound `[style.x]` writes the element's whole inline style, undoing what a
+- docs/main-thread/gestures.md and docs/contributing/worklet-runtime.md: a bound `[style.x]` writes the element's whole inline style, undoing what a
   worklet set on it.
-- docs/23: `lynxForeground()` depends on the host; Explorer 4.2 reports nothing on the home screen.
-- docs/20: the first-screen snapshot measured on the Android emulator. docs/41: which engines the
+- docs/native/app-events.md: `lynxForeground()` depends on the host; Explorer 4.2 reports nothing on the home screen.
+- docs/main-thread/first-screen.md: the first-screen snapshot measured on the Android emulator. docs/contributing/device-testing.md: which engines the
   automated flows cover.
-- docs/25 no longer says that no performance entry arrives on 4.2: only a flagged update is reported.
+- docs/guide/performance.md no longer says that no performance entry arrives on 4.2: only a flagged update is reported.
 - HarmonyOS should work by design, and has never been tested.
 
 ### Deprecated
 
-- `lynxSelectAll().invoke()`: native engines refuse it (code 5), as the web preview does. docs/10.
+- `lynxSelectAll().invoke()`: native engines refuse it (code 5), as the web preview does. docs/guide/element-queries.md.
 
 ### Fixed
 
 - `mainThreadLynx`'s session storage, against what engine 4.2 does: `getSessionStorageItem` reads the
   value (it threw), `setSessionStorageItem` is typed to take an object, which is all the engine
-  accepts, and `subscribeSessionStorage`, which the Main Thread lacks, says so. docs/11.
+  accepts, and `subscribeSessionStorage`, which the Main Thread lacks, says so. docs/main-thread/worklets.md.
 - `LynxSessionStorage`: the function `subscribe()` returns now stops the callback. The engine knows a
   listener by the number it gave it, and was handed the callback, which stopped nothing of that
   subscription and could stop another one. `ng-lynx/testing`'s mock now does as the engine does.
 - `<list-item>`'s `full-span`, `sticky-top` and `sticky-bottom` had no effect on a native list: a
   full-width head took one column and scrolled away. The flags now reach the item's element too, and
   one that changes or is removed later is sent to the list. Bind them as booleans,
-  `[full-span]="true"`. docs/08.
+  `[full-span]="true"`. docs/guide/lists.md.
 - `ng-lynx/testing`'s mock fails `lynxSelectAll().invoke()` with code 5, as the engine does, so a test
   that relied on it succeeding now sees the failure.
 - **Hot swap rebuilt components that hadn't changed, losing their state.** A dev template records each
@@ -144,7 +194,7 @@ optional) and one call is deprecated (`lynxSelectAll().invoke()`).
   name in the app so `defineWorklet(fn)` could take its id from `fn.name` (about 100 kB on a 560 kB
   bundle). The id is now written into the call before minifying. A call whose id can't be read from
   its file (an imported function, a parameter) keeps the old behaviour, and the build says which line
-  it is. docs/11, harness `verify:worklet-ids`.
+  it is. docs/main-thread/worklets.md, harness `verify:worklet-ids`.
 
 ### Security
 
@@ -159,20 +209,20 @@ optional) and one call is deprecated (`lynxSelectAll().invoke()`).
 ### Tests
 
 - CI runs the harnesses through `coverage --check`: a library function that none of them runs fails the
-  build unless `verify/coverage-exempt.json` says why. 23 are listed. docs/36.
+  build unless `verify/coverage-exempt.json` says why. 23 are listed. docs/contributing/ci.md.
 - `verify:elements-surface` compares every input and output of the 30 typed elements with a saved
   snapshot. New harnesses for list item flags, public members no harness called, and using the A2UI
   basic catalog.
 - The device test app is a catalog of screens with flows for form controls, elements, lists, platform
   APIs, Angular features, build options, GenUI and every example. `check:coverage` fails on a
   published export, element or plugin option with neither a screen nor a reason. The weekly Android
-  run is split into three shards. docs/41.
+  run is split into three shards. docs/contributing/device-testing.md.
 - `test:iphone` runs variant builds and names each step the host app can't do, instead of reporting a
-  soft "gap". docs/41.
+  soft "gap". docs/contributing/device-testing.md.
 - The device tests pass on CI. Android baselines are saved per status bar height, and the emulator
   renders in the guest; a flow stops the run at the first failure instead of being retried; 52 flows
   open their screen through `?screen=<route>`; iOS waits for the old Explorer to go before it
-  launches, and gets 90 minutes a run and 220 for the job (Angular 21, then 22). docs/36, docs/41.
+  launches, and gets 90 minutes a run and 220 for the job (Angular 21, then 22). docs/contributing/ci.md, docs/contributing/device-testing.md.
 
 ## [1.1.1] - 2026-11-27
 
@@ -218,13 +268,13 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   `@accessibility` as Lynx accessibility attributes through the `a2uiA11y` directive;
   catalog-schema coercion of resolved props; `serializeA2uiCatalog` for the agent handshake;
   `[messageStore]="null"`, and swapping stores for a fresh session. Checked on Lynx Explorer 4.2
-  on the iOS simulator (the `genui` example's A2UI tab). docs/28, harness `verify:genui-a2ui`.
+  on the iOS simulator (the `genui` example's A2UI tab). docs/advanced/genui.md, harness `verify:genui-a2ui`.
 - **`lynxEnter` / `lynxLeave` (experimental).** Enter and leave animations from CSS classes, what
   Angular's `animate.enter` / `animate.leave` do on the web (they compile, but do nothing on Lynx:
   Angular turns them on only with a DOM). `lynxEnter` puts classes on a new element and takes them
   off at its own `animationend` or `transitionend`; `lynxLeave` puts classes on a removed element
   and keeps it on screen until its animation ends, then removes and destroys it. Each has a timeout,
-  2 s by default. `examples/hello-world`'s list animates its items in and out. docs/33, harness
+  2 s by default. `examples/hello-world`'s list animates its items in and out. docs/main-thread/animations.md, harness
   `verify:transition`, and the `transition` device flow.
 - **Element-to-template source mapping.** In a development build (`templateSourceMap`, on by
   default outside production, AOT only), each element carries the place in its template that
@@ -234,7 +284,7 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   DevTool. Each index's file, line and column go into the `uiSourceMap` of `debug-metadata.json`,
   the format ReactLynx's `enableUiSourceMap` produces. Checked on Explorer 4.2 on the iOS
   simulator: a tap's `event.target.nodeIndex` came back as the index `debug-metadata.json` maps to
-  the tapped element's line. docs/26, harnesses `verify:template-source-map` and
+  the tapped element's line. docs/guide/debugging.md, harnesses `verify:template-source-map` and
   `verify:template-source-map-off`.
 - **`lynx.fetchBundle` (experimental).** `fetchBundle(url, { sync?, timeout? })` is the Promise
   form of the engine's loader (engine 3.9, the one ReactLynx's own lazy bundles use): it resolves
@@ -248,7 +298,7 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   created, as ReactLynx's loader does (`bundle.adoptStyleSheet()`); the `query-component` packaging now carries
   that section too, next to its style info. The async
   form has a `timeout` (30 s by default): Explorer 4.2 on Android never calls back for a 404.
-  docs/38, a "Load it with fetchBundle" button in `examples/dynamic-component`, harness
+  docs/advanced/dynamic-components.md, a "Load it with fetchBundle" button in `examples/dynamic-component`, harness
   `verify:fetch-bundle`, the packaging checks in `verify:dynamic-component-build`, and the `bundle` and
   `bundle-query` device flows on the iOS simulator and the Android emulator.
 - **Inline `'main thread'` functions (experimental).** Write a worklet or a main-thread
@@ -260,9 +310,9 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   `this.name`, are captured when it's bound or called, and cross like `bindWorklet`
   params. The build rejects what can't work (assigning to `this.x`, a plain helper
   function, an import from `ng-lynx` or `@angular/*`), pointing at the line. Under AOT
-  the plugin wraps the input file system ngtsc reads through, which docs/05 used to
+  the plugin wraps the input file system ngtsc reads through, which docs/contributing/build-integration.md used to
   say made this impossible. On by default; `inlineMainThread: false` turns it off.
-  docs/11, a demo in `examples/worklet`, harnesses `verify:inline-main-thread`,
+  docs/main-thread/worklets.md, a demo in `examples/worklet`, harnesses `verify:inline-main-thread`,
   `-transform` and `-build`, and the `main-thread` device flow.
 - **`LynxLazyFor` (experimental): a `<list>` that builds only the rows it asks for.** Put
   `*lynxLazyFor="let row of rows(); trackBy: trackById; estimatedSize: 48"` on the
@@ -272,7 +322,7 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   `(scroll)` wiring and no edge for a fling to stop at. A row the list asks for before it's
   built shows as an empty cell until it arrives; an `updateAction` then makes the list ask
   for it again. The web preview's list isn't virtualized, so there every row is built.
-  docs/30, harness `verify:lazy-list`, device flow `lazy-list`.
+  docs/guide/virtual-lists.md, harness `verify:lazy-list`, device flow `lazy-list`.
 
 ### Changed
 
@@ -285,7 +335,7 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
   `(action)` emits the same `UserActionPayload` as before. `<a2ui-surface>` registers its catalog
   under `[catalogId]` (default `A2UI_DEFAULT_CATALOG_ID`), and a surface renders only from the
   catalog it names. Custom components read `ctx.checks()` for `@checks`, and `ctx.sendAction()`
-  returns a promise. `ResolvedProps.touchedPaths` is gone. Migration table in docs/28.
+  returns a promise. `ResolvedProps.touchedPaths` is gone. Migration table in docs/advanced/genui.md.
 - **GenUI props re-resolve on every signal they read.** Props and `@checks` resolve inside a
   signals effect on the store's own runtime (`trackA2uiSignals`), as upstream's `effect()` does, so
   a value read inside a function implementation, or an agent function's answer, re-renders the
@@ -346,7 +396,7 @@ packages, querying HM Land Registry's SPARQL endpoint from Lynx Explorer 4.2.
 
 ### Documentation
 
-- docs/22: the made-up Content-Type, where it comes from, and the form-POST workaround
+- docs/guide/http.md: the made-up Content-Type, where it comes from, and the form-POST workaround
   for 1.0.1.
 
 ### Tests
@@ -381,14 +431,14 @@ worked in the web preview, which is why the harnesses didn't catch them.
 
 ### Documentation
 
-- docs/08: `span-count` and `estimated-main-axis-size-px` are numbers, so the examples
+- docs/guide/lists.md: `span-count` and `estimated-main-axis-size-px` are numbers, so the examples
   bind them (`[span-count]="1"`); the string form fails strict template checking.
-- docs/12: how touch events behave on iOS (one finger per event, unstable `identifier`,
+- docs/guide/events.md: how touch events behave on iOS (one finger per event, unstable `identifier`,
   `x`/`y` relative to the element touched).
-- docs/13: CSS variables work from stylesheets, not inline; `<text>` keeps whitespace.
-- docs/14: a component's host element has no size; give it a class.
-- docs/22: what failed on a device, and how it's fixed.
-- docs/29: `WebSocket` on a device.
+- docs/guide/styling.md: CSS variables work from stylesheets, not inline; `<text>` keeps whitespace.
+- docs/guide/content-projection.md: a component's host element has no size; give it a class.
+- docs/guide/http.md: what failed on a device, and how it's fixed.
+- docs/guide/http.md: `WebSocket` on a device.
 
 ### Changed
 
@@ -411,7 +461,7 @@ worked in the web preview, which is why the harnesses didn't catch them.
 ## [1.0.0] - 2026-11-22
 
 The first stable release. From here on, a breaking change to the covered API needs a major
-release ([docs/43](docs/43-stability.md)). The changes below are since `0.1.0-rc.0`.
+release ([Stability](docs/start/stability.md)). The changes below are since `0.1.0-rc.0`.
 
 ### Supported
 
@@ -441,7 +491,7 @@ minor release; their types say `@experimental`.
 - ng-lynx no longer depends on `@lynx-js/react`, a 24 MB install with a Preact fork and
   an `@types/react` peer. It used only its Main-Thread worklet runtime, and now has its
   own: the same engine contract, about 4 kB instead of 13 kB minified, with its own
-  tests. See docs/42-worklet-runtime.md. `ng-lynx/genui` users still install
+  tests. See docs/contributing/worklet-runtime.md. `ng-lynx/genui` users still install
   `@lynx-js/react`, as `@lynx-js/genui`'s own peer.
 - In a worklet, `ctx.event.target` and `ctx.event.currentTarget` are `MainThreadElement`s,
   with `setStyle` and `getComputedStyleProperty`, and keep the `id`, `uid` and `dataset`
@@ -487,12 +537,12 @@ minor release; their types say `@experimental`.
 - `examples/gallery`: the official Gallery tutorial in Angular, a waterfall `<list>` that
   scrolls itself, with a Background-Thread and a Main-Thread scrollbar side by side.
 - `verify:memory`: 1,000 mounts of a screen leave every registry on both threads at its
-  baseline. The device tests' `memory` flow runs the same churn on an engine (docs/41).
+  baseline. The device tests' `memory` flow runs the same churn on an engine (docs/contributing/device-testing.md).
 - `ng-lynx/worklet-runtime`, for a build that doesn't use `pluginAngularLynx`: import it
   first among the Main-Thread modules.
 - `@experimental` in the types on gestures, dynamic components, GenUI and
   `<title-bar-view>`, so editors show it. These were already experimental in the README.
-- docs/43-stability.md: what 1.0 promises, what's experimental, and the supported Angular,
+- docs/start/stability.md: what 1.0 promises, what's experimental, and the supported Angular,
   TypeScript, Node and engine versions.
 
 ### Fixed
@@ -558,7 +608,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.0...v1.1.1

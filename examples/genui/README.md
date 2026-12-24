@@ -173,7 +173,7 @@ not have shown any of them.
 | "Could not reach the dev server" on a Debug build | `output.assetPrefix: 'asset:///'` also became the **dev** bundle's public path, so `/api/…` stayed relative | `dev.assetPrefix: true` in `app.config.ts` |
 | …and again after every `npm run ios` | `npm run ios` always runs a production build into `dist/`, which the running dev server serves from disk | the dev server writes to `.sparkling/dev-dist` |
 | A good model response rendered as "no root" | PrimJS streams `ArrayBuffer` chunks and has no `TextDecoder`; the reader assumed browser `Uint8Array`s | `stream-text.ts` handles every chunk shape (tested against a PrimJS simulation) |
-| Offline agent: `e.at is not a function` | PrimJS has no `Array.prototype.at` (it lacks most ES2021+ built-ins) | index instead of `.at(-1)`; the ng-lynx runtime now polyfills `at` and the other built-ins PrimJS lacks (docs/05) |
+| Offline agent: `e.at is not a function` | PrimJS has no `Array.prototype.at` (it lacks most ES2021+ built-ins) | index instead of `.at(-1)`; the ng-lynx runtime now polyfills `at` and the other built-ins PrimJS lacks (docs/contributing/build-integration.md) |
 | A web bundle inside the iOS app | `pluginAngularLynx` configured `web` even when the app declares only `lynx` | the plugin now configures declared environments only |
 | On a real iPhone the planner is always offline | The dev server had stopped, and a home-screen launch loads the packaged bundle, which has no proxy. (It was first blamed on the dev server listening on `localhost` only; measured, it listens on every interface.) | `npm run ios:device` checks the server is reachable before building; for the LLM away from the Mac, `PLANNER_EMBED_KEY=true` puts the key in the packaged bundle |
 
@@ -197,8 +197,12 @@ with `SIMCTL_CHILD_SPARKLING_DEBUG_TAG=1 xcrun simctl launch booted dev.angularl
 **Engine version.** The iOS app runs **Lynx 4.0.3**, the newest iOS pod
 (Lynx 4.1 and later have none yet), pinned in `ios/Podfile`. Sparkling 2.1.0-rc
 itself pins 3.9.0; `sparkling-app-cli` only rewrites the Podfile's autolink
-sections, so the pins survive it. Three things changed with 4.0.3 (2026-12-17):
+sections, so the pins survive it. What came with Lynx 4 (4.0.3 since 2026-12-17):
 
+- **It links [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics) and
+  [`ng-lynx-secure-storage`](../../packages/ng-lynx-secure-storage)** through Lynx Autolink. The
+  planner doesn't use them; [`examples/biometrics`](../biometrics) and
+  [`examples/secure-storage`](../secure-storage) are tested in this host.
 - **`<animax-view>` (Lottie) works.** The `AnimaX` pod needs a 4.0 engine, and
   its Lynx bridge ships in XElement only from 4.2, so the bridge is vendored
   from Lynx's 4.1.0 tag as a local pod, `ios/LocalPods/LynxAnimaXBridge`.
@@ -211,7 +215,7 @@ The bundle's `targetSdkVersion` (3.2) loads on all of these.
 
 **Also the device tests' host.** `test:iphone` in `packages/device-tests` loads its own bundles into this app
 on a phone, with two launch variables that only Debug builds read
-([docs/41](../../docs/41-device-testing.md#on-a-real-iphone)).
+([Device testing](../../docs/contributing/device-testing.md#on-a-real-iphone)).
 
 ## How it fits together
 

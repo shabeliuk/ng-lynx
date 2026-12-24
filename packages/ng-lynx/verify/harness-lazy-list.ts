@@ -1,5 +1,5 @@
 /**
- * Headless verification of `LynxLazyFor` (docs/30-virtual-list.md): a `<list>`
+ * Headless verification of `LynxLazyFor` (docs/guide/virtual-lists.md): a `<list>`
  * that knows all of its 10,000 rows while only a window of them is built.
  *
  * Runs the real renderer and Main-Thread executor against `virtualizingList`, an

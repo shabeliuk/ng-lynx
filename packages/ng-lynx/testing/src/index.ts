@@ -336,7 +336,7 @@ export async function renderLynxComponent<T>(
  * Feed the string to `pluginAngularLynx({ firstScreen })` (via a JSON file)
  * and the Main Thread paints it synchronously inside `renderPage()`, before
  * the Background Thread boots — see
- * `main-thread/src/first-screen.ts` / docs/20-first-screen.md. Because
+ * `main-thread/src/first-screen.ts` / docs/main-thread/first-screen.md. Because
  * {@link setupLynxTestEnvironment} resets the id and event-sign counters, the
  * same component produces a byte-identical batch on-device and hydrates in
  * place; if the app's first render is nondeterministic the device falls back

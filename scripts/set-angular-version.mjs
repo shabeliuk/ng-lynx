@@ -1,5 +1,5 @@
 // Rewrites the workspace's pinned Angular version so CI can run the verify
-// suite against more than one Angular major (docs/36-ci.md). ng-lynx ships
+// suite against more than one Angular major (docs/contributing/ci.md). ng-lynx ships
 // partial-Ivy declarations linked at app-build time, so it's meant to be
 // version-independent across its `>=21 <23` peer range — this is how CI proves it.
 //
@@ -36,7 +36,7 @@ const frameworkPkgs = [
   '@angular/router',
   '@angular/localize',
   // Not used by ng-lynx's own bootstrap (it deliberately avoids the
-  // browser platform — see docs/07-verifying.md), but pinned so pnpm resolves
+  // browser platform — see docs/contributing/verifying.md), but pinned so pnpm resolves
   // a coherent tree without cross-major peer warnings.
   '@angular/platform-browser',
 ];

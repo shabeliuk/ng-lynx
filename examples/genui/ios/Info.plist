@@ -7,6 +7,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Confirms it's you before the app shows something private.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>In debug builds the planner loads its screens, and reaches the AI, through the development server on your computer.</string>
 </dict>

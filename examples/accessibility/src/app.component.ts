@@ -8,7 +8,7 @@ import { LynxSlider, LynxStepper } from 'ng-lynx/forms';
 /**
  * A single accessible screen, exercising the typed `accessibility-*` inputs
  * on `LynxStandardElement` (curated from `@lynx-js/types@3.7.0`'s
- * `StandardProps` — see docs/34-accessibility.md):
+ * `StandardProps` — see docs/guide/accessibility.md):
  *
  *  - `accessibility-traits="header"` on the title (screen readers announce it
  *    as a heading, not plain text);
@@ -104,7 +104,7 @@ export class AppComponent {
    * A real image, served from this example's own `public/`. It used to point
    * at `https://example.com/avatar.png` — a placeholder that never resolves,
    * so on-device the avatar was just an empty circle. `lynxAssetUrl()` makes
-   * it absolute, which a real engine requires (docs/22-http.md).
+   * it absolute, which a real engine requires (docs/guide/http.md).
    */
   readonly avatarSrc = lynxAssetUrl('media/avatar.jpg');
   /** Surfaced in the UI so a broken asset is visible rather than silent. */

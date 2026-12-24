@@ -14,7 +14,7 @@ import {
  * Lynx `<input>`, and the headless controls from `ng-lynx/forms`
  * (select, checkbox, toggle, pickers, …) are ControlValueAccessors too.
  * They ship unstyled; index.ts imports the optional default theme,
- * `ng-lynx/forms/theme.css`. See docs/09-forms.md#theming.
+ * `ng-lynx/forms/theme.css`. See docs/guide/forms.md#theming.
  */
 @Component({
   selector: 'app-root',

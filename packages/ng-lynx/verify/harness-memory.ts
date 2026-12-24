@@ -8,7 +8,7 @@
  * each, `(tap)` handlers, a worklet bound with `bindWorklet` and its own
  * `mainThreadRef`s and `backgroundFunction`, a `<lynx-slider>` (which has the
  * same, on the Main-Thread path) and a form control. Native memory is measured
- * on the simulator and the emulator separately (docs/41-device-testing.md).
+ * on the simulator and the emulator separately (docs/contributing/device-testing.md).
  *
  * Run with: `npm run verify:memory`.
  */

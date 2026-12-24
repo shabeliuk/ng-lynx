@@ -7,7 +7,7 @@
  * the DSL from upstream's own README "v0.5 Runtime" example, almost
  * verbatim — confirmed independently via a scratch probe directly against
  * `createStreamingParser` + `createQueryManager` before wiring the Angular
- * side, since positional-arg quirks bite easily here (see docs/17-genui.md).
+ * side, since positional-arg quirks bite easily here (see docs/advanced/genui.md).
  *
  *  - a Query() resolves asynchronously: renders its `defaults` immediately,
  *    the real result once the toolProvider's promise settles;

@@ -29,7 +29,7 @@
  * track whose width comes from layout (`flex: 1`) measures as `width: 0` and
  * the slider stays inert rather than jumping to a wrong value. Give the track
  * an explicit CSS `width` if you need it to work in the web preview. See
- * docs/09-forms.md.
+ * docs/guide/forms.md.
  *
  * ## Touch coordinates
  *
@@ -44,9 +44,9 @@
  *
  * The track carries `accessibility-traits="adjustable"` and a live
  * `accessibility-value` (the current number, as a string) — see
- * docs/34-accessibility.md for the full attribute reference this reads from.
+ * docs/guide/accessibility.md for the full attribute reference this reads from.
  *
- * Ships unstyled — see docs/09-forms.md.
+ * Ships unstyled — see docs/guide/forms.md.
  */
 import {
   type AfterViewInit,
@@ -163,7 +163,7 @@ const PENDING_TOUCH_MAX_AGE_MS = 1000;
 })
 export class LynxSlider implements ControlValueAccessor, AfterViewInit {
   // Plain `@Input()` setters over signals, not `input()`: the JIT verify build
-  // doesn't wire up initializer inputs (docs/19-testing.md).
+  // doesn't wire up initializer inputs (docs/guide/testing.md).
   @Input() set min(value: number) {
     this.minState.set(value);
   }
@@ -257,7 +257,7 @@ export class LynxSlider implements ControlValueAccessor, AfterViewInit {
   // -- Background path -------------------------------------------------------
 
   // `@ViewChild` (decorator), not `viewChild()` (initializer) — the JIT verify
-  // build doesn't wire up initializer queries; see docs/19-testing.md.
+  // build doesn't wire up initializer queries; see docs/guide/testing.md.
   @ViewChild('track', { read: ElementRef }) private readonly trackRef?: ElementRef<ShadowElement>;
 
   /** Last known track geometry; refreshed on each `touchstart`. */
@@ -287,7 +287,7 @@ export class LynxSlider implements ControlValueAccessor, AfterViewInit {
 
   /**
    * Ask the Main Thread for the track's geometry with `invoke('boundingClientRect')`:
-   * `fields({ size: true })` doesn't work on either engine (docs/09-forms.md).
+   * `fields({ size: true })` doesn't work on either engine (docs/guide/forms.md).
    * A failed or empty measurement leaves the previous geometry alone.
    */
   private measureTrack(): void {

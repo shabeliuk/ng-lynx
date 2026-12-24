@@ -1,7 +1,7 @@
 /**
  * Headless verification of the dev warning for two bindings of one event on an element.
  * The engine keeps an element's events in a map keyed by name, so `(tap)` and `(catchtap)`
- * overwrite each other with no error (docs/12-events.md).
+ * overwrite each other with no error (docs/guide/events.md).
  *
  * Built with `VERIFY_DEV=true`, because the warning is dev-only.
  *

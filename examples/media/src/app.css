@@ -1,6 +1,6 @@
 /* Standalone styling — this example imports no theme. Every container sets
  * `display: flex` AND `flex-direction` explicitly: a plain <view> defaults to
- * Lynx's `linear` layout, not flex (docs/13-styling.md). */
+ * Lynx's `linear` layout, not flex (docs/guide/styling.md). */
 
 .app {
   display: flex;

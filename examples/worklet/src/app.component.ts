@@ -26,7 +26,7 @@ import {
  * tapped — dimming it with zero Background-Thread latency — and then calls back
  * to the Background Thread, which we surface here via `(mainThreadCallback)`.
  * "Fade card" demonstrates `lynxAnimate` — a real, timer-driven
- * tween, also entirely on the Main Thread (see docs/33-animations.md).
+ * tween, also entirely on the Main Thread (see docs/main-thread/animations.md).
  */
 @Component({
   selector: 'app-root',

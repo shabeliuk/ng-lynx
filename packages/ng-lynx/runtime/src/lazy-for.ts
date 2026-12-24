@@ -1,6 +1,6 @@
 /**
  * `LynxLazyFor` — a `<list>` whose rows are built only when the list asks for
- * them. See docs/30-virtual-list.md.
+ * them. See docs/guide/virtual-lists.md.
  *
  * The directive tells the native `<list>` about every row up front: its
  * `item-key` and estimated size, through {@link LAZY_ROWS_ATTR}. So the list

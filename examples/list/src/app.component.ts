@@ -24,7 +24,7 @@ interface ScrollDetail {
  * Demonstrates Lynx's native virtualized `<list>` with Angular `@for`, plus its
  * scroll events and an imperative scroll method.
  *
- * Key rules (see docs/08-lists.md):
+ * Key rules (see docs/guide/lists.md):
  *  - Direct children of `<list>` must be `<list-item>` elements.
  *  - Every `<list-item>` needs a stable `item-key` (bind it with
  *    `[attr.item-key]`). Placement hints like `estimated-main-axis-size-px`
@@ -35,7 +35,7 @@ interface ScrollDetail {
  *    any other event — `LynxRenderer2.listen()` is generic, no special-casing
  *    needed. Imperative scroll methods (`scrollToPosition`, `scrollBy`,
  *    `getVisibleCells`, `autoScroll`) go through the same `invoke()` selector
- *    query as any other element method (see docs/10-element-queries.md).
+ *    query as any other element method (see docs/guide/element-queries.md).
  */
 @Component({
   selector: 'app-root',
@@ -102,7 +102,7 @@ export class AppComponent {
   /**
    * `scrolltolower` only fires from an actual scroll-position change (native
    * scroll-delegate semantics, same as WeChat Mini Program's `onReachBottom`
-   * — see docs/12-events.md). Appending rows while already at the bottom
+   * — see docs/guide/events.md). Appending rows while already at the bottom
    * grows the list below the current position without any scroll happening,
    * so that event never re-fires — found on device: the status stayed
    * "reached the bottom" (now false, since there's unseen content below)

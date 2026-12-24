@@ -14,7 +14,7 @@ appId: ${APP_ID}
 - takeScreenshot: video
 # The clip loops every 8 s, and on iOS a pause that arrives as it wraps is lost: the
 # player has already stopped at the end, so pausing raises no `paused`, and Explorer's
-# loop then starts it again (docs/41-device-testing.md, Known engine limits). How long
+# loop then starts it again (docs/contributing/device-testing.md, Known engine limits). How long
 # a tap takes varies, so one landed there on CI. Tap again: the next tap can't land on
 # the same wrap, and a pause that never works still fails all three.
 - retry:

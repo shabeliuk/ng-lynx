@@ -10,7 +10,7 @@
  *
  * Not loaded by `import 'ng-lynx'`, because a project that also has
  * `@lynx-js/react`'s types already has the same four names, and a second
- * declaration is an error. See `isMainThread()` and docs/11-worklets.md.
+ * declaration is an error. See `isMainThread()` and docs/main-thread/worklets.md.
  */
 declare global {
   /** `true` in Background-Thread code. Same as `__JS__`. */

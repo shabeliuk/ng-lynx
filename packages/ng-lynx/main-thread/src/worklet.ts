@@ -1,7 +1,7 @@
 /**
  * `ng-lynx/worklet`: the Main-Thread API for worklets, refs, functions called
  * across the threads, and the Main-Thread `lynx` object. Import it from a
- * Main-Thread module (`mainThreadModules`). See docs/11-worklets.md.
+ * Main-Thread module (`mainThreadModules`). See docs/main-thread/worklets.md.
  *
  * A facade over worklet-apply.ts, whose op handlers (`applySetRef`, …) are
  * the Main-Thread executor's, not the app's.

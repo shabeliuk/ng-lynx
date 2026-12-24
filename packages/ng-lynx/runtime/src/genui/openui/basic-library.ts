@@ -26,7 +26,7 @@
  * see `OpenuiVideoComponent`'s doc). `Action` isn't a catalog component
  * upstream either — it's the `actionPropSchema` shape already covered by
  * this file's own `actionSchema`. Extend via
- * `createOpenUiLibrary({ components: [...] })`. See docs/28-genui.md.
+ * `createOpenUiLibrary({ components: [...] })`. See docs/advanced/genui.md.
  *
  * Upstream's OpenUI `ChoicePicker` and `DateTimeInput` are display/local-only
  * (no external write-back, no calendar dialog) — this port matches that
@@ -561,7 +561,7 @@ export class OpenuiButtonComponent extends OpenuiBase {
 })
 export class OpenuiTextFieldComponent extends OpenuiBase {
   // `@ViewChild` (decorator), not `viewChild()`: the JIT harnesses don't wire
-  // the signal-query initializers (docs/10-element-queries.md).
+  // the signal-query initializers (docs/guide/element-queries.md).
   @ViewChild('control', { read: ElementRef }) private controlRef?: ElementRef<ShadowElement>;
   /** The last text the user typed — the element already shows it. */
   private lastTyped: string | undefined;

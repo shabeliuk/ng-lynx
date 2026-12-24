@@ -11,7 +11,7 @@ import { LYNX_ELEMENTS, type LynxLayoutChangeEvent } from 'ng-lynx/elements';
  * queries match again (and the app's state resets). On iOS the page keeps its
  * state and resizes, and whether `@media` is re-evaluated isn't reliable: on
  * Explorer 4.2 it wasn't on a real iPhone, nor in one simulator run, and was
- * in a later one (docs/13-styling.md).
+ * in a later one (docs/guide/styling.md).
  * So what has to follow rotation everywhere, the tile columns and the
  * Measured row, comes from the page's own size instead: `(layoutchange)` on
  * the scroll-view fires whenever it's laid out at a new size.

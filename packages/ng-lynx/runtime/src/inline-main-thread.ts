@@ -2,7 +2,7 @@
  * Inline `'main thread'` functions, Background-Thread side. `pluginAngularLynx`
  * rewrites each one as `ɵinlineMainThread(id, capture, fn)` (plugin/src/
  * inline-main-thread.cts); the Main Thread registers the same function under the
- * same id. See docs/11-worklets.md#inline-main-thread-functions.
+ * same id. See docs/main-thread/worklets.md#inline-main-thread-functions.
  *
  * What this returns stands in for the function on the Background Thread. It
  * carries the id, and reads what the function captured when it's bound or called,

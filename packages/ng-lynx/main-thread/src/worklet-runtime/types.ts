@@ -2,7 +2,7 @@
  * The shapes the engine passes to the worklet runtime, and expects back.
  *
  * Read from `lynx-family/lynx` (`core/renderer/events/touch_event_handler.{h,cc}`)
- * and `@lynx-js/web-core` (`WASMJSBinding.runWorklet`). See docs/42-worklet-runtime.md.
+ * and `@lynx-js/web-core` (`WASMJSBinding.runWorklet`). See docs/contributing/worklet-runtime.md.
  */
 
 /**

@@ -57,7 +57,7 @@ export const sourceLocated = new WeakSet<ShadowElement>();
  * `addEventListener` silently no-ops for them (matching how `keydown`
  * alongside `click` already behaves: `on interaction` fires on tap and
  * `keydown` never contributes, since Lynx has no physical-keyboard event
- * for arbitrary elements either). See docs/24-visibility.md.
+ * for arbitrary elements either). See docs/guide/visibility.md.
  */
 const DOM_EVENT_TO_LYNX: Record<string, string | undefined> = {
   click: 'tap',
@@ -383,7 +383,7 @@ export class ShadowElement {
   //
   // Angular's `@defer (on interaction)` calls this directly on the trigger
   // node (no `Renderer2` indirection — see `visibility.ts`'s module doc and
-  // docs/24-visibility.md). Only DOM event names with a real Lynx equivalent
+  // docs/guide/visibility.md). Only DOM event names with a real Lynx equivalent
   // (currently just `click` → `tap`) actually register anything; the rest
   // are a harmless no-op. `options` (Angular passes `{ passive: true, capture:
   // true }`) is accepted for signature compatibility and ignored — Lynx has
@@ -506,7 +506,7 @@ export interface LynxNodesQueryAll {
  * Query **all** elements matching `selector` across the Main-Thread tree, for
  * batch reads/writes (`fields`, `setNativeProps`) — the multi-element counterpart to `ShadowElement`'s own
  * (single-element) `fields`/`invoke`/`setNativeProps`. See
- * docs/10-element-queries.md.
+ * docs/guide/element-queries.md.
  *
  * ```ts
  * lynxSelectAll('.item').fields({ size: true }, (rects) => {

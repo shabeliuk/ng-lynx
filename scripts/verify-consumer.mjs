@@ -1,7 +1,7 @@
 // The flow a user goes through, against what npm would really publish: pack the
 // package, scaffold each create-ng-lynx template outside this workspace,
 // `npm install` the tarball, and build. Then run the Vitest quick start from
-// docs/19-testing.md the same way.
+// docs/guide/testing.md the same way.
 //
 // Usage:  node scripts/verify-consumer.mjs [angular-major]   (default: the templates' own)
 import { execSync } from 'node:child_process';
@@ -93,7 +93,7 @@ step('static asset import builds (the quick start imports images)', () => {
   run('npm run build', app);
 });
 
-// ng-lynx has its own worklet runtime (docs/42-worklet-runtime.md): an app with
+// ng-lynx has its own worklet runtime (docs/contributing/worklet-runtime.md): an app with
 // `mainThreadModules` builds from the tarball alone, without `@lynx-js/react`.
 step('worklets build without @lynx-js/react', () => {
   const app = path.join(work, 'minimal');
@@ -117,7 +117,7 @@ step('worklets build without @lynx-js/react', () => {
   run('npm run build', app);
 });
 
-step('the Vitest quick start from docs/19-testing.md passes', () => {
+step('the Vitest quick start from docs/guide/testing.md passes', () => {
   const app = path.join(work, 'vitest');
   mkdirSync(app);
   // The templates' own major when none is given: they're on 22.
@@ -173,7 +173,7 @@ it('increments on tap', async () => {
   run('npx vitest run', app);
 });
 
-step('the Jest quick start from docs/19-testing.md passes', () => {
+step('the Jest quick start from docs/guide/testing.md passes', () => {
   const app = path.join(work, 'jest');
   mkdirSync(app);
   const angularMajor = Number(major ?? 22);

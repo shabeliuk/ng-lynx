@@ -9,13 +9,13 @@
     "preview": "rspeedy preview"
   },
   "dependencies": {
-    "@angular/compiler": ">=21.2.27",
-    "@angular/core": ">=21.2.27",
+    "@angular/compiler": ">=21.2.28",
+    "@angular/core": ">=21.2.28",
     "ng-lynx": "workspace:*"
   },
   "devDependencies": {
-    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.5",
-    "@lynx-js/rspeedy": "^0.19.2",
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
     "@lynx-js/tailwind-preset": "^0.6.0",
     "rsbuild-plugin-tailwindcss": "^0.2.4",
     "tailwindcss": "^3.4.19",

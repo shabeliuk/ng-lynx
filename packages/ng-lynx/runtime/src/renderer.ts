@@ -450,7 +450,7 @@ class LynxRenderer2 extends Renderer2 {
     // the resolved event, not the raw binding — with the `.self` filter
     // applied per callback below. `(tap)` and `(catchtap)` stay separate here,
     // but the engine keeps one handler per name, so on one element the last
-    // one registered wins (docs/12-events.md).
+    // one registered wins (docs/guide/events.md).
     const cb = spec.self
       ? (data: unknown): void => {
           if (isSelfEvent(data)) callback(data);
@@ -492,7 +492,7 @@ export class LynxRendererFactory2 extends RendererFactory2 {
       console.warn(
         '[ng-lynx] Component `styles`/`styleUrls` are ignored on Lynx. '
           + "Move them to a CSS file (e.g. `import './app.css'`) — see "
-          + 'docs/13-styling.md.',
+          + 'docs/guide/styling.md.',
       );
     }
     return this.renderer;

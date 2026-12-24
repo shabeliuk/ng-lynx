@@ -38,7 +38,7 @@ import {
  * (single + multi), `LynxDatePicker`, `LynxTimePicker`, `LynxAutocomplete`,
  * `LynxRadioGroup`, `LynxToggle`, `LynxCheckbox`, `LynxSegmentedControl`,
  * `LynxSlider`, and `LynxStepper` — each a `ControlValueAccessor` Lynx has no
- * native element for. See docs/09-forms.md.
+ * native element for. See docs/guide/forms.md.
  */
 @Component({
   selector: 'app-root',

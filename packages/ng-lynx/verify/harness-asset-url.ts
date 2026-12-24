@@ -5,7 +5,7 @@
 // preview (a browser resolves it against the document origin) but is rejected
 // outright by the native engine, which has no document and no base URL
 // (`NSURLErrorDomain -1002 "unsupported URL"`). Three of this repo's own
-// examples had it. See docs/22-http.md and runtime/src/asset-url.ts.
+// examples had it. See docs/guide/http.md and runtime/src/asset-url.ts.
 //
 // `__webpack_public_path__` is a *free identifier* here, so these assertions
 // also pin the behaviour that matters most for correctness: reading it must not

@@ -94,7 +94,7 @@ export const probeMainThreadApi = defineMainThreadFunction(async function probeM
     const value = (await mainThreadLynx.getSessionStorageItem('selfcheck-from-background')) as { from?: string };
     return value.from === 'background';
   });
-  // Engine 4.2 has no subscription here. If one arrives, this fails: then drop the note in docs/11.
+  // Engine 4.2 has no subscription here. If one arrives, this fails: then drop the note in docs/main-thread/worklets.md.
   await check('subscribeSessionStorage says it is missing', () => {
     try {
       mainThreadLynx.subscribeSessionStorage(key, () => {});

@@ -25,7 +25,7 @@ const REFRESH_LATENCY_MS = 1200;
 /**
  * Manual test bed for every built-in Lynx element typed by
  * `ng-lynx/elements` — including the 15 added for full "UI Primitives"
- * parity (`docs/18-typed-templates.md`). No `NO_ERRORS_SCHEMA`: every tag
+ * parity (`docs/guide/typed-templates.md`). No `NO_ERRORS_SCHEMA`: every tag
  * used below is known to the template checker.
  *
  * On web-core 0.26.1 nearly all of them render in the web preview too; each
@@ -115,7 +115,7 @@ const REFRESH_LATENCY_MS = 1200;
              download that fails leaves the element stuck: it fires no error,
              keeps the old picture, and ignores every later src. Lynx's
              LynxSVGView clears its "rendering" flag only after a successful
-             draw (same on upstream develop, 2026-11-09). See docs/18. -->
+             draw (same on upstream develop, 2026-11-09). See docs/guide/typed-templates.md. -->
         @for (src of [svgFileSrc()]; track src) {
           <svg
             class="svg-file-demo"
@@ -139,7 +139,7 @@ const REFRESH_LATENCY_MS = 1200;
            broken, when the URL was simply fake. It now points at a real file
            in this example's own public/media/, through lynxAssetUrl() — a
            relative src has no document to resolve against on a real engine
-           (docs/22-http.md), and Lynx's video takes network URLs only.
+           (docs/guide/http.md), and Lynx's video takes network URLs only.
 
            muted + autoplay + loop are the Lynx-correct way to make this
            self-demonstrating where video actually runs. Note they do NOT
@@ -536,7 +536,7 @@ export class AppComponent {
   /**
    * Exposed for the template. Absolute URLs are still the right thing here —
    * the native engine has no document to resolve a relative one against (see
-   * docs/22-http.md) — but note that this is **not** what makes `<frame>`
+   * docs/guide/http.md) — but note that this is **not** what makes `<frame>`
    * work on-device, and an earlier version of this comment wrongly implied it
    * was.
    *
@@ -548,7 +548,7 @@ export class AppComponent {
    * `propsDidUpdate` bails with "bundle not loaded or render is null", which
    * is exactly what this demo shows on-device. The web preview works because
    * `@lynx-js/web-core` fetches the URL itself. See
-   * docs/18-typed-templates.md.
+   * docs/guide/typed-templates.md.
    */
   protected readonly lynxAssetUrl = lynxAssetUrl;
 
@@ -589,7 +589,7 @@ export class AppComponent {
    * **Why any of this exists.** On stock Lynx Explorer, simply *creating* an
    * element whose UI class isn't registered throws
    * `LynxCreateUIException: <tag> ui not found when create UI`
-   * (`9901`/`990100`) — see docs/18-typed-templates.md for who is supposed to
+   * (`9901`/`990100`) — see docs/guide/typed-templates.md for who is supposed to
    * register it (the host app, in native code, at init) and why no JS-side
    * change can. This page covers 11 built-ins, and on that build **seven of
    * them are unregistered**, so rendering them eagerly meant seven native

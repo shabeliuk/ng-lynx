@@ -15,7 +15,7 @@ import { sheetEnd, sheetMove, sheetStart, type SheetState } from './sheet.mt.js'
  * component's `snapPoints` array, to keep the demo focused.
  *
  * The panel is a `position: fixed` overlay, the same technique
- * `LynxSelect`/`LynxDatePicker`'s dialogs use (docs/09-forms.md): Lynx has no
+ * `LynxSelect`/`LynxDatePicker`'s dialogs use (docs/guide/forms.md): Lynx has no
  * native `<dialog>` or portal, so a fixed view *is* the modal layer.
  *
  * **The drag runs on the Main Thread** (`sheet.mt.ts`): touch worklets on the

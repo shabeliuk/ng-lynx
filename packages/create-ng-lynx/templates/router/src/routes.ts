@@ -14,7 +14,7 @@ export const routes: Routes = [
     // is required the moment you turn on `asyncChunks: true` in lynx.config.ts
     // — an unnamed dynamic import() is packed into a Lynx lazy bundle whose JS
     // chunk never reaches dist/ in production. The build fails with an
-    // explanation if you forget. See docs/15-routing.md.
+    // explanation if you forget. See docs/guide/routing.md.
     path: 'lazy',
     loadComponent: () =>
       import(/* webpackChunkName: "lazy-route" */ './lazy.component.js').then(

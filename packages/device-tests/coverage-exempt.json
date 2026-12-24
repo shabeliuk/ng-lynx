@@ -24,10 +24,11 @@
     ]
   },
   {
-    "reason": "Cannot run on a phone as it stands: title-bar-view is desktop only, frame and nativeElements need a host that provides them",
+    "reason": "Cannot run on a phone as it stands: title-bar-view is desktop only; frame, nativeElements and transfer-view (it is drawn by a listener in the host) need a host that provides them",
     "items": [
       "element#title-bar-view",
       "element#frame",
+      "element#transfer-view",
       "plugin#nativeElements"
     ]
   },
@@ -38,7 +39,7 @@
     ]
   },
   {
-    "reason": "Lynx Explorer 4.2 has no <list-row>: creating one raises \"list-row ui not found\" (LynxError 990100), found 2026-12-09",
+    "reason": "Lynx Explorer 4.2 and 4.3 have no <list-row>: creating one raises \"list-row ui not found\" (LynxError 990100), found 2026-12-09, the same on 4.3.0",
     "items": [
       "element#list-row"
     ]

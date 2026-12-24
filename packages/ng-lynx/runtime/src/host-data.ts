@@ -186,7 +186,7 @@ export function installHostData(): void {
       console.warn(
         '[ng-lynx] lynx.registerDataProcessors() did nothing: data processors run on '
           + 'the Main Thread. Call mainThreadLynx.registerDataProcessors() from a module in '
-          + '`mainThreadModules`. See docs/17-host-data.md.',
+          + '`mainThreadModules`. See docs/native/host-data.md.',
       );
     };
   }
