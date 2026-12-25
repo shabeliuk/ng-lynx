@@ -6,7 +6,7 @@
  */
 /* `height: 100%`, not `flex: 1`: the planner's <scroll-view> needs a definite
  * height to scroll, and on web the page root is a plain block element — see
- * examples/list/src/app.css. */
+ * examples/lists/src/app.css. */
 .app {
   height: 100%;
   display: flex;
@@ -16,7 +16,7 @@
 }
 
 .title {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: bold;
   color: #ffffff;
   margin-bottom: 12px;

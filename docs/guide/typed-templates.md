@@ -129,7 +129,7 @@ or open an issue — the surface is easy to extend.
 `timeupdate`/`ended`/`looped`/`error`/`buffering`). It needs engine 4.1 and has no
 `autoplay`: start it with `invoke({ method: 'play' })`. It fires `paused`, not
 HTML's `pause`. Measured on Explorer 4.1 on the iOS simulator and the Android
-emulator (`examples/media`).
+emulator. Running example: [`examples/elements`](../../examples/elements), the Media tab.
 
 To autoplay, call `play` from `(firstframe)` (`LynxVideoFirstFrameEvent`,
 `{ duration }`), which fires once each time a source loads. Sending `play`
@@ -153,7 +153,7 @@ template as HTML *before* evaluating `{{ }}`, so the tag in a string like
 is parsed as a real element. This does **not** produce a build error — the
 build reports success, and the component instead fails at runtime with
 `Error: JIT compiler unavailable` at bootstrap, because no AOT definition was
-generated for it. Hit for real while editing `examples/primitives`; the fix is
+generated for it. Hit for real while editing an example; the fix is
 to keep tag names out of interpolated strings (`'Unmount the video element'`),
 or escape them as `&lt;video&gt;` in static text.
 
@@ -212,20 +212,17 @@ expected recursive embedding). `<svg>` is confirmed on-device too.
 > }
 > ```
 >
-> `examples/primitives` does this. A failed load then shows an empty box
-> rather than a stale picture, and the next `src` loads normally.
+> A failed load then shows an empty box rather than a stale picture, and the next
+> `src` loads normally.
 >
 > **Remedy:** flatten `<style>` rules into presentation attributes before
 > shipping the asset — SVGO's `inlineStyles` + `convertStyleToAttrs` plugins
 > do exactly this, and most exporters can be told to emit presentation
 > attributes rather than a stylesheet. Inline `content` (rather than `src`)
 > also paints CSS-class colours correctly if you'd rather not preprocess.
-> `examples/primitives` keeps one file of each kind side by side so the
-> difference stays visible; its black lynx is the deliberate control, not
-> a regression.
 
 > **⚠️ `<frame src>` does not load on-device without host-app support — and
-> that is by design, not a bug here.** Running `examples/primitives` on an iOS
+> that is by design, not a bug here.** On an iOS
 > simulator, the frame lays out but the nested page never appears; the native
 > log shows only
 > `LynxFrameView: propsDidUpdate failed, bundle not loaded or render is null`,
@@ -429,12 +426,8 @@ render on the iOS simulator in the device-tests `attributes` flow, where
   schema and builds through the full AOT pipeline (`rspeedy build`, lynx + web
   targets); both bundles pass the ES2019 parse gate
   ([Verifying](../contributing/verifying.md#level-3--es2019-parse-gate-catches-primjs-issues-locally)).
-- **`examples/primitives`** — a manual test bed for every element on this
-  page: `npm run dev` there opens it in the web preview, and its QR code loads it
-  on a device. Two rspeedy entries: `main` (the demo) and a
-  tiny separate `nested` page that its `<frame>` section embeds — its own
-  bundle, not `main`, so it can never recurse into itself. Confirmed live:
-  `<svg>`'s `content` updates and re-fires `(load)` on tap; `<frame>` mounts a
-  real nested `<lynx-view>` running the `nested` bundle independently (its own
-  ticking counter proves it, not a static snapshot); every other element
-  mounts without crashing and fires no console errors.
+- [`examples/elements`](../../examples/elements) has the elements of this page that work in any host
+  app, on four tabs: graphics, containers, media and web pages. `<frame>` isn't among them, because it
+  needs a host that loads its bundle (see above). Checked live in the web preview with an earlier version of
+  that app: `<frame>` mounts a real nested `<lynx-view>` with a bundle of its own, and `<svg>`'s `content`
+  updates and fires `(load)` again on a tap.

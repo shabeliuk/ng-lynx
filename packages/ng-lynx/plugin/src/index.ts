@@ -856,9 +856,8 @@ export function pluginAngularLynx(
                 //    require-corp`, which blocks those subresources outright
                 //    (`ERR_BLOCKED_BY_RESPONSE.NotSameOriginAfterDefaulted…`).
                 //    That's why `<video>`, `<image>` and `<svg src>` appeared
-                //    broken in the web preview — see examples/media and
-                //    examples/primitives, which both documented it as an
-                //    unavoidable artifact.
+                //    broken in the web preview — two examples
+                //    documented it as an unavoidable artifact.
                 //  - `dev-reload-client.ts` resolves its WebSocket against
                 //    `__webpack_require__.p`, so it dialled the LAN IP from a
                 //    localhost page, failed the handshake, and retried forever
@@ -1697,7 +1696,7 @@ function applyEntry(
     //
     // Bundled only for an app with Main-Thread code, or with `workletRuntime:
     // true`, so one that never touches `[lynxMainThread]` doesn't pay for it:
-    // about 9 kB of Lynx bundle, measured on examples/ng-forms. `<lynx-slider>`
+    // about 9 kB of Lynx bundle, measured on a sign-up form. `<lynx-slider>`
     // drags on the Main Thread when it's there (`__WORKLET_RUNTIME__`).
     const runtimeModule = opts.bundlesWorkletRuntime
       ? path.resolve(angularLynxRoot, 'main-thread/dist/worklet-runtime/init.js')

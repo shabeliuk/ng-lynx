@@ -1,6 +1,7 @@
 {
   "name": "ng-lynx-hello-world",
   "version": "0.0.0",
+  "description": "The smallest app: signals, a list and an animation",
   "private": true,
   "type": "module",
   "scripts": {

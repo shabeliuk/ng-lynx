@@ -1,6 +1,7 @@
 {
   "name": "ng-lynx-motion",
   "version": "0.0.0",
+  "description": "Every way to animate: CSS, Angular, UI-thread worklets, Motion, Lottie and AnimaX",
   "private": true,
   "type": "module",
   "scripts": {

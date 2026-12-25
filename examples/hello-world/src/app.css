@@ -1,47 +1,40 @@
 /*
- * Global CSS for the hello-world app.
- *
- * Lynx applies these via its CSS engine using class selectors (the same model
- * as ReactLynx / vue-lynx). Component-scoped `styles: [...]` are not projected
- * yet — keep styles in a CSS file like this one and import it from index.ts.
- *
- * Lynx uses flexbox by default and requires explicit units on dimensions.
+ * The app's styles. Lynx has its own CSS engine, so this is ordinary CSS with a few rules of its
+ * own (docs/guide/styling.md): a box is a flex container only when it says display: flex, and
+ * lengths need a unit. Styles are global: a component's own `styles` don't reach Lynx yet.
  */
 .app {
   height: 100%;
   display: flex;
   flex-direction: column;
-  /* Static top buffer for the status bar / Dynamic Island: Lynx has no
-   * env(safe-area-inset-top) or SystemInfo field for this today (open issue:
-   * https://github.com/lynx-family/lynx/issues/299), so this is a fixed
-   * value, not a measured one — generous enough to clear it on every current
-   * device, revisit if Lynx ships real inset data. */
-  padding: 56px 24px 24px;
+  /* Room for the status bar. Lynx has no env(safe-area-inset-top)
+   * (https://github.com/lynx-family/lynx/issues/299), so it's a fixed value that clears it on
+   * current phones. */
+  padding: 60px 20px 20px;
   background-color: #0b1021;
 }
 
-.banner {
-  margin-bottom: 32px;
-}
-
 .title {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: bold;
   color: #ffffff;
 }
 
-.subtitle {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
+.lead {
   margin-top: 4px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #9aa5c4;
 }
 
 .counter {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 32px;
+  padding: 24px;
   border-radius: 16px;
-  background-color: #dd0031; /* Angular red */
+  background-color: #dd0031;
 }
 
 .count {
@@ -50,40 +43,38 @@
   color: #ffffff;
 }
 
+.counter .hint {
+  color: #ffffff;
+}
+
 .hint {
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-top: 8px;
+  font-size: 13px;
+  color: #9aa5c4;
 }
 
 .parity {
-  margin-top: 16px;
-  font-size: 16px;
+  margin-top: 10px;
+  font-size: 14px;
   color: #ffce54;
 }
 
-.parity.even {
-  color: #4fc3f7;
-}
-
 .list {
-  margin-top: 24px;
-}
-
-.list-hint {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #161d36;
 }
 
 .item {
+  margin-top: 8px;
   font-size: 16px;
-  color: #e0e0e0;
-  margin-top: 6px;
+  color: #ffffff;
 }
 
-/* lynxEnter / lynxLeave (docs/main-thread/animations.md): the classes are on while the
-   item animates, and a removed item stays until its animation ends. */
+/* lynxEnter and lynxLeave (docs/main-thread/animations.md): the classes are on while the item
+ * animates, and a removed item stays until its animation ends. */
 .item-in {
   animation: item-in 300ms ease-out;
 }
@@ -103,14 +94,17 @@
 }
 
 .add {
-  margin-top: 24px;
+  display: flex;
   align-items: center;
-  padding: 14px;
+  justify-content: center;
+  height: 46px;
+  margin-top: 14px;
   border-radius: 12px;
-  background-color: #1f2a44;
+  background-color: #232c4d;
 }
 
 .add-label {
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: bold;
   color: #ffffff;
 }

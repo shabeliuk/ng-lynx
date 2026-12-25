@@ -1,0 +1,93 @@
+/* A <list> needs a size of its own to scroll, and the rest of the screen is a good one. The
+ * height: 0 lets it be smaller than its rows. */
+.list {
+  flex: 1;
+  height: 0;
+}
+
+.search {
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #232c4d;
+}
+
+.search::placeholder {
+  color: #9aa5c4;
+}
+
+.quote {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 58px;
+  border-bottom: 1px solid #1c2543;
+}
+
+.quote-names {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.quote-symbol {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.quote-name {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #9aa5c4;
+}
+
+.quote-price {
+  width: 80px;
+  font-size: 16px;
+  color: #ffffff;
+  text-align: right;
+}
+
+.quote-change {
+  width: 78px;
+  font-size: 14px;
+  color: #ffffff;
+  text-align: right;
+}
+
+.quote-price.up,
+.quote-change.up {
+  color: #3ddc97;
+}
+
+.quote-price.down,
+.quote-change.down {
+  color: #ff7a90;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px solid #1c2543;
+}
+
+.name {
+  font-size: 17px;
+  color: #ffffff;
+}
+
+.role {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #9aa5c4;
+}
+
+.row-label {
+  padding: 14px 0;
+  font-size: 15px;
+  color: #ffffff;
+}

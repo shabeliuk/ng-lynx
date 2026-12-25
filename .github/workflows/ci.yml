@@ -116,10 +116,10 @@ jobs:
       - name: Build on Lynx 4.3.0
         run: node packages/device-tests/android-host.mjs --build-only --lynx 4.3.0
 
-  # Real AOT builds of representative examples — a compile + package smoke test
+  # Real AOT builds of the examples — a compile + package smoke test
   # (catches template/AOT/config regressions the mock harnesses can't). Covers
-  # Sass (styling), Tailwind (tailwind), the themed control kit
-  # (control-theme), and @media with a raised engineVersion (responsive).
+  # Sass, Tailwind and @media with a raised engineVersion (styling), and the
+  # themed control kit (forms).
   # router / i18n / lazy-chunks are already built by the verify
   # suite. The ES2019 parse gate on real build output is `verify:lazy-chunks`
   # (in the `verify` job) — it acorn-parses the async chunk a build emits as
@@ -148,9 +148,9 @@ jobs:
       - name: Build examples
         run: |
           set -euo pipefail
-          for ex in hello-world ng-forms worklet product-detail gallery ui-gallery styling tailwind control-theme responsive biometrics-example secure-storage-example; do
+          for ex in accessibility components compute device-security elements forms hello-world lists router shop styling ui-gallery worklet; do
             echo "::group::build $ex"
-            pnpm --filter "ng-lynx-$ex" build
+            pnpm --filter "./examples/$ex" build
             echo "::endgroup::"
           done
 

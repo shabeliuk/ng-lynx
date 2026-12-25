@@ -528,36 +528,42 @@ jumped to the top of the screen on 4.4 when a worklet set its `z-index`.
 ✅ passed, ◐ partly, blank not run. Bundles declare engine 3.2, so one build loads on
 every engine here.
 
+On 2026-12-25 the 29 examples became 17, with related ones as tabs of one app and a shared look. The
+runs below are of the apps as they were before that. That day all 17 passed their `example-*` flows on the
+iOS simulator and the Android emulator, both on Explorer 4.3, and `device-security` passed `android-host.mjs`.
+None of the 17 has run on a real phone in its new form.
+
 | Example | iOS sim 3.7 | iOS sim 4.1 | iOS sim 4.2 | Android emu 4.1 | Android emu 4.2 | Real iPhone | Real Android |
 |---|---|---|---|---|---|---|---|
 | `hello-world` | ✅ | | ✅ | ✅ | ✅ | ✅ | |
-| `product-detail` | | | ✅ | | ✅ | ✅ | |
-| `gallery` | | | ✅ | | ✅ | | |
-| `list` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
-| `virtual-list` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
-| `lynx-forms` | ✅ |  | ✅ | ◐ | ✅ | ✅ |  |
-| `ng-forms` | ✅ | | ◐ | | ◐ | ✅ | |
-| `control-theme` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
+| `shop`, the product page (was `product-detail`) | | | ✅ | | ✅ | ✅ | |
+| `shop`, the list (was `gallery`) | | | ✅ | | ✅ | | |
+| `lists`, Contacts (was `list`) | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
+| `lists`, Windowed (was `virtual-list`) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `forms`, Keyboard (was `lynx-forms`) | ✅ |  | ✅ | ◐ | ✅ | ✅ |  |
+| `forms`, Sign up (was `ng-forms`) | ✅ | | ◐ | | ◐ | ✅ | |
+| `forms`, Themes (was `control-theme`) | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
 | `router` | ✅ | ◐ | ✅ | ✅ | ✅ | ✅ | |
 | `worklet` | ✅ | | ✅ | ✅ | ✅ | ✅ | |
-| `projection` | ✅ |  | ✅ |  | ✅ | ✅ |  |
-| `styling` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
-| `tailwind` | ✅ |  | ✅ |  | ✅ | ✅ |  |
-| `responsive` | | ✅ | ✅ | ✅ | ✅ | ✅ | |
-| `primitives` | ◐ | ✅ | ◐ | ✅ | ◐ | ◐ | |
-| `media` |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |
+| `components`, Slots (was `projection`) | ✅ |  | ✅ |  | ✅ | ✅ |  |
+| `styling`, Sass | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `styling`, Tailwind (was `tailwind`) | ✅ |  | ✅ |  | ✅ | ✅ |  |
+| `styling`, Responsive (was `responsive`) | | ✅ | ✅ | ✅ | ✅ | ✅ | |
+| `elements`, all but Media (was `primitives`) | ◐ | ✅ | ◐ | ✅ | ◐ | ◐ | |
+| `elements`, Media (was `media`) |  | ✅ | ✅ | ✅ | ✅ | ✅ |  |
 | `ui-gallery` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
 | `accessibility` | ◐ |  | ◐ |  | ◐ | ✅ VoiceOver |  |
 | `i18n` | ✅ |  | ✅ |  | ✅ | ✅ |  |
-| `dynamic-component` | ✅ |  | ✅ |  | ✅ | ✅ |  |
-| `hot-swap` | ◐ |  | ✅ |  | ✅ | ✅ |  |
-| `wasm-life` | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
-| `threejs-water` | ✅ |  | ✅ |  | ✅ | ✅ |  |
-| `threejs-rpg-skeleton` | ✅ |  | ✅ |  | ✅ | ✅ |  |
+| `components`, Loaded later (was `dynamic-component`) | ✅ |  | ✅ |  | ✅ | ✅ |  |
+| `components`, Hot swap (was `hot-swap`) | ◐ |  | ✅ |  | ✅ | ✅ |  |
+| `compute`, Game of Life (was `wasm-life`) | ✅ |  | ✅ | ✅ | ✅ | ✅ |  |
+| `compute`, Water (was `threejs-water`) | ✅ |  | ✅ |  | ✅ | ✅ |  |
+| `compute`, 3D skeleton (was `threejs-rpg-skeleton`) | ✅ |  | ✅ |  | ✅ | ✅ |  |
 | `genui` | ◐ | | ✅ | ✅ | ✅ | ✅ | |
 | `motion` | | | ✅ | | ✅ | ✅ | |
-| `biometrics`: says "unavailable" in Explorer, which has no such module; Face ID and fingerprints run in host apps of our own ([Biometrics](../native/biometrics.md#what-has-been-run)) | | | ✅ | | | | |
-| `secure-storage`: the same, for the Keychain and the Android Keystore ([Secure storage](../native/secure-storage.md#what-has-been-run)) | | | ✅ | | | | |
+| `performance`: on Explorer 4.3, not 4.2 ([the measurements](../guide/performance.md#two-threads-measured)) | | | ✅ | | ✅ | | |
+| `device-security`, Biometrics (was `biometrics`): says "unavailable" in Explorer, which has no such module; Face ID and fingerprints run in host apps of our own ([Biometrics](../native/biometrics.md#what-has-been-run)) | | | ✅ | | | | |
+| `device-security`, Secure storage (was `secure-storage`): the same, for the Keychain and the Android Keystore ([Secure storage](../native/secure-storage.md#what-has-been-run)) | | | ✅ | | | | |
 
 `genui` also runs as a native iOS app through Sparkling (Lynx 4.0.3 pods, iOS simulator and a real iPhone): see
 [its README](../../examples/genui/README.md).
@@ -568,14 +574,14 @@ Each one was driven, not just opened. What each row left out:
 
 - `accessibility` is ◐ on simulators and emulators because no screen reader ran there, only the visuals
   and controls. VoiceOver has run it on a real iPhone. TalkBack hasn't run at all.
-- `primitives` is ◐ because `<frame>` needs a host app. On a real iPhone, `<video>`, `<refresh>` and
+- `elements` is ◐ because `<frame>` needs a host app. On a real iPhone, `<video>`, `<refresh>` and
   `<viewpager>` work, including pull-to-refresh and a `<viewpager>` swipe by finger (2026-11-10).
   `autoStartRefresh()` and every other element ran.
-- `ng-forms` is ◐ because only typing and a dialog were tried. Since then, on the iOS simulator:
+- `forms`, Sign up, is ◐ because only typing and a dialog were tried. Since then, on the iOS simulator:
   "Fill example", "Reset", and typing with the cursor moved mid-field, in a `[formControl]` and an
   `[(ngModel)]` field. The cursor stays where it was put (2026-11-10).
 - `genui` ran the offline planner and both protocol tabs, not a real LLM.
-- `dynamic-component` on a bad network, both platforms (2026-11-19): with the remote bundle's
+- `components`, Loaded later, on a bad network, both platforms (2026-11-19): with the remote bundle's
   connection cut, loading fails at once with code 160101 and the engine's reason (iOS "The network
   connection was lost", Android "unexpected end of stream"). Retried on a slow network (4 s), it loads
   and the card works. The engine doesn't keep the failure, unlike the lazy-chunk runtime's (see
@@ -593,7 +599,7 @@ Each one was driven, not just opened. What each row left out:
   later, against a 20 s timeout, so its `animationend` removed it. A class change with a CSS `transition`
   sent `transitionend`. The web preview sends both events too
   ([Animations](../main-thread/animations.md#enter-and-leave-lynxenter--lynxleave)).
-- `threejs-*` ran, but only a phone's frame rate means anything.
+- `compute`'s two three.js screens ran, but only a phone's frame rate means anything.
 
 ### Before 1.0.0
 
@@ -629,80 +635,101 @@ Each example lists what only a real engine can show.
 over (first-screen snapshot). The dev log says the snapshot matched. Counter taps never
 miss or double-count. "Add item" appends one row.
 
-**`list`.** Flings feel native. `scrolltolower`/`scrolltoupper` fire at the ends.
-"Scroll to top" animates. Rubber-banding at the edges.
+**`lists`.**
 
-**`virtual-list`.** Fling hard and repeatedly: the reachable row keeps advancing, with no
-blank gaps. The materialized numbers move steadily and don't flip between two values, even on a
-slow scroll. A very fast fling can stop at the window's edge, but the next one must carry on
-without scrolling back. Reach row 4999 and back. See the [wall described in Virtual lists](../guide/virtual-lists.md).
+- **Live prices.** The rows keep changing while you scroll, and the scroll never stutters. Fling hard and
+  repeatedly: there may be a blank for a moment, but the rows fill in. The status line counts the rows that
+  exist, a few dozen of 10,000. Search and sort while it scrolls.
+- **Contacts.** Flings feel native. `scrolltolower`/`scrolltoupper` fire at the ends.
+  "Scroll to top" animates. Rubber-banding at the edges.
+- **Windowed.** Fling hard and repeatedly: the reachable row keeps advancing, with no
+  blank gaps. The materialized numbers move steadily and don't flip between two values, even on a
+  slow scroll. A very fast fling can stop at the window's edge, but the next one must carry on
+  without scrolling back. Reach row 4999 and back. See the [wall described in Virtual lists](../guide/virtual-lists.md).
 
-**`lynx-forms`.** The form sits at the bottom of the screen, where the keyboard opens over it. The keyboard
-opens and text appears with no lag. The form moves up with the keyboard, so it doesn't cover the
-focused field, and moves back when it closes. Return on the soft keyboard fires `(confirm)` and submits.
+**`forms`.**
 
-**`ng-forms`.** Slider: first tap lands, a drag tracks the finger and clamps at both ends,
-and a drag mid-scroll claims the gesture. Every dialog opens, picks, and scrolls to the
-selected row on reopen. `initial-scroll-to-index` lands the same way in both time columns.
-A pre-filled or reset field shows its value.
+- **Sign up.** Slider: first tap lands, a drag tracks the finger and clamps at both ends,
+  and a drag mid-scroll claims the gesture. Every dialog opens, picks, and scrolls to the
+  selected row on reopen. `initial-scroll-to-index` lands the same way in both time columns.
+  A pre-filled or reset field shows its value.
+- **Keyboard.** The form sits at the bottom of the screen, where the keyboard opens over it. The keyboard
+  opens and text appears with no lag. The form moves up with the keyboard, so it doesn't cover the
+  focused field, and moves back when it closes. Return on the soft keyboard fires `(confirm)` and submits.
+- **Themes.** Pick each theme: all six controls take its accent colour, stay themed after a tap, and
+  the slider fill follows it during a drag.
 
-**`control-theme`.** All six controls share the accent colour, stay themed after a tap, and
-the slider fill follows it during a drag.
+**`shop`.** The catalogue is a waterfall list in two columns, with pictures of different heights. Drag it
+fast: the scrollbar, a worklet on the Main Thread, keeps up. Tap a heart: it turns red with two ripples.
+Open a product and swipe its pictures: the page follows the finger and snaps, a tap on a dot jumps there,
+and a short or slow swipe snaps back. "Add to bag" changes the line above the list.
 
 **`router`.** `uiappear` fires, `@defer (on interaction)` and `(on viewport)` load, route
 params resolve, `Location.back()` returns. The lazy route loads from the dev server. For a
 production build, set `output.assetPrefix` and serve `static/js/async/`.
 
-**`worklet`.** Tap to dim, `runOnBackground` count, ref reset, and the `lynxAnimate` fade. Drag the
-chip: it follows the finger, and the last phase reads `onEnd`, on every drag. Tap "Check
-MainThread.Element": the line below it should read `attribute worklet, names true, items 4,
-scrollTo ok, text width true, border 2px` (a fraction on Android), the box fades in with a border,
-and its list scrolls. Run a production build too: worklet ids come from function names. In the inline
-panel at the top: drag the box, which follows the finger and stops at 200 px, and "Released at" shows
-where it was let go; "Fade" dims the button; "runOnMainThread" shows 42. Checked in the web preview
-with touch input (2026-11-25), not yet on a device.
+**`worklet`.** Tap "Keep Angular busy", then drag the box at the top: it follows the finger the whole 3
+seconds and stops at 200 px. "Released at" catches up when Angular is free. "Fade it" dims the box, and
+"3 × 14" shows 42. Below: tap to dim, the count of taps, "Fade out" and "Bring back". Drag the chip: it follows
+the finger, and the last phase reads `onEnd`, on every drag. Tap "Inspect the box": the line below it should
+read `attribute worklet, names true, items 4, scrollTo ok, text width true, border 2px` (a fraction on
+Android), the box fades in with a border, and its list scrolls. Run a production build too: worklet ids come
+from function names.
 
-**`product-detail`.** The official tutorial. Swipe each carousel: the page follows the finger and
-snaps with its own timing (`easeInOut` above, slower and linear below), and each row of dots
-follows its own carousel. Tap a dot: the carousel jumps there. A short or slow swipe snaps back.
-
-**`gallery`.** The official Gallery tutorial. The waterfall starts scrolling by itself
-(`autoScroll` through `invoke`), in two columns of different heights. Two scrollbars follow it: the
-left one from `(scroll)` on the Background Thread, the right one from a worklet on the Main Thread.
-Drag the list fast: the right one keeps up and the left one trails. Tap a heart: it turns red with
-two ripples.
-
-**`projection`.** Both slots project, and a `(tap)` from the consumer's template works
-inside the card.
-
-**`styling`.** The parent-state switch restyles its children at first render and on every
-tap. Sass output renders.
-
-**`tailwind`.** One card per family of utilities: colours, typography, shape (rounding, borders,
-opacity, shadows), flex layout and transforms. Then classes that change at runtime: the counter, the
-On/Off row, and the progress bar's width steps.
-
-**`responsive`.** Portrait and landscape re-evaluate in place. Width and resolution chips.
-Dark mode follows the host's `theme` global prop. Open question: what a 3.9 engine does
-with the stylesheet.
-
-**`primitives`.** `<svg>`, `<frame>` (needs a host that hands it a bundle), `<overlay>` (close
-button, backdrop, Android back key, no error 2298), `<refresh>`, `<viewpager>` swipe and
-buttons, `<scroll-coordinator>` collapse and expand inside the page's scroller, `<blur-view>`,
-`<webview>`, `<video>`, which starts muted, with a button to turn the sound on. Pull-to-refresh and a
-real swipe need a finger: both work on a real iPhone (2026-11-10). `<title-bar-view>` is desktop-only: mounting it on mobile raises LynxError 990100,
-`ui not found`, and carries on.
-
-**`media`.** The video shows its first frame and plays on `play()`. `playing`, `paused`,
-`ended`, `timeupdate` fire and drive the progress bar. The mp3 plays through the hidden
-`<video>`. Reload with Autoplay on starts the new source; with it off, the video waits on its
-first frame. On a real iPhone, Autoplay had done nothing at first: Reload didn't change the
-source, and the toggle only set an attribute Lynx doesn't have. Fixed and confirmed there.
-
-**`ui-gallery`.** Draggable, Swiper, Sheet, SwipeAction and Sortable with a finger: the page
-doesn't scroll underneath. FeedList's pull and load-more. Since 2026-11-20 the five drags run on
+**`ui-gallery`.** Drag, Swiper, Sheet, Swipe to delete and Reorder with a finger: the page
+doesn't scroll underneath. Feed's pull and load-more. Since 2026-11-20 the five drags run on
 the Main Thread ([UI gallery](../advanced/ui-gallery.md)): each was dragged on the iOS simulator, the
 Android emulator and, on 2026-12-08, a real iPhone (engine 3.9, driven by XCUITest).
+
+**`elements`.**
+
+- **Graphics.** The ring follows its number, the mountains load from a file, `<blur-view>` blurs in each of
+  its effects.
+- **Containers.** `<overlay>` closes by its button, its backdrop and Android's back key, with no error 2298.
+  `<refresh>` with a finger. `<viewpager>` by swipe and by button. `<scroll-coordinator>` collapses and expands inside
+  the page's scroller.
+- **Media.** The video shows its first frame and plays on `play()`. `playing`, `paused`,
+  `ended`, `timeupdate` fire and drive the progress bar. The mp3 plays through the hidden
+  `<video>`. Reload with Autoplay on starts the new source; with it off, the video waits on its
+  first frame. On a real iPhone, Autoplay had done nothing at first: Reload didn't change the
+  source, and the toggle only set an attribute Lynx doesn't have. Fixed and confirmed there.
+- **Web page.** `<webview>` loads both pages and reports them.
+
+**`components`.**
+
+- **Slots.** Both slots project, and a `(tap)` from the consumer's template works
+  inside the card.
+- **Loaded later.** `npm run dev`, which builds the remote bundle first. Load the remote card,
+  tap its button, load it again. On a phone, a slow connection and a dropped one (Network Link
+  Conditioner): it should fail with the engine's reason, not hang, and load on the retry.
+- **Hot swap.** On the dev server, with the app open and visible, edit `CounterCard`'s template and
+  save: the text changes in place and the counter survives. Save again: it chains. A logic edit isn't
+  applied. With Explorer's Lynx DevTool switch on, the page reloads by itself, with or without the
+  desktop app (Explorer shows "Start to download & reload…"; iOS simulator, 2026-11-09 and 2026-11-10).
+  With the switch off, the console says to reopen the page.
+
+**`styling`.**
+
+- **Sass.** The parent-state switch restyles its children at first render and on every
+  tap. Sass output renders.
+- **Tailwind.** One card per family of utilities: colours, typography, shape (rounding, borders,
+  opacity, shadows), flex layout and transforms. Then classes that change at runtime: the counter, the
+  On/Off row, and the progress bar's width steps.
+- **Responsive.** Portrait and landscape re-evaluate in place. Width and resolution chips.
+  Dark mode follows the host's `theme` global prop. Open question: what a 3.9 engine does
+  with the stylesheet.
+
+**`compute`.**
+
+- **Water and 3D skeleton.** Only a phone's frame rate means anything: sustained
+  frame rate, no thermal stall after a minute, rain toggled repeatedly with no leak. The glTF model
+  loads over the network.
+- **Game of Life.** The grid animates and the generation climbs. The subtitle says which kernel ran: the
+  WASM module, or on a real iPhone the same rules in JavaScript.
+
+**`device-security`.** In a host app that links the packages: [Biometrics](../native/biometrics.md#what-has-been-run)
+and [Secure storage](../native/secure-storage.md#what-has-been-run) say what to try. In Lynx Explorer both tabs
+say `unavailable`.
 
 **`accessibility`.** VoiceOver and TalkBack: heading, avatar label, divider skipped, progress
 bar and value, Follow button and changing label, message row's custom actions, stepper
@@ -713,23 +740,6 @@ swipe-to-adjust is a known engine gap: see [Accessibility](../guide/accessibilit
 shows its own strings, the interpolated greeting keeps the name, and the button's reply is
 translated too. The locale is fixed when the bundle is built, so the phone's language changes
 nothing.
-
-**`dynamic-component`.** `npm run dev`, which builds the remote bundle first. Load the remote card,
-tap its button, load it again. On a phone, a slow connection and a dropped one (Network Link
-Conditioner): it should fail with the engine's reason, not hang, and load on the retry.
-
-**`hot-swap`.** On the dev server, with the app open and visible, edit `CounterCard`'s template and
-save: the text changes in place and the counter survives. Save again: it chains. A logic edit isn't
-applied. With Explorer's Lynx DevTool switch on, the page reloads by itself, with or without the
-desktop app (Explorer shows "Start to download & reload…"; iOS simulator, 2026-11-09 and 2026-11-10).
-With the switch off, the console says to reopen the page.
-
-**`wasm-life`.** The grid animates and the generation climbs. The subtitle says which kernel ran: the
-WASM module, or on a real iPhone the same rules in JavaScript.
-
-**`threejs-water`, `threejs-rpg-skeleton`.** Only a phone's frame rate means anything: sustained
-frame rate, no thermal stall after a minute, rain toggled repeatedly with no leak. The glTF model
-loads over the network.
 
 **`genui`.** The offline planner end to end, with a slider, number fields and the results chart.
 With a key: streaming builds the screen progressively. Typing on the native keyboard. The A2UI
@@ -748,18 +758,20 @@ and OpenUI tabs.
   reaches `accessibilityIncrement`.
 - **A production build's lazy routes and assets need `output.assetPrefix`**: the device has no base
   URL to resolve them against.
+- **`Number.toLocaleString('en-US')` doesn't group digits on Android**, on Explorer 4.3: 10,000 came out as `10000`.
+  iOS groups them. Group them yourself, or use Angular's `DecimalPipe`, which brings its own locale data.
 - **Lynx's Background-Thread `URL` is partial** on Explorer 4.2, on both platforms' builds tested:
   `origin` and `pathname` are `undefined`. `es-polyfills.ts` replaces it, because Angular 22's router
   depends on them ([Routing](../guide/routing.md)).
 - **Writing a style to a flattened view stops its native gesture** on Android, on Explorer 4.2.
   `[lynxGesture]` turns `flatten` off for this ([Gestures](../main-thread/gestures.md)).
 - **A real iPhone has no `WebAssembly`.** Explorer runs JavaScriptCore there, and iOS lets it compile
-  code only in Apple's browser, so the global is missing: `wasm-life` threw `ReferenceError` on open.
+  code only in Apple's browser, so the global is missing: the Game of Life example threw `ReferenceError` on open.
   The iOS simulator runs on the Mac, which has it, and Android's PrimJS has it. Ship a JavaScript
-  fallback, as `wasm-life` now does.
+  fallback, as `examples/compute` now does.
 - **`@media` isn't reliably re-evaluated when an iOS device rotates**, on Explorer 4.2: the page resizes,
   and the queries kept their old result on a real iPhone and in one simulator run, and updated in a
-  later one. To follow rotation, measure: `examples/responsive` sets its columns from the page's
+  later one. To follow rotation, measure: the Responsive tab of `examples/styling` sets its columns from the page's
   `(layoutchange)`, which follows it on both runs. On Android, Explorer recreates the page on
   rotation, so the queries are right and the app's state resets ([Styling](../guide/styling.md)).
 - **`blur-radius` does nothing with `blur-effect="glass"`** on iOS 26: the engine makes a `UIGlassEffect`,
@@ -771,7 +783,7 @@ and OpenUI tabs.
   `break by next selectTab` or `selectTab break by touch`. Without a `fail` callback on the `invoke`, a
   dev build reports that as LynxError 20100. Production builds stay silent.
 - **`<input>` doesn't avoid the keyboard on its own,** as Lynx's docs say. Move the content yourself by
-  the height in `keyboardstatuschanged`, through `LynxGlobalEvents`: see `examples/lynx-forms`. Explorer 4.2,
+  the height in `keyboardstatuschanged`, through `LynxGlobalEvents`: see the Keyboard tab of `examples/forms`. Explorer 4.2,
   iOS simulator and Android emulator, and a real iPhone.
 - **`(confirm)` needs `confirm-type` on Android.** Without it, Return does nothing
   ([Events](../guide/events.md)).
@@ -781,7 +793,7 @@ and OpenUI tabs.
   the player has already stopped, so the pause raises no `paused`, and about 170 ms later Explorer's loop
   starts it playing again. A pause sent from `(looped)` loses every time. Not yet tried on Android.
 - **`<video>` fires both `pause` and `paused` on iOS**, and only one on Android, so binding both, as
-  `examples/media` does, counts a pause twice on iOS.
+  `examples/elements` does, counts a pause twice on iOS.
 - **Explorer keeps images on disk between launches,** on both platforms, so a repeated URL loads without
   a request. Change the URL to prove a fresh load.
 - **Log lines that don't mean a failure:** `[List] Fail to erase item holder` when `LynxVirtualFor`
@@ -791,11 +803,11 @@ and OpenUI tabs.
 ### Example smoke run
 
 Every app in `examples/` has a flow, `example-<name>`: open its bundle, wait for its first screen, do one thing
-on it and see the result. `examples.mjs` builds each one into `<dist>/examples/<name>/` through
+on each of its tabs and see the result. `examples.mjs` builds each one into `<dist>/examples/<name>/` through
 `lynx.config.example.ts`, which loads the example's own config and changes only where it writes: never the
-example's `dist/`, which a dev server may be running from. `dynamic-component` also builds its two producer
-bundles there. The flows are generated by `node examples-flow.mjs` from a table of first-screen text and one
-interaction per example; the script stops if an
+example's `dist/`, which a dev server may be running from. `components` also builds its two producer
+bundles there. The flows are generated by `node examples-flow.mjs` from a table of first-screen text and
+interactions per example; the script stops if an
 example has no row. Nothing here tests an example's features: that is what the screens above are for. It
 catches an example that stopped building, opening or answering a tap.
 

@@ -9,6 +9,11 @@ fields and choices pre-filled from what you said. After a few rounds it shows
 how big a pot you need and how much to invest every month, under pessimistic,
 base and optimistic markets, with live what-if sliders.
 
+<img src="../../docs/images/examples/genui.jpg" width="240" alt="The planner asks what your retirement looks like, with sliders and choices to answer">
+
+**Use it for:** assistants that answer with a form, a chart or a choice instead of a paragraph, and screens your
+server decides.
+
 Two protocol demos sit alongside it as extra tabs: **A2UI** (JSON messages) and
 **OpenUI** (streamed UI language), both on canned agents.
 
@@ -201,8 +206,8 @@ sections, so the pins survive it. What came with Lynx 4 (4.0.3 since 2026-12-17)
 
 - **It links [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics) and
   [`ng-lynx-secure-storage`](../../packages/ng-lynx-secure-storage)** through Lynx Autolink. The
-  planner doesn't use them; [`examples/biometrics`](../biometrics) and
-  [`examples/secure-storage`](../secure-storage) are tested in this host.
+  planner doesn't use them; [`examples/device-security`](../device-security) is
+  tested in this host.
 - **`<animax-view>` (Lottie) works.** The `AnimaX` pod needs a 4.0 engine, and
   its Lynx bridge ships in XElement only from 4.2, so the bridge is vendored
   from Lynx's 4.1.0 tag as a local pod, `ios/LocalPods/LynxAnimaXBridge`.

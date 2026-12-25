@@ -156,7 +156,7 @@ pluginAngularLynx({ workletRuntime: true });
 
 The reason to is `<lynx-slider>`, which then drags on the Main Thread
 ([Forms](../guide/forms.md#lynxslider)). It costs about 9 kB of Lynx bundle
-(4.5 kB gzipped), measured on `examples/ng-forms`, which is why it's off by
+(4.5 kB gzipped), measured on a sign-up form, which is why it's off by
 default. `false`, the default, doesn't remove the runtime from an app that needs
 it. A dynamic component never gets it: its Main-Thread part is a stub, and its
 host provides the runtime or doesn't.

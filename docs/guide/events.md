@@ -127,7 +127,7 @@ Lynx fires `confirm` when the user presses the keyboard's submit/return key on a
 `confirm` never fires (Explorer 4.2, emulator). With it, Return fires `confirm` and
 closes the keyboard.
 
-See `examples/lynx-forms`.
+See [`examples/forms`](../../examples/forms), the Keyboard tab.
 
 ### Pasted or typed
 

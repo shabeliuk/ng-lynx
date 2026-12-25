@@ -1,8 +1,8 @@
 // Runs the native packages on an Android emulator, in android-host/: Lynx Explorer has no way to
-// link them: ng-lynx-biometrics and ng-lynx-secure-storage, through their examples.
+// link them: ng-lynx-biometrics and ng-lynx-secure-storage, through examples/device-security.
 // See docs/contributing/device-testing.md.
 //
-// Usage:  node android-host.mjs [--device <serial>] [--lynx <version>] [--only <example>] [--build-only]
+// Usage:  node android-host.mjs [--device <serial>] [--lynx <version>] [--only <tab>] [--build-only]
 //
 // Build ng-lynx and both packages before this, and boot an emulator with no screen lock.
 // Fingers can only be sent to an emulator. The run sets a PIN and enrols fingers, and removes
@@ -35,9 +35,10 @@ const PIN = '1111';
 const MINE = 1; // the finger enrolled below
 const SECOND = 2; // enrolled later, by whoever learned the PIN
 const OTHER = 7;
-const EXAMPLES = ['biometrics', 'secure-storage'];
-if (args.only && !EXAMPLES.includes(args.only)) throw new Error(`--only takes ${EXAMPLES.join(' or ')}`);
-const examples = args.only ? [args.only] : EXAMPLES;
+const EXAMPLE = 'device-security';
+const TABS = ['biometrics', 'storage']; // the ids in the example's app.component.ts
+if (args.only && !TABS.includes(args.only)) throw new Error(`--only takes ${TABS.join(' or ')}`);
+const tabs = args.only ? [args.only] : TABS;
 
 console.log('Building the host app');
 const apk = buildAndroidHost({ lynxVersion: args.lynx });
@@ -122,8 +123,8 @@ async function enrolFinger(which) {
   await tap('DONE', 'Done');
 }
 
-function openExample(example) {
-  const link = `nglynx://open?url=http://127.0.0.1:${PORT}/${exampleBundle(example)}.lynx.bundle`;
+function openTab(tab) {
+  const link = `nglynx://open?url=${encodeURIComponent(`http://127.0.0.1:${PORT}/${exampleBundle(EXAMPLE)}.lynx.bundle?tab=${tab}`)}`;
   shell('am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', `'${link}'`, HOST);
 }
 
@@ -156,7 +157,7 @@ async function lockOut() {
 }
 
 async function biometricsBeforeEnrolling() {
-  openExample('biometrics');
+  openTab('biometrics');
   await check('nothing set up', undefined, 'Sensor: fingerprint', 'Status: notEnrolled', 'Passcode set: no');
   await check('no finger, no PIN', () => tap(CONFIRM), 'Result: notEnrolled');
   setPin();
@@ -168,7 +169,7 @@ async function biometricsBeforeEnrolling() {
 }
 
 async function biometrics() {
-  openExample('biometrics');
+  openTab('biometrics');
   await check('a finger enrolled', undefined, 'Status: ready');
   await check('the right finger', async () => {
     await prompted(CONFIRM);
@@ -191,7 +192,7 @@ async function biometrics() {
   }, 'Result: canceled');
   await check('another page while a prompt is open', async () => {
     await prompted(CONFIRM);
-    openExample('biometrics');
+    openTab('biometrics');
     await find(['Result: nothing asked yet']);
     if (promptOpen()) throw new Error('The prompt outlived its page.');
     await prompted(CONFIRM);
@@ -217,11 +218,11 @@ const SAVE_TOKEN = 'Save the token behind biometrics';
 const READ_TOKEN = 'Read the token';
 function restartStorage() {
   shell('am', 'force-stop', HOST);
-  openExample('secure-storage');
+  openTab('storage');
 }
 
 async function storageWithoutBiometrics() {
-  openExample('secure-storage');
+  openTab('storage');
   await check('storage: empty', undefined, 'Stored: nothing');
   await check('storage: a value', () => tap('Save the note'), 'Result: note saved', 'Stored: note');
   await check('storage: nothing behind biometrics without a finger', () => tap(SAVE_TOKEN), 'Result: notEnrolled', 'Stored: note');
@@ -264,7 +265,7 @@ async function storage() {
   }, 'Result: lockout', 'Stored: note and token');
   await check('storage: another finger ends the token, not the note', async () => {
     await enrolFinger(SECOND);
-    openExample('secure-storage');
+    openTab('storage');
     await find(['Stored: note']);
     await tap(READ_TOKEN);
     await find(['Result: no token']);
@@ -279,12 +280,12 @@ async function storage() {
   await check('storage: removing everything', () => tap('Remove everything'), 'Result: all removed', 'Stored: nothing');
 }
 
-console.log('Building the examples');
+console.log('Building the example');
 const dist = mkdtempSync(path.join(tmpdir(), 'ng-lynx-host-'));
 let server;
 let pinSet = false;
 try {
-  for (const example of examples) buildExample(example, { NODE_ENV: 'production', DO_NOT_TRACK: '1', DEVICE_TESTS_DIST: dist, DEVICE_TESTS_NO_FLATTEN: 'true' });
+  buildExample(EXAMPLE, { NODE_ENV: 'production', DO_NOT_TRACK: '1', DEVICE_TESTS_DIST: dist, DEVICE_TESTS_NO_FLATTEN: 'true' });
   server = await serve(dist, PORT);
   console.log(`Running on ${id}`);
   adb('-s', id, 'install', '-r', apk);
@@ -295,12 +296,12 @@ try {
   shell('input', 'keyevent', 'WAKEUP');
   shell('wm', 'dismiss-keyguard');
 
-  if (examples.includes('secure-storage')) await storageWithoutBiometrics();
-  if (examples.includes('biometrics')) await biometricsBeforeEnrolling();
+  if (tabs.includes('storage')) await storageWithoutBiometrics();
+  if (tabs.includes('biometrics')) await biometricsBeforeEnrolling();
   else setPin();
   await enrolFinger(MINE);
-  if (examples.includes('biometrics')) await biometrics();
-  if (examples.includes('secure-storage')) await storage();
+  if (tabs.includes('biometrics')) await biometrics();
+  if (tabs.includes('storage')) await storage();
 
   const crash = adb('-s', id, 'logcat', '-d', '-b', 'crash').split('\n').filter((line) => line.includes(HOST));
   if (crash.length) {

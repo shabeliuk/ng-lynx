@@ -24,7 +24,7 @@ animate snaps with `lynxTween`, so a drag never waits for the Background
 Thread, however busy it is. Angular hears only results, through a
 `backgroundFunction`: the box's position for Draggable's label, the page for
 Swiper's dots, "close" for Sheet, the new order for Sortable. This is the
-pattern of [`examples/product-detail`](../../examples/product-detail), from the
+pattern of the swiper in [`examples/shop`](../../examples/shop), from the
 official tutorial; see [Worklets](../main-thread/worklets.md).
 
 The demos used to send every `touchmove` to the Background Thread, update a
@@ -123,7 +123,7 @@ deliberate. Two things cover what a portal is for:
 - **A layer above everything, clipping included**: put an `<overlay>` in the
   template, wherever it's convenient. It is its own native layer, so a scroll
   container or a `overflow: hidden` ancestor doesn't clip it, and it needs no
-  move into another parent. `examples/primitives` has the shape that works on
+  move into another parent. `examples/elements` has the shape that works on
   Android and iOS (the overlay is `position: fixed`, its one child is a
   full-size backdrop, the card sits inside it, and an `@if` around the whole
   element removes it when closed). It needs engine 3.5 or later.

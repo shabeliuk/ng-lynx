@@ -1,0 +1,207 @@
+/*
+ * What an engine without @media shows comes first: a complete light page in one column. The
+ * @media blocks below only override it.
+ */
+.responsive {
+  border-radius: 16px;
+  background-color: #eef1f8;
+}
+
+.rs-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.rs-note {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.rs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
+
+.rs-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.rs-text {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.rs-row {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.rs-chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: #e5e7eb;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.rs-tiles {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.rs-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  margin-bottom: 10px;
+  padding-left: 14px;
+  border-radius: 10px;
+  background-color: #dbeafe;
+}
+
+/* Columns come from the measured size, not @media, so they
+ * follow an iOS rotation too. */
+.rs-half {
+  width: 49%;
+}
+
+.rs-third {
+  width: 32%;
+}
+
+.rs-tile-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+/*
+ * `all` always matches: if @media works at all, the note goes away. Collapsed
+ * rather than `display: none`: on engine 4.1 (Lynx Explorer, iOS simulator) a
+ * hidden <text>, or a <text> inside a hidden <view>, still had its text painted
+ * at the parent's top-left corner. A zero-height clipping wrapper leaves the
+ * text laid out normally and simply cut off.
+ */
+@media all {
+  .rs-fallback {
+    height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (orientation: portrait) {
+  .rs-portrait {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (orientation: landscape) {
+  .rs-landscape {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 599px) {
+  .rs-narrow {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (min-width: 600px) {
+  .rs-wide {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (max-resolution: 2.99dppx) {
+  .rs-2x {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (min-resolution: 3dppx) {
+  .rs-3x {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+/*
+ * The engine's colour scheme is `light` until the host app reports the
+ * system's (Lynx's UpdateColorScheme), so whether this ever matches depends
+ * on the host.
+ */
+@media (prefers-color-scheme: light) {
+  .rs-light {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .rs-dark {
+    background-color: #2563eb;
+    color: #ffffff;
+  }
+
+  .responsive {
+    background-color: #161d36;
+  }
+
+  .rs-card {
+    background-color: #232c4d;
+  }
+
+  .rs-title {
+    color: #f4f6fb;
+  }
+
+  .rs-text {
+    color: #9aa3b8;
+  }
+}
+
+/*
+ * The host theme (responsive.component.ts). The dark palette is the same as the
+ * prefers-color-scheme block above, keyed on a class the page gets from the
+ * host's global props. The class lands after the cards exist, and Lynx
+ * re-matches these descendant rules because enableCSSInvalidation is on.
+ */
+.rs-on {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.theme-dark {
+  background-color: #161d36;
+}
+
+.theme-dark .rs-card {
+  background-color: #232c4d;
+}
+
+.theme-dark .rs-title {
+  color: #f4f6fb;
+}
+
+.theme-dark .rs-text {
+  color: #9aa3b8;
+}

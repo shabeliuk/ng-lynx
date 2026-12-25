@@ -57,6 +57,14 @@ declare var lynx:
   | null
   | undefined;
 
+function sameItems<T>(a: readonly T[], b: readonly T[]): boolean {
+  return a.length === b.length && a.every((item, i) => item === b[i]);
+}
+
+function sameSizes(a: LazyRows['sizes'], b: LazyRows['sizes']): boolean {
+  return a === b || (Array.isArray(a) && Array.isArray(b) && sameItems(a, b));
+}
+
 /** Template context for `*lynxLazyFor`, shaped like `@for`'s. @experimental */
 export class LynxLazyForContext<T> {
   constructor(
@@ -179,6 +187,8 @@ export class LynxLazyFor<T> implements DoCheck, OnDestroy {
   private attached = false;
   private version = 0;
   private sentSize: unknown;
+  /** The rows the Main Thread was last told about. */
+  private announced: LazyRows | undefined;
   private windowStart = 0;
   private windowEnd = 0;
   private readonly built = new Map<string, BuiltRow<T>>();
@@ -290,12 +300,18 @@ export class LynxLazyFor<T> implements DoCheck, OnDestroy {
     lazyLists.set(parent.id, this as LynxLazyFor<unknown>);
   }
 
-  /** Tell the Main Thread every row's key and size. */
+  /**
+   * Tell the Main Thread every row's key and size, unless it knows them already: new
+   * values in a row change neither, and for a long list this is most of the batch.
+   */
   private announce(): void {
     const size = this.lynxLazyForEstimatedSize;
+    const sizes = typeof size === 'function' ? this.items.map((row, i) => size(i, row)) : size;
+    const known = this.announced;
+    if (known && sameItems(known.keys, this.keys) && sameSizes(known.sizes, sizes)) return;
     const rows: LazyRows = { version: ++this.version, keys: this.keys };
-    if (typeof size === 'number') rows.sizes = size;
-    else if (typeof size === 'function') rows.sizes = this.items.map((row, i) => size(i, row));
+    if (sizes != null) rows.sizes = sizes;
+    this.announced = rows;
     this.renderer.setProperty(this.list, LAZY_ROWS_ATTR, rows);
   }
 

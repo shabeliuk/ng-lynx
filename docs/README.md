@@ -8,6 +8,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 
 | I want to… | Read |
 | --- | --- |
+| see what I can build, and copy a working app | [Examples](../examples/README.md) |
 | start a new app, or add ng-lynx to one I have | [Getting started](start/getting-started.md), [Scaffolding](start/scaffolding.md) |
 | change the build: plugin options, polyfills, JIT, Sass, Tailwind | [Build integration](contributing/build-integration.md), [Styling](guide/styling.md) |
 | get Lynx's elements and events typed in templates | [Typed templates](guide/typed-templates.md) |
@@ -19,7 +20,8 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 | follow a finger, or animate | [Gestures](main-thread/gestures.md), [Animations](main-thread/animations.md), [Worklets](main-thread/worklets.md) |
 | measure, scroll or focus an element | [Element queries](guide/element-queries.md) |
 | know when something is on screen | [Visibility](guide/visibility.md) |
-| show the first frame sooner | [First screen](main-thread/first-screen.md), [Performance](guide/performance.md) |
+| keep the app smooth, or see what two threads change | [Performance](guide/performance.md) |
+| show the first frame sooner | [First screen](main-thread/first-screen.md) |
 | get data from the host app, or know when the app goes to the background | [Host data](native/host-data.md), [App events](native/app-events.md) |
 | call native code | [Native modules](native/native-modules.md) |
 | confirm the person with Face ID or a fingerprint | [Biometrics](native/biometrics.md) |
@@ -56,7 +58,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 - [Visibility](guide/visibility.md)
 - [Testing](guide/testing.md)
 - [Debugging](guide/debugging.md)
-- [Performance API](guide/performance.md)
+- [Performance](guide/performance.md): two threads measured, what to do with it, and the performance API
 
 **[main-thread/](main-thread)**: motion, and code on the UI thread
 

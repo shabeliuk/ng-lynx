@@ -86,14 +86,14 @@ export class SwipeRowComponent {
   imports: [LYNX_ELEMENTS, SwipeRowComponent],
   template: `
     <view class="demo-card">
-      <text class="demo-title">SwipeAction</text>
-      <text class="demo-desc">Swipe a row left to reveal Delete.</text>
+      <text class="demo-heading">Swipe to delete</text>
+      <text class="demo-text">Swipe a row left to reveal Delete.</text>
 
       <view class="swipe-list">
         @for (row of rows(); track row.id) {
           <swipe-row [label]="row.label" [openRow]="openRow" (delete)="deleteRow(row.id)" />
         } @empty {
-          <text class="demo-desc">No rows left — reload to reset.</text>
+          <text class="demo-text">All gone.</text>
         }
       </view>
     </view>

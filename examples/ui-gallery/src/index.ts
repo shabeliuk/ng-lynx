@@ -1,5 +1,6 @@
 import { bootstrapLynxApplication } from 'ng-lynx';
 
+import 'ng-lynx-example-kit/demo.css';
 import './app.css';
 import { AppComponent } from './app.component.js';
 

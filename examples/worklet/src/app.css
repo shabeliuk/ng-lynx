@@ -1,162 +1,69 @@
-.app {
-  height: 100%;
+.first {
+  margin-top: 0;
+}
+
+.last {
+  margin-bottom: 40px;
+}
+
+.inline-host {
   display: flex;
   flex-direction: column;
-  /* Static top buffer for the status bar / Dynamic Island — see hello-world's
-   * app.css for why this isn't a measured safe-area-inset value. With 16px the
-   * title ran under the clock on an iPhone in full screen. */
-  padding: 56px 24px 24px;
-  background-color: #0b1021;
 }
 
-.title {
-  font-size: 22px;
-  font-weight: bold;
-  color: #ffffff;
-  margin-bottom: 8px;
+/* 80px wider than MAX in inline-playground.component.ts: the box is 80px wide itself. */
+.track {
+  width: 280px;
+  height: 80px;
+  border-radius: 16px;
+  background-color: #232c4d;
 }
 
-.description {
-  font-size: 13px;
-  line-height: 18px;
-  color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 24px;
-}
-
-.card {
+.handle {
+  display: flex;
   align-items: center;
   justify-content: center;
-  height: 120px;
+  width: 80px;
+  height: 80px;
   border-radius: 16px;
-  background-color: #dd0031;
+  background-color: #4f8cff;
 }
 
-.card-label {
-  font-size: 16px;
-  color: #ffffff;
-}
-
-.reset {
+.box {
+  display: flex;
   align-items: center;
-  padding: 12px;
-  margin-top: 14px;
-  border-radius: 12px;
-  background-color: #1f2a44;
-}
-
-.reset-label {
-  font-size: 14px;
-  color: #ffffff;
-}
-
-.fade {
-  align-items: center;
-  padding: 12px;
-  margin-top: 14px;
-  border-radius: 12px;
-  background-color: #2a1f44;
-}
-
-.fade-label {
-  font-size: 14px;
-  color: #ffffff;
-}
-
-.count {
-  margin-top: 20px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.7);
+  justify-content: center;
+  height: 90px;
+  margin-top: 10px;
+  border-radius: 16px;
+  background-color: #4f8cff;
 }
 
 .chip {
+  display: flex;
   align-items: center;
   justify-content: center;
-  height: 64px;
-  margin-top: 16px;
-  border-radius: 16px;
-  background-color: #3d5a80;
+  width: 170px;
+  height: 56px;
+  margin-top: 10px;
+  border-radius: 28px;
+  background-color: #4f8cff;
 }
 
-.chip-label {
-  font-size: 15px;
-  color: #ffffff;
-}
-
-.gesture-log {
-  margin-top: 8px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.6);
-}
-
+/* worklets.ts finds these three by their class names. */
 .api-box {
-  margin-top: 16px;
+  margin-top: 10px;
   padding: 10px 12px;
   border-radius: 12px;
-  background-color: #1f2a44;
-}
-
-.api-label {
-  font-size: 14px;
-  color: #ffffff;
+  background-color: #232c4d;
 }
 
 .api-scroll {
   height: 44px;
-  margin-top: 6px;
 }
 
 .api-item {
-  font-size: 13px;
-  line-height: 22px;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-/* Inline 'main thread' functions (inline-playground.component.ts). */
-.inline-host {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-}
-
-.inline-panel {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  border-radius: 12px;
-  background-color: #14203a;
-}
-
-.inline-title {
-  font-size: 15px;
-  font-weight: bold;
-  color: #ffffff;
-  margin-bottom: 8px;
-}
-
-.inline-box {
-  width: 80px;
-  height: 80px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px;
-  background-color: #3a7bd5;
-}
-
-.inline-button {
-  align-items: center;
-  padding: 10px;
-  margin-top: 8px;
-  border-radius: 10px;
-  background-color: #2a1f44;
-}
-
-.inline-label {
   font-size: 14px;
+  line-height: 22px;
   color: #ffffff;
-}
-
-.inline-line {
-  font-size: 13px;
-  color: #ffffff;
-  margin-top: 8px;
 }

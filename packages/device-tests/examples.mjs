@@ -14,7 +14,7 @@ export const EXAMPLES = readdirSync(root)
   .sort();
 
 /** Bundles an example loads at run time, built into the same folder before its app. */
-const PRODUCERS = { 'dynamic-component': ['lynx.config.producer.ts', 'lynx.config.producer-fetch.ts'] };
+const PRODUCERS = { components: ['lynx.config.producer.ts', 'lynx.config.producer-fetch.ts'] };
 
 /** The path a flow opens: the example's own `main` bundle. */
 export const exampleBundle = (name) => `examples/${name}/main`;

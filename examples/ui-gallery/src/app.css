@@ -1,96 +1,40 @@
 :root {
-  --bg: #0f1420;
-  --card-bg: #1b2233;
-  --card-bg-raised: #232c40;
-  --border: #33405c;
-  --accent: #4f7cff;
-  --accent-2: #e5484d;
-  --text: #f4f6fb;
-  --text-muted: #8b93a7;
+  --card-bg-raised: #232c4d;
+  --border: #2b3560;
+  --accent: #4f8cff;
+  --accent-2: #dd0031;
+  --text: #ffffff;
+  --text-muted: #9aa5c4;
 }
 
-.app {
+.cards {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
-  height: 100%;
+  padding-bottom: 40px;
 }
 
-.app-header {
-  display: flex;
-  flex-direction: column;
-  /* Static top buffer for the status bar / Dynamic Island, as in the other
-   * examples: see hello-world's app.css for why it isn't a measured inset. With
-   * 24px the title ran under the clock on an iPhone in full screen. */
-  padding: 56px 20px 12px 20px;
-  gap: 4px;
-}
-
-.app-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.app-subtitle {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.app-scroll {
-  flex-grow: 1;
-  height: 100%;
-}
-
-.app-scroll-content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 8px 20px 40px 20px;
-}
-
-.demo-card {
-  display: flex;
-  flex-direction: column;
+/* Every card's content, with the same space between its parts. */
+.cards .demo-card {
   gap: 10px;
-  padding: 16px;
-  background-color: var(--card-bg);
-  border-radius: 16px;
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--border);
 }
 
-.demo-title {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-}
-
-.demo-desc {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
+/* A switch, or a small button. */
 .demo-toggle {
   display: flex;
   flex-direction: row;
   align-items: center;
-  padding: 8px 12px;
+  align-self: flex-start;
+  padding: 8px 14px;
   border-radius: 999px;
   background-color: var(--card-bg-raised);
-  border-width: 1px;
-  border-style: solid;
-  border-color: var(--border);
 }
 
 .demo-toggle-on {
   background-color: var(--accent);
-  border-color: var(--accent);
 }
 
 .demo-toggle-label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
 }
@@ -130,9 +74,6 @@
 }
 
 /* --- Swiper ----------------------------------------------------------------- */
-/* height: 220px (was 140px) — matches `.draggable-field`'s height; the photo
- * slides read as too small at 140px. `.swiper-photo`/`.swiper-content` are
- * both `100%` of this, so they scale with it automatically. */
 .swiper-viewport {
   display: flex;
   flex-direction: column;
@@ -218,7 +159,7 @@
 
 .swiper-content-body {
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 .swiper-content-row {
@@ -279,9 +220,6 @@
   background-color: rgba(0, 0, 0, 0.55);
 }
 
-/* padding-bottom: 56px (was 32px) — the panel read as cramped; more room
- * below the description text makes the whole sheet taller and gives the
- * drag-to-dismiss gesture more room to work with. */
 .sheet-panel {
   display: flex;
   flex-direction: column;
@@ -292,9 +230,6 @@
   border-top-right-radius: 20px;
 }
 
-/* Back to 10px (was briefly 20px) — that made the touch target bigger but
- * wasn't what was wanted; `.sheet-panel`'s extra bottom padding above is the
- * actual fix for "more room". */
 .sheet-handle-row {
   display: flex;
   flex-direction: column;

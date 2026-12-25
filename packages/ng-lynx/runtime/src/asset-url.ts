@@ -17,11 +17,11 @@
  *
  * The trap is that it works perfectly in the **web preview** — which does have
  * a document origin — so this only breaks once you run on a real engine, and
- * it tends to break *misleadingly*. When `examples/threejs-rpg-skeleton` loaded
- * an FBX, the rejected request still produced an (empty) buffer, so what
+ * it tends to break *misleadingly*. When an example loaded
+ * an FBX model, the rejected request still produced an (empty) buffer, so what
  * surfaced was `THREE.FBXLoader: Cannot find the version number for the file
  * given` — an error about the file's *contents*, pointing away from the real cause. In
- * `examples/primitives` a `<frame src="nested.lynx.bundle">` simply reported
+ * another, a `<frame src="nested.lynx.bundle">` simply reported
  * `bundle not loaded`. Three of this repo's own examples had the bug.
  *
  * ## What it resolves against

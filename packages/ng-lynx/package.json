@@ -2,7 +2,7 @@
   "name": "ng-lynx",
   "version": "1.4.0",
   "private": false,
-  "description": "Build native iOS and Android apps with Angular. An Angular renderer for the Lynx cross-platform engine: native UI, no WebView, signals, router, forms, and generative UI for AI agents (A2UI, OpenUI).",
+  "description": "Build native iOS and Android apps with Angular: live dashboards, shops, forms, AI screens. Angular runs on a background thread and Lynx draws native views on another, so the UI stays smooth while your app works. No WebView. Keep signals, router and forms.",
   "keywords": [
     "ng-lynx",
     "angular",
@@ -22,7 +22,11 @@
     "genui",
     "a2ui",
     "openui",
-    "server-driven-ui"
+    "server-driven-ui",
+    "performance",
+    "multithreading",
+    "zoneless",
+    "signals"
   ],
   "license": "Apache-2.0",
   "type": "module",

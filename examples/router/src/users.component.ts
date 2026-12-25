@@ -1,49 +1,29 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  NO_ERRORS_SCHEMA,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-interface User {
-  id: number;
-  name: string;
-}
+import { USERS } from './users.js';
 
 /**
- * Lists users; tapping one navigates to `/users/:id`.
- *
- * There's no `<a>`/`click` on Lynx, so `RouterLink` (which binds a `click`
- * listener) doesn't apply here — navigate imperatively from `(tap)` instead.
- * See docs/guide/routing.md.
+ * A list whose rows open `/users/:id`. `RouterLink` listens for a click, which Lynx doesn't have,
+ * so a `(tap)` calls the router instead.
  */
 @Component({
   selector: 'app-users',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [NO_ERRORS_SCHEMA],
+  imports: [LYNX_ELEMENTS],
+  host: { class: 'demo-body' },
   template: `
-    <view class="page">
-      <text class="title">Users</text>
-      @for (user of users; track user.id) {
-        <view class="row" (tap)="open(user.id)">
-          <text class="row-label">{{ user.name }}</text>
-        </view>
-      }
-    </view>
+    @for (user of users; track user.id) {
+      <view class="demo-card" (tap)="router.navigate(['/users', user.id])">
+        <text class="demo-heading">{{ user.name }}</text>
+        <text class="demo-text">{{ user.role }}</text>
+      </view>
+    }
   `,
 })
 export class UsersComponent {
-  private readonly router = inject(Router);
-
-  readonly users: User[] = [
-    { id: 1, name: 'Ada Lovelace' },
-    { id: 2, name: 'Alan Turing' },
-    { id: 3, name: 'Grace Hopper' },
-  ];
-
-  open(id: number): void {
-    this.router.navigate(['/users', id]);
-  }
+  protected readonly router = inject(Router);
+  protected readonly users = USERS;
 }

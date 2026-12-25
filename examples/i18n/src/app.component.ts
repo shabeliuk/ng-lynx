@@ -1,42 +1,31 @@
-import { ChangeDetectionStrategy, Component, computed, NO_ERRORS_SCHEMA, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { DemoShell } from 'ng-lynx-example-kit';
+import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 /**
- * `$localize` under this package's AOT build (`@ngtools/webpack`, not
- * Angular CLI's own builder — see docs/guide/i18n.md for why that distinction
- * matters here). Every message is a `$localize` tagged template literal
- * directly in component TypeScript code, rather than the declarative
- * `i18n="..."` template attribute — both forms work (a past bug once made
- * the attribute form silently stop rendering everything past the first
- * `i18n`-attributed element; see docs/guide/i18n.md for the root cause and fix).
- * This example sticks with `$localize` fields because the bundled extractor,
- * `ng-lynx-extract-i18n`, only scans `.ts` source for `$localize` calls
- * — see docs/guide/i18n.md.
+ * Every text is a `$localize` message with an id of its own (`@@title`). The build puts one
+ * language into each bundle, from `locales/uk.json`, so nothing is looked up on the phone.
  *
- * Every message below has an explicit custom id (`@@id`) — hand-authored
- * translations in `src/locales/*.json` key off exactly these ids, matching
- * what a real project would do whether or not it also uses the extraction
- * tooling (not used here — see docs/guide/i18n.md for why).
+ * The `i18n="@@title"` attribute in a template works too, and `ng-lynx-extract-i18n` collects
+ * both kinds. See docs/guide/i18n.md.
  */
 @Component({
   selector: 'app-root',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [NO_ERRORS_SCHEMA],
+  imports: [DemoShell, LYNX_ELEMENTS],
   template: `
-    <view class="app">
-      <text class="title">{{ title }}</text>
-      <text class="greeting">{{ greeting() }}</text>
-      <text class="subtitle">{{ subtitle }}</text>
-      <view class="btn" (tap)="sayHello()">
-        <text class="btn-label">{{ sayHelloButton }}</text>
+    <demo-shell [title]="title" [lead]="subtitle">
+      <view class="demo-card">
+        <text class="demo-heading">{{ greeting() }}</text>
+        <view class="demo-button" (tap)="sayHello()"><text class="demo-button-label">{{ sayHelloButton }}</text></view>
+        <text class="demo-status">{{ response() }}</text>
       </view>
-      <text class="response">{{ response() }}</text>
-
-      <view class="about">
-        <text class="about-language">{{ language }}</text>
-        <text class="about-body">{{ about }}</text>
+      <view class="demo-card">
+        <text class="demo-heading">{{ language }}</text>
+        <text class="demo-text">{{ about }}</text>
       </view>
-    </view>
+    </demo-shell>
   `,
 })
 export class AppComponent {

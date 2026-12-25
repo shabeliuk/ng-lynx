@@ -9,7 +9,7 @@ import '@angular/localize/init';
 
 import { bootstrapLynxApplication } from 'ng-lynx';
 
-import './app.css';
+import 'ng-lynx-example-kit/demo.css';
 import { AppComponent } from './app.component.js';
 
 bootstrapLynxApplication(AppComponent).catch((err) => {

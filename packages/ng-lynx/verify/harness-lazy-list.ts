@@ -9,6 +9,7 @@
  *  - the first batch builds 20 rows, and tells the list about all 10,000;
  *  - a jump far down shows empty cells, moves the window there, and fills them;
  *  - small scrolls inside the window build nothing; the window stays bounded;
+ *  - new values in a row don't announce the 10,000 rows again; new sizes do;
  *  - prepending and removing rows keep the list's keys equal to the data's;
  *  - a sort of every row, and a search that removes the rows on screen, never
  *    take an element off the list while the list still holds its cell (what
@@ -67,7 +68,7 @@ function makeRows(count: number): Row[] {
     <list class="lazy" list-type="single" span-count="1" scroll-orientation="vertical">
       @if (show()) {
         <list-item
-          *lynxLazyFor="let row of items(); trackBy: trackById; estimatedSize: 44; buffer: 10; initialCount: 20; let i = index"
+          *lynxLazyFor="let row of items(); trackBy: trackById; estimatedSize: rowSize(); buffer: 10; initialCount: 20; let i = index"
         >
           <text>{{ row.name }} #{{ i }}</text>
         </list-item>
@@ -86,6 +87,7 @@ export class TestComponent {
   @ViewChild(LynxLazyFor) lazy?: LynxLazyFor<Row>;
 
   readonly show = signal(true);
+  readonly rowSize = signal<number | ((index: number) => number)>(44);
   readonly showWeb = signal(false);
   readonly items = signal<Row[]>(makeRows(ROW_COUNT));
   readonly small = signal<Row[]>(makeRows(50));
@@ -169,6 +171,34 @@ async function main(): Promise<void> {
   await settle();
   assert(countCreates(opsSince(mark), 'list-item') === 0, `no rows built (got ${countCreates(opsSince(mark), 'list-item')})`);
   assert(native.emptyCells().length === 0, 'no empty cells');
+
+  console.log('\n=== new values in a row send that row, not the keys of all 10,000 ===');
+  mark = opsLogMark();
+  app.items.update((rows) => rows.map((row) => (row.id === 5005 ? { ...row, name: 'row 5005, updated' } : row)));
+  await settle();
+  const announced = (ops: unknown[]): number =>
+    decodeOps(ops).filter((r) => r.code === OP.SET_ATTR && r.args[1] === LAZY_ROWS_ATTR).length;
+  assert(announced(opsSince(mark)) === 0, `the rows aren't announced again (got ${announced(opsSince(mark))} announcements)`);
+  native.layout(5003, 5012);
+  assert(textOf(native.cell(5005)) === 'row 5005, updated #5005', `cell 5005 shows the new value (got "${textOf(native.cell(5005))}")`);
+  app.items.update((rows) => rows.map((row) => (row.id === 5005 ? { ...row, name: 'row 5005' } : row)));
+  await settle();
+
+  console.log('\n=== a new estimated size is announced, with the same keys ===');
+  mark = opsLogMark();
+  app.rowSize.set(() => 44);
+  await settle();
+  assert(announced(opsSince(mark)) === 1, `a size per row instead of one for all is announced (got ${announced(opsSince(mark))})`);
+  mark = opsLogMark();
+  app.rowSize.set(() => 44);
+  await settle();
+  assert(announced(opsSince(mark)) === 0, `another function with the same sizes isn't (got ${announced(opsSince(mark))})`);
+  mark = opsLogMark();
+  app.rowSize.set((index) => (index === 9000 ? 88 : 44));
+  await settle();
+  assert(announced(opsSince(mark)) === 1, `one row's new size is (got ${announced(opsSince(mark))})`);
+  app.rowSize.set(44);
+  await settle();
 
   console.log('\n=== scrolling past the margin moves the window in one step ===');
   native.layout(5012, 5021);

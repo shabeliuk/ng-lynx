@@ -1,0 +1,149 @@
+/*
+ * One look for every example. Import it in index.ts, before the example's own CSS.
+ *
+ *   page    #0b1021        card    #161d36        field, quiet button  #232c4d
+ *   text    #ffffff        muted   #9aa5c4        lines                #2b3560
+ *   action  #dd0031        chosen  #4f8cff        good  #3ddc97        note  #ffce54
+ */
+.demo {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Room for the status bar. Lynx has no env(safe-area-inset-top)
+   * (https://github.com/lynx-family/lynx/issues/299), so it's a fixed value that clears it on
+   * current phones. */
+  padding: 60px 20px 0;
+  background-color: #0b1021;
+}
+
+.demo-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.demo-lead {
+  margin-top: 4px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #9aa5c4;
+}
+
+.demo-tabs {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 14px;
+  padding: 3px;
+  border-radius: 12px;
+  background-color: #161d36;
+}
+
+.demo-tab {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.demo-tab-on {
+  background-color: #4f8cff;
+}
+
+.demo-tab-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* What's below the header: it fills the rest of the screen, and scrolls when it's a <scroll-view>. */
+.demo-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 0;
+}
+
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #161d36;
+}
+
+.demo-heading {
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.demo-text {
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa5c4;
+}
+
+.demo-value {
+  font-size: 15px;
+  line-height: 22px;
+  color: #ffffff;
+}
+
+/* What just happened: the line to watch after a tap. */
+.demo-status {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffce54;
+}
+
+.demo-label {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #9aa5c4;
+}
+
+/* The one main action of a card or screen. .demo-quiet is for the others beside it. */
+.demo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background-color: #dd0031;
+}
+
+.demo-quiet {
+  background-color: #232c4d;
+}
+
+.demo-off {
+  opacity: 0.45;
+}
+
+.demo-button-label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Two or three buttons in a row. */
+.demo-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+
+.demo-row .demo-button {
+  flex: 1;
+}

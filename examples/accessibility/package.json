@@ -1,6 +1,7 @@
 {
   "name": "ng-lynx-accessibility",
   "version": "0.0.0",
+  "description": "A profile screen for VoiceOver and TalkBack",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +13,8 @@
     "@angular/compiler": ">=21.2.28",
     "@angular/core": ">=21.2.28",
     "@angular/forms": ">=21.2.28",
-    "ng-lynx": "workspace:*"
+    "ng-lynx": "workspace:*",
+    "ng-lynx-example-kit": "workspace:*"
   },
   "devDependencies": {
     "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",

@@ -1,0 +1,31 @@
+{
+  "name": "ng-lynx-performance",
+  "version": "0.0.0",
+  "description": "Measure frames per second while the app is busy, on one thread and on two",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspeedy dev",
+    "build": "rspeedy build",
+    "preview": "rspeedy preview",
+    "bench": "node bench.mjs"
+  },
+  "dependencies": {
+    "@angular/common": ">=21.2.28",
+    "@angular/compiler": ">=21.2.28",
+    "@angular/core": ">=21.2.28",
+    "@angular/platform-browser": ">=21.2.28",
+    "ng-lynx": "workspace:*",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": ">=21.2.28",
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
+    "esbuild": "^0.28.2",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

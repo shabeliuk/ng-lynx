@@ -31,22 +31,17 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
   imports: [LYNX_ELEMENTS, LynxEnter, LynxLeave],
   template: `
     <view class="app">
-      <view class="banner">
-        <text class="title">Angular on Lynx</text>
-        <text class="subtitle">zoneless · signals · custom renderer</text>
-      </view>
+      <text class="title">Angular on Lynx</text>
+      <text class="lead">Signals, a list and an animation. Everything you see is a native view.</text>
 
       <view class="counter" (tap)="increment()">
         <text class="count">{{ count() }}</text>
-        <text class="hint">Tap to increment</text>
+        <text class="hint">Tap to count</text>
       </view>
-
-      <text class="parity" [class.even]="isEven()">
-        {{ count() }} is {{ isEven() ? 'even' : 'odd' }}
-      </text>
+      <text class="parity">{{ count() }} is {{ isEven() ? 'even' : 'odd' }}</text>
 
       <view class="list">
-        <text class="list-hint">Tap an item to remove it</text>
+        <text class="hint">Tap an item to remove it</text>
         @for (item of items(); track item) {
           <text class="item" lynxEnter="item-in" lynxLeave="item-out" (tap)="removeItem(item)">• {{ item }}</text>
         } @empty {

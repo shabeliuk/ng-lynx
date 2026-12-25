@@ -5,7 +5,7 @@ it composes entirely out of primitives `LynxRenderer2` already implements. This
 page covers how it works, the one architectural fact worth knowing before you
 nest components (host elements), and how it's verified.
 
-See the runnable [`examples/projection`](../../examples/projection), verified by
+See the runnable [`examples/components`](../../examples/components) (the Slots tab), verified by
 `npm run verify:projection`.
 
 ## Using it

@@ -36,8 +36,8 @@ const ITEM_HEIGHT = 52;
   imports: [LYNX_ELEMENTS, LynxMainThread, LynxMainThreadRef],
   template: `
     <view class="demo-card">
-      <text class="demo-title">Sortable</text>
-      <text class="demo-desc">Drag a handle (≡) to reorder the list.</text>
+      <text class="demo-heading">Reorder</text>
+      <text class="demo-text">Drag a handle (≡) to reorder the list.</text>
 
       <view class="sortable-list" [style.height.px]="items.length * itemHeight">
         @for (item of items; track item.id) {
@@ -53,7 +53,7 @@ const ITEM_HEIGHT = 52;
           </view>
         }
       </view>
-      <text class="demo-desc">Order: {{ orderLabel() }}</text>
+      <text class="demo-text">Order: {{ orderLabel() }}</text>
     </view>
   `,
 })

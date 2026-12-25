@@ -13,7 +13,7 @@ import { bootstrapLynxApplication } from 'ng-lynx';
 import { publishEvent } from 'ng-lynx/internal/runtime';
 import 'ng-lynx/main-thread';
 
-import { AppComponent } from '../../../examples/lynx-forms/src/app.component.js';
+import { KeyboardScreen } from '../../../examples/forms/src/keyboard/keyboard.component.js';
 import {
   assert,
   findByClass,
@@ -48,8 +48,8 @@ async function main(): Promise<void> {
   installMockPapi();
   (globalThis as Record<string, any>).renderPage({});
 
-  const appRef = await bootstrapLynxApplication(AppComponent);
-  const app = (appRef as unknown as { components: Array<{ instance: AppComponent }> }).components[0]!.instance;
+  const appRef = await bootstrapLynxApplication(KeyboardScreen);
+  const app = (appRef as unknown as { components: Array<{ instance: KeyboardScreen }> }).components[0]!.instance;
   await tick();
   await tick();
 

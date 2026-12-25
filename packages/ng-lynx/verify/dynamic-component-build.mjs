@@ -4,7 +4,7 @@
 // Unlike the harness-*.ts suite (esbuild + mock PAPI), this needs the real
 // rspack/rspeedy pipeline: externals, the runtime wrapper, the library export
 // and the lazy-bundle packaging are all build-time concerns. So it runs a real
-// `rspeedy build` of examples/dynamic-component's producer config and asserts
+// `rspeedy build` of examples/components's producer config and asserts
 // on the emitted artifacts:
 //
 //   1. The plugin's duplicated shared-runtime convention still matches the
@@ -32,7 +32,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const pkgRoot = path.resolve(here, '..');
 const repoRoot = path.resolve(pkgRoot, '../..');
-const exampleDir = path.join(repoRoot, 'examples/dynamic-component');
+const exampleDir = path.join(repoRoot, 'examples/components');
 
 // Both builds go to a temp folder, through configs that wrap the example's own.
 // Never the example's `dist/` or `dist-remote/`: its dev server writes and

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 import { LynxMainThreadRef } from 'ng-lynx';
+import { DemoShell } from 'ng-lynx-example-kit';
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
 import { DraggableDemoComponent } from './components/draggable-demo.component.js';
@@ -12,20 +13,16 @@ import { SwiperDemoComponent } from './components/swiper-demo.component.js';
 import { pageScroll } from './page-lock.js';
 
 /**
- * A gallery of `@lynx-js/lynx-ui` component patterns
- * (https://lynxjs.org/next/ui/components/) recreated for ng-lynx:
- * Draggable, Swiper, Sheet, SwipeAction, Sortable, FeedList. Each is its own
- * demo component under `src/components/`; see each file's doc comment for how
- * it differs from the real `@lynx-js/lynx-ui` primitive (they're React
- * components built on native gestures — this gallery reimplements the
- * *patterns* for Angular, portable to the web preview where possible — see
- * docs/advanced/ui-gallery.md).
+ * Six patterns from Lynx's own React library, `@lynx-js/lynx-ui`
+ * (https://lynxjs.org/next/ui/components/), written for Angular: a component and its `.mt.ts`
+ * worklets each. Copy the one you need. How each works: docs/advanced/ui-gallery.md.
  */
 @Component({
   selector: 'app-root',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    DemoShell,
     LYNX_ELEMENTS,
     LynxMainThreadRef,
     DraggableDemoComponent,
@@ -36,13 +33,9 @@ import { pageScroll } from './page-lock.js';
     FeedListDemoComponent,
   ],
   template: `
-    <view class="app">
-      <view class="app-header">
-        <text class="app-title">UI Gallery</text>
-        <text class="app-subtitle">lynx-ui component patterns on ng-lynx</text>
-      </view>
-      <scroll-view class="app-scroll" scroll-orientation="vertical" [lynxMainThreadRef]="pageScroll">
-        <view class="app-scroll-content">
+    <demo-shell title="UI gallery" lead="The gestures people know from native apps. All of them run on the UI thread.">
+      <scroll-view class="demo-body" scroll-orientation="vertical" [lynxMainThreadRef]="pageScroll">
+        <view class="cards">
           <draggable-demo />
           <swiper-demo />
           <sheet-demo />
@@ -51,7 +44,7 @@ import { pageScroll } from './page-lock.js';
           <feed-list-demo />
         </view>
       </scroll-view>
-    </view>
+    </demo-shell>
   `,
 })
 export class AppComponent {

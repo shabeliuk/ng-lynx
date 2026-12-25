@@ -26,7 +26,7 @@ projects ship are reproduced here as they require.
    Lynx Examples
    https://github.com/lynx-family/lynx-examples
 
-   examples/product-detail ports the official Product Detail tutorial to Angular.
+   The swiper in examples/shop ports the official Product Detail tutorial to Angular.
 
    The notice those projects ship:
 

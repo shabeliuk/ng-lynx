@@ -156,7 +156,7 @@ real browser, not simulated.
 
 The one piece of plumbing: `rspeedy dev` only serves the entries it compiles
 (the host's `main`), and a dynamic bundle is a separate build. So in
-`examples/dynamic-component`, `npm run dev` and `npm run build` run
+`examples/components`, `npm run dev` and `npm run build` run
 `npm run build:producer` first, which writes `remote.*.bundle` into
 `dist-remote/`. The host's `lynx.config.ts` adds that folder to rsbuild's
 `server.publicDir`, through a small plugin since rspeedy's config doesn't
@@ -246,7 +246,7 @@ Engine 4.2 on the iOS simulator and the Android emulator, the `bundle` device fl
 and its own `(tap)` and signal stay live, a synchronous fetch reads the `background` section's
 exports with `lynx.loadScript`, and a fetch of a bundle that isn't there fails with the engine's
 message (iOS) or by the limit (Android). The web preview loads and runs the same card
-(`examples/dynamic-component`, "Load it with fetchBundle"). Headless, `verify:fetch-bundle` covers
+(`examples/components`, "Load it with fetchBundle"). Headless, `verify:fetch-bundle` covers
 both engine shapes, the caching, the limits and `loadDynamicComponent`'s error messages, and
 `verify:dynamic-component-build` checks the two packagings, so the sections and the old
 `app-service.js` path can't be mixed up.
@@ -284,7 +284,7 @@ both packagings:
 leaves the adopt step alone, and web-core applies a `fetchBundle` bundle's styles by itself (a
 temporary rule on the example card turned its title magenta over the host's colour). It scopes a
 `QueryComponent` bundle's styles to the bundle, which ng-lynx's elements are not part of, so they don't
-apply: that card keeps the host's styles. That's why `examples/dynamic-component` keeps the card's base
+apply: that card keeps the host's styles. That's why `examples/components` keeps the card's base
 styles in the host's CSS and adds the green edge and note in `remote-card.css`: on a device both
 buttons show them, and in the web preview only "Load it with fetchBundle" does.
 
@@ -316,19 +316,19 @@ The consuming half above needs something to load. `pluginAngularLynx` builds
 it: `dynamicComponent: true` turns a build into a **standalone
 dynamic-component bundle** instead of an app, and `dynamicComponentHost: true`
 prepares the app that will load it. They're separate builds — see
-`examples/dynamic-component`, which has both.
+`examples/components`, which has both.
 
 **The dynamic component's entry only exports; it never bootstraps:**
 
 ```ts
-// src/remote-entry.ts
+// src/remote/remote-entry.ts
 export { RemoteCardComponent, default } from './remote-card.component.js';
 ```
 
 ```ts
 // lynx.config.producer.ts — its own build, run separately
 export default defineConfig({
-  source: { entry: { remote: './src/remote-entry.ts' } },
+  source: { entry: { remote: './src/remote/remote-entry.ts' } },
   output: { distPath: { root: 'dist-remote' } },
   environments: { lynx: {}, web: {} },
   plugins: [pluginAngularLynx({ dynamicComponent: true, tsconfig: 'tsconfig.producer.json' })],

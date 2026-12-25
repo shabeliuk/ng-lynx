@@ -1,0 +1,6 @@
+{
+  // The remote card's own compilation, for the two producer configs.
+  "extends": "./tsconfig.json",
+  "include": ["src/remote/remote-entry.ts", "src/rspeedy-env.d.ts"],
+  "exclude": []
+}
