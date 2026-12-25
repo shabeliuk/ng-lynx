@@ -10,25 +10,25 @@ appId: ${APP_ID}
 - tapOn: Show overlay
 - extendedWaitUntil:
     visible: 'In the overlay'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: overlay
 - tapOn: In the overlay
 - extendedWaitUntil:
     visible: In the overlay
-    timeout: 30000
+    timeout: 60000
 - tapOn: Close overlay
 - extendedWaitUntil:
     visible: 'Shown 1, closed 1'
-    timeout: 30000
+    timeout: 60000
 - assertNotVisible: In the overlay
 - tapOn: Show overlay
 - extendedWaitUntil:
     visible: 'In the overlay'
-    timeout: 30000
+    timeout: 60000
 # The dimmed backdrop, well above the card.
 - tapOn:
     point: 50%, 20%
 - extendedWaitUntil:
     visible: 'Shown 2, closed 2'
-    timeout: 30000
+    timeout: 60000
 - assertNotVisible: In the overlay

@@ -7,15 +7,14 @@ appId: ${APP_ID}
       BUNDLE: variants/genui/main
       READY: 'GenUI'
 - tapOn: 'OpenUI'
+# The count shows it was drawn while it streamed. "streaming" itself is gone after 10 s, and
+# reading it once came within 3 s of that on CI.
 - extendedWaitUntil:
-    visible: 'Stream: streaming'
-    timeout: 30000
-- extendedWaitUntil:
-    visible: 'Stream: complete'
-    timeout: 30000
+    visible: 'Stream: complete, after [1-9]\d* partial trees'
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Trip planner'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Kyoto, two days'
 - assertVisible: 'temples'
 - assertVisible: 'food'
@@ -26,17 +25,17 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Add a stop'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Add a stop'
 - extendedWaitUntil:
     visible: 'Stops: 2'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Nishiki Market'
 # A field bound to $notes, echoed live.
 - scrollUntilVisible:
     element: 'Anything to add?'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn:
     below: 'Anything to add?'
 - inputText: sake
@@ -44,36 +43,36 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Notes: sake'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 # The query goes through the tool provider: two slots once there are notes, and again on Refresh.
 - scrollUntilVisible:
     element: 'Available slots: .*'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Badge: from our own component'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Inside the badge'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Form fields: .*'
 - scrollUntilVisible:
     element: 'Refresh'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Refresh'
 - extendedWaitUntil:
     visible: 'Available slots: 2'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Looks great'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Looks great'
 - scrollUntilVisible:
     element: 'Agent: .*plan approved.*'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: genui-openui-bottom

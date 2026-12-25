@@ -9,6 +9,6 @@ appId: ${APP_ID}
 - tapOn: 'Parts'
 - extendedWaitUntil:
     visible: 'Parts finished'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Failures: none'
 - takeScreenshot: genui-parts

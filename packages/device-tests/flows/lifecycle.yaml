@@ -20,27 +20,24 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Foreground: .*'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: lifecycle-home
 - runFlow:
     when:
       platform: iOS
     commands:
       - openLink: lynx://open?url=${ORIGIN}main.lynx.bundle
-      - tapOn:
-          text: Open
-          optional: true
       - extendedWaitUntil:
           visible: 'Count: 0'
-          timeout: 30000
+          timeout: 60000
       # Explorer's back button, in its own title bar.
       - tapOn:
           point: 6%,9%
       - scrollUntilVisible:
           element: 'Foreground: .*'
           direction: DOWN
-          timeout: 30000
+          timeout: 60000
       - extendedWaitUntil:
           visible: 'Foreground: .*false, true'
-          timeout: 30000
+          timeout: 60000
       - takeScreenshot: lifecycle-covered

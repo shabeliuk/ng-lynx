@@ -10,27 +10,27 @@ appId: ${APP_ID}
 - tapOn: Inside self
 - extendedWaitUntil:
     visible: 'Self taps: 0'
-    timeout: 30000
+    timeout: 60000
 - tapOn:
     text: 'Self area'
     point: '50%,90%'
 - extendedWaitUntil:
     visible: 'Self taps: 1'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Caught
 - extendedWaitUntil:
     visible: 'Caught: 1, outer: 0'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: Ordered
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: Ordered
 - extendedWaitUntil:
     visible: 'Order: capture, inner, outer'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Anywhere: seen'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: events

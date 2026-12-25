@@ -86,7 +86,8 @@ pnpm --filter ng-lynx-device-tests test:ios
 
 Android needs a booted emulator. `run.mjs` switches it to the CI emulator's screen, 320x640 at
 160 dpi, for the run and puts its own size back afterwards; add `--screen device` to keep the
-device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", and leaves yours alone.
+device's. iOS creates and boots its own simulator, "Angular Lynx Device Tests", and leaves yours alone
+(`DEVICE_TESTS_SIMULATOR=<name>` uses another, and creates it if it isn't there).
 Close any other app open on it first: each flow waits for the home screen, and fails if another app is in front. Both need Java 17. `run.mjs` downloads Maestro and Lynx Explorer into
 `~/.cache/ng-lynx-e2e` on first use (about 520 MB) and checks each against the SHA-256 in
 [`tools.json`](../../packages/device-tests/tools.json). Bump Explorer there together with the Lynx
@@ -105,6 +106,18 @@ launches it and opens the deep link. On iOS it first stops the last flow's Explo
 home screen: on a busy CI simulator a launch straight after the stop arrived while the old process was
 still being torn down, and failed with "No such process". The deep link alone is tried again (twice at
 most), as the first one after a boot can be dropped.
+
+**On iOS the runner opens the app once before the flows.** A new simulator is slow the first time: on
+GitHub's Macs the first link after a boot was dropped, and WebKit took 42 s to start, past the `drawing`
+flow's 30 s wait. So `run.mjs` first opens the screen with a web view and waits for WebKit, and stops
+there, saying so, if Explorer never asks the server for the app. It also approves the `lynx://` scheme up
+front, so iOS doesn't ask "Open in LynxExplorer?". Flows used to look for that button, which cost each
+one 7 seconds, and Explorer's home screen has an "Open" button of its own.
+
+**A run names the steps that only just made it.** After the flows, `run.mjs` lists every wait that used more
+than half its time and every failure a retry got past, on CI in the run's summary page too. They don't fail the
+run. They're the ones that will on a slower day, so fix them while the run is still green
+([`waits.mjs`](../../packages/device-tests/waits.mjs)).
 
 **The app's layout.** [`src/catalog.ts`](../../packages/device-tests/src/catalog.ts) lists every screen by
 area, with the flows that drive it. The routes and the home menu are built from it. Screens are in
@@ -460,17 +473,28 @@ it can reach the middle).
 with no View of its own, so every element a flow taps or reads sets `[flatten]="false"`. iOS doesn't need
 it. A new screen that a flow can't find on Android is usually missing this.
 
-**Give a wait for something to appear 30 seconds** (`scrollUntilVisible`, and `extendedWaitUntil` with
-`visible`). The timeout counts the time Maestro takes to read the screen, and on a CI macOS runner one
-read once took over 10 seconds: `lifecycle` failed with "No visible element found" while the button was
-on screen. A longer timeout costs nothing on a run that passes.
+**Give every wait at least 60 seconds** (`scrollUntilVisible` and `extendedWaitUntil`, unless
+`optional`). `check:coverage` fails on a shorter one. The timeout counts the time Maestro takes to read
+the screen, and on a CI macOS runner one read once took over 10 seconds: `lifecycle` failed with "No
+visible element found" while the button was on screen. A longer timeout costs nothing on a run that
+passes.
+
+**Put a swipe and the wait for its effect in one `retry`.** On a stalled device a swipe's moves are lost and
+only the finger going down and up arrives, which Lynx reads as a tap: `timing`'s 150 ms fling did that on an
+overloaded Android emulator (2026-12-24). Swiping again is safe where the first one did nothing, a broken gesture
+still fails all three tries, and the run lists each retry it needed.
+
+**Give a tap on a moving screen `waitToSettleTimeoutMs: 500`.** Maestro waits for a still screen before it
+taps, which a playing video never is: one tap on "Pause video" took 25 seconds on CI and landed as the clip
+wrapped, where iOS loses the pause.
 
 **Don't check a moment that passes quickly.** A check of a state that lasts a few seconds fails when one
-read of the screen is slower than that. `transition`'s panel stays still for 8 of its 10 second leave
-animation. The slow network's 3 seconds can't grow (the engine gives up on a script after 5), so the
+read of the screen is slower than that. `transition`'s panel stays still for 20 of its 25 second leave
+animation. `variant-genui-openui` reads how many partial trees were drawn once the stream is over, not the word
+"streaming" while it lasts. The slow network's 3 seconds can't grow (the engine gives up on a script after 5), so the
 `network` flow no longer looks for "loading": the screen keeps how long the load took, and the flow reads
 it on coming back. An `assertVisible`
-right after a tap is a wait (`extendedWaitUntil`, 30 seconds) instead, and each tap whose effect a later
+right after a tap is a wait (`extendedWaitUntil`, 60 seconds) instead, and each tap whose effect a later
 step depends on is confirmed before the next.
 
 **What this doesn't cover:** live editing, which needs a dev server; anything visual beyond the compared

@@ -1,5 +1,5 @@
-# lynxEnter / lynxLeave on a real engine. The panel's leave timeout is 60 s and its leave
-# animation 10 s, still for its first 8: there right after the tap, gone well before the
+# lynxEnter / lynxLeave on a real engine. The panel's leave timeout is 120 s and its leave
+# animation 25 s, still for its first 20: there right after the tap, gone well before the
 # timeout, so the engine's animationend removed it. The box checks a CSS transition and its transitionend.
 appId: ${APP_ID}
 ---
@@ -14,16 +14,16 @@ appId: ${APP_ID}
 - tapOn: Toggle panel
 - extendedWaitUntil:
     visible: Animated panel
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Enter ended: 1'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Toggle panel
 - assertVisible: Animated panel
 - extendedWaitUntil:
     notVisible: Animated panel
-    timeout: 30000
+    timeout: 60000
 - tapOn: Fade box
 - extendedWaitUntil:
     visible: 'Transition ended: 1'
-    timeout: 30000
+    timeout: 60000

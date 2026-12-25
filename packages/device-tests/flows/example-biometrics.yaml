@@ -9,8 +9,8 @@ appId: ${APP_ID}
       READY: 'Biometrics'
 - extendedWaitUntil:
     visible: 'Status: unavailable'
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Confirm it''s you'
 - extendedWaitUntil:
     visible: 'Result: unavailable'
-    timeout: 30000
+    timeout: 60000

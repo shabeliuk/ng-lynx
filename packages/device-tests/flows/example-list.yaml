@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Remove first'
 - extendedWaitUntil:
     visible: 'Contacts \(2\)'
-    timeout: 30000
+    timeout: 60000

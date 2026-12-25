@@ -9,10 +9,10 @@ appId: ${APP_ID}
 - tapOn: 'A2UI basics'
 - extendedWaitUntil:
     visible: 'Lynx Gear Shop'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Banner: Spring sale (shop, 21 components)'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Inside the banner'
 - assertVisible: 'Lynx Hoodie'
 - assertVisible: 'Price: $49'
@@ -22,29 +22,29 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Hello, !'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Gift wrap: false'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Quantity: 1'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Send name'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 # @checks: the name is empty, so the button is off and sends nothing.
 - tapOn: 'Send name'
 - scrollUntilVisible:
     element: 'Agent: none'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Your name'
     direction: UP
-    timeout: 30000
+    timeout: 60000
 # The text field's native input sits right under its label and has no text of its own.
 - tapOn:
     below: 'Your name'
@@ -53,46 +53,46 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Hello, Ada!'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Gift wrap'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Gift wrap'
 - extendedWaitUntil:
     visible: 'Gift wrap: true'
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Add to cart'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Add to cart'
 - scrollUntilVisible:
     element: 'Added 1 to the cart.'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Agent: add-to-cart {"qty":1}'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Send name'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Send name'
 - scrollUntilVisible:
     element: 'Sent the name Ada.'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - scrollUntilVisible:
     element: 'Sent to agent: action'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: genui-a2ui-bottom
 # The List has a surface and a box of its own.
 - scrollUntilVisible:
     element: 'Item: Gloves'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Item: Scarf'
 - takeScreenshot: genui-a2ui-list

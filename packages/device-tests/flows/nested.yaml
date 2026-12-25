@@ -10,24 +10,24 @@ appId: ${APP_ID}
 - tapOn: Go to A
 - extendedWaitUntil:
     visible: 'Child A, tab: one'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Next tab
 - extendedWaitUntil:
     visible: 'Child A, tab: two'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Go to B
 - extendedWaitUntil:
     visible: 'Resolved: after a 300 ms resolver'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Route data: static data'
 - tapOn: Go to locked
 - extendedWaitUntil:
     visible: 'Guard turned away: 1'
-    timeout: 30000
+    timeout: 60000
 - assertNotVisible: 'Locked child shown'
 - tapOn: Open gate
 - tapOn: Go to locked
 - extendedWaitUntil:
     visible: 'Locked child shown'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: nested

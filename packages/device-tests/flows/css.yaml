@@ -15,24 +15,24 @@ appId: ${APP_ID}
 - tapOn: Next swatches
 - extendedWaitUntil:
     visible: CSS 2 of 5
-    timeout: 30000
+    timeout: 60000
 - runFlow: shared/settle.yaml
 - takeScreenshot: css-2
 - tapOn: Next swatches
 - extendedWaitUntil:
     visible: CSS 3 of 5
-    timeout: 30000
+    timeout: 60000
 - runFlow: shared/settle.yaml
 - takeScreenshot: css-3
 - tapOn: Next swatches
 - extendedWaitUntil:
     visible: CSS 4 of 5
-    timeout: 30000
+    timeout: 60000
 - runFlow: shared/settle.yaml
 - takeScreenshot: css-4
 - tapOn: Next swatches
 - extendedWaitUntil:
     visible: CSS 5 of 5
-    timeout: 30000
+    timeout: 60000
 - runFlow: shared/settle.yaml
 - takeScreenshot: css-5

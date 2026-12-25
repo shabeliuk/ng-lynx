@@ -14,25 +14,25 @@ appId: ${APP_ID}
 - tapOn: Tap on main thread
 - extendedWaitUntil:
     visible: 'Main taps: 1'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Tap on main thread
 - extendedWaitUntil:
     visible: 'Main taps: 2'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Call main thread
 - extendedWaitUntil:
     visible: 'Result: 42'
-    timeout: 30000
+    timeout: 60000
 # The worklet stops the tap, so the outer box's (tap) doesn't count it, and reports
 # a live currentTarget with its dataset and uid.
 - tapOn: Stop on main thread
 - extendedWaitUntil:
     visible: 'Stop: function stopper number'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Outer area
 - extendedWaitUntil:
     visible: 'Outer taps: 1'
-    timeout: 30000
+    timeout: 60000
 - assertNotVisible: 'Outer taps: 2'
 # Past the right end clamps to max. Maestro's left swipe ends a few points inside
 # the track's start, so it lands on 0 or 10.
@@ -43,50 +43,56 @@ appId: ${APP_ID}
     element: Volume slider
     direction: DOWN
     centerElement: true
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Volume: 50'
-    timeout: 30000
-- swipe:
-    from: Volume slider
-    direction: RIGHT
-- extendedWaitUntil:
-    visible: 'Volume: 100'
-    timeout: 30000
-- swipe:
-    from: Volume slider
-    direction: LEFT
-- extendedWaitUntil:
-    visible: 'Volume: (0|10)'
-    timeout: 30000
+    timeout: 60000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Volume slider
+          direction: RIGHT
+      - extendedWaitUntil:
+          visible: 'Volume: 100'
+          timeout: 60000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Volume slider
+          direction: LEFT
+      - extendedWaitUntil:
+          visible: 'Volume: (0|10)'
+          timeout: 60000
 # Two 'main thread' functions written in the component: a tap that counts in a ref
 # and reports through a Background function, and a method runOnMainThread calls.
 - scrollUntilVisible:
     element: Inline tap
     direction: DOWN
     centerElement: true
-    timeout: 30000
+    timeout: 60000
 - tapOn: Inline tap
 - extendedWaitUntil:
     visible: 'Inline taps: 1'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Inline tap
 - extendedWaitUntil:
     visible: 'Inline taps: 2'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Call inline
 - extendedWaitUntil:
     visible: 'Inline result: 42'
-    timeout: 30000
+    timeout: 60000
 # runOnMainThreadWithRender: the function reads an element that the same tap's
 # render creates, so it ran after that batch applied.
 - scrollUntilVisible:
     element: Render and call
     direction: DOWN
     centerElement: true
-    timeout: 30000
+    timeout: 60000
 - tapOn: Render and call
 - extendedWaitUntil:
     visible: 'With render: new row'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: main-thread

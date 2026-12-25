@@ -10,4 +10,4 @@ appId: ${APP_ID}
 - tapOn: 'Load the remote card'
 - extendedWaitUntil:
     visible: 'Loaded from a separate bundle'
-    timeout: 30000
+    timeout: 60000

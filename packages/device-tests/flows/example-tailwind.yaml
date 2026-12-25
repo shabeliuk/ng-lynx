@@ -10,8 +10,8 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'Tapped 0×'
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: 'Tapped 0×'
 - extendedWaitUntil:
     visible: 'Tapped 1×'
-    timeout: 30000
+    timeout: 60000

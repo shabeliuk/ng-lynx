@@ -23,11 +23,11 @@ appId: ${APP_ID}
 - tapOn: Rename
 - extendedWaitUntil:
     visible: 'Card title renamed'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Show extra
 - extendedWaitUntil:
     visible: 'Extra body'
-    timeout: 30000
+    timeout: 60000
 - assertVisible:
     text: 'Extra body'
     below: 'Body text'

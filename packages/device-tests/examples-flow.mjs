@@ -10,7 +10,7 @@ import { EXAMPLES, exampleBundle } from './examples.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const q = (text) => `'${String(text).replaceAll("'", "''")}'`;
 /** A CI runner's simulator can take this long to show what a tap changed. */
-const SLOW_MS = 30000;
+const SLOW_MS = 60000;
 const wait = (text, ms = SLOW_MS) => `- extendedWaitUntil:\n    visible: ${q(text)}\n    timeout: ${ms}\n`;
 const see = (text) => `- assertVisible: ${q(text)}\n`;
 const tap = (text) => `- tapOn: ${q(text)}\n`;
@@ -30,12 +30,12 @@ const MOTION_SCREENS = [
   ['Rotating border'],
   ['Keyframe spring'],
   ['Timing matrix'],
-  ['Animation events', null, tap('Start'), `- scrollUntilVisible:\n    element: ${q('.*animationend le-bounce keyframe-animation')}\n    direction: DOWN\n    timeout: 15000\n`],
+  ['Animation events', null, tap('Start'), `- scrollUntilVisible:\n    element: ${q('.*animationend le-bounce keyframe-animation')}\n    direction: DOWN\n    timeout: ${SLOW_MS}\n`],
   ['animate() API'],
   ['lynxEnter / lynxLeave'],
   ['Main-thread tweens'],
-  ['@lynx-js/motion', null, tap('Spring'), wait('done after .* frames', 8000)],
-  ['<animax-view>', 'AnimaX (Lottie)', wait('ready, 60 frames', 15000)],
+  ['@lynx-js/motion', null, tap('Spring'), wait('done after .* frames')],
+  ['<animax-view>', 'AnimaX (Lottie)', wait('ready, 60 frames')],
   ['Open / close'],
   ['Auto height'],
   ['animate.enter / leave'],
@@ -73,11 +73,11 @@ const quickScroll = (text, ms) => scroll(text, ms) + SETTLE;
 const quickTap = (text) => `- tapOn:\n    text: ${q(text)}\n` + SETTLE;
 const motionTour = MOTION_SCREENS.flatMap(([title, page, ...steps]) => [
   // Back returns to the card it left (the home keeps its scroll offset), so each scroll is short.
-  quickScroll(rx(title), 45000),
-  again(quickTap(rx(title)), wait('Back', 8000)),
+  quickScroll(rx(title)),
+  again(quickTap(rx(title)), wait('Back')),
   see(rx(page ?? title)),
   ...steps,
-  again(quickTap('Back'), wait('Motion Lab', 8000)),
+  again(quickTap('Back'), wait('Motion Lab')),
 ]);
 
 /**
@@ -93,8 +93,8 @@ const SMOKE = {
   'dynamic-component': { ready: 'Dynamic component host', steps: [tap('Load the remote card'), wait('Loaded from a separate bundle')] },
   // The gallery scrolls itself, so no one picture is on screen for long.
   gallery: { ready: 'Gallery', steps: [see('Picture .*')] },
-  genui: { ready: 'Retirement planner', steps: [tap('A2UI demo'), `- extendedWaitUntil:\n    notVisible: ${q('What does your retirement look like?')}\n    timeout: 8000\n`] },
-  'hello-world': { ready: 'Angular on Lynx', steps: [tap('Add item'), `- extendedWaitUntil:\n    notVisible: ${q('No items yet')}\n    timeout: 8000\n`] },
+  genui: { ready: 'Retirement planner', steps: [tap('A2UI demo'), `- extendedWaitUntil:\n    notVisible: ${q('What does your retirement look like?')}\n    timeout: ${SLOW_MS}\n`] },
+  'hello-world': { ready: 'Angular on Lynx', steps: [tap('Add item'), `- extendedWaitUntil:\n    notVisible: ${q('No items yet')}\n    timeout: ${SLOW_MS}\n`] },
   'hot-swap': { ready: 'Hot-swap demo', steps: [tap('Swap to v2'), wait('template v2.*')] },
   i18n: { ready: 'Welcome', steps: [tap('Say hello'), wait('Hello, .*!')] },
   list: { ready: 'Contacts \\(3\\)', steps: [tap('Remove first'), wait('Contacts \\(2\\)')] },
@@ -120,7 +120,7 @@ const SMOKE = {
     steps: [
       scroll('Check MainThread.Element \\(runOnMainThread\\)'),
       tap('Check MainThread.Element \\(runOnMainThread\\)'),
-      `- extendedWaitUntil:\n    notVisible: ${q('Not checked yet')}\n    timeout: 8000\n`,
+      `- extendedWaitUntil:\n    notVisible: ${q('Not checked yet')}\n    timeout: ${SLOW_MS}\n`,
     ],
   },
 };

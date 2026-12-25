@@ -12,12 +12,12 @@ appId: ${APP_ID}
 - tapOn: Submit
 - extendedWaitUntil:
     visible: 'Fix name and email'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Fill
 # The fields' own text, not a line that repeats the model.
 - extendedWaitUntil:
     visible: 'Ada Lovelace'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'ada@example\.com'
 - assertVisible: 'Wrote notes'
 - assertVisible: 'Countess'
@@ -25,11 +25,11 @@ appId: ${APP_ID}
 - tapOn: Submit
 - extendedWaitUntil:
     visible: 'Sent for Ada Lovelace'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Reset
 - extendedWaitUntil:
     visible: Cleared
-    timeout: 30000
+    timeout: 60000
 - assertNotVisible: 'Ada Lovelace'
 - assertNotVisible: 'Wrote notes'
 - assertNotVisible: 'Countess'
@@ -37,7 +37,7 @@ appId: ${APP_ID}
 - inputText: Zed
 - extendedWaitUntil:
     visible: 'Nick is Zed'
-    timeout: 30000
+    timeout: 60000
 # A short screen's keyboard covers the next field. iOS has no reliable way to close it.
 - runFlow:
     when:
@@ -48,5 +48,5 @@ appId: ${APP_ID}
 - inputText: Hi
 - extendedWaitUntil:
     visible: 'Bio is Hi'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: form-typed

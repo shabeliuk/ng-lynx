@@ -13,7 +13,7 @@ appId: ${APP_ID}
 - tapOn: Japan
 - extendedWaitUntil:
     visible: 'Country jp'
-    timeout: 30000
+    timeout: 60000
 # A single pick closed the dialog.
 - assertNotVisible: Germany
 - tapOn: Pick hobbies
@@ -23,7 +23,7 @@ appId: ${APP_ID}
 - tapOn: Done
 - extendedWaitUntil:
     visible: 'Hobbies music\+travel'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Select date
 - tapOn: '02'
 - tapOn: March
@@ -32,20 +32,20 @@ appId: ${APP_ID}
 - tapOn: Done
 - extendedWaitUntil:
     visible: 'Born 2002-03-02, at no time'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Select time
 - tapOn: '02'
 - tapOn: '45'
 - tapOn: Done
 - extendedWaitUntil:
     visible: 'Born 2002-03-02, at 02:45'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Find a city
 - extendedWaitUntil:
     visible: Boston
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: pickers-autocomplete
 - tapOn: Berlin
 - extendedWaitUntil:
     visible: 'City Berlin'
-    timeout: 30000
+    timeout: 60000

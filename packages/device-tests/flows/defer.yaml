@@ -9,26 +9,26 @@ appId: ${APP_ID}
       READY: 'Immediate block rendered'
 - extendedWaitUntil:
     visible: 'Timer block rendered'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Idle block rendered'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Condition placeholder'
 - assertNotVisible: 'Condition block rendered'
 - tapOn: Make ready
 - extendedWaitUntil:
     visible: 'Condition block rendered'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Switch case one'
 - assertVisible: 'Let: 0'
 - tapOn: Next mode
 - extendedWaitUntil:
     visible: 'Switch case two'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Let: 2'
 - tapOn: Next mode
 - extendedWaitUntil:
     visible: 'Switch default'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Let: 4'
 - takeScreenshot: defer

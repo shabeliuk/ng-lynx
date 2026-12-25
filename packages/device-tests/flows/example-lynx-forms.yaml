@@ -11,4 +11,4 @@ appId: ${APP_ID}
 - inputText: Ada
 - extendedWaitUntil:
     visible: '.*Ada.*'
-    timeout: 30000
+    timeout: 60000

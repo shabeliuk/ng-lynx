@@ -12,28 +12,28 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Open platform
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: Open platform
 - extendedWaitUntil:
     visible: Platform APIs
-    timeout: 30000
+    timeout: 60000
 - tapOn: Toggle grayscale
 - extendedWaitUntil:
     visible: 'Grayscale: on'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: platform-grayscale
 - tapOn: Toggle grayscale
 - extendedWaitUntil:
     visible: 'Grayscale: off'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Box 2
 - extendedWaitUntil:
     visible: 'Painted uid: \d+'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Connect SSE
 - extendedWaitUntil:
     visible: 'SSE: 3 events, last tick: tick 2 ✓'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: platform
 # Report only: what a real engine does with these three, written up in docs/native/platform-apis.md.
 - tapOn: Hook taps
@@ -41,30 +41,30 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: Add font
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: Add font
 - scrollUntilVisible:
     element: Prefetch image
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - tapOn: Prefetch image
 - scrollUntilVisible:
     element: Reload with data
     direction: DOWN
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Prefetch: (code|no result).*'
-    timeout: 30000
+    timeout: 60000
 - extendedWaitUntil:
     visible: 'Font: (callback fired|no callback).*'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: platform-lynx-object
 - tapOn: Reload with data
 - extendedWaitUntil:
     visible: 'Init data: Reloaded'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Increment
 - extendedWaitUntil:
     visible: 'Count: 1'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: platform-reloaded

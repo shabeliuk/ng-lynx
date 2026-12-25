@@ -10,7 +10,7 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: 'CSS transitions'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -20,7 +20,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'CSS transitions'
 - retry:
     maxRetries: 1
@@ -30,11 +30,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Accordion'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -44,7 +44,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Accordion'
 - retry:
     maxRetries: 1
@@ -54,11 +54,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: '@keyframes'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -68,7 +68,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: '@keyframes'
 - retry:
     maxRetries: 1
@@ -78,11 +78,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Rotating border'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -92,7 +92,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Rotating border'
 - retry:
     maxRetries: 1
@@ -102,11 +102,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Keyframe spring'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -116,7 +116,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Keyframe spring'
 - retry:
     maxRetries: 1
@@ -126,11 +126,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Timing matrix'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -140,7 +140,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Timing matrix'
 - retry:
     maxRetries: 1
@@ -150,11 +150,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Animation events'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -164,13 +164,13 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Animation events'
 - tapOn: 'Start'
 - scrollUntilVisible:
     element: '.*animationend le-bounce keyframe-animation'
     direction: DOWN
-    timeout: 15000
+    timeout: 60000
 - retry:
     maxRetries: 1
     commands:
@@ -179,11 +179,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'animate\(\) API'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -193,7 +193,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'animate\(\) API'
 - retry:
     maxRetries: 1
@@ -203,11 +203,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'lynxEnter / lynxLeave'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -217,7 +217,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'lynxEnter / lynxLeave'
 - retry:
     maxRetries: 1
@@ -227,11 +227,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Main-thread tweens'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -241,7 +241,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Main-thread tweens'
 - retry:
     maxRetries: 1
@@ -251,11 +251,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: '@lynx-js/motion'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -265,12 +265,12 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: '@lynx-js/motion'
 - tapOn: 'Spring'
 - extendedWaitUntil:
     visible: 'done after .* frames'
-    timeout: 8000
+    timeout: 60000
 - retry:
     maxRetries: 1
     commands:
@@ -279,11 +279,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: '<animax-view>'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -293,11 +293,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'AnimaX \(Lottie\)'
 - extendedWaitUntil:
     visible: 'ready, 60 frames'
-    timeout: 15000
+    timeout: 60000
 - retry:
     maxRetries: 1
     commands:
@@ -306,11 +306,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Open / close'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -320,7 +320,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Open / close'
 - retry:
     maxRetries: 1
@@ -330,11 +330,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Auto height'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -344,7 +344,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Auto height'
 - retry:
     maxRetries: 1
@@ -354,11 +354,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'animate\.enter / leave'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -368,7 +368,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'animate\.enter / leave'
 - retry:
     maxRetries: 1
@@ -378,11 +378,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Increment / decrement'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -392,7 +392,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Increment / decrement'
 - retry:
     maxRetries: 1
@@ -402,11 +402,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Stagger & parallel'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -416,7 +416,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Stagger & parallel'
 - retry:
     maxRetries: 1
@@ -426,11 +426,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Reorder list'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -440,7 +440,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Reorder list'
 - retry:
     maxRetries: 1
@@ -450,11 +450,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Programmatic control'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -464,7 +464,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Programmatic control'
 - retry:
     maxRetries: 1
@@ -474,11 +474,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Route transitions'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -488,7 +488,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Route transitions'
 - retry:
     maxRetries: 1
@@ -498,11 +498,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Layered SVG'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -512,7 +512,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Layered SVG'
 - retry:
     maxRetries: 1
@@ -522,11 +522,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Procedural SVG'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -536,7 +536,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Procedural SVG'
 - retry:
     maxRetries: 1
@@ -546,11 +546,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Spring physics'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -560,7 +560,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Spring physics'
 - retry:
     maxRetries: 1
@@ -570,11 +570,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'FLIP'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -584,7 +584,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'FLIP'
 - retry:
     maxRetries: 1
@@ -594,11 +594,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Particles'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -608,7 +608,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Particles'
 - retry:
     maxRetries: 1
@@ -618,11 +618,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Sprites & text'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -632,7 +632,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Sprites & text'
 - retry:
     maxRetries: 1
@@ -642,11 +642,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Parallax'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -656,7 +656,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Parallax'
 - retry:
     maxRetries: 1
@@ -666,11 +666,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Swipe cards'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -680,7 +680,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Swipe cards'
 - retry:
     maxRetries: 1
@@ -690,11 +690,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Loaders'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -704,7 +704,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Loaders'
 - retry:
     maxRetries: 1
@@ -714,11 +714,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Cartoon clip'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -728,7 +728,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Cartoon clip'
 - retry:
     maxRetries: 1
@@ -738,11 +738,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Onboarding'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -752,7 +752,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Onboarding'
 - retry:
     maxRetries: 1
@@ -762,11 +762,11 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000
 - scrollUntilVisible:
     element: 'Product card'
     direction: DOWN
-    timeout: 45000
+    timeout: 60000
     waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
@@ -776,7 +776,7 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
-          timeout: 8000
+          timeout: 60000
 - assertVisible: 'Product card'
 - retry:
     maxRetries: 1
@@ -786,4 +786,4 @@ appId: ${APP_ID}
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Motion Lab'
-          timeout: 8000
+          timeout: 60000

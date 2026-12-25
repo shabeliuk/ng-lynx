@@ -43,7 +43,7 @@ const CHUNK = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [LYNX_ELEMENTS, OpenuiRenderer],
   template: `
-    <text class="line" [flatten]="false">Stream: {{ streaming() ? 'streaming' : 'complete' }}</text>
+    <text class="line" [flatten]="false">Stream: {{ streaming() ? 'streaming' : 'complete, after ' + partialTrees() + ' partial trees' }}</text>
     <view class="genui-surface" [flatten]="false">
       <openui-renderer
         [response]="response()"
@@ -65,6 +65,8 @@ export class OpenuiComponent implements OnInit, OnDestroy {
   protected readonly streaming = signal(true);
   protected readonly lastAction = signal('none');
   protected readonly parse = signal('waiting');
+  /** Trees drawn before the response was whole, so a flow can read afterwards that it streamed. */
+  protected readonly partialTrees = signal(0);
   private timer: ReturnType<typeof setInterval> | undefined;
 
   ngOnInit(): void {
@@ -89,6 +91,7 @@ export class OpenuiComponent implements OnInit, OnDestroy {
   }
 
   protected onParse(result: ParseResult): void {
+    if (this.streaming() && result.meta.statementCount > 0) this.partialTrees.update((count) => count + 1);
     this.parse.set(`${result.meta.statementCount} statements, ${result.meta.errors.length} errors${result.meta.incomplete ? ', incomplete' : ''}`);
   }
 }

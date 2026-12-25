@@ -13,16 +13,16 @@ appId: ${APP_ID}
 - inputText: Ada
 - extendedWaitUntil:
     visible: 'Typed: Ada'
-    timeout: 30000
+    timeout: 60000
 - pressKey: Enter
 - extendedWaitUntil:
     visible: 'Confirmed: Ada'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Model field
 - inputText: abcd
 - extendedWaitUntil:
     visible: 'Model: abcd'
-    timeout: 30000
+    timeout: 60000
 - runFlow:
     when:
       platform: Android
@@ -32,5 +32,5 @@ appId: ${APP_ID}
       - inputText: XY
       - extendedWaitUntil:
           visible: 'Model: abXYcd'
-          timeout: 30000
+          timeout: 60000
 - takeScreenshot: input

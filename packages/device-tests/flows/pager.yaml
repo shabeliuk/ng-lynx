@@ -8,30 +8,36 @@ appId: ${APP_ID}
       SCREEN: 'pager'
       READY: 'On page 1, refreshed 0'
 # Across the pager, which sits at this height on both screen shapes.
-- swipe:
-    from: First page
-    direction: LEFT
-    duration: 300
-- extendedWaitUntil:
-    visible: 'On page 2, refreshed 0'
-    timeout: 30000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: First page
+          direction: LEFT
+          duration: 300
+      - extendedWaitUntil:
+          visible: 'On page 2, refreshed 0'
+          timeout: 60000
 - tapOn: Last page
 - extendedWaitUntil:
     visible: 'On page 3, refreshed 0'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: Third page
-- swipe:
-    from: Pull from here
-    direction: DOWN
-    duration: 600
-- extendedWaitUntil:
-    visible: 'On page 3, refreshed 1'
-    timeout: 30000
+- retry:
+    maxRetries: 2
+    commands:
+      - swipe:
+          from: Pull from here
+          direction: DOWN
+          duration: 600
+      - extendedWaitUntil:
+          visible: 'On page 3, refreshed 1'
+          timeout: 60000
 # The header takes a moment to close.
 - waitForAnimationToEnd:
     timeout: 5000
 - tapOn: Refresh by code
 - extendedWaitUntil:
     visible: 'On page 3, refreshed 2'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: pager

@@ -13,7 +13,7 @@ appId: ${APP_ID}
 - tapOn: Newsletter
 - extendedWaitUntil:
     visible: 'Agreed true, news true'
-    timeout: 30000
+    timeout: 60000
 - tapOn: By phone
 - tapOn: Miles
 - tapOn: Increase
@@ -22,46 +22,46 @@ appId: ${APP_ID}
 - tapOn: Increase
 - extendedWaitUntil:
     visible: 'Contact phone, unit mi, guests 3'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Decrease
 - tapOn: By email
 - tapOn: Kilometers
 - tapOn: Terms
 - extendedWaitUntil:
     visible: 'Contact email, unit km, guests 2'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Agreed false, news true'
 # From code. The next taps only give these values if each control showed what it was given:
 # the stepper counts on from 2.
 - tapOn: Fill
 - extendedWaitUntil:
     visible: 'Contact phone, unit mi, guests 2'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Increase
 - extendedWaitUntil:
     visible: 'Contact phone, unit mi, guests 3'
-    timeout: 30000
+    timeout: 60000
 - tapOn: Terms
 - extendedWaitUntil:
     visible: 'Agreed false, news true'
-    timeout: 30000
+    timeout: 60000
 - takeScreenshot: controls
 # Locked: nothing moves.
 - tapOn: Lock
 - extendedWaitUntil:
     visible: Unlock
-    timeout: 30000
+    timeout: 60000
 - tapOn: Terms
 - tapOn: By email
 - tapOn: Kilometers
 - tapOn: Decrease
 - extendedWaitUntil:
     visible: 'Agreed false, news true'
-    timeout: 30000
+    timeout: 60000
 - assertVisible: 'Contact phone, unit mi, guests 3'
 - takeScreenshot: controls-locked
 - tapOn: Unlock
 - tapOn: Decrease
 - extendedWaitUntil:
     visible: 'Contact phone, unit mi, guests 2'
-    timeout: 30000
+    timeout: 60000
