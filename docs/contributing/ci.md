@@ -181,6 +181,9 @@ simulator on the `xcode-27` image with Xcode 27.2. Maestro's iOS driver never st
   `ios-angular-22` folders. The cost is a longer job and that a runner failure loses both versions
   together. Each version's step has taken 47 to 66 minutes, so `run.mjs` gets 90 minutes for its flows
   (`--timeout 90`, 60 by default) and the job 220: a slow runner shouldn't fail a run that would pass.
+- **The iOS job uses Microsoft's build of Java 17, the Android jobs Temurin.** The Mac image has no Java for
+  `setup-java` to use, so it downloads one, and Temurin comes through Adoptium's API. With that offline (2026-12-24)
+  the job failed in 16 seconds and stopped the run. Android's image has Temurin on it.
 - **Android is split.** Each Angular version runs as three jobs, `--shard 1/3` to `3/3`, since one run of
   every flow nears the 45 minute limit.
 - **iOS only runs by hand while the repository is private.** macOS minutes count ten times on a private

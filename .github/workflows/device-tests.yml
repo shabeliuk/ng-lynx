@@ -164,11 +164,13 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      # Maestro runs on the JVM.
+      # Maestro runs on the JVM. Microsoft's build here: this image has no Java 17 of its own to use, so
+      # the step downloads one, and Temurin's API being offline (2026-12-24) failed the run before a flow.
+      # The Android jobs find Temurin already on their image.
       - name: Set up Java
         uses: actions/setup-java@v6
         with:
-          distribution: temurin
+          distribution: microsoft
           java-version: 17
 
       - name: Cache Maestro and Lynx Explorer
