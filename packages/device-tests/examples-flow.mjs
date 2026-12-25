@@ -1,4 +1,4 @@
-// Writes flows/example-<name>.yaml for every example: its first screen, and one thing to do on it.
+// Writes flows/example-<name>.yaml for every example: its first screen, and one thing to do on each tab.
 // The flows are generated so that adding an example is one row here. Run it after editing the table:
 //   node examples-flow.mjs
 import { writeFileSync } from 'node:fs';
@@ -15,6 +15,13 @@ const wait = (text, ms = SLOW_MS) => `- extendedWaitUntil:\n    visible: ${q(tex
 const see = (text) => `- assertVisible: ${q(text)}\n`;
 const tap = (text) => `- tapOn: ${q(text)}\n`;
 const scroll = (text, ms = SLOW_MS) => `- scrollUntilVisible:\n    element: ${q(text)}\n    direction: DOWN\n    timeout: ${ms}\n`;
+
+/**
+ * Scroll a list that starts in the lower half. `scrollUntilVisible` swipes from the middle of the
+ * screen, which on CI's 320x640 Android screen is above such a list, so nothing moves.
+ */
+const scrollLow = (text) =>
+  `- repeat:\n    times: 20\n    while:\n      notVisible: ${q(text)}\n    commands:\n      - swipe:\n          start: 50%, 85%\n          end: 50%, 70%\n          duration: 400\n` + wait(text);
 
 /** A literal for Maestro's full-string, case-insensitive regex match. */
 const rx = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -80,49 +87,85 @@ const motionTour = MOTION_SCREENS.flatMap(([title, page, ...steps]) => [
   again(quickTap('Back'), wait('Motion Lab')),
 ]);
 
-/**
- * name → what shows first and one interaction with a visible result. `todo` marks an example whose
- * screen shows nothing to check an interaction against: it gets the first screen only, and says why.
- */
+/** name → what shows first, then one thing to do on each of its tabs, with a visible result. */
+const gone = (text) => `- extendedWaitUntil:\n    notVisible: ${q(text)}\n    timeout: ${SLOW_MS}\n`;
 const SMOKE = {
-  accessibility: { ready: 'Profile', steps: [tap('Follow Ada Lovelace'), wait('(Following|Unfollow Ada Lovelace)')] },
-  // No native module in Lynx Explorer: the package has to say so, on screen and as an error.
-  biometrics: { ready: 'Biometrics', steps: [wait('Status: unavailable'), tap("Confirm it's you"), wait('Result: unavailable')] },
-  'secure-storage': { ready: 'Secure storage', steps: [wait('Stored: unavailable'), tap('Save the note'), wait('Result: unavailable')] },
-  'control-theme': { ready: 'Themed control kit', steps: [tap('Imperial'), wait('Metric')] },
-  'dynamic-component': { ready: 'Dynamic component host', steps: [tap('Load the remote card'), wait('Loaded from a separate bundle')] },
-  // The gallery scrolls itself, so no one picture is on screen for long.
-  gallery: { ready: 'Gallery', steps: [see('Picture .*')] },
-  genui: { ready: 'Retirement planner', steps: [tap('A2UI demo'), `- extendedWaitUntil:\n    notVisible: ${q('What does your retirement look like?')}\n    timeout: ${SLOW_MS}\n`] },
-  'hello-world': { ready: 'Angular on Lynx', steps: [tap('Add item'), `- extendedWaitUntil:\n    notVisible: ${q('No items yet')}\n    timeout: ${SLOW_MS}\n`] },
-  'hot-swap': { ready: 'Hot-swap demo', steps: [tap('Swap to v2'), wait('template v2.*')] },
-  i18n: { ready: 'Welcome', steps: [tap('Say hello'), wait('Hello, .*!')] },
-  list: { ready: 'Contacts \\(3\\)', steps: [tap('Remove first'), wait('Contacts \\(2\\)')] },
-  'lynx-forms': { ready: 'Sign up', steps: [tap('Your name'), '- inputText: Ada\n', wait('.*Ada.*')] },
-  // Every screen, not one interaction: the lab has no other device test.
-  motion: { ready: 'Motion Lab', steps: motionTour },
-  media: { ready: 'Video & audio', steps: [scroll('Autoplay: off'), tap('Autoplay: off'), wait('Autoplay: on')] },
-  'ng-forms': { ready: 'Sign up', steps: [scroll('Fill example'), tap('Fill example'), wait('Filled from code')] },
-  primitives: { ready: 'Built-in Primitives', steps: [tap('Bigger circle'), wait('Reset')] },
-  'product-detail': { ready: 'Canvas backpack, 20 litres', steps: [see('\\$49.00')] },
-  projection: { ready: 'Content projection', steps: [tap('Tap me'), wait('Tapped 1 times')] },
-  responsive: { ready: 'Responsive with @media', steps: [see('portrait')] },
-  router: { ready: 'Visibility-tracked banner \\(exposure\\)', steps: [tap('Users'), wait('Users')] },
-  styling: { ready: 'Styled with Sass', steps: [tap('Tapped 0×'), wait('Tapped 1×')] },
-  tailwind: { ready: 'Styled with Tailwind', steps: [scroll('Tapped 0×'), tap('Tapped 0×'), wait('Tapped 1×')] },
-  'threejs-rpg-skeleton': { ready: '3D Skeleton Viewer', steps: [tap('Pause'), wait('Play')] },
-  'threejs-water': { ready: 'Three.js Water', steps: [tap('Drop'), wait('Calm')] },
-  'ui-gallery': { ready: 'UI Gallery', steps: [see('Draggable'), tap('Reset on release: On'), wait('Reset on release: Off')] },
-  'virtual-list': { ready: 'LynxVirtualFor — 5000 rows', steps: [scroll('#20 — item 20')] },
-  'wasm-life': { ready: 'Game of Life — WebAssembly', steps: [tap('Randomize'), wait('.*generation.*')] },
-  worklet: {
-    ready: 'Main-thread worklets',
+  accessibility: { ready: 'Accessibility', steps: [tap('Follow Ada Lovelace'), wait('(Following|Unfollow Ada Lovelace)')] },
+  components: {
+    ready: 'Components',
     steps: [
-      scroll('Check MainThread.Element \\(runOnMainThread\\)'),
-      tap('Check MainThread.Element \\(runOnMainThread\\)'),
-      `- extendedWaitUntil:\n    notVisible: ${q('Not checked yet')}\n    timeout: ${SLOW_MS}\n`,
+      tap('Tap me'), wait('Tapped 1 times'),
+      tap('Loaded later'), tap('Load the remote card'), wait('Loaded from a separate bundle'),
+      tap('Hot swap'), tap('Swap to v2'), wait('template v2.*'),
     ],
   },
+  // It never stops moving, so the quick taps.
+  compute: {
+    ready: 'Heavy computing',
+    steps: [
+      quickScroll('Drop'), quickTap('Drop'), wait('[1-9]\\d* of \\d+ points moving.*'),
+      quickTap('3D skeleton'), quickScroll('Pause'), quickTap('Pause'), wait('Play'),
+      quickTap('Game of Life'), quickScroll('.*generation [1-9].*'),
+    ],
+  },
+  // No native module in Lynx Explorer: the packages have to say so, on screen and as an error.
+  'device-security': {
+    ready: 'Device security',
+    steps: [
+      wait('Status: unavailable'), scroll("Confirm it's you"), tap("Confirm it's you"), scroll('Result: unavailable'),
+      tap('Secure storage'), wait('Stored: unavailable'), scroll('Save the note'), tap('Save the note'), scroll('Result: unavailable'),
+    ],
+  },
+  elements: {
+    ready: 'Native elements',
+    steps: [
+      tap('Add 10%'), scroll('50% done'),
+      tap('Containers'), tap('Open the dialog'), wait('Above everything'), tap('Close'), gone('Above everything'),
+      tap('Media'), scroll('Autoplay: off'), tap('Autoplay: off'), wait('Autoplay: on'),
+      tap('Web page'), wait('<webview> .*'),
+    ],
+  },
+  forms: {
+    ready: 'Forms',
+    steps: [
+      scroll('Fill example'), tap('Fill example'), wait('Filled from code'),
+      tap('Themes'), tap('Forest'), scroll('Imperial'), tap('Imperial'), wait('Metric'),
+      tap('Keyboard'), tap('Your name'), '- inputText: Ada\n', wait('.*Ada.*'),
+    ],
+  },
+  genui: { ready: 'Retirement planner', steps: [tap('A2UI demo'), gone('What does your retirement look like?')] },
+  'hello-world': { ready: 'Angular on Lynx', steps: [tap('Tap to count'), wait('1 is odd'), tap('Add item'), wait('.*Item 1')] },
+  i18n: { ready: 'Welcome', steps: [tap('Say hello'), wait('Hello to you too!')] },
+  lists: {
+    ready: 'Long lists',
+    steps: [
+      wait('10,000 rows, \\d+ of them built'), quickTap('Top movers'), wait('By name'),
+      quickTap('Contacts'), tap('Remove first'), wait('Contacts \\(2\\).*'),
+      tap('Windowed'), scrollLow('#20 item 20'),
+    ],
+  },
+  // Every screen, not one interaction: the lab has no other device test.
+  motion: { ready: 'Motion Lab', steps: motionTour },
+  // The numbers say nothing on a CI machine: that frames are counted, and that both threads take the work, does.
+  performance: { ready: 'Performance lab', steps: [tap('50 ms'), wait('\\d+ fps, longest frame \\d+ ms'), tap('UI thread'), wait('\\d+ fps, longest frame \\d+ ms')] },
+  router: {
+    ready: 'Navigation',
+    steps: [
+      tap('Users'), tap('Ada Lovelace'), wait('Opened from /users/1'), tap('Back'), wait('Grace Hopper'),
+      tap('On demand'), wait('.*loaded via loadComponent.*'),
+    ],
+  },
+  shop: { ready: 'Shop', steps: [wait('Your bag is empty'), tap('\\$49'), scroll('Back to the shop'), tap('Back to the shop'), tap('\\$49'), scroll('Add to bag'), tap('Add to bag'), wait('In your bag: 1, \\$49')] },
+  styling: {
+    ready: 'Styling',
+    steps: [
+      tap('Tapped 0×'), wait('Tapped 1×'),
+      tap('Tailwind'), scroll('Tapped 0×'), tap('Tapped 0×'), wait('Tapped 1×'),
+      tap('Responsive'), wait('portrait'),
+    ],
+  },
+  'ui-gallery': { ready: 'UI gallery', steps: [tap('Reset on release: On'), wait('Reset on release: Off')] },
+  worklet: { ready: 'UI-thread handlers', steps: [scroll('Inspect the box'), tap('Inspect the box'), gone('Not inspected yet')] },
 };
 
 const missing = EXAMPLES.filter((name) => !SMOKE[name]);
@@ -133,7 +176,7 @@ if (missing.length || extra.length) {
 
 for (const name of EXAMPLES) {
   const { ready, steps } = SMOKE[name];
-  const yaml = `# ${name}: the first screen, then one thing to do on it. Generated by examples-flow.mjs from its
+  const yaml = `# ${name}: the first screen, then one thing to do on each tab. Generated by examples-flow.mjs from its
 # table; run.mjs builds the app into <dist>/examples/${name}/ (examples.mjs), never into its own dist/.
 appId: \${APP_ID}
 ---

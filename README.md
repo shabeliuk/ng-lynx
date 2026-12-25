@@ -13,8 +13,22 @@ Lynx runs an app on two threads: a **Background Thread** for JavaScript logic an
   gestures and animations follow a finger without a round trip to Angular, and a
   build-time snapshot paints the first screen before Angular has started.
 
+[Measured](docs/guide/performance.md): with the app busy for 200 ms twice a second, the screen keeps
+drawing 60 frames a second. The same work on one thread freezes it for about 215 ms each time.
+
 Everything else here, from typed templates to lists, forms and the dev loop, is built on
 that split.
+
+<table>
+<tr>
+<td width="25%"><a href="examples/lists/README.md"><img src="docs/images/examples/lists-prices.jpg" alt="10,000 live prices in a native list"></a></td>
+<td width="25%"><a href="examples/shop/README.md"><img src="docs/images/examples/shop.jpg" alt="A shop with a waterfall list"></a></td>
+<td width="25%"><a href="examples/forms/README.md"><img src="docs/images/examples/forms-signup.jpg" alt="A sign-up form with native inputs"></a></td>
+<td width="25%"><a href="examples/genui/README.md"><img src="docs/images/examples/genui.jpg" alt="An AI assistant that answers with native screens"></a></td>
+</tr>
+</table>
+
+**[The 17 examples](examples/README.md)** are grouped by what you want to build, from long live lists to Face ID.
 
 ```
  Background Thread                                Main Thread
@@ -175,7 +189,7 @@ packages/device-tests/
   flows/         # Maestro flows it runs on a real engine; docs/contributing/device-testing.md explains them
   baselines/     # the screenshots some flows are compared with
   android-host/  # a small Android app the native packages are tested in
-examples/        # runnable apps, one per feature; docs/contributing/device-testing.md lists them
+examples/        # 17 runnable apps, by use case; examples/README.md shows them all
 docs/            # the guides; docs/README.md is the index
 scripts/         # CI helpers
 ```
@@ -192,6 +206,7 @@ page that answers it.
 - [native/](docs/native): native modules, biometrics, secure storage, host data, platform APIs
 - [advanced/](docs/advanced): GenUI, dynamic components, the UI gallery
 - [contributing/](docs/contributing): how ng-lynx works inside, its build, tests and releases
+- [examples/](examples/README.md): 17 runnable apps, with a picture and the files to read for each
 - [The motion lab](examples/motion/README.md): every way to animate, side by side, and the
   [research behind it](examples/motion/RESEARCH.md)
 

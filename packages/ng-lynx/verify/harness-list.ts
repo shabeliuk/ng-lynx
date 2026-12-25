@@ -16,7 +16,7 @@ import { bootstrapLynxApplication } from 'ng-lynx';
 import { publishEvent } from 'ng-lynx/internal/runtime';
 import 'ng-lynx/main-thread';
 
-import { AppComponent } from '../../../examples/list/src/app.component.js';
+import { ContactsScreen } from '../../../examples/lists/src/contacts/contacts.component.js';
 import {
   assert,
   driveList,
@@ -60,7 +60,7 @@ async function main(): Promise<void> {
   installMockPapi();
   (globalThis as Record<string, any>).renderPage({});
 
-  await bootstrapLynxApplication(AppComponent);
+  await bootstrapLynxApplication(ContactsScreen);
   await tick();
   await tick();
 

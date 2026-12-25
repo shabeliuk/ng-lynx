@@ -1,0 +1,202 @@
+/* ---- The catalogue ---- */
+.bag {
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #ffce54;
+}
+
+.products {
+  width: 100%;
+  height: 100%;
+  list-main-axis-gap: 12px;
+  list-cross-axis-gap: 12px;
+}
+
+/* Its height and place come from scrollbar.mt.ts. */
+.scrollbar {
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: 4px;
+  border-radius: 2px;
+  background-color: #4f8cff;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 14px;
+  background-color: #161d36;
+  overflow: hidden;
+}
+
+.card-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.card-emoji {
+  font-size: 56px;
+}
+
+.card-name {
+  height: 20px;
+  margin: 8px 12px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.card-price {
+  height: 20px;
+  margin: 2px 12px 8px;
+  font-size: 14px;
+  color: #9aa5c4;
+}
+
+.like-icon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+}
+
+.like-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.heart-love {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.heart-love.liked {
+  color: #ffce54;
+}
+
+.circle {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffce54;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ripple 1s 1 ease-out;
+}
+
+.circleAfter {
+  animation-delay: 0.5s;
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* ---- The product page, over the catalogue ---- */
+.product {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0b1021;
+}
+
+.product-page {
+  width: 100%;
+  height: 100%;
+}
+
+.product-details {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.product-price {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ffce54;
+}
+
+.product-name {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* ---- The swiper ---- */
+.swiper-wrapper {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+}
+
+/* `linear` lays the pictures out side by side, and swiper.mt.ts moves the whole row. */
+.swiper-container {
+  display: linear;
+  linear-orientation: horizontal;
+  height: 100%;
+}
+
+.swiper-item {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.swiper-picture {
+  font-size: 130px;
+}
+
+.swiper-label {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.indicator-dot {
+  width: 12px;
+  height: 12px;
+  margin: 0 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+.indicator-dot.active {
+  background-color: #ffffff;
+}

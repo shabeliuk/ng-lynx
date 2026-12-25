@@ -1,0 +1,8 @@
+import { bootstrapLynxApplication } from 'ng-lynx';
+
+import 'ng-lynx-example-kit/demo.css';
+import { AppComponent } from './app.component.js';
+
+bootstrapLynxApplication(AppComponent).catch((err) => {
+  console.error('[ng-lynx] bootstrap failed', err);
+});

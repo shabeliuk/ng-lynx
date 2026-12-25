@@ -9,7 +9,7 @@
  * through the same `invoke()` selector-query path as any other element method
  * (`docs/guide/element-queries.md`) — `<list>` already gets an `ng-ref-{id}`
  * selector attribute like any other element (`ops-apply.ts`). This harness
- * proves both against the real `examples/list` component.
+ * proves both against the real contacts screen of `examples/lists`.
  *
  * Run with: `npm run verify:list-scroll`.
  */
@@ -19,7 +19,7 @@ import { bootstrapLynxApplication } from 'ng-lynx';
 import { publishEvent } from 'ng-lynx/internal/runtime';
 import 'ng-lynx/main-thread';
 
-import { AppComponent } from '../../../examples/list/src/app.component.js';
+import { ContactsScreen } from '../../../examples/lists/src/contacts/contacts.component.js';
 import {
   assert,
   driveList,
@@ -44,10 +44,10 @@ async function main(): Promise<void> {
   installMockPapi();
   (globalThis as Record<string, any>).renderPage({});
 
-  const app = await bootstrapLynxApplication(AppComponent);
+  const app = await bootstrapLynxApplication(ContactsScreen);
   await tick();
   await tick();
-  const cmp = app.components[0]?.instance as AppComponent;
+  const cmp = app.components[0]?.instance as ContactsScreen;
 
   const listEl = findByType(getPage(), 'list')! as MockEl;
   driveList(listEl);

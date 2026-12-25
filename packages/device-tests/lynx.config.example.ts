@@ -1,7 +1,7 @@
 /**
  * Builds one of the examples/ apps into this package's dist, so a run can open it on a device.
  * `DEVICE_TESTS_EXAMPLE` names the example; `DEVICE_TESTS_EXAMPLE_CONFIG` picks another config of
- * its (a bundle it loads at run time, like dynamic-component's). The example's own config is
+ * its (a bundle it loads at run time, like the card in components). The example's own config is
  * used as it is, with only where it writes changed: never its own `dist/`, which a dev server
  * may be running from. examples.mjs drives it.
  */

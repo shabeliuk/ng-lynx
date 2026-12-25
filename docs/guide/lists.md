@@ -5,7 +5,7 @@ near the viewport. That makes it the right tool for long, scrollable content, bu
 it has a different contract from a plain `<view>` full of children. ng-lynx
 bridges Angular's `@for` to that contract.
 
-See the runnable example in [`examples/list`](../../examples/list) and the
+See the runnable example in [`examples/lists`](../../examples/lists) (the Contacts tab) and the
 verification in `verify/harness-list.ts` (`npm run verify:list`) and
 `verify/harness-list-scroll.ts` (`npm run verify:list-scroll`).
 
@@ -122,7 +122,7 @@ stable across position changes for you.
 support** — they go through the same generic mechanisms every other event and
 element method already use, so there's nothing ng-lynx-specific to learn
 beyond the two patterns below. Verified by `npm run verify:list-scroll` and
-demoed in `examples/list` (the "Scroll to top" button + status line).
+demoed on the Contacts tab of `examples/lists` (the "Scroll to top" button + status line).
 
 **Events** — bind like any other event (`LynxRenderer2.listen()` doesn't
 special-case event names):

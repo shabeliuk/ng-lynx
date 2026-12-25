@@ -3,7 +3,7 @@
 **Save a template edit and watch it apply live** — on the `web` preview, the
 dev loop now hot-swaps changed components in place: no reload, and component
 state (signals, fields, injected services, input values) survives the save.
-Verified end-to-end: bump `examples/hot-swap`'s counter to 3, save a template
+Verified end-to-end: bump the counter on the Hot swap tab of `examples/components` to 3, save a template
 edit, and the preview re-renders the new template still showing 3.
 
 Two halves make that work: a runtime primitive (`hotSwapComponent`) and a
@@ -25,7 +25,7 @@ hotSwapComponent(CounterCard, CounterCardV2);
 //   still showing 3. No reload, no lost state.
 ```
 
-Try it: `examples/hot-swap` (`npm run dev`, open the web preview, bump the
+Try it: `examples/components` (`npm run dev`, open the web preview, the Hot swap tab, bump the
 counter, tap "Swap to v2"). Headless proof: `npm run verify:hmr`.
 
 ## Under the hood: Angular ships its own HMR runtime
@@ -224,7 +224,7 @@ Two device-specific differences from the web path:
   `lynx.requireModuleAsync`, as lazy routes do.
 - **A logic-only edit reloads the page when Explorer's DevTool switch is on.** That's
   Settings → Lynx DevTool Switches → Lynx DevTool, then restart Explorer. The desktop
-  DevTool app doesn't need to be running. Measured on `ng-forms` with the app attached
+  DevTool app doesn't need to be running. Measured on an example with the app attached
   (2026-11-09), and on `device-tests` with no app running (2026-11-10): a class-body edit
   made Explorer show "Start to download & reload…", and the page came back with the new
   code. A second edit reloaded again.
@@ -256,12 +256,12 @@ Two device-specific differences from the web path:
   spellings of the DevTool module and reporting `false` when it isn't
   registered, and an unswappable rebuild reloading via the DevTool instead of
   printing the manual-reload notice.
-- `examples/hot-swap` — live in the real dual-thread web preview (AOT,
+- the Hot swap tab of `examples/components` — live in the real dual-thread web preview (AOT,
   `ngDevMode: false`, Background Thread in a Worker), both ways:
   - **programmatic**: bump → tap "Swap to v2" → count preserved → still
     tappable → swap back;
   - **the real dev loop**: bump the counter to 3, edit `CounterCard`'s
-    template in `src/app.component.ts`, save — the preview re-renders the
+    template in `src/hot-swap/hot-swap.component.ts`, save — the preview re-renders the
     new template still showing 3, no reload (page-context marker confirmed
     the page never reloaded), the counter still taps, and a second save
     chains correctly. Re-verified end-to-end after the device-channel work

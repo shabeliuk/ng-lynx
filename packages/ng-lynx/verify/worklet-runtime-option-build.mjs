@@ -1,4 +1,4 @@
-// `pluginAngularLynx({ workletRuntime })` through real builds of examples/ng-forms, an app
+// `pluginAngularLynx({ workletRuntime })` through real builds of examples/forms, an app
 // with a `<lynx-slider>` and no Main-Thread code of its own: without the option the
 // Main-Thread bundle has no worklet runtime, and with `true` it does. The config for each
 // build is written next to the example's own and removed again; the output goes to a
@@ -12,7 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-const appDir = path.join(repoRoot, 'examples/ng-forms');
+const appDir = path.join(repoRoot, 'examples/forms');
 const config = path.join(appDir, `lynx.verify-${process.pid}.config.ts`);
 const distDir = mkdtempSync(path.join(tmpdir(), 'ng-lynx-worklet-runtime-build-'));
 
@@ -40,7 +40,7 @@ export default defineConfig({
 });
 `,
   );
-  console.log(`building examples/ng-forms (${name})…`);
+  console.log(`building examples/forms (${name})…`);
   // DEBUG=rspeedy keeps the two threads' JavaScript next to the packed bundle.
   execFileSync('npx', ['rspeedy', 'build', '--config', config], {
     cwd: appDir,

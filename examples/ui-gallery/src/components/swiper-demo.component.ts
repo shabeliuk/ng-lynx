@@ -11,7 +11,7 @@ import {
   runOnMainThread,
   type ToMainThread,
 } from 'ng-lynx';
-import { LYNX_ELEMENTS, type LynxImageErrorEvent, type LynxLayoutChangeEvent } from 'ng-lynx/elements';
+import { LYNX_ELEMENTS, type LynxLayoutChangeEvent } from 'ng-lynx/elements';
 import type { MainThreadElement } from 'ng-lynx/worklet';
 
 import { pageScroll } from '../page-lock.js';
@@ -27,7 +27,7 @@ import { swiperEnd, swiperGoTo, swiperMove, swiperStart, type SwiperState } from
  * so Angular never binds its `transform`. The page it settles on comes back
  * through a `backgroundFunction`, for the dots; a dot or autoplay asks for a
  * page with `runOnMainThread(swiperGoTo)`, which waits for a drag to finish.
- * `examples/product-detail`'s swiper, from the official tutorial, works the
+ * `examples/shop`'s swiper, from the official tutorial, works the
  * same way.
  *
  * The worklets are bound to the **static viewport**, not the moving track, and
@@ -53,8 +53,8 @@ const DRAG_THRESHOLD_PX = 60;
   imports: [LYNX_ELEMENTS, LynxMainThread, LynxMainThreadRef],
   template: `
     <view class="demo-card">
-      <text class="demo-title">Swiper</text>
-      <text class="demo-desc">Drag to page through, or tap a dot to jump.</text>
+      <text class="demo-heading">Swiper</text>
+      <text class="demo-text">Drag to page through, or tap a dot to jump.</text>
 
       <view
         class="demo-toggle"
@@ -69,27 +69,21 @@ const DRAG_THRESHOLD_PX = 60;
           @for (slide of slides; track slide.id) {
             <view class="swiper-slide">
               @if (slide.image) {
-                <!-- A real photo slide: image is a core built-in, so this
-                     renders on every target (unlike video). mode="aspectFill"
-                     is Lynx's cover-crop; the caption sits above it in z-order
-                     purely by document order, no z-index needed. -->
+                <!-- aspectFill crops the photo to the slide. The caption lies over it because
+                     it comes after it. -->
                 <image
                   class="swiper-photo"
                   [src]="slide.image"
                   mode="aspectFill"
-                  (load)="onImageLoad(slide.id)"
-                  (error)="onImageError(slide.id, $event)"
                 />
                 <view class="swiper-caption">
                   <text class="swiper-caption-title">{{ slide.label }}</text>
                   <text class="swiper-caption-sub">{{ slide.caption }}</text>
                 </view>
               } @else {
-                <!-- A composed content slide — no image at all, just laid-out
-                     Lynx elements, to show the carousel carries arbitrary
-                     content and not only pictures. -->
+                <!-- A slide can hold anything, not only a picture. -->
                 <view class="swiper-content" [style.background-color]="slide.color">
-                  <text class="swiper-content-kicker">Composed slide</text>
+                  <text class="swiper-content-kicker">NO PICTURE</text>
                   <text class="swiper-content-title">{{ slide.label }}</text>
                   <text class="swiper-content-body">{{ slide.caption }}</text>
                   <view class="swiper-content-row">
@@ -104,13 +98,6 @@ const DRAG_THRESHOLD_PX = 60;
         </view>
       </view>
 
-      <text class="demo-desc">
-        image status — {{ statusLine() }}
-      </text>
-      @if (imageError()) {
-        <text class="demo-desc">failed: {{ imageError() }} · first image URL: {{ imageBase }}</text>
-      }
-
       <view class="swiper-dots">
         @for (slide of slides; track slide.id; let i = $index) {
           <view
@@ -124,79 +111,46 @@ const DRAG_THRESHOLD_PX = 60;
   `,
 })
 export class SwiperDemoComponent {
-  /**
-   * Three photo slides plus one composed-content slide.
-   *
-   * `image` goes through {@link lynxAssetUrl} for the same reason every other
-   * asset in this repo does: a relative `src` has nothing to resolve against
-   * on a real engine and is rejected outright (docs/guide/http.md). The files are
-   * served from this example's own `public/` directory.
-   */
+  /** Three photos from public/, and a slide without one. */
   protected readonly slides = [
     {
       id: 0,
       label: 'Wide awake',
-      caption: 'aspectFill crops to the slide, tap a dot to jump',
+      caption: 'Swipe, or tap a dot',
       image: lynxAssetUrl('media/cat-alert.jpg'),
       color: '',
     },
     {
       id: 1,
       label: 'Off duty',
-      caption: 'photo slides and content slides mix freely',
+      caption: 'Photos and other content mix freely',
       image: lynxAssetUrl('media/cat-asleep.jpg'),
       color: '',
     },
     {
       id: 2,
       label: 'All white',
-      caption: 'drag past the threshold to page',
+      caption: 'A long enough drag turns the page',
       image: lynxAssetUrl('media/cat-white.jpg'),
       color: '',
     },
     {
       id: 3,
-      label: 'No image needed',
-      caption: 'A slide is just Lynx elements — this one has no picture at all.',
+      label: 'Any content',
+      caption: 'A slide is just elements, so it can hold a form or a chart too.',
       image: '',
-      color: '#1f2937',
+      color: '#232c4d',
     },
   ];
 
   protected readonly contentChips = ['view', 'text', 'flexbox'];
 
-  /** Per-slide load/error status, so a broken asset is visible, not silent. */
-  protected readonly imageStatus = signal<Record<number, string>>({});
-
-  protected onImageLoad(id: number): void {
-    this.imageStatus.update((s) => ({ ...s, [id]: 'loaded' }));
-  }
-
-  protected onImageError(id: number, event: LynxImageErrorEvent): void {
-    this.imageStatus.update((s) => ({ ...s, [id]: 'error' }));
-    // iOS's message is the whole NSError description: its start says enough.
-    this.imageError.set((event.detail?.errMsg || 'no message from the engine').slice(0, 120));
-  }
-
-  /** Why the last image failed, and from where, shown under the status line. */
-  protected readonly imageError = signal('');
-  protected readonly imageBase = this.slides[0]!.image;
-
-  /** Rendered on screen so a failed asset is visible rather than a blank box. */
-  protected readonly statusLine = computed(() => {
-    const st = this.imageStatus();
-    return this.slides
-      .filter((s) => s.image)
-      .map((s) => `${s.id}:${st[s.id] ?? 'pending'}`)
-      .join(' · ');
-  });
-
   protected readonly activeIndex = signal(0);
   protected readonly autoPlay = signal(false);
 
   private readonly systemInfo = injectSystemInfo();
-  /** `.app-scroll-content`'s and `.demo-card`'s padding and border, until `(layoutchange)`. */
-  private readonly width = signal(this.systemInfo.pixelWidth / this.systemInfo.pixelRatio - 74);
+  /** the page's and the card's padding, until `(layoutchange)`. */
+  private readonly width = signal(this.systemInfo.pixelWidth / this.systemInfo.pixelRatio - 72);
 
   protected readonly track = mainThreadRef<MainThreadElement | null>();
   private readonly start = mainThreadRef<SwiperState['start']['current']>(null);

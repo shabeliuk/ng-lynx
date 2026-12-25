@@ -1,6 +1,7 @@
 {
   "name": "ng-lynx-worklet",
   "version": "0.0.0",
+  "description": "Gestures and animation on the UI thread, which keep going while Angular is busy",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +12,8 @@
   "dependencies": {
     "@angular/compiler": ">=21.2.28",
     "@angular/core": ">=21.2.28",
-    "ng-lynx": "workspace:*"
+    "ng-lynx": "workspace:*",
+    "ng-lynx-example-kit": "workspace:*"
   },
   "devDependencies": {
     "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",

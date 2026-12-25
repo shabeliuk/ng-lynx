@@ -37,11 +37,12 @@ The examples aren't published to npm.
 | Package | Licence | Example |
 |---|---|---|
 | `@lynx-js/motion` | Apache-2.0 | `motion` |
-| `three` | MIT | `threejs-water`, `threejs-rpg-skeleton` |
+| `@angular/platform-browser` | MIT | `performance`, its web page |
+| `three` | MIT | `compute` |
 | `zod` | MIT | `genui` |
 | `@rsbuild/plugin-sass` | MIT | `styling` |
-| `tailwindcss`, `rsbuild-plugin-tailwindcss` | MIT | `tailwind` |
-| `@lynx-js/tailwind-preset` | Apache-2.0 | `tailwind` |
+| `tailwindcss`, `rsbuild-plugin-tailwindcss` | MIT | `styling` |
+| `@lynx-js/tailwind-preset` | Apache-2.0 | `styling` |
 | `sparkling-*` | MIT | `genui`, as a native app |
 
 ## Media in the examples
@@ -57,15 +58,14 @@ project.
 | `examples/ui-gallery/public/media/cat-alert.jpg`, `examples/accessibility/public/media/avatar.jpg` (the same file) | ["tabby cat"](https://www.pexels.com/photo/27153320/) by Erwin Salas, Pexels, resized | [Pexels License](https://www.pexels.com/license/) | ✅ Confirmed |
 | `examples/ui-gallery/public/media/cat-asleep.jpg` | ["Gray Tabby Cat Sleeping On Leather Sofa"](https://www.pexels.com/photo/762986/) by FOX (`@fox-58267`), Pexels, resized | Pexels License | ✅ Confirmed |
 | `examples/ui-gallery/public/media/cat-white.jpg` | ["Close-up of Relaxed White Cat Indoors"](https://www.pexels.com/photo/29196411/) by Nastia Ligrain, Pexels, resized | Pexels License | ✅ Confirmed |
-| `examples/media/public/media/earth-from-iss.mp4`, `examples/primitives/public/media/earth-from-iss.mp4` (the same file) | NASA, ["Earth Views from the International Space Station"](https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station) (HDEV camera, 2019). Seconds 40 to 48, scaled to 640×360, audio removed: 1.1 MB | NASA media is ["generally not subject to copyright in the United States"](https://www.nasa.gov/nasa-brand-center/images-and-media/). Courtesy credit to NASA; no NASA logo is used, and nothing implies NASA endorses this project | ✅ Confirmed. The audio was dropped because the original's soundtrack may be third-party music |
-| `examples/media/public/media/goldberg-variation-4.mp3` | J.S. Bach, Goldberg Variations BWV 988, Variation 4, played by Kimiko Ishizaka, from the "Open Goldberg Variations" ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_05_Variatio_4_a_1_Clav.mp3)), unchanged: 69 s, 2.8 MB | CC0 1.0 | ✅ Confirmed |
-| `examples/primitives/public/media/mountain-range.svg` | ["Mountain peaks"](https://freesvg.org/mountain-peaks) (FreeSVG ID 206548), from publicdomainvectors.org | Public domain (CC0) | ✅ Confirmed |
-| `examples/primitives/public/media/lynx-classes.svg`, `lynx-inline.svg` (one drawing, coloured two ways) | Drawn for this project on 2026-11-09 | This project's licence | ✅ |
-| `examples/threejs-rpg-skeleton/public/resources/robot/RobotExpressive.glb` | Model by Tomás Laulhé ([Quaternius](https://www.patreon.com/quaternius)), with changes by Don McCurdy, from the [three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive) | CC0 1.0, stated in that folder's README | ✅ Confirmed |
+| `examples/elements/public/media/earth-from-iss.mp4` | NASA, ["Earth Views from the International Space Station"](https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station) (HDEV camera, 2019). Seconds 40 to 48, scaled to 640×360, audio removed: 1.1 MB | NASA media is ["generally not subject to copyright in the United States"](https://www.nasa.gov/nasa-brand-center/images-and-media/). Courtesy credit to NASA; no NASA logo is used, and nothing implies NASA endorses this project | ✅ Confirmed. The audio was dropped because the original's soundtrack may be third-party music |
+| `examples/elements/public/media/goldberg-variation-4.mp3` | J.S. Bach, Goldberg Variations BWV 988, Variation 4, played by Kimiko Ishizaka, from the "Open Goldberg Variations" ([Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_J.S._Bach-_-Open-_Goldberg_Variations,_BWV_988_(Piano)_-_05_Variatio_4_a_1_Clav.mp3)), unchanged: 69 s, 2.8 MB | CC0 1.0 | ✅ Confirmed |
+| `examples/elements/public/media/mountain-range.svg` | ["Mountain peaks"](https://freesvg.org/mountain-peaks) (FreeSVG ID 206548), from publicdomainvectors.org | Public domain (CC0) | ✅ Confirmed |
+| `examples/compute/public/resources/robot/RobotExpressive.glb` | Model by Tomás Laulhé ([Quaternius](https://www.patreon.com/quaternius)), with changes by Don McCurdy, from the [three.js examples](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/RobotExpressive) | CC0 1.0, stated in that folder's README | ✅ Confirmed |
 | `packages/device-tests/public/square.png` | Made for the tests | This project's licence | ✅ |
 | `packages/device-tests/public/drawing.svg` | Made for the tests | This project's licence | ✅ |
 
-`examples/threejs-water` reimplements the physics of
+The water in `examples/compute` reimplements the physics of
 [threejs-water](https://github.com/jeantimex/threejs-water) (MIT; Evan Wallace, Yong Su) on
 the CPU. It contains none of that project's code.
 

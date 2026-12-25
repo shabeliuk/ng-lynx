@@ -3,6 +3,7 @@ import { backgroundFunction, LynxMainThread, LynxMainThreadRef, mainThreadRef, r
 import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 import { type MainThreadElement, type MainThreadTouchEvent, runOnBackground, type WorkletContext } from 'ng-lynx/worklet';
 
+/** How far the box can go: the track's width less its own (app.css). */
 const MAX = 200;
 
 export function clamp(value: number, min: number, max: number): number {
@@ -19,8 +20,8 @@ export function clamp(value: number, min: number, max: number): number {
  *   `clamp`, a module-level 'main thread' function they capture.
  * - Let go: `onEnd`, a method, reports where through `runOnBackground` and a
  *   captured `backgroundFunction`.
- * - "Fade": a tap, reading the captured `this.fadeTo`.
- * - "runOnMainThread": calls the `triple` method on the Main Thread.
+ * - "Fade it": a tap, reading the captured `this.fadeTo`.
+ * - "3 × 14": calls the `triple` method on the Main Thread.
  *
  * The functions are declared before the refs they read: what a function captures
  * is read when it's bound, not when it's created. In the web preview the box
@@ -31,23 +32,20 @@ export function clamp(value: number, min: number, max: number): number {
   standalone: true,
   imports: [LYNX_ELEMENTS, LynxMainThread, LynxMainThreadRef],
   template: `
-    <view class="inline-panel">
-      <text class="inline-title">Inline 'main thread' functions</text>
+    <view class="track">
       <view
-        class="inline-box"
+        class="handle"
         [lynxMainThreadRef]="box"
         [lynxMainThread]="{ touchstart: onStart, touchmove: onMove, touchend: onEnd }"
       >
-        <text class="inline-label">Drag me</text>
-      </view>
-      <text class="inline-line">Released at: {{ releasedAt() }}</text>
-      <view class="inline-button" [lynxMainThread]="{ tap: onTap }">
-        <text class="inline-label">Fade on Main Thread</text>
-      </view>
-      <view class="inline-button" (tap)="callTriple()">
-        <text class="inline-label">runOnMainThread: {{ tripled() }}</text>
+        <text class="demo-button-label">Drag me</text>
       </view>
     </view>
+    <view class="demo-row">
+      <view class="demo-button demo-quiet" [lynxMainThread]="{ tap: onTap }"><text class="demo-button-label">Fade it</text></view>
+      <view class="demo-button demo-quiet" (tap)="callTriple()"><text class="demo-button-label">3 × 14 = {{ tripled() }}</text></view>
+    </view>
+    <text class="demo-label">Released at {{ releasedAt() }}</text>
   `,
 })
 export class InlinePlaygroundComponent {
@@ -82,7 +80,7 @@ export class InlinePlaygroundComponent {
   readonly startX = mainThreadRef(0);
   readonly offset = mainThreadRef(0);
   readonly releasedAt = signal(0);
-  readonly tripled = signal(0);
+  readonly tripled = signal<number | string>('?');
   readonly released = backgroundFunction((x: number) => this.releasedAt.set(x));
   fadeTo = 0.4;
   factor = 3;

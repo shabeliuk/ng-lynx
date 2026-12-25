@@ -22,44 +22,44 @@
       "port": 3005
     },
     {
-      "name": "ng-forms",
+      "name": "forms",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/ng-forms",
+      "cwd": "examples/forms",
       "port": 3006
     },
     {
-      "name": "threejs-water",
+      "name": "compute",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/threejs-water",
+      "cwd": "examples/compute",
       "port": 3001
     },
     {
-      "name": "threejs-rpg-skeleton",
+      "name": "lists",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/threejs-rpg-skeleton",
-      "port": 3002
+      "cwd": "examples/lists",
+      "port": 3004
     },
     {
-      "name": "wasm-life",
+      "name": "shop",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/wasm-life",
-      "port": 3003
+      "cwd": "examples/shop",
+      "port": 3007
     },
     {
       "name": "router",
@@ -92,33 +92,23 @@
       "port": 5969
     },
     {
-      "name": "primitives",
+      "name": "elements",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/primitives",
+      "cwd": "examples/elements",
       "port": 3008
     },
     {
-      "name": "virtual-list",
+      "name": "components",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/virtual-list",
-      "port": 3009
-    },
-    {
-      "name": "hot-swap",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/hot-swap",
+      "cwd": "examples/components",
       "port": 3010
     },
     {
@@ -164,26 +154,6 @@
       "port": 3014
     },
     {
-      "name": "tailwind",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/tailwind",
-      "port": 3015
-    },
-    {
-      "name": "control-theme",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/control-theme",
-      "port": 3016
-    },
-    {
       "name": "ui-gallery",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
@@ -194,64 +164,34 @@
       "port": 3017
     },
     {
-      "name": "dynamic-component",
+      "name": "device-security",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/dynamic-component",
+      "cwd": "examples/device-security",
       "port": 3018
     },
     {
-      "name": "list",
+      "name": "motion",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/list",
-      "port": 3004
-    },
-    {
-      "name": "lynx-forms",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/lynx-forms",
+      "cwd": "examples/motion",
       "port": 3019
     },
     {
-      "name": "projection",
+      "name": "performance",
       "runtimeExecutable": "npm",
       "runtimeArgs": [
         "run",
         "dev"
       ],
-      "cwd": "examples/projection",
+      "cwd": "examples/performance",
       "port": 3020
-    },
-    {
-      "name": "media",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/media",
-      "port": 3021
-    },
-    {
-      "name": "responsive",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "run",
-        "dev"
-      ],
-      "cwd": "examples/responsive",
-      "port": 3000
     }
   ]
 }

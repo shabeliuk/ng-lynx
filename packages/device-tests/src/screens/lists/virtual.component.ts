@@ -8,7 +8,7 @@ const ROWS = 400;
 
 /**
  * `LynxVirtualFor`: 400 rows in a `<list>`, with views only for a window around the ones
- * on screen, moved from the list's `(scroll)`. examples/virtual-list also holds the
+ * on screen, moved from the list's `(scroll)`. examples/lists also holds the
  * window up under a hard fling; this checks that it moves and stays small.
  */
 @Component({

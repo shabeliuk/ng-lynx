@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "experimentalDecorators": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "useDefineForClassFields": false,
+    "paths": { "ng-lynx-example-kit": ["../_kit/src/index.ts"] }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "include": ["src"],
+  // The app never imports the remote card: it's a separate bundle, with its own
+  // tsconfig.producer.json. Left in, every build of the app warns that they're unused.
+  "exclude": ["src/remote/remote-entry.ts", "src/remote/remote-card.component.ts"]
+}

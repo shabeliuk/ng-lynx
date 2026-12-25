@@ -125,6 +125,11 @@ So the cost is bounded by what's on screen: about the cells the list holds plus 
 buffers, built at a time, wherever you are in the list. What a fling can show is an
 empty cell for a moment, until its row arrives, never a wall.
 
+**New values cost what the built rows cost.** The list hears about its rows again only
+when a key, an estimated size or the order changes. So a list of live prices can replace
+its array ten times a second: only built rows whose object changed are sent. (Up to 1.4.0
+every change sent all the keys: 70 kB each time for 10,000 rows.)
+
 ### The web preview
 
 Web-core's list isn't virtualized: it asks for every announced cell at once and
@@ -151,6 +156,8 @@ update that names the wrong key). With 10,000 rows it checks that:
 - the list asks for 43 distinct cells in all;
 - removing the directive empties the list, adding it back fills it, and every
   list registry on the Main Thread is empty afterwards;
+- new values in a row send that row only, and not the keys of all 10,000; a new
+  estimated size does send them;
 - the web preview builds every row.
 
 Breaking the refresh, or ignoring `enqueueComponent`, fails it.
@@ -158,7 +165,7 @@ Breaking the refresh, or ignoring `enqueueComponent`, fails it.
 On a real engine, the device flow `lazy-list` opens 10,000 rows, flings six times,
 jumps to row 5000, checks fewer than 100 rows are built, and scrolls back up past the
 window's edge to row 4950. It passes on the iOS simulator and the Android emulator
-(Explorer 4.2, 2026-11-24). At row 5000, 50 rows are built: the ten on screen, the
+(Explorer 4.2, 2026-11-24; Explorer 4.3, 2026-12-25). At row 5000, 50 rows are built: the ten on screen, the
 cells the list keeps ready around them, and the buffers. Explorer 4.2 runs the C++
 list container on both platforms (its log says `enable_native_list=true`), so that's
 the path the flow covers. The iOS collection list, which a host gets with the native
@@ -278,7 +285,7 @@ renderer + Main-Thread executor with only the PAPI mocked):
   asked about anything outside the current window (via the same `driveList`
   simulation `verify:list` uses).
 
-Live, in `examples/virtual-list`'s web preview: the initial render genuinely
+Live, in the web preview of the Windowed tab of [`examples/lists`](../../examples/lists): the initial render genuinely
 shows a bounded window (`materialized: [0, 30) — 30 of 5000 rows`, confirmed
 on screen — not 5,000 real rows), and a real drag gesture does scroll the
 list using native `<list>`'s own virtualization.
@@ -296,7 +303,7 @@ of that, `<list>` throttles `scroll` to one every 200 ms by default (`scroll-eve
 so a fling can reach the edge without a single useful event. New rows do reach a pinned
 list: it extends and carries on without scrolling back.
 
-`examples/virtual-list` does three things about it:
+That screen does three things about it:
 
 - **A runway ahead:** it keeps 250 extra rows in the direction of travel, while scrolling
   and at rest. A window that shrinks at rest and grows on the next event destroys and
@@ -401,4 +408,5 @@ row ~58 reports `materialized: [12, 59) — 47 of 5000 rows` — the window
 **slides** rather than growing, and stays bounded. With
 `need-visible-item-info` and `itemKey` (Explorer 4.2, iOS simulator), the window
 settles at about 385 rows, e.g. `[97, 482)` with row 157 at the top, and follows
-flings back up to row 0 without gaps. See `examples/virtual-list/src/app.component.ts`.
+flings back up to row 0 without gaps. See
+[`windowed.component.ts`](../../examples/lists/src/windowed/windowed.component.ts).

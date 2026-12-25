@@ -35,8 +35,8 @@ import { sheetEnd, sheetMove, sheetStart, type SheetState } from './sheet.mt.js'
   imports: [LYNX_ELEMENTS, LynxMainThread, LynxMainThreadRef],
   template: `
     <view class="demo-card">
-      <text class="demo-title">Sheet</text>
-      <text class="demo-desc">A bottom sheet you can drag down to dismiss.</text>
+      <text class="demo-heading">Sheet</text>
+      <text class="demo-text">A bottom sheet you can drag down to dismiss.</text>
 
       <view class="demo-toggle" (tap)="open()">
         <text class="demo-toggle-label">Open sheet</text>
@@ -51,10 +51,8 @@ import { sheetEnd, sheetMove, sheetStart, type SheetState } from './sheet.mt.js'
           </view>
           <text class="sheet-panel-title">Sheet content</text>
           <text class="sheet-panel-desc">
-            Drag the handle down (or tap the backdrop) to dismiss. A short
-            drag springs back open; drag far enough and it stays dismissed —
-            the same clamped, rubber-band-free release the real lynx-ui
-            component uses.
+            Drag the handle down to close it, or tap outside. After a short drag it
+            springs back.
           </text>
         </view>
       </view>

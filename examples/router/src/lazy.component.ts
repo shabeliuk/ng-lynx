@@ -1,19 +1,17 @@
-import { ChangeDetectionStrategy, Component, NO_ERRORS_SCHEMA } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { LYNX_ELEMENTS } from 'ng-lynx/elements';
 
-/**
- * A lazily-loaded route (`loadComponent` + dynamic `import()`). This module is
- * only evaluated when the user first navigates to /lazy — Angular's standard
- * code-splitting seam, exercised here on the Lynx build pipeline.
- */
+/** In a file of its own, which the app fetches the first time someone opens this page. */
 @Component({
   selector: 'app-lazy',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  schemas: [NO_ERRORS_SCHEMA],
+  imports: [LYNX_ELEMENTS],
+  host: { class: 'demo-body' },
   template: `
-    <view class="page">
-      <text class="title">Lazy</text>
-      <text class="body">This component was loaded via loadComponent + import().</text>
+    <view class="demo-card">
+      <text class="demo-heading">This page wasn't in the app you opened</text>
+      <text class="demo-text">It was loaded via loadComponent when you tapped the tab. Rarely used pages can wait like this, so the app starts with less.</text>
     </view>
   `,
 })

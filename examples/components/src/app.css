@@ -1,0 +1,92 @@
+/* The card with two slots (slots/card.component.ts). */
+.slot-card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  margin-bottom: 10px;
+  border-radius: 16px;
+  background-color: #161d36;
+  overflow: hidden;
+}
+
+.slot-header {
+  padding: 12px 16px 8px;
+  background-color: #232c4d;
+}
+
+.slot-body {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 16px;
+}
+
+/* The card that is loaded later. Its base styles are here, in the app that shows it, because
+ * every way of loading it applies those, in the web preview too. What it adds is in its own
+ * remote-card.css, which travels in its bundle: see docs/advanced/dynamic-components.md. */
+.remote-slot {
+  display: flex;
+  flex-direction: column;
+}
+
+.remote-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: #161d36;
+}
+
+.remote-title {
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.remote-body {
+  margin-top: 4px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #9aa5c4;
+}
+
+.remote-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  border-radius: 12px;
+  background-color: #232c4d;
+}
+
+.remote-button-label {
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* Hot swap: the counter, and what its second template looks like. */
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #232c4d;
+}
+
+.count {
+  font-size: 34px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.swapped .counter {
+  background-color: #14463a;
+}
+
+.swapped .count {
+  font-size: 22px;
+  color: #3ddc97;
+}

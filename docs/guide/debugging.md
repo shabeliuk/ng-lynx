@@ -7,7 +7,7 @@ ng-lynx ships a few other levers.
 ## Lynx DevTool
 
 Lynx DevTool is a desktop app with Chrome-style panels. On an ng-lynx page
-in Lynx Explorer 4.2 (iOS simulator, 2026-11-09, the `ng-forms` example):
+in Lynx Explorer 4.2 (iOS simulator, 2026-11-09, a sign-up form):
 
 - **Elements** shows the real element tree (`scroll-view`, `view`, `text`,
   `input`, …), and selecting an element highlights it on screen.

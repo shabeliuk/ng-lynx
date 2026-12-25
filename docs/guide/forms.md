@@ -17,9 +17,9 @@ ng-lynx gives you two options:
   [Richer controls](#richer-controls)
   below.
 
-See the runnable [`examples/lynx-forms`](../../examples/lynx-forms) (`lynxModel`) and
-[`examples/ng-forms`](../../examples/ng-forms) (`@angular/forms` + the richer
-controls), verified by `npm run verify:form`, `npm run verify:ngforms`, and
+See the runnable [`examples/forms`](../../examples/forms): its Sign up tab uses `@angular/forms`
+and the richer controls, its Keyboard tab `lynxModel`, its Themes tab the ready-made theme. They
+are verified by `npm run verify:form`, `npm run verify:ngforms`, and
 `npm run verify:controls`.
 
 ## `[(lynxModel)]`
@@ -86,7 +86,7 @@ computed greeting in the example updates with no extra wiring.
 For full `@angular/forms` support — `[(ngModel)]`, `[formControl]`,
 `formControlName`, validators, `<form>` groups — import **`LynxValueAccessor`**
 from the `ng-lynx/forms` entry (it pulls in `@angular/forms`, so it lives in
-its own entry point). See the runnable [`examples/ng-forms`](../../examples/ng-forms)
+its own entry point). See the runnable [`examples/forms`](../../examples/forms)
 and `verify/harness-ngforms.ts` (`npm run verify:ngforms`).
 
 ```ts
@@ -227,7 +227,7 @@ export class AppComponent {
 ```
 
 See the full working version in
-[`examples/ng-forms/src/app.component.ts`](../../examples/ng-forms/src/app.component.ts),
+[`examples/forms/src/sign-up`](../../examples/forms/src/sign-up/sign-up.component.ts),
 exercised headlessly by
 [`verify/harness-controls.ts`](../../packages/ng-lynx/verify/harness-controls.ts)
 (`npm run verify:controls`).
@@ -304,8 +304,8 @@ plain `[value]` / `(valueChange)` pair, available if you want a select outside
 `@angular/forms` entirely.
 
 Ships **unstyled** — the same headless model `lynx-ui` uses. Style these
-classes in your own CSS (see `examples/ng-forms/src/app.css` for a full
-worked stylesheet):
+classes in your own CSS (the ready-made theme,
+[`forms-theme.css`](../../packages/ng-lynx/forms-theme.css), styles every one):
 
 | Class | What it is |
 | --- | --- |
@@ -407,7 +407,7 @@ switch or label) toggles it, the same way a native
 > **⚠️ Wrap the label in `<text>`.** Lynx renders text only inside a `<text>`
 > element — a bare text node projected straight into the control renders
 > **nothing at all** on-device (it looks fine in the web preview, which is how
-> it went unnoticed in `examples/control-theme` until a device run showed both
+> it went unnoticed in an example until a device run showed both
 > its labels missing). Write
 > `<lynx-toggle …><text>Notifications</text></lynx-toggle>`, never
 > `<lynx-toggle …>Notifications</lynx-toggle>`.
@@ -511,7 +511,7 @@ paths run in `verify:controls` and `verify:controls-background`, and the
 `.lynx-slider` (`-disabled` modifier), `.lynx-slider-track`,
 `.lynx-slider-fill` (the slider sets its `width`), and `.lynx-slider-thumb` (position it
 with `left: N%` + a negative `margin-left` of half its width, over a
-`position: relative` track — see `examples/ng-forms/src/app.css`).
+`position: relative` track — see [`forms-theme.css`](../../packages/ng-lynx/forms-theme.css)).
 
 #### Measuring the track — why `fields()` isn't used
 
@@ -619,12 +619,12 @@ only cascades CSS variables with that flag on (see
 (explicit `display: flex` + `flex-direction`, px units, no `inset`, class
 selectors only), so it works on-device and on the web preview alike.
 
-`examples/control-theme` is a runnable showcase: all controls styled solely by
-the theme, with a single `--primary`/`--lynx-radius` override — verified
+[`examples/forms`](../../examples/forms) is a runnable showcase: every control styled by the theme,
+and three palettes to switch between on its Themes tab, each a class that sets a few variables. Verified
 live in the web preview (the primary token drives every control, confirmed down
 to the computed `background-color`). Not importing the theme leaves the
 controls exactly as headless as before — nothing changes for apps that style
-the classes themselves (as `examples/ng-forms` does).
+the classes themselves.
 
 > Naming note: **class** names still follow this package's own
 > `.lynx-<control>-…` convention (`lynx-ui`'s own components don't expose a
@@ -641,5 +641,5 @@ the classes themselves (as `examples/ng-forms` does).
 - **Enter / submit.** Bind Lynx's `(confirm)` event for "submit on enter":
   `<input [(lynxModel)]="email" confirm-type="done" (confirm)="submit()" />` (the
   final text is in `$event.detail.value`). Without `confirm-type`, Return on Android
-  does nothing. `LynxModel` itself only tracks `input`. Demoed in `examples/lynx-forms`;
+  does nothing. `LynxModel` itself only tracks `input`. Demoed on the Keyboard tab of `examples/forms`;
   see [Events](events.md).

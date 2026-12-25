@@ -47,8 +47,8 @@ const BOX_SIZE = 64;
   imports: [LYNX_ELEMENTS, LynxMainThread, LynxMainThreadRef],
   template: `
     <view class="demo-card">
-      <text class="demo-title">Draggable</text>
-      <text class="demo-desc">Drag the box anywhere inside the field.</text>
+      <text class="demo-heading">Drag</text>
+      <text class="demo-text">Drag the box anywhere inside the field.</text>
 
       <view
         class="demo-toggle"

@@ -1,5 +1,5 @@
 /**
- * Headless verification that `examples/virtual-list`'s window goes quiet when the list does.
+ * Headless verification that the windowed screen of `examples/lists` goes quiet when the list does.
  *
  * Changing the window changes the native list, and the native list answers with events.
  * Removing rows above the screen lowers `scrollTop` while the same rows stay on screen, and
@@ -17,7 +17,7 @@ import '@angular/compiler';
 import { bootstrapLynxApplication } from 'ng-lynx';
 import 'ng-lynx/main-thread';
 
-import { AppComponent } from '../../../examples/virtual-list/src/app.component.js';
+import { WindowedScreen } from '../../../examples/lists/src/windowed/windowed.component.js';
 import { assert, installMockPapi } from './mock-papi.js';
 
 const ROW_HEIGHT = 48;
@@ -32,7 +32,7 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout
 
 installMockPapi();
 (globalThis as unknown as { renderPage(data: object): void }).renderPage({});
-const appRef = await bootstrapLynxApplication(AppComponent);
+const appRef = await bootstrapLynxApplication(WindowedScreen);
 const app = appRef.components[0]!.instance as unknown as {
   virtualRows: {
     materializedRange: { start: number; end: number };

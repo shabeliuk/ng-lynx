@@ -1,0 +1,84 @@
+/* What the three stages add to the shared look. The moving parts get their position and color
+ * from an inline style each frame, so nothing here is worked out again while they move. */
+.stage {
+  position: relative;
+  align-self: center;
+  border-radius: 16px;
+  background-color: #161d36;
+  overflow: hidden;
+}
+
+/* The components project into boxes of exactly these sizes. */
+.water-stage {
+  width: 320px;
+  height: 320px;
+}
+
+.skeleton-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 360px;
+}
+
+.life-stage {
+  width: 256px;
+  height: 256px;
+}
+
+.readout {
+  height: 18px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #3ddc97;
+  text-align: center;
+}
+
+.readout.idle {
+  color: #9aa5c4;
+  font-weight: normal;
+}
+
+/* 9px is DOT in water.component.ts. */
+.water-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+/* 8px is DOT in skeleton.component.ts. */
+.joint {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #6fc8ff;
+  z-index: 2;
+}
+
+/* A bone: a bar between two joints. Its length, place and angle come from the inline style. */
+.bone-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: rgba(111, 200, 255, 0.55);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+/* One pixel less than CELL in life.component.ts, for the gap between cells. */
+.life-cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 15px;
+  border-radius: 2px;
+}

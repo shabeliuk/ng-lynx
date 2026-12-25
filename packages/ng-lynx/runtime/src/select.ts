@@ -21,8 +21,8 @@
  * originated on the backdrop itself, not a bubbled tap from the dialog box).
  *
  * Ships unstyled (the same headless model `lynx-ui` uses) — style the
- * `lynx-select-*` classes in your own CSS. See `examples/ng-forms` for a
- * worked stylesheet and docs/guide/forms.md.
+ * `lynx-select-*` classes in your own CSS. `forms-theme.css` is a
+ * worked stylesheet; see docs/guide/forms.md.
  */
 import {
   ChangeDetectionStrategy,

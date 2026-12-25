@@ -6,7 +6,7 @@
  *
  * This is the proof that the producer build mode actually produces something
  * loadable, rather than just something that compiles: the artifact under test
- * is the genuine `rspeedy build` output for `examples/dynamic-component`'s
+ * is the genuine `rspeedy build` output for `examples/components`'s
  * producer config — runtime-wrapped for the device (`tt.define`/`tt.require`),
  * with `@angular/core` and `ng-lynx/elements` externalized to the shared
  * registry — and it is evaluated here exactly the way the engine evaluates

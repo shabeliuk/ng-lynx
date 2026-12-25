@@ -1,0 +1,82 @@
+/* The controls' tokens, set once for the whole app: the theme's names, this app's colors. */
+:root {
+  --primary: #4f8cff;
+  --paper: #232c4d;
+  --paper-clear: #161d36;
+  --line: #2b3560;
+  --content: #ffffff;
+  --content-muted: #9aa5c4;
+  --lynx-radius: 12px;
+}
+
+/* The Themes tab puts one of these on a card. */
+.theme-forest {
+  --primary: #2fbf71;
+  --paper: #17382b;
+  --line: #2c5a45;
+}
+
+.theme-ember {
+  --primary: #ff7a45;
+  --paper: #3d2320;
+  --line: #6b3a33;
+  --lynx-radius: 4px;
+}
+
+.themes {
+  margin-bottom: 14px;
+}
+
+.theme-on {
+  background-color: #4f8cff;
+}
+
+.field {
+  height: 48px;
+  margin-top: 10px;
+  padding: 0 14px;
+  border: 1px solid #232c4d;
+  border-radius: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #232c4d;
+}
+
+.field::placeholder {
+  color: #9aa5c4;
+}
+
+/* From (focus) and (blur): Lynx has no :focus. */
+.field-focused {
+  border-color: #4f8cff;
+}
+
+.error {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #ff7a90;
+}
+
+/* A checkbox or a switch with its label. */
+.choice {
+  margin-top: 14px;
+}
+
+.last {
+  margin-bottom: 40px;
+}
+
+/* The Keyboard tab: the form at the bottom of the screen, where the keyboard opens over it. On a
+ * small phone the lifted form reaches the header, so it has a background to cover it with. */
+.keyboard {
+  justify-content: flex-end;
+  padding-bottom: 24px;
+}
+
+.keyboard-form {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  background-color: #0b1021;
+  transition: transform 0.25s;
+}

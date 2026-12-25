@@ -160,8 +160,8 @@ Other Lynx CSS facts worth knowing:
   ng-lynx creates text the way ReactLynx does (`__CreateRawText` plus a
   `text` attribute), so it looks like an engine issue, not yet confirmed
   against ReactLynx. To hide text, remove it with `@if`, or collapse a
-  wrapping `<view>` (`height: 0; overflow: hidden`), as
-  `examples/responsive` does.
+  wrapping `<view>` (`height: 0; overflow: hidden`), as the Responsive tab of
+  `examples/styling` does.
 - **Explicit units.** Dimensions need units (`16px`, not `16`).
 - **`[class.x]` / `[style.prop]` bindings work** — they go through the renderer
   as class/inline-style mutations, independent of the CSS engine.
@@ -219,10 +219,11 @@ its state and resizes, and the queries **aren't reliably re-evaluated**: they
 kept their old result on a real iPhone and in one simulator run, and updated in
 a later one. For layout that has to follow rotation, read the size instead:
 `(layoutchange)` on the page element fires at each new size, and
-`examples/responsive` sets its columns from it. A page opened in landscape matches correctly on both. A plain `.css` file with `@media` blocks
+the Responsive tab of `examples/styling` sets its columns from it. A page opened in landscape matches
+correctly on both. A plain `.css` file with `@media` blocks
 compiles like any other. The web preview drops `@media` by design, because
 Lynx's web runtime has no rule kind for a conditional group. See
-[`examples/responsive`](../../examples/responsive).
+[`examples/styling`](../../examples/styling).
 
 Two settings, and both fail silently or badly when missing:
 
@@ -254,8 +255,7 @@ plugins: [
   stops the build above `'3.9'`.
 
 Because of that floor, `@media` belongs in an app that targets 4.0, not in a
-stylesheet shared with apps that must load on 3.x. That's why
-`examples/styling` doesn't use it.
+stylesheet shared with apps that must load on 3.x.
 
 What Lynx evaluates (a subset of Media Queries Level 4, per
 [Lynx's reference](https://lynxjs.org/api/css/media-query)): `width`,
@@ -268,8 +268,7 @@ reports it, but 4.3.0 doesn't yet.) What Explorer 4.1 does send, on both
 platforms, is the system scheme as a global prop, `theme: 'Light' | 'Dark'`.
 Lynx's [theming guide](https://lynxjs.org/guide/styling/custom-theming) has
 the host pass the theme that way, so a page can read it with
-`lynxGlobalProps()` and set a class. `examples/responsive` does both, and its
-notes have the measurements. `hover` and `pointer` never
+`lynxGlobalProps()` and set a class. The Responsive tab of `examples/styling` shows both. `hover` and `pointer` never
 match, since the host provides no values, and `print` never matches. Two
 habits make a stylesheet work everywhere:
 
@@ -277,7 +276,7 @@ habits make a stylesheet work everywhere:
   `@media`. The base is what the web preview, and any engine without
   `@media`, shows.
 - **Put the rule on the element it styles.** That's what
-  `examples/responsive` does and what was measured on rotation. A descendant
+  the Responsive tab of `examples/styling` does and what was measured on rotation. A descendant
   rule follows an ancestor's class change with `enableCSSInvalidation` (see
   above), but whether one inside `@media` re-matches when the device rotates
   hasn't been measured.
@@ -329,7 +328,7 @@ unsupported `inset`), and attribute selectors still don't work.
 ## Tailwind
 
 Tailwind works via Lynx's own preset — verified end-to-end
-(`examples/tailwind`). Use **Tailwind v3** with
+(`examples/styling`, the Tailwind tab). Use **Tailwind v3** with
 [`@lynx-js/tailwind-preset`](https://www.npmjs.com/package/@lynx-js/tailwind-preset)
 (the preset targets `tailwindcss@^3.4`) and
 [`rsbuild-plugin-tailwindcss`](https://www.npmjs.com/package/rsbuild-plugin-tailwindcss):

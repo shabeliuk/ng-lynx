@@ -46,7 +46,7 @@ export class AppComponent {
 > percentage transform instead of a measured pixel width, and dropping a
 > clamp that can't be computed instead of guessing at it).
 
-> **⚠️ It wasn't usable on iOS either.** Running `examples/ng-forms` on an iOS
+> **⚠️ It wasn't usable on iOS either.** Running a form with a slider on an iOS
 > simulator (Explorer on engine 3.7; the same on 4.2, re-measured 2026-11-10),
 > `select().fields({ size: true })` came back **empty**. The query
 > itself executes — the native log shows `LYNX App get -> getFields` resolving

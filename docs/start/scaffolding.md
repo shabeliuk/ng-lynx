@@ -102,6 +102,24 @@ fresh entry point rather than pretending to reuse one that can't run there.
 Share business-logic components into it afterward, same as adding any other
 new platform target.
 
+### Sharing a library between the web app and the mobile app
+
+Services, models and plain TypeScript need nothing special. A library with **components, directives or
+pipes** that the mobile app imports as TypeScript source (a folder in the workspace, not a package built
+with `ng-packagr`) has to be compiled together with the app, and the compiler finds it through `paths`:
+
+```jsonc
+// tsconfig.json of the mobile app
+"compilerOptions": {
+  "paths": { "@acme/ui-mobile": ["../libs/ui-mobile/src/index.ts"] }
+}
+```
+
+Without it the build still succeeds and the page stays blank, with `NG0919` in the log: the component
+arrived without its compiled template. `examples/` does this for
+[`_kit`](../../examples/lists/tsconfig.json), the frame its apps share. A library built with `ng-packagr`
+needs no entry.
+
 ### Two rspeedy path-resolution gotchas, handled for you
 
 Both scripts pass `--root <directory>`, **not** a `<directory>/`-prefixed

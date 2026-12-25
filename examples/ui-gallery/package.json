@@ -1,6 +1,7 @@
 {
   "name": "ng-lynx-ui-gallery",
   "version": "0.0.0",
+  "description": "Six gestures people know from native apps: drag, swipe, sheet, reorder, refresh",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +12,8 @@
   "dependencies": {
     "@angular/compiler": ">=21.2.28",
     "@angular/core": ">=21.2.28",
-    "ng-lynx": "workspace:*"
+    "ng-lynx": "workspace:*",
+    "ng-lynx-example-kit": "workspace:*"
   },
   "devDependencies": {
     "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",

@@ -164,7 +164,7 @@ NSErrorFailingURLStringKey=/resources/girl/standing_idle.fbx
 
 This works fine in the web preview and fails only on device, which makes it
 easy to ship by accident — and the failure misdirects: what surfaced when
-`examples/threejs-rpg-skeleton` loaded an FBX wasn't a network error but
+an example loaded an FBX model wasn't a network error but
 `THREE.FBXLoader: Cannot find the version number for the file given`, an error
 about the file's *contents*, because the rejected request still produced an
 (empty) buffer.
@@ -180,7 +180,7 @@ provideLynxHttpClient(withInterceptors([
 ```
 
 For assets served alongside your own bundle, use `lynxAssetUrl()`, as
-`examples/threejs-rpg-skeleton/src/app.component.ts` does. It resolves against
+[`examples/compute`](../../examples/compute) does for its 3D model. It resolves against
 `__webpack_public_path__`: the dev server's address under `rspeedy dev`, and
 `output.assetPrefix` in a production build. **A production build has to set
 `output.assetPrefix`** to where its files are hosted. Without it the base is `/`,

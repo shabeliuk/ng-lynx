@@ -209,7 +209,7 @@ helper's *timing* fidelity, not its *correctness*, is honestly degraded.
 ## `lynxTween` — when one value drives more than one thing
 
 `lynxAnimate` writes a style string. `lynxTween` hands you the number, which is what
-the swiper in [`examples/product-detail`](../../examples/product-detail) needs: each frame of
+the swiper in [`examples/shop`](../../examples/shop) needs: each frame of
 its snap moves the row and may change the page index. Its `easing` can come from
 `bindWorklet`, as a function from `defineMainThreadFunction`.
 

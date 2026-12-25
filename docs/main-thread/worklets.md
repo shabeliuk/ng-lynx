@@ -8,8 +8,8 @@ the event and mutate the element with zero cross-thread latency.
 
 See the runnable [`examples/worklet`](../../examples/worklet) (its
 `inline-playground.component.ts` has the [inline form](#inline-main-thread-functions)) and
-[`examples/product-detail`](../../examples/product-detail), the official
-[Product Detail tutorial](https://lynxjs.org/learn/product-detail) in Angular. The
+[`examples/shop`](../../examples/shop), whose swiper comes from the official
+[Product Detail tutorial](https://lynxjs.org/learn/product-detail). The
 checks are `npm run verify:worklet` and `npm run verify:main-thread-api`. Two features
 build directly on this machinery: [Gestures](gestures.md) (native pan/tap/
 longpress/… detectors, whose callbacks are ordinary worklets) and

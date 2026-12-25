@@ -86,11 +86,10 @@ and 4.3.0. It compiles only: running it takes an emulator
 
 ### `examples` — real AOT builds (compile + package smoke test)
 
-Builds a representative set of examples with `rspeedy` (AOT/ngtsc by default) —
-`hello-world`, `ng-forms`, `worklet` and `product-detail` (main-thread modules),
-`styling` (Sass), `tailwind`, `control-theme` (the themed control kit), `responsive`
-(`@media`), `biometrics` (an Angular library from another package, which the linker has to
-reach), and `genui` with its unit tests. This catches template/AOT/config regressions the mock
+Builds the examples with `rspeedy` (AOT/ngtsc by default), among them `worklet` and `shop`
+(main-thread modules), `styling` (Sass, Tailwind, `@media`), `forms` (the themed controls),
+`device-security` (an Angular library from another package, which the linker has to reach),
+and `genui` with its unit tests. This catches template/AOT/config regressions the mock
 harnesses can't (a broken `@Component`, a bad `lynx.config.ts`, a missing typed
 element). `router` / `i18n` / `lazy-chunks` aren't in this list because the
 verify suite already builds them (the last two run real `rspeedy build`s inside

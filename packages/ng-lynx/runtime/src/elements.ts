@@ -1011,8 +1011,7 @@ export class LynxTransferView extends LynxStandardElement {
  * **On web-core 0.26.1 most of these render in the web preview.** Earlier
  * web-core created them as bare, inert elements. 0.26.1 maps `webview`,
  * `blur-view`, `viewpager`, `refresh` and `scroll-coordinator` (and their
- * children) onto `@lynx-js/web-elements`' custom elements. Measured in
- * `examples/primitives`:
+ * children) onto `@lynx-js/web-elements`' custom elements. Measured:
  *
  * - `<webview>` loads its page in an iframe and fires `load`.
  * - `<blur-view>` applies a backdrop blur.
@@ -1043,7 +1042,7 @@ export class LynxTransferView extends LynxStandardElement {
  * with the dialog inside. On Android a `position: fixed` child instead fell
  * outside the overlay's hit-testing: every touch landed on the overlay
  * itself, so nothing in it could be tapped (Explorer 4.1). Bind
- * `(requestclose)` for Android's back key. See `examples/primitives`.
+ * `(requestclose)` for Android's back key. See `examples/elements`.
  *
  * @public
  */

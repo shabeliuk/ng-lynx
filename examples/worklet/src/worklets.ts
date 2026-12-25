@@ -28,28 +28,24 @@ import {
 export const cardRef = defineMainThreadRef('card');
 
 // Dim the pressed element instantly on the Main Thread (via ctx — the bound
-// element), then tell the Background Thread it was pressed. Always sets the
-// SAME fixed value — it's not a toggle — so a second tap re-applies 0.5 and
-// looks like nothing happened; the tap count below still goes up every time,
-// since that's a separate runOnBackground call regardless of the style result.
+// element), then tell the Background Thread it was pressed, which counts the taps.
 function pressFadeMT(ctx: WorkletContext): void {
   ctx.setStyle('opacity: 0.5');
   ctx.runOnBackground({ at: Date.now() });
 }
 export const pressFade = defineWorklet(pressFadeMT);
 
-// Bound to the *Reset* button, but restores the *card* through the ref —
+// Bound to "Bring back", but restores the *card* through the ref —
 // demonstrating cross-element main-thread access with zero BG round-trip.
 function resetCardMT(): void {
   cardRef.current?.setStyle('opacity: 1');
 }
 export const resetCard = defineWorklet(resetCardMT);
 
-// Bound to the *Fade* button, mutating the *card* through the same ref —
+// Bound to "Fade out", mutating the *card* through the same ref —
 // but via `lynxAnimate`: real timer-driven interpolation on
 // the Main Thread over 400ms, not a single setStyle snapshot (and not a CSS
 // transition — Lynx has no runtime CSS injection, see docs/guide/styling.md).
-// Restore with the *Reset* button above (a plain, instant setStyle).
 function fadeCardMT(): void {
   if (!cardRef.current) return;
   lynxAnimate(cardRef.current, (v) => `opacity: ${v};`, { from: 1, to: 0.15, duration: 400 });

@@ -1,0 +1,26 @@
+{
+  "name": "ng-lynx-components",
+  "version": "0.0.0",
+  "description": "Content slots, a component loaded from its own bundle at run time, and hot swap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:producer && rspeedy dev",
+    "build": "npm run build:producer && rspeedy build",
+    "build:producer": "rspeedy build --config lynx.config.producer.ts && rspeedy build --config lynx.config.producer-fetch.ts"
+  },
+  "dependencies": {
+    "@angular/compiler": ">=21.2.28",
+    "@angular/core": ">=21.2.28",
+    "ng-lynx": "workspace:*",
+    "ng-lynx-example-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

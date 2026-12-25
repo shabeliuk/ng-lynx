@@ -26,8 +26,8 @@ import { LYNX_ELEMENTS } from 'ng-lynx/elements';
   imports: [LYNX_ELEMENTS],
   template: `
     <view class="demo-card">
-      <text class="demo-title">FeedList</text>
-      <text class="demo-desc">Scroll to the top to refresh, or the bottom to load more.</text>
+      <text class="demo-heading">Feed</text>
+      <text class="demo-text">Scroll to the top to refresh, or the bottom to load more.</text>
 
       <scroll-view
         class="feed-scroll"

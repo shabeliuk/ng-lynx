@@ -1,0 +1,17 @@
+{
+  "name": "ng-lynx-example-kit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./demo.css": "./src/demo.css"
+  },
+  "dependencies": {
+    "@angular/core": ">=21.2.28",
+    "ng-lynx": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

@@ -122,7 +122,7 @@ Sending faces and fingers to a simulator or emulator is in [Biometrics](biometri
 
 ## What has been run
 
-[`examples/secure-storage`](../../examples/secure-storage), 2026-12-23, in the same two host apps as
+[`examples/device-security`](../../examples/device-security), 2026-12-23, in the same two host apps as
 [the biometrics example](biometrics.md#what-has-been-run): iPhone 17 Pro simulator on iOS 26.5 with
 Lynx 4.0.3, and an Android 15 emulator with Lynx 4.2.0 and 4.0.3, by a script
 ([Native packages on Android](../contributing/device-testing.md#native-packages-on-android)).

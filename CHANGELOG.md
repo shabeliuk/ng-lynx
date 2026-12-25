@@ -9,6 +9,30 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+### Added
+
+- `examples/performance`, the performance lab: the same work on the Background Thread, on the UI thread
+  and in an Angular web page, with every frame counted. `node bench.mjs` runs all three on a simulator or
+  an emulator and prints the medians.
+- `examples/README.md` shows every example with a picture, grouped by what you want to build, and each
+  example has a README: what to use it for, what each tab shows, and which file to read.
+
+### Changed
+
+- The 29 examples are now 17, with one look. Those about the same thing became tabs of one app: `lists`,
+  `forms`, `shop`, `elements`, `components`, `styling`, `compute` and `device-security`. `examples/README.md`
+  says where each one went. New in `lists` is a market screen: 10,000 rows, about 1,500 new prices four times a
+  second, a search and a sort.
+- The npm page: what people can build, each use case with a picture and a runnable example, what two threads
+  change, with measured numbers, what moves over from an existing Angular app and what doesn't, and what to
+  know before choosing ng-lynx.
+- docs/guide/performance.md starts with those measurements and what to do with them, and says what an
+  update costs on iOS and why. The performance API is in its second half.
+- `*lynxLazyFor` tells the native list about its rows again only when a key, an estimated size or the order
+  changes. Before, new values in any row sent every row's key to the UI thread: in a list of 10,000 rows, a
+  batch of 70 kB for 20 changed rows. It is now 0.6 kB, and holds the UI thread for 4.5 ms instead of 8.2 on
+  an Android emulator, and 11.4 instead of 13.3 on an iOS simulator.
+
 ## [1.4.0] - 2026-12-24
 
 Support for Lynx 4.3, and two new packages for the phone's hardware: `ng-lynx-biometrics` and

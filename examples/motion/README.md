@@ -5,6 +5,10 @@ Angular, one screen per topic, each case labelled with what it did on iOS and
 Android: **works**, **partly**, or **not on Lynx**. The research behind it, and
 what to use for what, is in [`RESEARCH.md`](RESEARCH.md), next to this README.
 
+<img src="../../docs/images/examples/motion.jpg" width="240" alt="The home screen: a list of animation topics, each with a small preview">
+
+**Use it for:** choosing how to animate something, and copying a case that already works on both platforms.
+
 Four families:
 
 - **Lynx**: Lynx's animation guide and its examples, `animate()`, events,

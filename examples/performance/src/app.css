@@ -1,0 +1,23 @@
+.app { display: flex; flex-direction: column; height: 100%; padding: 56px 20px 16px; background-color: #0b1021; }
+.title { font-size: 26px; font-weight: bold; color: #ffffff; margin-bottom: 10px; }
+.stage { display: flex; flex-direction: column; padding: 14px; border-radius: 16px; background-color: #151c36; }
+.track { display: flex; flex-direction: row; width: 290px; height: 44px; margin-bottom: 8px; border-radius: 22px; background-color: #1f2a4d; }
+.ball { width: 44px; height: 44px; border-radius: 22px; background-color: #ff5c7a; }
+.card { display: flex; align-items: center; justify-content: center; width: 70px; height: 44px; border-radius: 22px; background-color: #4f8cff; }
+.card-label { font-size: 13px; color: #ffffff; }
+.stat { font-size: 16px; font-weight: bold; color: #ffffff; }
+.hint { margin-top: 2px; font-size: 12px; color: #9aa5c4; }
+.label { margin-top: 12px; margin-bottom: 6px; font-size: 12px; color: #9aa5c4; }
+.choices { display: flex; flex-direction: row; }
+.choice { display: flex; flex: 1; align-items: center; justify-content: center; height: 36px; margin-right: 6px; border-radius: 10px; background-color: #1f2a4d; }
+.on { background-color: #4f8cff; }
+.choice-label { font-size: 12px; color: #ffffff; }
+.run { display: flex; align-items: center; justify-content: center; height: 42px; margin-top: 12px; border-radius: 12px; background-color: #dd0031; }
+.run-label { font-size: 14px; font-weight: bold; color: #ffffff; }
+.quotes, .mounted { width: 100%; height: 0; flex: 1; margin-top: 12px; }
+.row { display: flex; flex-direction: row; align-items: center; height: 32px; }
+.row-symbol { width: 80px; font-size: 13px; color: #ffffff; }
+.row-cell { width: 80px; font-size: 13px; color: #9aa5c4; }
+.up { color: #3ddc97; }
+.down { color: #ff5c7a; }
+.row-bar { height: 6px; border-radius: 3px; background-color: #4f8cff; }

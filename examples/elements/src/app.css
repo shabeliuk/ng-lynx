@@ -1,0 +1,219 @@
+.last {
+  margin-bottom: 40px;
+}
+
+/* ---- Graphics ---- */
+.drawing {
+  align-self: center;
+  width: 150px;
+  height: 150px;
+  margin-top: 12px;
+}
+
+.picture {
+  width: 100%;
+  height: 130px;
+  margin-top: 12px;
+}
+
+.blur-backdrop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background-image: linear-gradient(90deg, #dd0031, #4f8cff, #3ddc97);
+  overflow: hidden;
+}
+
+.blur-backdrop-text {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  color: #0b1021;
+}
+
+/* See-through, or it hides what it blurs. Only top and left: with all four, the CSS is shortened
+ * to `inset`, which Lynx rejects. */
+.blur {
+  position: absolute;
+  top: 30px;
+  left: 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  height: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- Containers ---- */
+.overlay {
+  position: fixed;
+  overflow: visible;
+}
+
+.overlay-backdrop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.overlay-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: #161d36;
+}
+
+.refresh {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 220px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background-color: #232c4d;
+  overflow: hidden;
+}
+
+.refresh-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.refresh-loading {
+  background-color: #4f8cff;
+}
+
+.refresh-loading .demo-text {
+  color: #ffffff;
+}
+
+.refresh-body {
+  width: 100%;
+  height: 220px;
+}
+
+.message {
+  padding: 11px 14px;
+  border-bottom: 1px solid #2b3560;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.pager {
+  width: 100%;
+  height: 110px;
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.page {
+  flex-shrink: 0;
+}
+
+.page-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* The pager's own height: 100% finds nothing to measure against in a page. */
+  height: 110px;
+}
+
+/* The toolbar comes first and in the flow, the header is absolute under it, and the slot takes
+ * the rest: the layout Lynx documents. The toolbar covers the header's top. */
+.coordinator {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 240px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background-color: #232c4d;
+  overflow: hidden;
+}
+
+.coordinator-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  background-color: #2b3560;
+}
+
+.coordinator-header {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100px;
+  padding-bottom: 16px;
+  background-color: #4f8cff;
+}
+
+.coordinator-slot {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+.coordinator-rows {
+  flex: 1;
+}
+
+/* ---- Media ---- */
+.video {
+  width: 100%;
+  height: 176px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background-color: #000000;
+}
+
+.audio {
+  width: 100%;
+  height: 0;
+}
+
+.progress {
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background-color: #232c4d;
+  overflow: hidden;
+}
+
+.progress-done {
+  height: 6px;
+  background-color: #4f8cff;
+}
+
+/* ---- Web page ---- */
+.webview {
+  flex: 1;
+  width: 100%;
+  margin-bottom: 40px;
+  border-radius: 12px;
+  overflow: hidden;
+}
