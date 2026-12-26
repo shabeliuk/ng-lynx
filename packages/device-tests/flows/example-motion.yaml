@@ -280,27 +280,34 @@ appId: ${APP_ID}
       - extendedWaitUntil:
           visible: 'Motion Lab'
           timeout: 60000
-- scrollUntilVisible:
-    element: '<animax-view>'
-    direction: DOWN
-    timeout: 60000
-    waitToSettleTimeoutMs: 500
 - retry:
     maxRetries: 1
     commands:
+      - runFlow:
+          file: shared/open.yaml
+          env:
+            BUNDLE: examples/motion/main
+            READY: 'Motion Lab'
+      - scrollUntilVisible:
+          element: '<animax-view>'
+          direction: DOWN
+          timeout: 60000
+          waitToSettleTimeoutMs: 500
       - tapOn:
           text: '<animax-view>'
           waitToSettleTimeoutMs: 500
       - extendedWaitUntil:
           visible: 'Back'
           timeout: 60000
-- assertVisible: 'AnimaX \(Lottie\)'
-- extendedWaitUntil:
-    visible: 'ready, 60 frames'
-    timeout: 60000
-- retry:
-    maxRetries: 1
-    commands:
+      - assertVisible: 'AnimaX \(Lottie\)'
+      - extendedWaitUntil:
+          visible: 'ready, 60 frames'
+          timeout: 60000
+      - scrollUntilVisible:
+          element: 'src: ready, 90 frames'
+          direction: DOWN
+          timeout: 60000
+          waitToSettleTimeoutMs: 500
       - tapOn:
           text: 'Back'
           waitToSettleTimeoutMs: 500

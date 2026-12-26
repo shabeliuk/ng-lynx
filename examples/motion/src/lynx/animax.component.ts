@@ -220,7 +220,9 @@ export class LynxAnimaxDemo {
   protected log(which: 'inline' | 'remote', event: LynxAnimaxReadyEvent | LynxAnimaxErrorEvent): void {
     const d = event.detail;
     const text = 'code' in d ? `error ${d.code}: ${d.msg.slice(0, 60)}` : `ready, ${Math.round(d.total)} frames`;
-    ({ inline: this.inlineLog, remote: this.remoteLog })[which].set(text);
+    // The loaded-by-URL player says so: it's the one that can fail for the network's sake.
+    if (which === 'inline') this.inlineLog.set(text);
+    else this.remoteLog.set(`src: ${text}`);
   }
 
   protected onReady(event: LynxAnimaxReadyEvent): void {
