@@ -196,9 +196,6 @@ jobs:
         run: node packages/device-tests/run.mjs --platform ios --timeout 90
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          # Maestro's default wait for its iOS driver is too short for a cold
-          # GitHub macOS runner: it timed out once and no flow ran at all.
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
 
       # run.mjs writes to artifacts/ios every time; set the first run's aside so the
       # second doesn't mix into it.
@@ -223,7 +220,6 @@ jobs:
         run: node packages/device-tests/run.mjs --platform ios --timeout 90
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000'
 
       - name: Set the Angular 22 artifacts aside
         if: ${{ !cancelled() }}

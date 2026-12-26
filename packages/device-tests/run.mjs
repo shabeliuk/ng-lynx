@@ -240,7 +240,8 @@ async function anotherJobFailed() {
 
 /**
  * Runs the flows, and stops Maestro at the first one that fails unless --keep-going.
- * Resolves to the flows that passed and the one that failed, from Maestro's own lines.
+ * Resolves to the flows that passed and the one that failed, from Maestro's own lines, and whether
+ * Maestro gave up waiting for its iOS driver.
  */
 function runMaestro(maestro, deviceId) {
   const targets = partial ? flows.map((name) => path.join(here, 'flows', `${name}.yaml`)) : [path.join(here, 'flows')];
@@ -253,12 +254,13 @@ function runMaestro(maestro, deviceId) {
     ...process.env,
     JAVA_HOME: javaHome(),
     MAESTRO_CLI_NO_ANALYTICS: '1',
-    // A cold driver install on a CI emulator takes longer than the default.
-    MAESTRO_DRIVER_STARTUP_TIMEOUT: '180000',
+    // A cold driver start takes longer than the default: on a GitHub Mac, a minute on a good day and
+    // over three on a bad one. A driver that comes up sooner is not waited for.
+    MAESTRO_DRIVER_STARTUP_TIMEOUT: '300000',
   };
   return new Promise((resolve) => {
     // Its own process group, so stopping it also stops the iOS driver (xcodebuild) it started.
-    const child = spawn(maestro, argv, { env, stdio: ['ignore', 'pipe', 'inherit'], cwd: artifacts, detached: true });
+    const child = spawn(maestro, argv, { env, stdio: ['ignore', 'pipe', 'pipe'], cwd: artifacts, detached: true });
     const stop = () => {
       try {
         process.kill(-child.pid, 'SIGKILL');
@@ -269,6 +271,10 @@ function runMaestro(maestro, deviceId) {
     const passed = [];
     const failed = [];
     let stoppedFor;
+    let noDriver = false;
+    const lookForNoDriver = (text) => {
+      noDriver ||= /IOSDriverTimeoutException|iOS driver not ready in time/.test(text);
+    };
     let pending = '';
     const watch = setInterval(async () => {
       const job = await anotherJobFailed();
@@ -283,6 +289,7 @@ function runMaestro(maestro, deviceId) {
       const lines = pending.split('\n');
       pending = lines.pop();
       for (const line of lines) {
+        lookForNoDriver(line);
         const result = /^\[(Passed|Failed)\] (\S+)/.exec(line);
         if (!result) continue;
         (result[1] === 'Passed' ? passed : failed).push(result[2]);
@@ -292,6 +299,10 @@ function runMaestro(maestro, deviceId) {
         }
       }
     });
+    child.stderr.on('data', (chunk) => {
+      process.stderr.write(chunk);
+      lookForNoDriver(String(chunk));
+    });
     const timer = setTimeout(() => {
       console.error(`Maestro was still running after ${args.timeout} minutes. Stopping it.`);
       stop();
@@ -300,9 +311,24 @@ function runMaestro(maestro, deviceId) {
       clearTimeout(timer);
       clearInterval(watch);
       process.removeListener('SIGINT', stop);
-      resolve({ ok: code === 0 && !failed.length && !stoppedFor, passed, failed, stoppedFor });
+      resolve({ ok: code === 0 && !failed.length && !stoppedFor, passed, failed, stoppedFor, noDriver, stop });
     });
   });
+}
+
+/**
+ * Runs the flows, and once more if the iOS driver never came up. No flow has run then, so starting
+ * again hides no failure; the second start is warm.
+ */
+async function runFlows(maestro, deviceId) {
+  const result = await runMaestro(maestro, deviceId);
+  if (!result.noDriver || result.passed.length || result.failed.length || result.stoppedFor) return result;
+  const note = "Maestro's iOS driver didn't start in time, before any flow ran. Starting it once more.";
+  console.warn(`\n! ${note}`);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### The iOS driver was started twice\n\n${note}\n`);
+  // Whatever of the first start is still running (xcodebuild) would hold the driver's port.
+  result.stop();
+  return runMaestro(maestro, deviceId);
 }
 
 /** What each flow leaves on the server. A failing flow's own failure is reported by Maestro. */
@@ -437,7 +463,7 @@ if (platform === 'ios') {
 }
 
 console.log(`Running the flows on ${platform} (${device.id})`);
-const result = await runMaestro(maestro, device.id);
+const result = await runFlows(maestro, device.id);
 const flowsPassed = result.ok;
 const deviceLost = !answers(device.id);
 // The checks below look only at flows that passed: a stopped run never reached the rest,

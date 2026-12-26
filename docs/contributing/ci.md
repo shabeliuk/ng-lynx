@@ -152,6 +152,9 @@ simulator on the `xcode-27` image with Xcode 27.2. Maestro's iOS driver never st
   The failing job stops at that flow, the other Android jobs are cancelled (`fail-fast: true`), and
   every `run.mjs` checks the run's jobs once a minute and stops when one has failed (hence
   `actions: read`). The run ends as failed, not cancelled, so its failure email still comes.
+- **One start is repeated: Maestro's iOS driver.** On a cold GitHub Mac it has taken over three minutes to
+  come up. `run.mjs` waits five, and if Maestro still gives up before any flow ran, starts it once more
+  and says so in the run's summary. No flow is run twice.
 - **Not on pull requests.** A run takes minutes of emulator time and can fail for reasons outside the
   change. GitHub only runs a schedule from the default branch, so nothing runs on the schedule until this file
   is on `main`.
