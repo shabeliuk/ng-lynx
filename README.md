@@ -28,7 +28,7 @@ that split.
 </tr>
 </table>
 
-**[The 17 examples](examples/README.md)** are grouped by what you want to build, from long live lists to Face ID.
+**[The 18 examples](examples/README.md)** are grouped by what you want to build, from long live lists to Face ID.
 
 ```
  Background Thread                                Main Thread
@@ -136,6 +136,7 @@ What has been run where is in [Device testing](docs/contributing/device-testing.
 | Host integration | `lynxInitData()`, `lynxGlobalProps()`, `LynxGlobalEvents`, `lynxForeground()`, native modules | [Host data](docs/native/host-data.md), [App events](docs/native/app-events.md), [Native modules](docs/native/native-modules.md) |
 | Biometrics | `ng-lynx-biometrics`, a package of its own: Face ID, Touch ID and fingerprint. Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone yet | [Biometrics](docs/native/biometrics.md) |
 | Secure storage | `ng-lynx-secure-storage`, a package of its own: tokens in the iOS Keychain or under an Android Keystore key, optionally behind Face ID or a fingerprint. Run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone yet | [Secure storage](docs/native/secure-storage.md) |
+| Canvas and 3D | `ng-lynx-canvas`, a package of its own: a WebGL2 canvas that three.js draws into from the Background Thread. Needs a host app of your own. Run on an iPhone 14 Pro, the Android emulator and the iOS simulator; no real Android phone yet | [Canvas](docs/native/canvas.md) |
 | Platform APIs | Selector queries, exposure, `@defer` triggers, performance, session storage, `lynx.*` | [Element queries](docs/guide/element-queries.md), [Visibility](docs/guide/visibility.md), [Performance](docs/guide/performance.md), [Platform APIs](docs/native/platform-apis.md) |
 | Styling | CSS files, Sass, Tailwind, `@media`, parent-state rules | [Styling](docs/guide/styling.md) |
 | First screen | Build-time snapshot, painted before Angular boots | [First screen](docs/main-thread/first-screen.md) |
@@ -189,7 +190,7 @@ packages/device-tests/
   flows/         # Maestro flows it runs on a real engine; docs/contributing/device-testing.md explains them
   baselines/     # the screenshots some flows are compared with
   android-host/  # a small Android app the native packages are tested in
-examples/        # 17 runnable apps, by use case; examples/README.md shows them all
+examples/        # 18 runnable apps, by use case; examples/README.md shows them all
 docs/            # the guides; docs/README.md is the index
 scripts/         # CI helpers
 ```
@@ -203,10 +204,10 @@ page that answers it.
   architecture, supported versions
 - [guide/](docs/guide): writing an app, from templates and lists to forms, routing and testing
 - [main-thread/](docs/main-thread): worklets, gestures, animations, the first-screen snapshot
-- [native/](docs/native): native modules, biometrics, secure storage, host data, platform APIs
+- [native/](docs/native): native modules, biometrics, secure storage, canvas, host data, platform APIs
 - [advanced/](docs/advanced): GenUI, dynamic components, the UI gallery
 - [contributing/](docs/contributing): how ng-lynx works inside, its build, tests and releases
-- [examples/](examples/README.md): 17 runnable apps, with a picture and the files to read for each
+- [examples/](examples/README.md): 18 runnable apps, with a picture and the files to read for each
 - [The motion lab](examples/motion/README.md): every way to animate, side by side, and the
   [research behind it](examples/motion/RESEARCH.md)
 

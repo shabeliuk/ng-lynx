@@ -34,10 +34,10 @@ Already have an Angular workspace? `ng add ng-lynx` adds a mobile app next to yo
 </tr>
 </table>
 
-Every picture is a runnable app. There are [17 of them](https://github.com/shabeliuk/ng-lynx/tree/main/examples), grouped by what you
+Every picture is a runnable app. There are [18 of them](https://github.com/shabeliuk/ng-lynx/tree/main/examples), grouped by what you
 want to build, also for [navigation](https://github.com/shabeliuk/ng-lynx/tree/main/examples/router), [gestures](https://github.com/shabeliuk/ng-lynx/tree/main/examples/ui-gallery),
 [animation](https://github.com/shabeliuk/ng-lynx/tree/main/examples/motion), [video, SVG and web pages](https://github.com/shabeliuk/ng-lynx/tree/main/examples/elements), [Sass and Tailwind](https://github.com/shabeliuk/ng-lynx/tree/main/examples/styling),
-[translations](https://github.com/shabeliuk/ng-lynx/tree/main/examples/i18n) and [accessibility](https://github.com/shabeliuk/ng-lynx/tree/main/examples/accessibility). A Lynx page is a view, so an existing native app can also
+[translations](https://github.com/shabeliuk/ng-lynx/tree/main/examples/i18n), [3D with WebGL2](https://github.com/shabeliuk/ng-lynx/tree/main/examples/canvas) and [accessibility](https://github.com/shabeliuk/ng-lynx/tree/main/examples/accessibility). A Lynx page is a view, so an existing native app can also
 host one such screen at a time.
 
 ## Two threads: why it stays smooth
@@ -194,7 +194,7 @@ export default defineConfig({
 | **Router and HTTP** | Deep links, the Android back button, lazy routes, interceptors, server-sent events |
 | **Motion** | Worklets, native gestures (experimental), tweens, enter and leave animations (experimental), CSS animations |
 | **Host app** | Init data and global props as signals, app lifecycle, typed native modules |
-| **Hardware** | [`ng-lynx-biometrics`](https://www.npmjs.com/package/ng-lynx-biometrics) for Face ID and fingerprints, [`ng-lynx-secure-storage`](https://www.npmjs.com/package/ng-lynx-secure-storage) for tokens in the Keychain or Keystore (both experimental) |
+| **Hardware** | [`ng-lynx-biometrics`](https://www.npmjs.com/package/ng-lynx-biometrics) for Face ID and fingerprints, [`ng-lynx-secure-storage`](https://www.npmjs.com/package/ng-lynx-secure-storage) for tokens in the Keychain or Keystore (both experimental). A WebGL2 canvas for three.js, [`ng-lynx-canvas`](https://github.com/shabeliuk/ng-lynx/blob/main/docs/native/canvas.md) (experimental, not on npm yet) |
 | **Everyday needs** | i18n with `$localize`, accessibility attributes, session storage, error reporting |
 | **Developer experience** | Browser preview, hot swap that keeps your state, generators, and component tests in plain Node with `renderLynxComponent()` |
 
@@ -223,7 +223,7 @@ planner where a real model holds the conversation and generates the forms and ch
   HarmonyOS should work by design, and nobody has run it.
 - **Shipping to a store needs a native host app**, such as one made with Lynx's own templates or
   Sparkling. Lynx Explorer is for development.
-- **Hardware support is young.** Biometrics and secure storage have packages. Camera, maps, push and the
+- **Hardware support is young.** Biometrics, secure storage and a 3D canvas have packages. Camera, maps, push and the
   rest need a native module, which you call through `injectNativeModule()`.
 - **Some parts are experimental** and may change in a minor release: gestures, dynamic components, GenUI,
   inline `'main thread'` functions, `LynxLazyFor`, enter and leave animations. The rest follows semver
@@ -263,7 +263,7 @@ Experimental parts are left out of that promise, wherever they are imported from
   [Gestures](https://github.com/shabeliuk/ng-lynx/blob/main/docs/main-thread/gestures.md) and
   [Virtual lists](https://github.com/shabeliuk/ng-lynx/blob/main/docs/guide/virtual-lists.md)
 - [All guides](https://github.com/shabeliuk/ng-lynx/blob/main/docs/README.md),
-  [17 example apps](https://github.com/shabeliuk/ng-lynx/tree/main/examples) and the
+  [18 example apps](https://github.com/shabeliuk/ng-lynx/tree/main/examples) and the
   [changelog](https://github.com/shabeliuk/ng-lynx/blob/main/CHANGELOG.md)
 
 ## License

@@ -117,6 +117,11 @@ const SMOKE = {
       quickTap('Game of Life'), quickScroll('.*generation [1-9].*'),
     ],
   },
+  // No canvas in Lynx Explorer either: each tab says so. android-host.mjs runs it where there is one.
+  canvas: {
+    ready: 'Canvas and 3D',
+    steps: [scroll('This host app has no canvas.*'), tap('Shapes'), scroll('.*cubes drawn in one call.*'), tap('Runner'), wait('This host app has no canvas.*')],
+  },
   // No native module in Lynx Explorer: the packages have to say so, on screen and as an error.
   'device-security': {
     ready: 'Device security',

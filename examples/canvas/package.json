@@ -1,0 +1,29 @@
+{
+  "name": "ng-lynx-canvas-example",
+  "version": "0.0.0",
+  "description": "three.js in a WebGL2 canvas, drawn on the Background Thread",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspeedy dev",
+    "build": "rspeedy build",
+    "preview": "rspeedy preview"
+  },
+  "dependencies": {
+    "@angular/compiler": ">=21.2.28",
+    "@angular/core": ">=21.2.28",
+    "ng-lynx": "workspace:*",
+    "ng-lynx-canvas": "workspace:*",
+    "ng-lynx-example-kit": "workspace:*",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
+    "@lynx-js/rspeedy": "^0.19.5",
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

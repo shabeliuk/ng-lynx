@@ -28,7 +28,7 @@ Open the printed URL in Lynx Explorer, or in the browser at the printed web prev
 | Game of Life | A WebAssembly module of 746 bytes, with the same rules in JavaScript for iPhones, which have no WebAssembly here | [`life/`](src/life/life.component.ts), [`wasm-src/`](wasm-src/) |
 
 The water asks for 40 frames a second and the skeleton for 30: set `FRAME_MS` in each file to change that.
-Lynx has no canvas and no WebGL. three.js does the math here, and the points and bones are drawn as ordinary
+Lynx Explorer has no canvas and no WebGL (for those, with a host app, see [`canvas`](../canvas)). three.js does the math here, and the points and bones are drawn as ordinary
 native views. For charts and drawings, use [`<svg>`](../elements).
 
 **Read more:** [Performance](../../docs/guide/performance.md), [Architecture](../../docs/start/architecture.md).

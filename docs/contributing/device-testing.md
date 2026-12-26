@@ -21,7 +21,7 @@ are from the emulator.**
 
 ```bash
 pnpm install
-pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 cd examples/<app> && npm run dev
 ```
 
@@ -73,7 +73,7 @@ runs it every Monday. Nothing here replaces the per-example checks below: it cat
 contract, not a slider that feels wrong.
 
 ```bash
-pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 ```
 
 ```bash
@@ -313,7 +313,7 @@ the genui example's host does this.) The host has the log service but no image o
 XElement, so an `<image>`, `fetch` or an `<input>` needs its dependency added first.
 
 ```bash
-pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 ```
 
 ```bash
@@ -322,7 +322,7 @@ pnpm --filter ng-lynx-device-tests test:android-host
 
 It needs Java 17, the Android SDK (platform 35, build tools 35.0.0) and a booted emulator with **no
 screen lock**: `android-host.mjs` sets a PIN and enrols fingers through Settings, in English, and
-removes them at the end. About six minutes; `--only biometrics` or `--only secure-storage` runs one
+removes them at the end. About six minutes; `--only biometrics`, `--only storage` or `--only canvas` runs one
 package. `--lynx 4.0.3` builds the host on another engine (the
 default is Explorer's 4.3.0), and `--build-only` stops after the build, which is what CI does on every
 pull request. The run itself isn't on CI yet.
@@ -337,6 +337,13 @@ avdmanager create avd -n ng_lynx_host -k 'system-images;android-35;google_apis;a
   `uiautomator dump` reads it, except for the PIN page.
 - **The emulator's sensor locks after two to five wrong fingers, for a few seconds.** A phone allows five
   and locks for 30 seconds.
+
+### The canvas
+
+`android-host.mjs --only canvas` opens the three scenes of [`examples/canvas`](../../examples/canvas) in the host app and
+passes when each has its own color on screen and has moved a second later. It reads the screen's pixels, not its
+text: `uiautomator` gets no dump of a page while a canvas animates. In Lynx Explorer, `flows/example-canvas.yaml`
+only checks that the tabs say there is no canvas. Nothing checks the iOS code automatically.
 
 ### On a real iPhone
 

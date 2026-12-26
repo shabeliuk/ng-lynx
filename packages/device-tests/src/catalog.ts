@@ -78,6 +78,7 @@ export const OTHER_FLOWS = {
   // The apps in examples/, each opened and tapped once: built by examples.mjs, flows from examples-flow.mjs.
   examples: [
     'example-accessibility',
+    'example-canvas',
     'example-components',
     'example-compute',
     'example-device-security',

@@ -1,5 +1,6 @@
 // Runs the native packages on an Android emulator, in android-host/: Lynx Explorer has no way to
-// link them: ng-lynx-biometrics and ng-lynx-secure-storage, through examples/device-security.
+// link them: ng-lynx-biometrics and ng-lynx-secure-storage, through examples/device-security, and
+// ng-lynx-canvas, through examples/canvas.
 // See docs/contributing/device-testing.md.
 //
 // Usage:  node android-host.mjs [--device <serial>] [--lynx <version>] [--only <tab>] [--build-only]
@@ -37,8 +38,10 @@ const SECOND = 2; // enrolled later, by whoever learned the PIN
 const OTHER = 7;
 const EXAMPLE = 'device-security';
 const TABS = ['biometrics', 'storage']; // the ids in the example's app.component.ts
-if (args.only && !TABS.includes(args.only)) throw new Error(`--only takes ${TABS.join(' or ')}`);
-const tabs = args.only ? [args.only] : TABS;
+const ONLY = [...TABS, 'canvas'];
+if (args.only && !ONLY.includes(args.only)) throw new Error(`--only takes ${ONLY.join(' or ')}`);
+const tabs = args.only ? TABS.filter((tab) => tab === args.only) : TABS;
+const canvas = !args.only || args.only === 'canvas';
 
 console.log('Building the host app');
 const apk = buildAndroidHost({ lynxVersion: args.lynx });
@@ -123,8 +126,8 @@ async function enrolFinger(which) {
   await tap('DONE', 'Done');
 }
 
-function openTab(tab) {
-  const link = `nglynx://open?url=${encodeURIComponent(`http://127.0.0.1:${PORT}/${exampleBundle(EXAMPLE)}.lynx.bundle?tab=${tab}`)}`;
+function openTab(tab, example = EXAMPLE) {
+  const link = `nglynx://open?url=${encodeURIComponent(`http://127.0.0.1:${PORT}/${exampleBundle(example)}.lynx.bundle?tab=${tab}`)}`;
   shell('am', 'start', '-W', '-a', 'android.intent.action.VIEW', '-d', `'${link}'`, HOST);
 }
 
@@ -280,12 +283,61 @@ async function storage() {
   await check('storage: removing everything', () => tap('Remove everything'), 'Result: all removed', 'Stored: nothing');
 }
 
-console.log('Building the example');
+/** The screen's pixels, RGBA: a screenshot without -p is a short header, then these. */
+function picture() {
+  const raw = execFileSync(adbPath(), ['-s', id, 'exec-out', 'screencap'], { maxBuffer: 64 * 1024 * 1024 });
+  return raw.subarray(raw.length - raw.readUInt32LE(0) * raw.readUInt32LE(4) * 4);
+}
+
+/** Where the pixels `matches` are, to tell one frame from the next. */
+function colored(matches) {
+  const rgba = picture();
+  const found = [];
+  for (let at = 0; at < rgba.length; at += 4) {
+    if (matches(rgba[at], rgba[at + 1], rgba[at + 2])) found.push(at / 4);
+  }
+  return found;
+}
+
+/**
+ * The demo draws and keeps drawing: the model's or the picture's own color is on screen, in
+ * other places a second later. Not by the page's text, which `uiautomator` can't read while a
+ * canvas is animating.
+ */
+async function canvasScreens() {
+  // The robot's orange (in the runner too), and the red of the tiles the knot is covered in.
+  const screens = [
+    ['robot', (r, g, b) => r > 140 && g > 90 && g < 180 && b < 90],
+    ['shapes', (r, g, b) => r > 150 && g < 60 && b > 30 && b < 100],
+    ['runner', (r, g, b) => r > 140 && g > 90 && g < 180 && b < 90],
+  ];
+  for (const [tab, color] of screens) {
+    try {
+      shell('am', 'force-stop', HOST);
+      openTab(tab, 'canvas');
+      let first = [];
+      let moved = false;
+      for (const until = Date.now() + 60_000; Date.now() < until && !moved; await sleep(1000)) {
+        const now = colored(color);
+        moved = first.length > 5000 && now.length > 5000 && now.join() !== first.join();
+        first = now;
+      }
+      if (!moved) throw new Error(`Never saw it move; ${first.length} pixels of its color.`);
+      console.log(`[Passed] canvas: ${tab}`);
+    } catch (error) {
+      failed++;
+      console.error(`[Failed] canvas: ${tab}: ${error.message}`);
+    }
+  }
+}
+
+console.log('Building the examples');
 const dist = mkdtempSync(path.join(tmpdir(), 'ng-lynx-host-'));
 let server;
 let pinSet = false;
 try {
   buildExample(EXAMPLE, { NODE_ENV: 'production', DO_NOT_TRACK: '1', DEVICE_TESTS_DIST: dist, DEVICE_TESTS_NO_FLATTEN: 'true' });
+  if (canvas) buildExample('canvas', { NODE_ENV: 'production', DO_NOT_TRACK: '1', DEVICE_TESTS_DIST: dist, DEVICE_TESTS_NO_FLATTEN: 'true' });
   server = await serve(dist, PORT);
   console.log(`Running on ${id}`);
   adb('-s', id, 'install', '-r', apk);
@@ -296,10 +348,11 @@ try {
   shell('input', 'keyevent', 'WAKEUP');
   shell('wm', 'dismiss-keyguard');
 
+  if (canvas) await canvasScreens();
   if (tabs.includes('storage')) await storageWithoutBiometrics();
   if (tabs.includes('biometrics')) await biometricsBeforeEnrolling();
-  else setPin();
-  await enrolFinger(MINE);
+  else if (tabs.length) setPin();
+  if (tabs.length) await enrolFinger(MINE);
   if (tabs.includes('biometrics')) await biometrics();
   if (tabs.includes('storage')) await storage();
 

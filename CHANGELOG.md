@@ -1,6 +1,6 @@
 # Changelog
 
-The packages, `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics` and `ng-lynx-secure-storage`, share
+The packages, `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics`, `ng-lynx-secure-storage` and `ng-lynx-canvas`, share
 one version and one changelog.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/). What a release promises, and
@@ -11,6 +11,11 @@ which parts are experimental and may change in a minor release, is in
 
 ### Added
 
+- `ng-lynx-canvas`, a new package: `<lynx-canvas>`, a WebGL2 canvas for iOS and Android that three.js draws into
+  from the Background Thread, linked into a host app by Lynx Autolink. Lynx Explorer has no canvas. 3D only: there is
+  no 2D context yet. `examples/canvas` shows an animated glTF model, a picture as a texture, instancing, and an endless runner on a
+  generated road with its frame rate on screen: 60 frames a second on an iPhone 14 Pro and the Android emulator.
+  `pnpm --filter ng-lynx-device-tests serve:canvas-phone` serves it to an iPhone.
 - `examples/performance`, the performance lab: the same work on the Background Thread, on the UI thread
   and in an Angular web page, with every frame counted. `node bench.mjs` runs all three on a simulator or
   an emulator and prints the medians.

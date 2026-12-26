@@ -22,6 +22,7 @@
     "@openuidev/lang-core": "^0.4.1",
     "ng-lynx": "workspace:*",
     "ng-lynx-biometrics": "workspace:*",
+    "ng-lynx-canvas": "workspace:*",
     "ng-lynx-secure-storage": "workspace:*",
     "sparkling-method": "~2.1.0-rc.36",
     "sparkling-navigation": "~2.1.0-rc.36",
