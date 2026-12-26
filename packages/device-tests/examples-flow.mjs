@@ -27,6 +27,12 @@ const scrollLow = (text) =>
 const rx = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
+ * The motion screens never stop moving (the home's logo orbits), and Maestro on iOS waits for a
+ * still screen before each tap and scroll, up to seconds each: a whole tour ran past 12 minutes and
+ * a 45 s scroll ran out (Explorer 4.2, iOS simulator, 2026-12-17). Wait half a second at most.
+ */
+const SETTLE = '    waitToSettleTimeoutMs: 500\n';
+/**
  * The motion lab: every screen of its catalog, opened from the home list and left by its Back
  * button, with the checks whose result shows as text. `[catalog title, page title, …steps]`.
  */
@@ -42,7 +48,7 @@ const MOTION_SCREENS = [
   ['lynxEnter / lynxLeave'],
   ['Main-thread tweens'],
   ['@lynx-js/motion', null, tap('Spring'), wait('done after .* frames')],
-  ['<animax-view>', 'AnimaX (Lottie)', wait('ready, 60 frames')],
+  ['<animax-view>', 'AnimaX (Lottie)', wait('ready, 60 frames'), scroll('src: ready, 90 frames') + SETTLE],
   ['Open / close'],
   ['Auto height'],
   ['animate.enter / leave'],
@@ -70,22 +76,25 @@ const MOTION_SCREENS = [
  */
 const again = (...commands) =>
   `- retry:\n    maxRetries: 1\n    commands:\n${commands.join('').replace(/^(?=.)/gm, '      ')}`;
-/**
- * The motion screens never stop moving (the home's logo orbits), and Maestro on iOS waits for a
- * still screen before each tap and scroll, up to seconds each: a whole tour ran past 12 minutes and
- * a 45 s scroll ran out (Explorer 4.2, iOS simulator, 2026-12-17). Wait half a second at most.
- */
-const SETTLE = '    waitToSettleTimeoutMs: 500\n';
 const quickScroll = (text, ms) => scroll(text, ms) + SETTLE;
 const quickTap = (text) => `- tapOn:\n    text: ${q(text)}\n` + SETTLE;
-const motionTour = MOTION_SCREENS.flatMap(([title, page, ...steps]) => [
+const openMotion = `- runFlow:\n    file: shared/open.yaml\n    env:\n      BUNDLE: ${exampleBundle('motion')}\n      READY: 'Motion Lab'\n`;
+/**
+ * AnimaX loads its `src` over the network and gives up after 5 seconds, which a busy CI Mac has
+ * run past (2026-12-26): Explorer's red error box then covers every screen after. So this one screen
+ * is tried once more from a fresh start, which clears the box, and left only once the file loaded.
+ * A file that really can't load fails both tries.
+ */
+const LOADS_A_FILE = '<animax-view>';
+const motionTour = MOTION_SCREENS.flatMap(([title, page, ...steps]) => {
   // Back returns to the card it left (the home keeps its scroll offset), so each scroll is short.
-  quickScroll(rx(title)),
-  again(quickTap(rx(title)), wait('Back')),
-  see(rx(page ?? title)),
-  ...steps,
-  again(quickTap('Back'), wait('Motion Lab')),
-]);
+  const find = quickScroll(rx(title));
+  const open = [quickTap(rx(title)), wait('Back')];
+  const checks = [see(rx(page ?? title)), ...steps];
+  const back = [quickTap('Back'), wait('Motion Lab')];
+  if (title === LOADS_A_FILE) return [again(openMotion, find, ...open, ...checks, ...back)];
+  return [find, again(...open), ...checks, again(...back)];
+});
 
 /** name → what shows first, then one thing to do on each of its tabs, with a visible result. */
 const gone = (text) => `- extendedWaitUntil:\n    notVisible: ${q(text)}\n    timeout: ${SLOW_MS}\n`;
