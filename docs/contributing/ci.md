@@ -80,7 +80,7 @@ WasmGC, which Node 20's V8 doesn't have, on any patch and with any flag. So
 ### `android-host` — the native packages' Android code
 
 Builds [`packages/device-tests/android-host`](../../packages/device-tests/android-host), with
-`ng-lynx-biometrics` and `ng-lynx-secure-storage` linked by Autolink, on Lynx 4.0.3 (the oldest the native packages take that we run)
+`ng-lynx-biometrics`, `ng-lynx-secure-storage` and `ng-lynx-canvas` linked by Autolink, on Lynx 4.0.3 (the oldest the native packages take that we run)
 and 4.3.0. It compiles only: running it takes an emulator
 ([Device testing](device-testing.md#native-packages-on-android)). The iOS code isn't compiled on CI.
 
@@ -198,7 +198,8 @@ Triggers when a **GitHub Release is published**, plus a manual `workflow_dispatc
 dry run that runs `npm publish --dry-run` and uploads nothing. It builds, typechecks
 and runs the harnesses, checks the tag against every package's version, picks the
 dist-tag, then publishes `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics` and
-`ng-lynx-secure-storage`:
+`ng-lynx-secure-storage` (not `ng-lynx-canvas` yet: it isn't on npm, and trusted publishing needs a first publish
+by hand):
 
 ```
 npm publish --provenance --access public --tag <rc|latest>

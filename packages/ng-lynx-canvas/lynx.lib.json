@@ -1,0 +1,12 @@
+{
+  "platforms": {
+    "ios": {
+      "sourceDir": "ios",
+      "podspecPath": "ios/NgLynxCanvas.podspec"
+    },
+    "android": {
+      "packageName": "io.github.shabeliuk.nglynx.canvas",
+      "sourceDir": "android"
+    }
+  }
+}

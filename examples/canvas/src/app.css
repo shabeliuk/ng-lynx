@@ -1,0 +1,48 @@
+.scene {
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #1f2233;
+}
+
+/* The runner fills what the title and tabs leave, and doesn't scroll, so a swipe is the game's. */
+.runner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.runner-screen {
+  position: relative;
+  flex: 1;
+  margin-bottom: 8px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #1f2233;
+}
+
+.runner-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.runner-hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  padding: 4px 10px 6px;
+  border-radius: 10px;
+  background-color: rgba(8, 10, 22, 0.55);
+}
+
+.runner-fps {
+  color: #7cf29c;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.runner-detail {
+  color: #e6e9ff;
+  font-size: 11px;
+}

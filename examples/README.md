@@ -1,6 +1,6 @@
 # Examples
 
-17 runnable apps, grouped by what you want to build. They share one look and one frame, so what differs is
+18 runnable apps, grouped by what you want to build. They share one look and one frame, so what differs is
 what each is about. Most have tabs, one per use case, and every README says which file to read.
 
 ```bash
@@ -50,6 +50,7 @@ command prints.
 <table>
 <tr>
 <td valign="top"><a href="compute/README.md"><img src="../docs/images/examples/compute-water.jpg" width="180" alt="The Heavy computing example"></a><br><b><a href="compute/README.md">Heavy computing</a></b><br>three.js and WebAssembly, away from the UI thread.</td>
+<td valign="top"><a href="canvas/README.md"><img src="../docs/images/examples/canvas-robot.jpg" width="180" alt="The Canvas and 3D example"></a><br><b><a href="canvas/README.md">Canvas and 3D</a></b><br>three.js with WebGL2, in a host app of your own.</td>
 <td valign="top"><a href="genui/README.md"><img src="../docs/images/examples/genui.jpg" width="180" alt="The Retirement planner example"></a><br><b><a href="genui/README.md">Retirement planner</a></b><br>An AI assistant that answers with native screens.</td>
 </tr>
 </table>

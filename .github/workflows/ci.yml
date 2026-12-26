@@ -78,7 +78,7 @@ jobs:
       # The Android code is compiled in the android-host job; the iOS code isn't on CI.
       - name: The native packages (build + tests)
         run: |
-          for pkg in ng-lynx-biometrics ng-lynx-secure-storage; do
+          for pkg in ng-lynx-biometrics ng-lynx-secure-storage ng-lynx-canvas; do
             pnpm --filter "$pkg" build
             pnpm --filter "$pkg" test
           done
@@ -143,12 +143,12 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - name: Build ng-lynx and the native packages (examples link to their dist)
-        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 
       - name: Build examples
         run: |
           set -euo pipefail
-          for ex in accessibility components compute device-security elements forms hello-world lists router shop styling ui-gallery worklet; do
+          for ex in accessibility canvas components compute device-security elements forms hello-world lists router shop styling ui-gallery worklet; do
             echo "::group::build $ex"
             pnpm --filter "./examples/$ex" build
             echo "::endgroup::"
@@ -202,7 +202,7 @@ jobs:
 
       - name: The native packages (build + tests)
         run: |
-          for pkg in ng-lynx-biometrics ng-lynx-secure-storage; do
+          for pkg in ng-lynx-biometrics ng-lynx-secure-storage ng-lynx-canvas; do
             pnpm --filter "$pkg" build
             pnpm --filter "$pkg" test
           done

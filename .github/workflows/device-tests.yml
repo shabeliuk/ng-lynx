@@ -59,7 +59,7 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx
-        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 
       - name: Cache Maestro and Lynx Explorer
         uses: actions/cache@v6
@@ -190,7 +190,7 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx (Angular 21)
-        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 
       - name: Run the flows (Angular 21)
         run: node packages/device-tests/run.mjs --platform ios --timeout 90
@@ -214,7 +214,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Build ng-lynx (Angular 22)
-        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage build
+        run: pnpm --filter ng-lynx --filter ng-lynx-biometrics --filter ng-lynx-secure-storage --filter ng-lynx-canvas build
 
       - name: Run the flows (Angular 22)
         run: node packages/device-tests/run.mjs --platform ios --timeout 90
