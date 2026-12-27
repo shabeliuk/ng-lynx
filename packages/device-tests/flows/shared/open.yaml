@@ -6,26 +6,37 @@ appId: ${APP_ID}
 ---
 # Only the camera, for Explorer's QR scanner: by default launchApp grants every
 # permission the app lists, which on Android means copying its 175 MB APK off the
-# emulator on each launch. launchApp also stops the app first, so every flow starts
-# from a fresh process.
+# emulator on each launch.
 #
-# On iOS, stop the last flow's Explorer first and wait for the home screen: SpringBoard
-# shows it only once it has finished with the old process. launchApp's own stop is
-# followed at once by the launch, and on a busy CI simulator that launch arrived while
-# the old Explorer was still being torn down: "Simulator device failed to launch … No
-# such process". Maestro's retry can't catch that error, and needn't.
+# Every flow starts from a fresh process. On Android, launchApp stops the app first.
+#
+# On iOS, run.mjs stops the last flow's Explorer with `simctl terminate`, not Maestro.
+# Maestro's stopApp goes through its XCTest driver, and when XCTest can't terminate an
+# app (once on a busy CI Mac, after 97 s) it ends the driver's only test: no flow can
+# run after that. Then wait for the home screen: SpringBoard shows it only once it has
+# finished with the old process. A launch that arrived while the old Explorer was still
+# being torn down failed with "Simulator device failed to launch … No such process",
+# which Maestro's retry can't catch.
 - runFlow:
     when:
       platform: iOS
     commands:
-      - stopApp
+      - runScript: stop-app.js
       - extendedWaitUntil:
           visible:
             id: 'Home screen icons'
           timeout: 60000
-- launchApp:
-    permissions:
-      camera: allow
+      - launchApp:
+          stopApp: false
+          permissions:
+            camera: allow
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - launchApp:
+          permissions:
+            camera: allow
 # On a freshly booted device, the first deep link after Explorer's first launch
 # can be dropped.
 - retry:

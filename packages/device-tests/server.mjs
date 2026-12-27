@@ -41,8 +41,10 @@ const LAZY_CHUNK = /^\/static\/js\/async\/lazy-route\./;
  * Serves `root` on `port`. `host` is 127.0.0.1 unless a phone on the network has to
  * reach it (iphone.mjs). `main` is the bundle answered for `/main.lynx.bundle`: a host
  * app that always opens that path can load the `assets` bundle from a second server.
+ * `stopApp` stops the app under test when a flow asks with `/__stop-app`
+ * (flows/shared/stop-app.js).
  */
-export function serve(root, port, { host = '127.0.0.1', main = 'main' } = {}) {
+export function serve(root, port, { host = '127.0.0.1', main = 'main', stopApp } = {}) {
   const requests = [];
   let network = 'normal';
   const server = createServer((req, res) => {
@@ -50,6 +52,16 @@ export function serve(root, port, { host = '127.0.0.1', main = 'main' } = {}) {
     if (pathname === '/sse') {
       requests.push({ pathname, status: 200 });
       sendServerEvents(res);
+      return;
+    }
+    if (pathname === '/__stop-app' && stopApp) {
+      stopApp().then(
+        () => res.writeHead(200).end(),
+        (err) => {
+          console.error(`Couldn't stop the app: ${err.stderr || err.message}`);
+          res.writeHead(500).end();
+        },
+      );
       return;
     }
     if (pathname.startsWith('/__headers/')) {

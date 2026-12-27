@@ -24,11 +24,11 @@
 //
 // On Android the run uses CI's screen size (--screen ci, the default) and puts the
 // device's own size back afterwards; --screen device keeps the device's.
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
 import { appendFileSync, createWriteStream, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseArgs } from 'node:util';
+import { parseArgs, promisify } from 'node:util';
 
 import { checkScreenshots } from './screenshots.mjs';
 import { serve } from './server.mjs';
@@ -451,7 +451,16 @@ if (device.abi === 'x86_64') {
 const logFile = path.join(artifacts, 'engine.log');
 const logStream = createWriteStream(logFile);
 device.log.stdout.pipe(logStream);
-const server = await serve(dist, PORT);
+// Not execFileSync: the server must keep answering while simctl works.
+const stopApp = async () => {
+  try {
+    await promisify(execFile)('xcrun', ['simctl', 'terminate', device.id, appId], { timeout: 120_000 });
+  } catch (err) {
+    // The app wasn't running: before the first flow, or after it was closed.
+    if (!/found nothing to terminate/.test(err.stderr)) throw err;
+  }
+};
+const server = await serve(dist, PORT, platform === 'ios' ? { stopApp } : {});
 if (platform === 'ios') {
   try {
     await warmUp(device.id, server.requests, logFile);
