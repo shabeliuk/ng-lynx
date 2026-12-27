@@ -9,6 +9,11 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-27
+
+A WebGL2 canvas for three.js in a new package, `ng-lynx-canvas` (experimental), cheaper updates in
+`*lynxLazyFor`, and fewer, clearer examples.
+
 ### Added
 
 - `ng-lynx-canvas`, a new package: `<lynx-canvas>`, a WebGL2 canvas for iOS and Android that three.js draws into
@@ -637,7 +642,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.1.1...v1.2.0

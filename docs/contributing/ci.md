@@ -197,9 +197,10 @@ simulator on the `xcode-27` image with Xcode 27.2. Maestro's iOS driver never st
 Triggers when a **GitHub Release is published**, plus a manual `workflow_dispatch`
 dry run that runs `npm publish --dry-run` and uploads nothing. It builds, typechecks
 and runs the harnesses, checks the tag against every package's version, picks the
-dist-tag, then publishes `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics` and
-`ng-lynx-secure-storage` (not `ng-lynx-canvas` yet: it isn't on npm, and trusted publishing needs a first publish
-by hand):
+dist-tag, then publishes `ng-lynx`, `create-ng-lynx`, `ng-lynx-biometrics`,
+`ng-lynx-secure-storage` and `ng-lynx-canvas`. A version that's already on npm is skipped: a new package's first
+version is published by hand, as trusted publishing needs the package to exist, and a run that failed halfway
+can be run again.
 
 ```
 npm publish --provenance --access public --tag <rc|latest>
@@ -227,4 +228,4 @@ harnesses. `prepack` builds first, so a manual `npm pack` can't ship a stale `di
 
 ## Status
 
-All three run on GitHub's runners. Releases up to 1.4.0 are on npm.
+All three run on GitHub's runners. Releases up to 1.5.0 are on npm.

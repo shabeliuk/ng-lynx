@@ -56,7 +56,7 @@ declarations carry `@experimental` in the types, so editors show it when you hov
 | Enter and leave animations | `LynxEnter`, `LynxLeave`, `DEFAULT_TRANSITION_TIMEOUT` | new; run on the iOS simulator, the Android emulator, a real iPhone (engine 3.9) and the web preview, not on a real Android phone ([Animations](../main-thread/animations.md#enter-and-leave-lynxenter--lynxleave)) |
 | Biometrics | all of the `ng-lynx-biometrics` package | new; run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone ([Biometrics](../native/biometrics.md)) |
 | Secure storage | all of the `ng-lynx-secure-storage` package | new; run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone ([Secure storage](../native/secure-storage.md)) |
-| Canvas | all of the `ng-lynx-canvas` package, not on npm yet | new; run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone ([Canvas](../native/canvas.md)) |
+| Canvas | all of the `ng-lynx-canvas` package | new; run on the iOS simulator, a real iPhone and the Android emulator, not on a real Android phone ([Canvas](../native/canvas.md)) |
 | Desktop-only elements | `LynxTitleBarView` (`<title-bar-view>`) | never run: Clay desktop only |
 | HarmonyOS | — | should work by design, never tested (see [Engines](#engines)) |
 

@@ -4,7 +4,7 @@ A WebGL2 canvas, for 3D and animation with three.js. It's a package of its own, 
 for iOS and Android, so it needs a host app of your own: Lynx Explorer has no canvas.
 
 How to set it up, what it offers and what differs from a browser are in the
-[package's README](../../packages/ng-lynx-canvas/README.md). It isn't on npm yet.
+[package's README](../../packages/ng-lynx-canvas/README.md).
 
 <img src="../images/examples/canvas-runner.jpg" width="240" alt="The runner on an iPhone: a robot on a highway between pine forests and mountains, with striped barriers, containers and 60 fps at the top">
 
