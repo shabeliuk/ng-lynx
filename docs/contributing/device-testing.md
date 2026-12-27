@@ -104,7 +104,10 @@ the run has failed, and iOS runs Angular 22 only after 21 passed. A failed flow 
 **Explorer starts fresh for each flow.** [`flows/shared/open.yaml`](../../packages/device-tests/flows/shared/open.yaml)
 launches it and opens the deep link. On iOS it first stops the last flow's Explorer and waits for the
 home screen: on a busy CI simulator a launch straight after the stop arrived while the old process was
-still being torn down, and failed with "No such process". The deep link alone is tried again (twice at
+still being torn down, and failed with "No such process". The stop is `simctl terminate`, run by
+`run.mjs` when the flow asks it to ([`stop-app.js`](../../packages/device-tests/flows/shared/stop-app.js)),
+not Maestro's `stopApp`: that one goes through Maestro's XCTest driver, and when XCTest can't terminate
+an app (once on a busy CI Mac) the driver ends, and no flow can run after it. The deep link alone is tried again (twice at
 most), as the first one after a boot can be dropped.
 
 **On iOS the runner opens the app once before the flows.** A new simulator is slow the first time: on
