@@ -1,10 +1,29 @@
 # ng-lynx-canvas
 
-A WebGL2 canvas for [ng-lynx](https://github.com/shabeliuk/ng-lynx) apps. three.js draws into it from the
-Background Thread: your frame code, the model's animation and the GL calls all run there, so scrolling and
-native animations never wait for a 3D frame.
+**3D and animation with three.js in your Angular mobile app, without freezing the screen.**
 
-iOS and Android, linked into a host app by Lynx Autolink. **Lynx Explorer and the web preview have no canvas.**
+A WebGL2 canvas for [ng-lynx](https://github.com/shabeliuk/ng-lynx), for iOS and Android. Your frame code, the model's animation and the GL
+calls run on the Background Thread, so scrolling and native animations never wait for a 3D frame.
+
+<p><img src="https://raw.githubusercontent.com/shabeliuk/ng-lynx/main/docs/images/examples/canvas-runner.jpg" width="220" alt="An endless runner drawn with three.js, showing 60 fps"> <img src="https://raw.githubusercontent.com/shabeliuk/ng-lynx/main/docs/images/examples/canvas-robot.jpg" width="220" alt="An animated 3D robot"></p>
+
+## Use it for
+
+- **Product viewers:** turn and animate a glTF model in a shop.
+- **Games** and playful screens, such as the [endless runner](https://github.com/shabeliuk/ng-lynx/tree/main/examples/canvas) above.
+- **Data in 3D**, simulations and visual effects with shaders.
+
+## Measured
+
+On an iPhone 14 Pro (Debug build), the animated model and the runner with 387 thousand triangles held
+**60 frames a second**. The Android emulator did too. A real Android phone hasn't been tried yet; all
+results are [below](#what-has-been-run).
+
+## Quick start
+
+```bash
+npm install ng-lynx-canvas three
+```
 
 ```html
 <lynx-canvas class="scene" (ready)="start($event)" (unavailable)="problem.set($event)" />
@@ -24,6 +43,8 @@ start(canvas: LynxCanvas): void {
   this.stop = canvas.animate((seconds) => renderer.render(this.scene, this.camera));
 }
 ```
+
+It needs a **host app of your own**: Lynx Explorer and the web preview have no canvas.
 
 ## Set up
 

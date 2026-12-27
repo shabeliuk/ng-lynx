@@ -9,6 +9,16 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-27
+
+Package descriptions on npm only: no code changes.
+
+### Changed
+
+- New READMEs for `create-ng-lynx`, `ng-lynx-biometrics`, `ng-lynx-secure-storage` and `ng-lynx-canvas`: what
+  each is for, a quick start, and where it has been run. The biometrics and secure storage READMEs now say they
+  were run on a real iPhone.
+
 ## [1.5.0] - 2026-12-27
 
 A WebGL2 canvas for three.js in a new package, `ng-lynx-canvas` (experimental), cheaper updates in
@@ -642,7 +652,8 @@ Gestures: pan, tap, long press and fling run on iOS and Android. Lynx's engines 
 recognizer for `pinch` or `rotation`, so those never fire, and a dev build warns when you
 bind one. A fling's event is typed as `MainThreadFlingGestureEvent`.
 
-[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/shabeliuk/ng-lynx/compare/v1.5.1...HEAD
+[1.5.1]: https://github.com/shabeliuk/ng-lynx/compare/v1.5.0...v1.5.1
 [1.5.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/shabeliuk/ng-lynx/compare/v1.2.0...v1.3.0

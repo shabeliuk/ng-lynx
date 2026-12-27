@@ -1,6 +1,6 @@
 {
   "name": "ng-lynx-canvas",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "private": false,
   "description": "A WebGL2 canvas for ng-lynx apps: 3D and animation drawn on the Background Thread, so the UI never waits for them. iOS and Android, linked by Lynx Autolink.",
   "keywords": [
