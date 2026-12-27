@@ -1,7 +1,7 @@
 name: Release
 
-# Publish ng-lynx, create-ng-lynx, ng-lynx-biometrics and ng-lynx-secure-storage to npm when
-# a GitHub Release is published. The release's tag must match the version in every package.json.
+# Publish ng-lynx, create-ng-lynx, ng-lynx-biometrics, ng-lynx-secure-storage and ng-lynx-canvas
+# to npm when a GitHub Release is published. The release's tag must match the version in every package.json.
 on:
   release:
     types: [published]
@@ -56,6 +56,7 @@ jobs:
           pnpm --filter ng-lynx build
           pnpm --filter ng-lynx-biometrics build
           pnpm --filter ng-lynx-secure-storage build
+          pnpm --filter ng-lynx-canvas build
 
       - name: Typecheck and verify
         run: |
@@ -63,6 +64,7 @@ jobs:
           pnpm --filter ng-lynx verify:all
           pnpm --filter ng-lynx-biometrics test
           pnpm --filter ng-lynx-secure-storage test
+          pnpm --filter ng-lynx-canvas test
 
       # Guard: the published versions must match the release tag (e.g. tag
       # `v0.1.0` ⇒ package version `0.1.0`). Skipped for manual dispatch.
@@ -71,7 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           TAG="${GITHUB_REF_NAME#v}"
-          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics ng-lynx-secure-storage; do
+          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics ng-lynx-secure-storage ng-lynx-canvas; do
             PKG_VERSION="$(node -p "require('./packages/$pkg/package.json').version")"
             if [ "$PKG_VERSION" != "$TAG" ]; then
               echo "::error::$pkg version ($PKG_VERSION) != release tag ($TAG)"
@@ -92,13 +94,20 @@ jobs:
           echo "Publishing $VERSION under the '$TAG' dist-tag"
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
+      # A version that's already on npm is skipped: a new package's first version is
+      # published by hand, and a run that failed halfway can be run again.
       - name: Publish (with provenance)
         if: github.event_name == 'release' || inputs.dry-run == false
         run: |
-          (cd packages/ng-lynx && npm publish --provenance --access public --tag "$TAG")
-          (cd packages/create-ng-lynx && npm publish --provenance --access public --tag "$TAG")
-          (cd packages/ng-lynx-biometrics && npm publish --provenance --access public --tag "$TAG")
-          (cd packages/ng-lynx-secure-storage && npm publish --provenance --access public --tag "$TAG")
+          set -euo pipefail
+          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics ng-lynx-secure-storage ng-lynx-canvas; do
+            VERSION="$(node -p "require('./packages/$pkg/package.json').version")"
+            if [ -n "$(npm view "$pkg@$VERSION" version 2>/dev/null || true)" ]; then
+              echo "::notice::$pkg@$VERSION is already on npm, skipped"
+              continue
+            fi
+            (cd "packages/$pkg" && npm publish --provenance --access public --tag "$TAG")
+          done
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}
           # Only used if trusted publishing isn't set up for a package yet.
@@ -107,9 +116,9 @@ jobs:
       - name: Dry run (nothing is uploaded)
         if: github.event_name == 'workflow_dispatch' && inputs.dry-run == true
         run: |
-          (cd packages/ng-lynx && npm publish --dry-run --access public --tag "$TAG")
-          (cd packages/create-ng-lynx && npm publish --dry-run --access public --tag "$TAG")
-          (cd packages/ng-lynx-biometrics && npm publish --dry-run --access public --tag "$TAG")
-          (cd packages/ng-lynx-secure-storage && npm publish --dry-run --access public --tag "$TAG")
+          set -euo pipefail
+          for pkg in ng-lynx create-ng-lynx ng-lynx-biometrics ng-lynx-secure-storage ng-lynx-canvas; do
+            (cd "packages/$pkg" && npm publish --dry-run --access public --tag "$TAG")
+          done
         env:
           TAG: ${{ steps.dist-tag.outputs.tag }}

@@ -28,8 +28,7 @@ start(canvas: LynxCanvas): void {
 ## Set up
 
 1. Install it where the host app's Autolink looks, and turn Autolink on in that app
-   ([Lynx's guide](https://lynxjs.org/guide/autolink.html), Lynx 4.0 or later). This package is not on npm yet;
-   in this repository the workspace links it.
+   ([Lynx's guide](https://lynxjs.org/guide/autolink.html), Lynx 4.0 or later).
 2. Tell the build about the element:
 
    ```ts

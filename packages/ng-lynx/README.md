@@ -194,7 +194,7 @@ export default defineConfig({
 | **Router and HTTP** | Deep links, the Android back button, lazy routes, interceptors, server-sent events |
 | **Motion** | Worklets, native gestures (experimental), tweens, enter and leave animations (experimental), CSS animations |
 | **Host app** | Init data and global props as signals, app lifecycle, typed native modules |
-| **Hardware** | [`ng-lynx-biometrics`](https://www.npmjs.com/package/ng-lynx-biometrics) for Face ID and fingerprints, [`ng-lynx-secure-storage`](https://www.npmjs.com/package/ng-lynx-secure-storage) for tokens in the Keychain or Keystore (both experimental). A WebGL2 canvas for three.js, [`ng-lynx-canvas`](https://github.com/shabeliuk/ng-lynx/blob/main/docs/native/canvas.md) (experimental, not on npm yet) |
+| **Hardware** | [`ng-lynx-biometrics`](https://www.npmjs.com/package/ng-lynx-biometrics) for Face ID and fingerprints, [`ng-lynx-secure-storage`](https://www.npmjs.com/package/ng-lynx-secure-storage) for tokens in the Keychain or Keystore (both experimental). A WebGL2 canvas for three.js, [`ng-lynx-canvas`](https://www.npmjs.com/package/ng-lynx-canvas) (experimental) |
 | **Everyday needs** | i18n with `$localize`, accessibility attributes, session storage, error reporting |
 | **Developer experience** | Browser preview, hot swap that keeps your state, generators, and component tests in plain Node with `renderLynxComponent()` |
 

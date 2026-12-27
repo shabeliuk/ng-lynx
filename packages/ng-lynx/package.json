@@ -1,6 +1,6 @@
 {
   "name": "ng-lynx",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": false,
   "description": "Build native iOS and Android apps with Angular: live dashboards, shops, forms, AI screens. Angular runs on a background thread and Lynx draws native views on another, so the UI stays smooth while your app works. No WebView. Keep signals, router and forms.",
   "keywords": [
