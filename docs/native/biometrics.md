@@ -181,8 +181,8 @@ adb emu finger touch 1
 
 ## What has been run
 
-**iOS.** [`examples/device-security`](../../examples/device-security) in the genui example's host app
-([`examples/genui/ios`](../../examples/genui/ios)), Lynx 4.0.3, iPhone 17 Pro simulator on iOS 26.5,
+**iOS.** [`examples/device-security`](../../examples/device-security) in the iOS host app
+([`ios-host`](../../packages/device-tests/ios-host)), Lynx 4.0.3, iPhone 17 Pro simulator on iOS 26.5,
 2026-12-23:
 
 | | Result |

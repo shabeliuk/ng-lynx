@@ -1,6 +1,6 @@
 // Serves examples/canvas to an iPhone on this Mac's Wi-Fi, so the 3D demo and the runner can be
-// tried on a real phone. The app is the genui example's native host, which links ng-lynx-canvas:
-// install it once with `npm run ios:device` in examples/genui.
+// tried on a real phone. The app is the native host in ios-host/, which links ng-lynx-canvas:
+// install it once with `node ios-host/ios-app.mjs --device --release`.
 //
 // Usage:  node canvas-phone.mjs     (stops with Ctrl+C)
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -40,5 +40,5 @@ console.log(`Serving on ${address}. With the phone unlocked and on the same Wi-F
     -e '{"SPARKLING_DEV_SERVER_HOST":"${address}","SPARKLING_DEV_SERVER_PORT":"8792"}' <bundle id>
 
 The bundle id is dev.angularlynx.planner plus your PLANNER_BUNDLE_ID_SUFFIX
-(examples/genui/ios/Signing.local.xcconfig). A blank page means iOS is blocking the app:
+(ios-host/Signing.local.xcconfig). A blank page means iOS is blocking the app:
 Settings > Privacy & Security > Local Network > Retirement Planner.`);

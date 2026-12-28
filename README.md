@@ -169,6 +169,7 @@ cd examples/hello-world && npm run dev
 
 Then open `http://localhost:3000/__web_preview?casename=main.web.bundle`, or load the
 printed bundle URL in [Lynx Explorer](docs/start/getting-started.md#1b-get-lynx-explorer-to-run-on-a-simulator-or-phone).
+To make an app of it, with your own name and the native packages: [Build an iOS app](docs/guide/ios-app.md).
 
 ## Repository layout
 
@@ -190,6 +191,7 @@ packages/device-tests/
   flows/         # Maestro flows it runs on a real engine; docs/contributing/device-testing.md explains them
   baselines/     # the screenshots some flows are compared with
   android-host/  # a small Android app the native packages are tested in
+  ios-host/      # the iOS app, for the tests and for building your own (docs/guide/ios-app.md)
 examples/        # 18 runnable apps, by use case; examples/README.md shows them all
 docs/            # the guides; docs/README.md is the index
 scripts/         # CI helpers

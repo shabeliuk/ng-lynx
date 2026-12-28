@@ -15,7 +15,7 @@ updates:
         patterns: ['@angular/*', '@angular-devkit/*', '@ngtools/*']
         update-types: [minor, patch]
       lynx:
-        patterns: ['@lynx-js/*', 'sparkling-app-cli']
+        patterns: ['@lynx-js/*', 'sparkling-*']
         update-types: [minor, patch]
       everything-else:
         patterns: ['*']
@@ -29,9 +29,9 @@ updates:
       - dependency-name: '@lynx-js/genui'
         versions: ['>=0.10.0']
 
-  # CocoaPods tooling for the genui example's native iOS app.
+  # CocoaPods tooling for the native iOS host app.
   - package-ecosystem: bundler
-    directory: /examples/genui/ios
+    directory: /packages/device-tests/ios-host
     schedule:
       interval: monthly
     groups:

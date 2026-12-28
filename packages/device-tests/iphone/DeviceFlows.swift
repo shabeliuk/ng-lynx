@@ -1,6 +1,6 @@
 // Replays the device-test flows on a real iPhone. Maestro drives simulators only, so
 // iphone.mjs turns flows/*.yaml into a plan of the same steps and runs this test with it,
-// in the genui example's native host app (examples/genui/ios), which iphone.mjs copies
+// in the native host app (ios-host/), which iphone.mjs copies
 // this file into for the run. See docs/contributing/device-testing.md, "On a real iPhone".
 //
 // The plan arrives base64-encoded in FLOW_PLAN, and the server's address in FLOW_HOST,

@@ -12,7 +12,7 @@ Thread.
 
 **It needs a host app** with [`ng-lynx-canvas`](../../packages/ng-lynx-canvas/README.md) linked. In Lynx Explorer the
 tabs say there is no canvas. In this repository the Android host in `packages/device-tests/android-host` has it, and
-so does the genui example's iOS app after `pod install`. To try it on an iPhone, see
+so does the iOS host app ([Build an iOS app](../../docs/guide/ios-app.md)). To try it on an iPhone, see
 [Canvas](../../docs/native/canvas.md#on-your-iphone).
 
 ## What to look at

@@ -312,7 +312,7 @@ Lynx Explorer can't link a package's native code, so those packages run in an ap
 [`android-host`](../../packages/device-tests/android-host): one activity that shows the bundle a
 `nglynx://open?url=<bundle>` link names, with the packages from `packages/device-tests`' own
 `node_modules` linked by Autolink. To add one, list it in `packages/device-tests/package.json`. (On iOS
-the genui example's host does this.) The host has the log service but no image or HTTP service, and no
+[`ios-host`](../../packages/device-tests/ios-host) does this, from the same list.) The host has the log service but no image or HTTP service, and no
 XElement, so an `<image>`, `fetch` or an `<input>` needs its dependency added first.
 
 ```bash
@@ -353,7 +353,7 @@ only checks that the tabs say there is no canvas. Nothing checks the iOS code au
 Maestro drives simulators only (2.11 says "Physical iOS devices are not yet supported"), and Lynx
 Explorer's iOS build runs only on the simulator. So `iphone.mjs` replays the same flows with an
 XCUITest, [`iphone/DeviceFlows.swift`](../../packages/device-tests/iphone/DeviceFlows.swift), in the
-genui example's native host app ([`examples/genui/ios`](../../examples/genui/ios)), which loads any bundle
+native host app ([`ios-host`](../../packages/device-tests/ios-host), see [Build an iOS app](../guide/ios-app.md)), which loads any bundle
 URL it's launched with:
 
 ```bash
@@ -374,7 +374,8 @@ examples in its `PHONE_EXAMPLES` the same way, each on a port of its own.
 
 Once per phone and Mac:
 
-1. `npm run ios:device` in `examples/genui`: it writes your signing team to `Signing.local.xcconfig`.
+1. `node packages/device-tests/ios-host/ios-app.mjs --device --release`: it writes your signing team to
+   `Signing.local.xcconfig`.
 2. On the phone: Settings → General → VPN & Device Management → your developer certificate → Trust.
 3. On the Mac, the first build asks whether `codesign` may use your signing key: Always Allow.
 
@@ -384,7 +385,7 @@ you'll get "This device has reached the maximum number of installed apps". Xcode
 deployment targets, so the run raises them to iOS 15.
 
 Differences from the simulator run: `page-exit` and `lifecycle` are skipped, since they need
-Explorer's back button and deep link and the host app has neither; the host's engine is the genui app's
+Explorer's back button and deep link and the host app has neither; the host's engine is its own
 Lynx pods, not the pinned Explorer; and the engine log isn't checked, only what the phone fetched from
 the server.
 

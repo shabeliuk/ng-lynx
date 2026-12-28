@@ -7,11 +7,11 @@
 //   2. serves it on that address (8791, and 8792 answering /main.lynx.bundle with the
 //      assets bundle, since the host app always opens that path),
 //   3. turns flows/*.yaml into a plan of the same steps,
-//   4. runs iphone/DeviceFlows.swift, an XCUITest, in the genui example's native host app
-//      (examples/genui/ios), signed with your team from its Signing.local.xcconfig.
+//   4. runs iphone/DeviceFlows.swift, an XCUITest, in the native host app (ios-host/)
+//      (ios-host), signed with your team from its Signing.local.xcconfig.
 //
 // The phone must be unlocked, on the same Wi-Fi as this Mac, and set up once with
-// `npm run ios:device` in examples/genui (signing, and trusting your developer profile).
+// `node ios-host/ios-app.mjs --device` (signing, and trusting your developer profile).
 // See docs/contributing/device-testing.md, "On a real iPhone".
 //
 // Usage:  node iphone.mjs [--flow <name>]... [--device <udid> | --simulator <udid>] [--plan]
@@ -31,7 +31,7 @@ import { buildExample, EXAMPLES } from './examples.mjs';
 import { VARIANTS } from './variants.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const genuiIos = path.join(here, '../../examples/genui/ios');
+const iosHost = path.join(here, 'ios-host');
 const { values: args } = parseArgs({
   options: {
     flow: { type: 'string', multiple: true },
@@ -158,8 +158,8 @@ function connectedIphone() {
 }
 
 function signing() {
-  const file = path.join(genuiIos, 'Signing.local.xcconfig');
-  if (!existsSync(file)) fail('No signing set up: run `npm run ios:device` in examples/genui once.');
+  const file = path.join(iosHost, 'Signing.local.xcconfig');
+  if (!existsSync(file)) fail('No signing set up: run `node ios-host/ios-app.mjs --device` once.');
   const text = readFileSync(file, 'utf8');
   const get = (key) => new RegExp(`^[ \\t]*${key}[ \\t]*=[ \\t]*(.*?)[ \\t]*$`, 'm').exec(text)?.[1];
   return { team: get('DEVELOPMENT_TEAM'), suffix: get('PLANNER_BUNDLE_ID_SUFFIX(?:\\[sdk=iphoneos\\*\\])?') ?? '' };
@@ -306,7 +306,7 @@ const buildEnv = {
   DO_NOT_TRACK: '1',
   DEVICE_TESTS_ORIGIN: `http://${host}:${PORT}/`,
   DEVICE_TESTS_DIST: dist,
-  // The genui host's engine, for the app and its bundles (see lynx.config.ts).
+  // The host app's engine, for the app and its bundles (see lynx.config.ts).
   DEVICE_TESTS_ENGINE_VERSION: '3.9',
 };
 execFileSync('pnpm', ['exec', 'rspeedy', 'build'], { cwd: here, stdio: 'pipe', env: buildEnv });
@@ -344,7 +344,7 @@ const assets = {
   close: () => bundleServers.forEach((server) => server.close()),
 };
 
-const runner = path.join(genuiIos, 'SparklingGoUITests/DeviceFlows.swift');
+const runner = path.join(iosHost, 'SparklingGoUITests/DeviceFlows.swift');
 copyFileSync(path.join(here, 'iphone/DeviceFlows.swift'), runner);
 /** name -> its FLOW line. A flow's failure shows up twice (printed, then reported as a test failure). */
 const verdicts = new Map();
@@ -362,7 +362,7 @@ try {
         '-scheme', 'SparklingGoUITests',
         '-configuration', 'Debug',
         '-destination', `id=${udid}`,
-        '-derivedDataPath', process.env.IPHONE_DERIVED_DATA ?? path.join(genuiIos, 'build-device-tests'),
+        '-derivedDataPath', process.env.IPHONE_DERIVED_DATA ?? path.join(iosHost, 'build-device-tests'),
         '-only-testing:SparklingGoUITests/DeviceFlows/testFlows',
         '-allowProvisioningUpdates',
         `DEVELOPMENT_TEAM=${team}`,
@@ -372,7 +372,7 @@ try {
         'IPHONEOS_DEPLOYMENT_TARGET=15.0',
       ],
       {
-        cwd: genuiIos,
+        cwd: iosHost,
         env: {
           ...process.env,
           LANG: 'en_US.UTF-8',

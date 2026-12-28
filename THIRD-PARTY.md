@@ -43,7 +43,7 @@ The examples aren't published to npm.
 | `@rsbuild/plugin-sass` | MIT | `styling` |
 | `tailwindcss`, `rsbuild-plugin-tailwindcss` | MIT | `styling` |
 | `@lynx-js/tailwind-preset` | Apache-2.0 | `styling` |
-| `sparkling-*` | MIT | `genui`, as a native app |
+| `sparkling-*` | MIT | the iOS host app (`packages/device-tests/ios-host`) |
 
 ## Media in the examples
 
