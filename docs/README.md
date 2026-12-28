@@ -21,6 +21,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 | measure, scroll or focus an element | [Element queries](guide/element-queries.md) |
 | know when something is on screen | [Visibility](guide/visibility.md) |
 | keep the app smooth, or see what two threads change | [Performance](guide/performance.md) |
+| build an iOS app, on the simulator or your iPhone | [Build an iOS app](guide/ios-app.md) |
 | show the first frame sooner | [First screen](main-thread/first-screen.md) |
 | get data from the host app, or know when the app goes to the background | [Host data](native/host-data.md), [App events](native/app-events.md) |
 | call native code | [Native modules](native/native-modules.md) |
@@ -59,6 +60,7 @@ for how Angular ends up on a phone screen. What is stable and which versions are
 - [Visibility](guide/visibility.md)
 - [Testing](guide/testing.md)
 - [Debugging](guide/debugging.md)
+- [Build an iOS app](guide/ios-app.md)
 - [Performance](guide/performance.md): two threads measured, what to do with it, and the performance API
 
 **[main-thread/](main-thread)**: motion, and code on the UI thread

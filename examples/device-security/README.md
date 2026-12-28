@@ -30,7 +30,7 @@ Open the printed URL in Lynx Explorer, or in the browser at the printed web prev
 **In Lynx Explorer both tabs say `unavailable`.** The two features are native code, in the packages
 [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics) and
 [`ng-lynx-secure-storage`](../../packages/ng-lynx-secure-storage), and need an app that links them. The
-repository has two: the [genui example's iOS app](../genui/README.md) and a small
+repository has two: an [iOS app](../../docs/guide/ios-app.md) and a small
 [Android host](../../docs/contributing/device-testing.md#native-packages-on-android), where these pictures come from.
 
 **Read more:** [Biometrics](../../docs/native/biometrics.md), [Secure storage](../../docs/native/secure-storage.md), [Native modules](../../docs/native/native-modules.md).

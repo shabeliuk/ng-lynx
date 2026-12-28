@@ -9,6 +9,11 @@ which parts are experimental and may change in a minor release, is in
 
 ## [Unreleased]
 
+### Fixed
+
+- `templateSourceMap` works with Angular 22: a development build maps elements to their templates again,
+  and no longer warns that `@angular/compiler` has no template source locations.
+
 ## [1.5.1] - 2026-12-27
 
 Package descriptions on npm only: no code changes.

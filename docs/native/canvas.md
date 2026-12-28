@@ -29,8 +29,8 @@ refresh 120 times a second; why frames stop at 60 there hasn't been looked into.
 
 ## On your iPhone
 
-1. Set up and install the host app once: `npm run ios:device` in `examples/genui` (signing, and trusting your
-   developer profile).
+1. Set up and install the host app once: `node packages/device-tests/ios-host/ios-app.mjs --app examples/canvas
+   --device --release` (the first time on a phone: [Build an iOS app](../guide/ios-app.md#on-your-iphone)).
 2. `pnpm --filter ng-lynx-device-tests serve:canvas-phone`, and follow what it prints.
 
 ## How it works

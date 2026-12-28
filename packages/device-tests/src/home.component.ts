@@ -33,7 +33,7 @@ let screenOpened = false;
       <text class="line" [flatten]="false">{{ parity() }}</text>
       <text class="line" [flatten]="false">Init data: {{ initData().mockData }}</text>
       <text class="line" [flatten]="false">Processor: {{ initData().processed }}</text>
-      <!-- Only a native host fills these: see examples/genui/ios, HostDataTestHooks. -->
+      <!-- Only a native host fills these: see ios-host/, HostDataTestHooks. -->
       @if (initData().named) {
         <text class="line" [flatten]="false">Named: {{ initData().named }}</text>
       }

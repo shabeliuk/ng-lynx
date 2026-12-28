@@ -1470,24 +1470,21 @@ const HMR_BLOCKS_LOADER = path.join(_dirname, 'hmr-blocks-loader.cjs');
 
 /**
  * Switch on the template source locations of the Angular compiler that ngtsc
- * runs in this process: the flag the Angular CLI's dev server sets, which makes
- * each compiled template call `ɵɵattachSourceLocations`. It's a module-level
- * flag, so it is set on the instance `@angular/compiler-cli` itself imports,
- * found from `@ngtools/webpack`. `require` loads that ES module into the same
- * instance `import` does.
+ * runs in this process, on Angular 21: the flag the Angular CLI's dev server
+ * sets there, which makes each compiled template call
+ * `ɵɵattachSourceLocations`. It's a module-level flag, so it is set on the
+ * instance `@angular/compiler-cli` itself imports, found from
+ * `@ngtools/webpack`. `require` loads that ES module into the same instance
+ * `import` does.
+ *
+ * Angular 22 removed the setter for a compiler option of the same name, which
+ * the AngularWebpackPlugin is given below (and which Angular 21 ignores).
  */
 function enableTemplateSourceLocations(): void {
   const fromNgtools = createRequire(require.resolve('@ngtools/webpack'));
   const fromCompilerCli = createRequire(fromNgtools.resolve('@angular/compiler-cli/package.json'));
   const compiler = fromCompilerCli('@angular/compiler') as { setEnableTemplateSourceLocations?: (on: boolean) => void };
-  if (typeof compiler.setEnableTemplateSourceLocations !== 'function') {
-    console.warn(
-      '[ng-lynx] templateSourceMap: this @angular/compiler has no template source locations '
-        + '(it needs Angular 20 or later), so elements are not mapped to their templates.',
-    );
-    return;
-  }
-  compiler.setEnableTemplateSourceLocations(true);
+  compiler.setEnableTemplateSourceLocations?.(true);
 }
 
 function applyAngularCompiler(
@@ -1573,7 +1570,12 @@ function applyAngularCompiler(
     if (opts.inline) c.plugin('ng-lynx-inline-main-thread').use(InlineMainThreadPlugin, [opts.inline]).end();
     c.plugin('angular-webpack-plugin')
       .use(AngularWebpackPlugin, [
-        { tsconfig: tsconfigPath, jitMode: false, directTemplateLoading: true },
+        {
+          tsconfig: tsconfigPath,
+          jitMode: false,
+          directTemplateLoading: true,
+          ...(opts.templateSourceMap() ? { compilerOptions: { enableTemplateSourceLocations: true } } : {}),
+        },
       ])
       .end();
   });

@@ -155,7 +155,7 @@ those run from a native host, below.
 
 ### From a native host
 
-The genui example's iOS app ([`examples/genui/ios`](../../examples/genui/ios), built with
+The iOS host app ([`ios-host`](../../packages/device-tests/ios-host), built with
 Sparkling) has debug-only hooks that push to whatever page it shows. Launch it with
 `ANGULAR_LYNX_HOST_DATA_HOOKS=1`, pointed at the device-tests page, then post a Darwin
 notification for each push:

@@ -74,97 +74,29 @@ which agent you're talking to.
 > products. Use made-up numbers, not your real finances, unless you're on a
 > paid tier.
 
-## iOS app (Sparkling)
+## iOS app
 
-`ios/` is a native iOS app built with
-[Sparkling](https://tiktok.github.io/sparkling/), TikTok's Lynx app framework
-([Build with an App Framework](https://lynxjs.org/guide/start/build-with-app-framework)).
-It hosts the **same** Angular bundle: `app.config.ts` wraps `lynx.config.ts`,
-and Sparkling's CLI runs this package's own rspeedy.
-
-**One-time setup** (macOS):
+The planner runs as a native app in the repository's iOS host,
+[`packages/device-tests/ios-host`](../../packages/device-tests/ios-host).
+[Build an iOS app](../../docs/guide/ios-app.md) covers the setup, signing and your iPhone. From this folder:
 
 ```bash
-brew install ruby@3.3                   # Sparkling needs Ruby >= 3.2.6, < 3.4
-cd examples/genui/ios && bundle install # CocoaPods into ios/vendor/bundle
+npm run dev          # the dev server, with the planner's LLM proxy
+npm run ios          # build, install and launch on the booted simulator
+npm run ios:device   # the same on a connected iPhone
+npm run ios:release  # the bundle inside the app, no dev server
 ```
 
-You also need Xcode 16+ with an iOS Simulator. Run `npm run ios:doctor` to
-check the setup.
+If the dev server picked a port other than 3000, add `-- --port <number>`. Anyone on your network can
+reach the dev server, and so the LLM proxy and your key: keep to trusted Wi-Fi.
 
-**Run it:**
+**Which agent you get** depends on how the app was launched:
 
-```bash
-cd examples/genui
-npm run ios:dev   # dev server on :5969 (includes the planner's LLM proxy)
-npm run ios       # pod install, build, launch on the simulator
-```
-
-Set `LANG=en_US.UTF-8` if CocoaPods complains about the terminal encoding.
-
-**On your iPhone** (with `npm run ios:dev` running, and the phone on the
-same Wi-Fi as the Mac):
-
-```bash
-npm run ios:device   # build with your signing team, install, launch
-```
-
-The first time, you need to do four things:
-
-1. Pair the phone: connect it, unlock it, and tap "Trust This Computer".
-2. Turn on Settings → Privacy & Security → **Developer Mode**.
-3. Add your Apple ID in Xcode → Settings → Accounts. A free account works;
-   its apps expire after 7 days, so re-run the command to reinstall.
-4. On the phone's first launch, trust the developer in Settings → General →
-   VPN & Device Management.
-
-The phone app's bundle ID ends in your team ID, e.g.
-`dev.angularlynx.planner.ab12cd34ef`. Apple lets only one team ever register
-a given bundle ID, so the plain `dev.angularlynx.planner` works for one Apple
-ID only. With a per-team ID, anyone's Apple ID can sign the app. Set
-`IOS_BUNDLE_ID_SUFFIX` to pick your own suffix, or set it to empty for the
-plain ID if your team owns it. Simulator builds keep the plain ID.
-
-**Your signing team stays out of git.** The committed project has no team.
-The project's Debug and Release configurations are based on
-`ios/Signing.xcconfig`, which includes `ios/Signing.local.xcconfig`, and that
-file is gitignored. `npm run ios:device` writes your team and suffix there.
-It takes the team from, in order: `IOS_TEAM_ID`, a team picked in Xcode's
-Signing & Capabilities tab, the one already in the local file, and finally
-the first account in Xcode → Settings → Accounts. If you pick a team in
-Xcode's tab, which writes it into `project.pbxproj`, the next run moves it
-into the local file. After one run, Xcode's own Run button signs with your
-team too. That run also turns on a git filter (`ios/.gitattributes`) that drops
-any `DEVELOPMENT_TEAM` line Xcode writes from what git stores, so a team picked
-in Xcode later never shows in `git status` or a commit. To turn it on without a
-device build:
-
-```bash
-git config filter.signing-team.clean "sed -E '/^[[:space:]]*DEVELOPMENT_TEAM = [A-Z0-9]{10};\$/d'"
-```
-
-A free Apple ID can register only a few devices. If Apple answers "Your
-development team has reached the maximum number of registered iPhone
-devices", add a second Apple ID in Xcode → Settings → Accounts. Then run
-`IOS_TEAM_ID=<its team ID> npm run ios:device`.
-
-If the build stops at signing with `errSecInternalComponent`, macOS couldn't
-ask for access to the new certificate's key. That happens when the build runs
-somewhere with no Keychain dialog (an agent's sandboxed shell, SSH). Run it
-from Terminal, and click **Always Allow** when the Keychain asks.
-
-The phone reaches the Mac over Wi-Fi; the dev server listens on every
-interface by default, so nothing needs configuring (Rsbuild's "use --host to
-expose" hint is misleading here). The script checks the server is reachable
-at the Mac's LAN address before it builds.
-
-- **Debug builds** load the bundle from the dev server, so edits reload
-  without a native rebuild, and the planner reaches Gemini through the proxy
-  like the web preview does.
-- **Release builds** (`npm run ios:bundle`, then build in Xcode) ship the
-  bundle inside the app. There's no dev server, so the planner uses the
-  **offline agent** unless the key is embedded (`PLANNER_EMBED_KEY=true`, see
-  above).
+- **`npm run ios` / `npm run ios:device`:** the Debug app loads from the dev server → Gemini through the
+  proxy.
+- **Tapping the icon on the home screen, and release builds:** the copy of the bundle inside the app, so it
+  works away from the Mac. It's the **offline agent**, unless the key is embedded
+  (`PLANNER_EMBED_KEY=true`, see above, then build again).
 
 **What it took on top of the Sparkling template.** Each fix below was
 found by running the app on the iOS 26.5 simulator; the web preview could
@@ -172,37 +104,19 @@ not have shown any of them.
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| Text fields and the message box render as nothing | `<input>`/`<textarea>` live in the **`XElement`** pod, which the template omits (Lynx Explorer ships it) | `pod 'XElement'` in `ios/Podfile`, in step with `Lynx` |
+| Text fields and the message box render as nothing | `<input>`/`<textarea>` live in the **`XElement`** pod, which the template omits (Lynx Explorer ships it) | `pod 'XElement'` in the host's `Podfile`, in step with `Lynx` |
 | Pre-filled fields show empty but still submit their value; the message box keeps its text after Send | Native inputs have **no `value` attribute** — text is set with the `setValue` UI method | ng-lynx's `LynxModel` and the OpenUI `TextField` now call `setValue` too (`runtime/src/input-value.ts`) |
 | Debug app always loads the bundled copy, never the dev server | The CLI passes `SPARKLING_DEV_SERVER_HOST/PORT`, but the template only reads a URL saved in its debug dialog | `DebugDevURLSupport.swift` honours the CLI's variables |
-| "Could not reach the dev server" on a Debug build | `output.assetPrefix: 'asset:///'` also became the **dev** bundle's public path, so `/api/…` stayed relative | `dev.assetPrefix: true` in `app.config.ts` |
-| …and again after every `npm run ios` | `npm run ios` always runs a production build into `dist/`, which the running dev server serves from disk | the dev server writes to `.sparkling/dev-dist` |
+| "Could not reach the dev server" on a Debug build | `output.assetPrefix: 'asset:///'` also became the **dev** bundle's public path, so `/api/…` stayed relative | the dev bundle keeps its own `assetPrefix` |
+| …and again after every native build | a native build ran a production build into `dist/`, which the running dev server serves from disk | `ios-app.mjs` builds into a temporary folder |
 | A good model response rendered as "no root" | PrimJS streams `ArrayBuffer` chunks and has no `TextDecoder`; the reader assumed browser `Uint8Array`s | `stream-text.ts` handles every chunk shape (tested against a PrimJS simulation) |
 | Offline agent: `e.at is not a function` | PrimJS has no `Array.prototype.at` (it lacks most ES2021+ built-ins) | index instead of `.at(-1)`; the ng-lynx runtime now polyfills `at` and the other built-ins PrimJS lacks (docs/contributing/build-integration.md) |
 | A web bundle inside the iOS app | `pluginAngularLynx` configured `web` even when the app declares only `lynx` | the plugin now configures declared environments only |
 | On a real iPhone the planner is always offline | The dev server had stopped, and a home-screen launch loads the packaged bundle, which has no proxy. (It was first blamed on the dev server listening on `localhost` only; measured, it listens on every interface.) | `npm run ios:device` checks the server is reachable before building; for the LLM away from the Mac, `PLANNER_EMBED_KEY=true` puts the key in the packaged bundle |
 
-The Xcode build folder (`ios/build`, several GB) and the pods are
-gitignored; delete `ios/build` to reclaim space.
-
-**Sparkling's debug inspector** (JS console, GlobalProps, native method
-calls) is behind a blue "sparkling" tag that the template shows in every
-Debug build. It sits over the UI, so it's off here. To bring it back, launch
-with `SIMCTL_CHILD_SPARKLING_DEBUG_TAG=1 xcrun simctl launch booted dev.angularlynx.planner`.
-
-**Which agent you get** depends on how the app was launched:
-
-- **`npm run ios` / `npm run ios:device`:** the Debug app loads from the dev
-  server → Gemini through the proxy.
-- **Tapping the icon on the home screen, and Release builds:** the copy of
-  the bundle packaged inside the app, so it works away from the Mac. With
-  `PLANNER_EMBED_KEY=true` (then `npm run ios:device` again) that copy
-  calls Gemini itself; without it, it's the offline agent.
-
 **Engine version.** The iOS app runs **Lynx 4.0.3**, the newest iOS pod
-(Lynx 4.1 and later have none yet), pinned in `ios/Podfile`. Sparkling 2.1.0-rc
-itself pins 3.9.0; `sparkling-app-cli` only rewrites the Podfile's autolink
-sections, so the pins survive it. What came with Lynx 4 (4.0.3 since 2026-12-17):
+(Lynx 4.1 and later have none yet), pinned in the host's `Podfile`. Sparkling 2.1.0-rc
+itself pins 3.9.0; the host's pins replace it. What came with Lynx 4 (4.0.3 since 2026-12-17):
 
 - **It links [`ng-lynx-biometrics`](../../packages/ng-lynx-biometrics),
   [`ng-lynx-secure-storage`](../../packages/ng-lynx-secure-storage) and
@@ -211,7 +125,7 @@ sections, so the pins survive it. What came with Lynx 4 (4.0.3 since 2026-12-17)
   in this host.
 - **`<animax-view>` (Lottie) works.** The `AnimaX` pod needs a 4.0 engine, and
   its Lynx bridge ships in XElement only from 4.2, so the bridge is vendored
-  from Lynx's 4.1.0 tag as a local pod, `ios/LocalPods/LynxAnimaXBridge`.
+  from Lynx's 4.1.0 tag as a local pod, `LocalPods/LynxAnimaXBridge`.
 - **No `Sparkling-DebugTool`:** 2.1.0-rc.36 pins Lynx 3.9, so the Debug app has
   no Lynx DevTool panel. DebugRouter stays.
 - **`<markdown>`** is registered by XElement itself; the app's own
