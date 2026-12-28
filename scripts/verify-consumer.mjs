@@ -83,6 +83,15 @@ for (const template of ['minimal', 'router', 'forms']) {
   });
 }
 
+// `templateSourceMap` is on in development builds. Each Angular major switches the compiler's
+// source locations on differently, so check that elements really are mapped to their templates.
+step('a development build maps elements to their templates', () => {
+  const app = path.join(work, 'minimal');
+  run('npx rspeedy build --mode development', app);
+  const metadata = JSON.parse(readFileSync(path.join(app, 'dist/.rspeedy/main/debug-metadata.json'), 'utf8'));
+  if (!metadata.uiSourceMap?.uiMaps?.length) throw new Error('debug-metadata.json has no uiSourceMap entries');
+});
+
 step('static asset import builds (the quick start imports images)', () => {
   const app = path.join(work, 'minimal');
   mkdirSync(path.join(app, 'src/assets'), { recursive: true });
