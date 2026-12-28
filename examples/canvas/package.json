@@ -20,7 +20,7 @@
   "devDependencies": {
     "@lynx-js/qrcode-rsbuild-plugin": "^0.7.6",
     "@lynx-js/rspeedy": "^0.19.5",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "typescript": "~5.9.3"
   },
   "engines": {
